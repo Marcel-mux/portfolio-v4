@@ -43,7 +43,7 @@
 
   /* Layout & Cinema Frame */
   --bar-top: 40px;
-  --bar-bot: 42px;
+  --bar-bot: 0px;
   --container-max: 1320px;
   --gutter: clamp(16px, 3vw, 44px);
   --sec-pad: clamp(84px, 10vw, 152px);
@@ -59,6 +59,6 @@
 @media (max-width: 640px) {
   :root {
     --bar-top: 44px;
-    --bar-bot: 38px;
+    --bar-bot: 0px;
   }
 }

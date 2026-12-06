@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ACT_SUBTITLES, PROJECTS, type ProjectItem } from './data/portfolio';
+import { PROJECTS, type ProjectItem } from './data/portfolio';
 import { foundationAudio } from './audio/FoundationAudio';
 import { FoundationCanvas } from './webgl/FoundationCanvas';
 import { GlitchBackdrop, type MontageScene } from './components/GlitchBackdrop';
@@ -32,7 +32,6 @@ export const App: React.FC = () => {
   });
 
   const [activeAct, setActiveAct] = useState<string>('hero');
-  const [hoverQuote, setHoverQuote] = useState<string | null>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
 
   // Director's Cut visual pulse states
@@ -357,7 +356,7 @@ export const App: React.FC = () => {
     setGlitchPulse((n) => n + 1);
   }, []);
 
-  const currentSubtitle = hoverQuote ?? ACT_SUBTITLES[activeAct] ?? ACT_SUBTITLES.hero;
+  const noopQuote = useCallback((_quote: string | null) => {}, []);
 
   return (
     <>
@@ -402,10 +401,9 @@ export const App: React.FC = () => {
       {/* Frame 01 Phosphor-Code Silhouette Boot Gate */}
       {!booted && <BootPreloader onEnter={handleEnterBoot} />}
 
-      {/* 2.35:1 Widescreen Cinema Top/Bottom Letterbox HUD & Dynamic Italic Subtitles */}
+      {/* Top Cinema Header HUD */}
       <CinemaFrame
         activeAct={activeAct}
-        subtitle={currentSubtitle}
         audioEnabled={audioEnabled}
         scanMode={scanMode}
         calmFx={calmFx}
@@ -428,7 +426,7 @@ export const App: React.FC = () => {
         <ActWork
           calmFx={calmFx}
           onOpenProject={handleOpenProject}
-          onHoverQuote={setHoverQuote}
+          onHoverQuote={noopQuote}
           onFilterSwitch={handleFilterSwitch}
           onConstructStep={handleConstructStep}
         />

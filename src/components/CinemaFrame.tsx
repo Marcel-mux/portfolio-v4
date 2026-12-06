@@ -3,7 +3,6 @@ import { foundationAudio } from '../audio/FoundationAudio';
 
 interface CinemaFrameProps {
   activeAct: string;
-  subtitle: string;
   audioEnabled: boolean;
   scanMode: boolean;
   calmFx: boolean;
@@ -25,7 +24,6 @@ const NAV_ACTS = [
 
 export const CinemaFrame: React.FC<CinemaFrameProps> = ({
   activeAct,
-  subtitle,
   audioEnabled,
   scanMode,
   calmFx,
@@ -36,24 +34,8 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
   onTriggerInvertBurst,
   onNavigate,
 }) => {
-  const [clock, setClock] = useState('--:--:--');
   const [bars, setBars] = useState<[number, number, number, number, number]>([0.2, 0.2, 0.2, 0.2, 0.2]);
   const [menuOpen, setMenuOpen] = useState(false);
-
-  // Live WITA (Asia/Makassar) clock
-  useEffect(() => {
-    const fmt = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Asia/Makassar',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false,
-    });
-    const tick = () => setClock(fmt.format(new Date()));
-    tick();
-    const id = window.setInterval(tick, 1000);
-    return () => window.clearInterval(id);
-  }, []);
 
   // Live 5-bar FFT equalizer driven by FoundationAudio AnalyserNode
   useEffect(() => {
@@ -267,30 +249,6 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
           05
         </span>
       </aside>
-
-      {/* BOTTOM CINEMA LETTERBOX SUBTITLE RAIL (2.35:1 Immersion) */}
-      <div
-        role="region"
-        aria-label="Cinema narrative subtitle"
-        className="fixed right-0 bottom-0 left-0 z-50 h-[var(--bar-bot)] border-t border-[var(--line-dark)] bg-[rgba(4,6,12,0.93)] backdrop-blur-md"
-      >
-        <div className="f-container flex h-full items-center justify-between gap-4">
-          <span className="font-mono-tech hidden shrink-0 text-[10px] tracking-[0.15em] text-[var(--ash)] uppercase md:inline">
-            IKN <b className="font-normal text-[var(--silver)]">{clock}</b> WITA
-          </span>
-
-          <p
-            key={subtitle}
-            className="font-serif-cinema mx-auto truncate text-center text-[var(--text-subtitle)] italic text-[var(--stark)] drop-shadow-[0_1px_8px_rgba(0,0,0,0.9)]"
-          >
-            {subtitle}
-          </p>
-
-          <span className="font-mono-tech hidden shrink-0 text-[10px] tracking-[0.15em] text-[var(--ash)] uppercase md:inline">
-            ACT 0{currentIdx} // {String(Math.round(scrollProgress * 100)).padStart(3, '0')}%
-          </span>
-        </div>
-      </div>
     </>
   );
 };

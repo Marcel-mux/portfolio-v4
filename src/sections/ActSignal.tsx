@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { CipherText } from '../components/CipherText';
 import { FoundationCipherSVG, KleinSigilTile } from '../components/SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
@@ -18,6 +18,21 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onScrollTop }) => 
   const [brief, setBrief] = useState('');
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [clock, setClock] = useState('--:--:--');
+
+  useEffect(() => {
+    const fmt = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Makassar',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    });
+    const tick = () => setClock(fmt.format(new Date()));
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, []);
 
   const handleCopyEmail = async () => {
     try {
@@ -293,7 +308,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onScrollTop }) => 
           </div>
 
           <div className="font-mono-tech mt-8 flex flex-col items-center justify-between gap-4 border-t border-[var(--line-dark)] pt-6 text-[10.5px] tracking-[0.14em] text-[var(--ash)] uppercase sm:flex-row">
-            <span>© 2026 MARCELINO M. TURANGAN // NUSANTARA (IKN)</span>
+            <span>© 2026 MARCELINO M. TURANGAN // IKN {clock} WITA</span>
             <span>RAW WEBGL2 GLSL · PROCEDURAL D-PHRYGIAN AUDIO</span>
             <button
               type="button"
