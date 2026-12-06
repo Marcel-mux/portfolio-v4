@@ -278,17 +278,10 @@ export const App: React.FC = () => {
 
   const handleEnterBoot = useCallback(() => {
     if (experienceMode === 'maximal') {
-      void foundationAudio.enable().then((ok) => {
-        if (ok) foundationAudio.impactSlash();
-      });
-    }
-    if (!calmFx) {
-      setImpactNonce((n) => n + 1);
-      setViewportInvertNonce((n) => n + 1);
-      setGlitchPulse((n) => n + 1);
+      void foundationAudio.enable();
     }
     setBooted(true);
-  }, [experienceMode, calmFx]);
+  }, [experienceMode]);
 
   const handleSelectMode = useCallback(
     (nextMode: ExperienceMode) => {
