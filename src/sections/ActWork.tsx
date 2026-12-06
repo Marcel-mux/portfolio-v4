@@ -201,7 +201,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
                 <img
                   src={project.previewPoster}
                   alt={project.title}
-                  className="mb-4 aspect-[16/11] w-full object-cover"
+                  className="mb-4 aspect-[16/11] w-full bg-[#090807] object-contain"
                 />
                 <p className="font-mono-tech text-[10px] tracking-[0.14em] text-[var(--azure)] uppercase">
                   {project.index} // {project.category}
@@ -372,7 +372,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
                     playsInline
                     preload="metadata"
                     aria-label={`${activeProject.title} animated showcase`}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full bg-[#090807] object-contain"
                   />
                   <span
                     aria-hidden="true"
@@ -530,7 +530,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
                     playsInline
                     preload="metadata"
                     aria-label={`${activeProject.title} animated showcase`}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full bg-[#090807] object-contain"
                   />
                   <span
                     aria-hidden="true"
