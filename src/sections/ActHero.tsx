@@ -50,10 +50,10 @@ export const ActHero: React.FC<ActHeroProps> = ({
         className="pointer-events-none absolute inset-0 z-[4] bg-[linear-gradient(180deg,rgba(4,6,12,0.72)_0%,rgba(4,6,12,0.58)_45%,rgba(4,6,12,0.84)_100%)] sm:bg-[linear-gradient(90deg,rgba(4,6,12,0.86)_0%,rgba(4,6,12,0.56)_54%,rgba(4,6,12,0.18)_100%)]"
       />
 
-      {/* Animated Heraldic Sword-Pillar & Sunburst Totem (Frames 125340 -> 125344) — Desktop/Tablet only so mobile stays crystal clear */}
+      {/* Animated Heraldic Sword-Pillar & Sunburst Totem (Frames 125340 -> 125344) — visible on mobile & desktop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 right-6 z-[5] hidden h-[400px] w-[144px] -translate-y-1/2 opacity-75 mix-blend-difference sm:block lg:right-14 lg:h-[440px] lg:w-[158px]"
+        className="pointer-events-none absolute top-1/2 -right-2 z-[5] h-[290px] w-[104px] -translate-y-1/2 opacity-45 sm:right-6 sm:h-[400px] sm:w-[144px] sm:opacity-85 lg:right-14 lg:h-[440px] lg:w-[158px]"
       >
         <AnimatedSwordTotem className="h-full w-full" />
       </div>
