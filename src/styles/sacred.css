@@ -543,6 +543,48 @@ html[data-scan="true"] .cad-grid-overlay {
   animation: slow-orbit 64s linear infinite reverse;
 }
 
+/* Act IV Mesh Telemetry Animations */
+@keyframes mesh-dash-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mesh-core-ping {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes mesh-node-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.mesh-flow {
+  animation: mesh-dash-flow 1.6s linear infinite;
+}
+
+.mesh-ping {
+  animation: mesh-core-ping 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.mesh-blink {
+  animation: mesh-node-blink 1.4s ease-in-out infinite;
+}
+
 /* Calm FX / Reduced Motion Safety */
 html[data-calm="true"] .crt-overlay,
 html[data-calm="true"] .klein-flash-layer,
@@ -555,6 +597,9 @@ html[data-calm="true"] .sword-extend,
 html[data-calm="true"] .sunburst-pulse,
 html[data-calm="true"] .orbit-cw,
 html[data-calm="true"] .orbit-ccw,
+html[data-calm="true"] .mesh-flow,
+html[data-calm="true"] .mesh-ping,
+html[data-calm="true"] .mesh-blink,
 html[data-calm="true"] .code-stream-anim {
   animation: none !important;
   opacity: 0.02;
