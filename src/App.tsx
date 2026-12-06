@@ -16,13 +16,8 @@ import { ActSignal } from './sections/ActSignal';
 const ACT_IDS = ['hero', 'work', 'doctrine', 'architect', 'signal'] as const;
 
 export const App: React.FC = () => {
-  const [booted, setBooted] = useState<boolean>(() => {
-    try {
-      return sessionStorage.getItem('fnd-booted') === '1';
-    } catch {
-      return false;
-    }
-  });
+  // Show Foundation boot sequence cleanly on initial entry & every page refresh
+  const [booted, setBooted] = useState<boolean>(false);
 
   const [audioEnabled, setAudioEnabled] = useState(false);
   const [scanMode, setScanMode] = useState(false);
@@ -265,11 +260,6 @@ export const App: React.FC = () => {
   }, [calmFx]);
 
   const handleEnterBoot = useCallback(async (withAudio: boolean) => {
-    try {
-      sessionStorage.setItem('fnd-booted', '1');
-    } catch {
-      // ignore storage errors
-    }
     if (withAudio) {
       const ok = await foundationAudio.enable();
       setAudioEnabled(ok);
@@ -369,7 +359,7 @@ export const App: React.FC = () => {
       <FoundationCanvas
         scanMode={scanMode}
         calmFx={calmFx}
-        paused={Boolean(selectedProject) || (activeAct === 'doctrine' && !scanMode)}
+        paused={!booted || Boolean(selectedProject) || (activeAct === 'doctrine' && !scanMode)}
         ditherPulse={ditherPulse}
         shockwaveNonce={shockwaveNonce}
         invertPulse={invertPulse}
@@ -382,7 +372,7 @@ export const App: React.FC = () => {
       {/* Living Cycling Background Glitching Text, Origami Shards & ENTROPY Reticles */}
       <GlitchBackdrop
         calmFx={calmFx}
-        paused={Boolean(selectedProject) || (activeAct !== 'hero' && !scanMode)}
+        paused={!booted || Boolean(selectedProject) || (activeAct !== 'hero' && !scanMode)}
         scene={montageScene}
         scanMode={scanMode}
       />
@@ -402,8 +392,8 @@ export const App: React.FC = () => {
       {/* Frame 05/11 Blinding White + Black Waveform Slash Cut */}
       <ImpactCurtain nonce={impactNonce} calmFx={calmFx} />
 
-      {/* Frame 01 Phosphor-Code Silhouette Boot Gate */}
-      {!booted && <BootPreloader onEnter={handleEnterBoot} />}
+      {/* Opening Eclipse Ignition & Audio Init Gate (plays on entry & refresh) */}
+      {!booted && <BootPreloader calmFx={calmFx} onEnter={handleEnterBoot} />}
 
       {/* Top Cinema Header HUD */}
       <CinemaFrame
