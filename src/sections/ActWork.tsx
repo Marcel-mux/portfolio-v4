@@ -4,7 +4,6 @@ import { CipherText } from '../components/CipherText';
 import {
   FoundationCipherSVG,
   KleinSigilTile,
-  VesicaTotemSpine,
   YReticles,
 } from '../components/SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
@@ -105,7 +104,6 @@ export const ActWork: React.FC<ActWorkProps> = ({
     };
   }, [calmFx, visibleProjects, onHoverQuote, onConstructStep]);
 
-  // Smoothly scroll runway to a chosen construct index so scroll position stays synced
   const jumpToIndex = (idx: number) => {
     const clamped = Math.min(visibleProjects.length - 1, Math.max(0, idx));
     setActiveIdx(clamped);
@@ -140,6 +138,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
   };
 
   const runwayHeightSvh = Math.max(195, visibleProjects.length * 56);
+  const pctStr = String(Math.round(progress * 100)).padStart(3, '0');
 
   // Calm / Reduced-Motion static layout
   if (calmFx) {
@@ -220,327 +219,336 @@ export const ActWork: React.FC<ActWorkProps> = ({
       style={{ minHeight: `${runwayHeightSvh}svh` }}
       className="relative z-10 overflow-x-clip border-t border-[var(--line-dark)] bg-[rgba(4,6,12,0.88)] backdrop-blur-sm"
     >
-      {/* STATICALLY PINNED VIEWPORT STAGE */}
+      {/* STATICALLY PINNED FULL-WIDTH STAGE */}
       <div className="sticky top-[var(--bar-top)] flex h-[calc(100svh-var(--bar-top)-var(--bar-bot))] flex-col justify-center overflow-hidden py-4 sm:py-6">
-        <div className="f-container h-full">
-          <div className="grid h-full grid-cols-[34px_1fr] items-center gap-3 sm:gap-5 lg:grid-cols-[80px_1fr] lg:gap-8">
-            {/* LEFT ANIMATED SACRED VESICA TOTEM SCROLL-LOADER (Mobile Compact + Desktop Full) */}
-            <div className="flex h-full items-center justify-center">
-              <VesicaTotemSpine
-                compact
-                progress={progress}
-                activeIndex={safeIdx}
-                totalItems={visibleProjects.length}
-                className="lg:hidden"
-              />
-              <VesicaTotemSpine
-                progress={progress}
-                activeIndex={safeIdx}
-                totalItems={visibleProjects.length}
-                className="hidden lg:flex"
-              />
+        <div className="f-container flex h-full flex-col justify-center gap-4 sm:gap-5">
+          {/* Header + Discipline Filter Bar */}
+          <header className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+            <div className="min-w-0">
+              <div className="mb-1.5 flex flex-wrap items-center gap-2.5">
+                <FoundationCipherSVG text="ARCHIVE" height={13} className="text-[var(--stark)]" />
+                <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[var(--azure)] uppercase">
+                  ACT II // CONSTRUCTS
+                </span>
+                <span className="font-mono-tech border border-[var(--cobalt)] bg-[var(--cobalt-soft)] px-2 py-0.5 text-[9px] tracking-[0.14em] text-[var(--stark)] uppercase">
+                  0{safeIdx + 1} / 0{visibleProjects.length}
+                </span>
+              </div>
+              <h2
+                id="work-heading"
+                className="font-display text-[clamp(1.5rem,3vw,3.1rem)] leading-[1.02] font-bold tracking-[-0.03em] text-[var(--stark)] uppercase"
+              >
+                <span className="glitch-title" data-text="SELECTED CONSTRUCTS">
+                  <CipherText
+                    text="SELECTED CONSTRUCTS"
+                    calmFx={calmFx}
+                    onStep={() => foundationAudio.cipherStep()}
+                  />
+                </span>
+              </h2>
             </div>
 
-            {/* RIGHT MAIN PINNED ARCHIVE STAGE */}
-            <div className="flex h-full min-w-0 flex-col justify-center gap-4 sm:gap-5">
-              {/* Compact Pinned Header + Discipline Filter Bar */}
-              <header className="flex flex-col justify-between gap-3 border-b border-[var(--line-dark)] pb-3.5 md:flex-row md:items-end">
-                <div className="min-w-0">
-                  <div className="mb-1.5 flex flex-wrap items-center gap-2.5">
-                    <FoundationCipherSVG text="ARCHIVE" height={13} className="text-[var(--stark)]" />
-                    <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[var(--azure)] uppercase">
-                      ACT II // CONSTRUCTS
-                    </span>
-                    <span className="font-mono-tech border border-[var(--cobalt)] bg-[var(--cobalt-soft)] px-2 py-0.5 text-[9px] tracking-[0.14em] text-[var(--stark)] uppercase">
-                      PINNED 0{safeIdx + 1}/0{visibleProjects.length}
-                    </span>
-                  </div>
-                  <h2
-                    id="work-heading"
-                    className="font-display text-[clamp(1.45rem,2.9vw,3rem)] leading-[1.02] font-bold tracking-[-0.03em] text-[var(--stark)] uppercase"
+            {/* Filter Tabs */}
+            <div
+              role="tablist"
+              aria-label="Filter projects by discipline"
+              className="flex flex-wrap gap-1.5"
+            >
+              {CATEGORIES.map((cat) => {
+                const count =
+                  cat === 'ALL'
+                    ? PROJECTS.length
+                    : PROJECTS.filter((p) => p.category === cat).length;
+                const active = cat === category;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => handleCategory(cat)}
+                    onMouseEnter={() => foundationAudio.hoverTick()}
+                    className={`font-mono-tech cursor-pointer border px-2.5 py-1 text-[9.5px] tracking-[0.12em] uppercase transition-colors sm:text-[10px] ${
+                      active
+                        ? 'border-[var(--cobalt)] bg-[var(--cobalt)] text-[var(--stark)]'
+                        : 'border-[var(--line-dark)] bg-[var(--abyss)] text-[var(--silver)] hover:border-[var(--stark)] hover:text-[var(--stark)]'
+                    }`}
                   >
-                    <span className="glitch-title" data-text="SELECTED CONSTRUCTS">
-                      <CipherText
-                        text="SELECTED CONSTRUCTS"
-                        calmFx={calmFx}
-                        onStep={() => foundationAudio.cipherStep()}
-                      />
-                    </span>
-                  </h2>
-                </div>
+                    {cat} <span className="opacity-65">[{count}]</span>
+                  </button>
+                );
+              })}
+            </div>
+          </header>
 
-                {/* Filter Tabs */}
+          {/* MINIMAL HAIRLINE CAD SCROLL-SYNC RAIL (Replaces bulky left totem) */}
+          <div className="flex items-center gap-3">
+            <div className="relative flex-1 py-2">
+              {/* Hairline base track */}
+              <div className="relative h-[2px] w-full bg-[var(--line-dark)]">
+                {/* Smooth Klein-Blue -> Azure energy fill */}
                 <div
-                  role="tablist"
-                  aria-label="Filter projects by discipline"
-                  className="flex flex-wrap gap-1"
-                >
-                  {CATEGORIES.map((cat) => {
-                    const count =
-                      cat === 'ALL'
-                        ? PROJECTS.length
-                        : PROJECTS.filter((p) => p.category === cat).length;
-                    const active = cat === category;
-                    return (
-                      <button
-                        key={cat}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => handleCategory(cat)}
-                        onMouseEnter={() => foundationAudio.hoverTick()}
-                        className={`font-mono-tech cursor-pointer border px-2 py-1 text-[9px] tracking-[0.12em] uppercase transition-colors sm:px-2.5 sm:text-[10px] ${
-                          active
-                            ? 'border-[var(--cobalt)] bg-[var(--cobalt)] text-[var(--stark)]'
-                            : 'border-[var(--line-dark)] bg-[var(--abyss)] text-[var(--silver)] hover:border-[var(--stark)] hover:text-[var(--stark)]'
-                        }`}
-                      >
-                        {cat} <span className="opacity-65">[{count}]</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </header>
-
-              {/* MOBILE / TABLET (< xl): Compact Jump Strip + Pinned Active Construct Card */}
-              <div className="flex min-h-0 flex-col gap-3 xl:hidden">
-                {/* Numbered Construct Selector Strip */}
-                <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
-                  {visibleProjects.map((proj, idx) => {
-                    const active = idx === safeIdx;
-                    return (
-                      <button
-                        key={proj.slug}
-                        type="button"
-                        onClick={() => jumpToIndex(idx)}
-                        className={`font-mono-tech shrink-0 border px-2.5 py-1 text-[9.5px] tracking-[0.14em] uppercase transition-colors ${
-                          active
-                            ? 'border-[var(--azure)] bg-[var(--cobalt)] text-[var(--stark)]'
-                            : idx < safeIdx
-                              ? 'border-[var(--line-dark-strong)] bg-[rgba(27,66,255,0.14)] text-[var(--alabaster)]'
-                              : 'border-[var(--line-dark)] bg-[var(--abyss)] text-[var(--ash)]'
-                        }`}
-                      >
-                        {proj.index}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Active Construct Card */}
-                {activeProject && (
-                  <article
-                    key={`mob-work-${activeProject.slug}`}
-                    className="relative overflow-hidden border border-[var(--line-dark-strong)] bg-[var(--abyss)]"
-                  >
-                    <div
-                      onClick={() => onOpenProject(activeProject)}
-                      className="relative aspect-[16/9] max-h-[210px] w-full cursor-pointer overflow-hidden bg-[var(--void)] sm:max-h-[260px]"
-                    >
-                      <img
-                        src={activeProject.frames[0].src}
-                        alt={activeProject.frames[0].caption}
-                        className="h-full w-full object-cover"
-                      />
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-[var(--cobalt)] mix-blend-hard-light"
-                        style={{ animation: 'klein-knockout-flash 280ms var(--ease-cut) forwards' }}
-                      />
-                      <YReticles color="#FFFFFF" />
-                      <span className="font-mono-tech absolute bottom-2 left-2 z-20 bg-[rgba(4,6,12,0.85)] px-2 py-0.5 text-[9px] tracking-[0.14em] text-[var(--azure)] uppercase">
-                        {activeProject.cipherCode} · {activeProject.year}
-                      </span>
-                    </div>
-
-                    <div className="space-y-3 p-3.5 sm:p-5">
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="flex min-w-0 items-center gap-2.5">
-                          <KleinSigilTile variant={activeProject.sigilVariant} size={30} />
-                          <div className="min-w-0">
-                            <h3 className="font-display truncate text-lg font-bold tracking-[-0.02em] text-[var(--stark)] uppercase sm:text-xl">
-                              <CipherText text={activeProject.title} calmFx={calmFx} />
-                            </h3>
-                            <p className="font-mono-tech truncate text-[9.5px] tracking-[0.12em] text-[var(--silver)] uppercase">
-                              {activeProject.kind}
-                            </p>
-                          </div>
-                        </div>
-                        <span className="font-mono-tech shrink-0 border border-[var(--line-dark)] px-2 py-0.5 text-[9px] text-[var(--azure)]">
-                          {activeProject.category}
-                        </span>
-                      </div>
-
-                      <p className="line-clamp-2 text-xs leading-relaxed text-[var(--silver)]">
-                        {activeProject.summary}
-                      </p>
-
-                      <div className="grid grid-cols-3 gap-2 border-y border-[var(--line-dark)] py-2">
-                        {activeProject.stats.map((st) => (
-                          <div key={st.label}>
-                            <p className="font-display text-sm font-bold text-[var(--stark)] sm:text-base">
-                              {st.value}
-                            </p>
-                            <p className="font-mono-tech truncate text-[8.5px] tracking-[0.1em] text-[var(--ash)] uppercase">
-                              {st.label}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => onOpenProject(activeProject)}
-                        className="btn-foundation w-full justify-between !py-2.5"
-                      >
-                        <span>Inspect Full Dossier</span>
-                        <span aria-hidden="true">→</span>
-                      </button>
-                    </div>
-                  </article>
-                )}
+                  className="h-full origin-left bg-gradient-to-r from-[var(--cobalt)] to-[var(--azure)] transition-transform duration-100"
+                  style={{ transform: `scaleX(${Math.max(0.01, progress)})` }}
+                />
+                {/* Crisp diamond telemetry head tracking exact scroll */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-[var(--stark)] bg-[var(--cobalt)] shadow-[0_0_8px_var(--azure)] transition-[left] duration-100"
+                  style={{ left: `${progress * 100}%` }}
+                />
               </div>
 
-              {/* DESKTOP (xl+): Split Index Rail + Active Construct Spotlight */}
-              <div className="hidden min-h-0 grid-cols-[1.08fr_0.92fr] items-center gap-7 xl:grid">
-                {/* Compact Construct Index List */}
-                <ul className="divide-y divide-[var(--line-dark)] border-y border-[var(--line-dark)]">
-                  {visibleProjects.map((project, idx) => {
-                    const isActive = idx === safeIdx;
-                    return (
-                      <li key={project.slug} className="project-row relative">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if (isActive) {
-                              onOpenProject(project);
-                            } else {
-                              jumpToIndex(idx);
-                            }
-                          }}
-                          onMouseEnter={() => foundationAudio.hoverTick()}
-                          className={`relative flex w-full cursor-pointer items-center justify-between gap-4 px-3.5 py-3.5 text-left transition-all duration-200 ${
-                            isActive
-                              ? 'border-l-2 border-[var(--cobalt)] bg-[rgba(27,66,255,0.14)]'
-                              : 'border-l-2 border-transparent hover:bg-[rgba(255,255,255,0.03)]'
-                          }`}
-                        >
-                          <div className="flex min-w-0 items-center gap-3.5">
-                            <span
-                              className={`font-mono-tech w-6 shrink-0 text-xs tracking-[0.14em] ${
-                                isActive ? 'text-[var(--phosphor)]' : 'text-[var(--ash)]'
-                              }`}
-                            >
-                              {project.index}
-                            </span>
-                            <KleinSigilTile
-                              variant={project.sigilVariant}
-                              size={30}
-                              className={isActive ? 'rotate-0 shadow-[0_0_16px_var(--cobalt-glow)]' : 'rotate-6 opacity-65'}
-                            />
-                            <div className="min-w-0">
-                              <h3
-                                className={`font-display rgb-hover truncate text-lg font-bold tracking-[-0.02em] uppercase ${
-                                  isActive ? 'text-[var(--stark)]' : 'text-[var(--silver)]'
-                                }`}
-                              >
-                                {project.title}
-                              </h3>
-                              <p className="font-mono-tech truncate text-[10px] tracking-[0.12em] text-[var(--ash)] uppercase">
-                                {project.kind}
-                              </p>
-                            </div>
-                          </div>
-
-                          <div className="flex shrink-0 items-center gap-3">
-                            <span className="font-mono-tech border border-[var(--line-dark)] px-2 py-0.5 text-[9.5px] tracking-[0.12em] text-[var(--silver)] uppercase">
-                              {project.year}
-                            </span>
-                            <span
-                              aria-hidden="true"
-                              className={`font-mono-tech text-sm transition-transform ${
-                                isActive ? 'translate-x-1 text-[var(--phosphor)]' : 'text-[var(--ash)]'
-                              }`}
-                            >
-                              →
-                            </span>
-                          </div>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-
-                {/* Active Construct Spotlight Viewport */}
-                {activeProject && (
-                  <div
-                    key={`desk-work-${activeProject.slug}`}
-                    className="relative overflow-hidden border border-[var(--line-dark-strong)] bg-[var(--abyss)]"
-                  >
-                    <div className="flex items-center justify-between border-b border-[var(--line-dark)] px-4 py-2.5">
-                      <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--azure)] uppercase">
-                        LOCKED // {activeProject.cipherCode} · {activeProject.category}
-                      </span>
-                      <span className="font-mono-tech text-[10px] tracking-[0.14em] text-[var(--phosphor)]">
-                        ● ACTIVE
-                      </span>
-                    </div>
-
-                    <div
-                      onClick={() => onOpenProject(activeProject)}
-                      className="relative aspect-[16/10] cursor-pointer overflow-hidden bg-[var(--void)]"
+              {/* Minimal clickable construct tick marks */}
+              <div className="mt-2 flex items-center justify-between gap-1">
+                {visibleProjects.map((proj, idx) => {
+                  const active = idx === safeIdx;
+                  const passed = idx < safeIdx;
+                  return (
+                    <button
+                      key={proj.slug}
+                      type="button"
+                      onClick={() => jumpToIndex(idx)}
+                      onMouseEnter={() => foundationAudio.hoverTick()}
+                      className={`font-mono-tech flex cursor-pointer items-center gap-1.5 text-[9.5px] tracking-[0.14em] uppercase transition-colors ${
+                        active
+                          ? 'text-[var(--stark)]'
+                          : passed
+                            ? 'text-[var(--azure)]'
+                            : 'text-[var(--ash)] hover:text-[var(--silver)]'
+                      }`}
                     >
-                      <img
-                        src={activeProject.frames[0].src}
-                        alt={activeProject.frames[0].caption}
-                        className="h-full w-full object-cover"
-                      />
-                      {/* Triggered Klein-Blue knockout burst on every construct scroll lock */}
                       <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-[var(--cobalt)] mix-blend-hard-light"
-                        style={{ animation: 'klein-knockout-flash 280ms var(--ease-cut) forwards' }}
+                        className={`inline-block h-1.5 w-1.5 rotate-45 transition-colors ${
+                          active
+                            ? 'bg-[var(--phosphor)] shadow-[0_0_6px_var(--phosphor)]'
+                            : passed
+                              ? 'bg-[var(--cobalt)]'
+                              : 'bg-[var(--line-dark-strong)]'
+                        }`}
                       />
-                      <YReticles color="#FFFFFF" />
-                    </div>
+                      <span>{proj.index}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-                    <div className="space-y-3.5 p-5">
-                      <div>
-                        <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-[var(--stark)] uppercase">
+            <span className="font-mono-tech shrink-0 text-[10px] tracking-[0.16em] text-[var(--azure)]">
+              {pctStr}%
+            </span>
+          </div>
+
+          {/* MOBILE / TABLET (< xl): Full-width Pinned Active Construct Spotlight */}
+          <div className="flex min-h-0 flex-col xl:hidden">
+            {activeProject && (
+              <article
+                key={`mob-work-${activeProject.slug}`}
+                className="relative overflow-hidden border border-[var(--line-dark-strong)] bg-[var(--abyss)]"
+              >
+                <div
+                  onClick={() => onOpenProject(activeProject)}
+                  className="relative aspect-[16/9] max-h-[220px] w-full cursor-pointer overflow-hidden bg-[var(--void)] sm:max-h-[270px]"
+                >
+                  <img
+                    src={activeProject.frames[0].src}
+                    alt={activeProject.frames[0].caption}
+                    className="h-full w-full object-cover"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[var(--cobalt)] mix-blend-hard-light"
+                    style={{ animation: 'klein-knockout-flash 280ms var(--ease-cut) forwards' }}
+                  />
+                  <YReticles color="#FFFFFF" />
+                  <span className="font-mono-tech absolute bottom-2 left-2 z-20 bg-[rgba(4,6,12,0.86)] px-2 py-0.5 text-[9px] tracking-[0.14em] text-[var(--azure)] uppercase">
+                    {activeProject.cipherCode} · {activeProject.year}
+                  </span>
+                </div>
+
+                <div className="space-y-3 p-4 sm:p-5">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <KleinSigilTile variant={activeProject.sigilVariant} size={32} />
+                      <div className="min-w-0">
+                        <h3 className="font-display truncate text-lg font-bold tracking-[-0.02em] text-[var(--stark)] uppercase sm:text-xl">
                           <CipherText text={activeProject.title} calmFx={calmFx} />
                         </h3>
-                        <p className="mt-1.5 text-sm leading-relaxed text-[var(--silver)]">
-                          {activeProject.summary}
+                        <p className="font-mono-tech truncate text-[9.5px] tracking-[0.12em] text-[var(--silver)] uppercase">
+                          {activeProject.kind}
                         </p>
                       </div>
+                    </div>
+                    <span className="font-mono-tech shrink-0 border border-[var(--line-dark)] px-2 py-0.5 text-[9px] text-[var(--azure)]">
+                      {activeProject.category}
+                    </span>
+                  </div>
 
-                      <div className="grid grid-cols-3 gap-2 border-y border-[var(--line-dark)] py-3">
-                        {activeProject.stats.map((st) => (
-                          <div key={st.label}>
-                            <p className="font-display text-lg font-bold text-[var(--stark)]">
-                              {st.value}
-                            </p>
-                            <p className="font-mono-tech text-[9px] tracking-[0.12em] text-[var(--ash)] uppercase">
-                              {st.label}
-                            </p>
-                          </div>
-                        ))}
+                  <p className="line-clamp-2 text-xs leading-relaxed text-[var(--silver)]">
+                    {activeProject.summary}
+                  </p>
+
+                  <div className="grid grid-cols-3 gap-2 border-y border-[var(--line-dark)] py-2">
+                    {activeProject.stats.map((st) => (
+                      <div key={st.label}>
+                        <p className="font-display text-sm font-bold text-[var(--stark)] sm:text-base">
+                          {st.value}
+                        </p>
+                        <p className="font-mono-tech truncate text-[8.5px] tracking-[0.1em] text-[var(--ash)] uppercase">
+                          {st.label}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => onOpenProject(activeProject)}
+                    className="btn-foundation w-full justify-between !py-2.5"
+                  >
+                    <span>Inspect Full Dossier</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </article>
+            )}
+          </div>
+
+          {/* DESKTOP (xl+): Full-Width Split Construct Index + Active Spotlight */}
+          <div className="hidden min-h-0 grid-cols-[1.08fr_0.92fr] items-center gap-8 xl:grid">
+            <ul className="divide-y divide-[var(--line-dark)] border-y border-[var(--line-dark)]">
+              {visibleProjects.map((project, idx) => {
+                const isActive = idx === safeIdx;
+                return (
+                  <li key={project.slug} className="project-row relative">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (isActive) {
+                          onOpenProject(project);
+                        } else {
+                          jumpToIndex(idx);
+                        }
+                      }}
+                      onMouseEnter={() => foundationAudio.hoverTick()}
+                      className={`relative flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-3.5 text-left transition-all duration-200 ${
+                        isActive
+                          ? 'border-l-2 border-[var(--cobalt)] bg-[rgba(27,66,255,0.14)]'
+                          : 'border-l-2 border-transparent hover:bg-[rgba(255,255,255,0.03)]'
+                      }`}
+                    >
+                      <div className="flex min-w-0 items-center gap-3.5">
+                        <span
+                          className={`font-mono-tech w-6 shrink-0 text-xs tracking-[0.14em] ${
+                            isActive ? 'text-[var(--phosphor)]' : 'text-[var(--ash)]'
+                          }`}
+                        >
+                          {project.index}
+                        </span>
+                        <KleinSigilTile
+                          variant={project.sigilVariant}
+                          size={30}
+                          className={isActive ? 'rotate-0 shadow-[0_0_16px_var(--cobalt-glow)]' : 'rotate-6 opacity-65'}
+                        />
+                        <div className="min-w-0">
+                          <h3
+                            className={`font-display rgb-hover truncate text-lg font-bold tracking-[-0.02em] uppercase ${
+                              isActive ? 'text-[var(--stark)]' : 'text-[var(--silver)]'
+                            }`}
+                          >
+                            {project.title}
+                          </h3>
+                          <p className="font-mono-tech truncate text-[10px] tracking-[0.12em] text-[var(--ash)] uppercase">
+                            {project.kind}
+                          </p>
+                        </div>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => onOpenProject(activeProject)}
-                        onMouseEnter={() => foundationAudio.hoverTick()}
-                        className="btn-foundation w-full justify-between"
-                      >
-                        <span>Inspect Full Dossier</span>
-                        <span aria-hidden="true">→</span>
-                      </button>
-                    </div>
+                      <div className="flex shrink-0 items-center gap-3">
+                        <span className="font-mono-tech border border-[var(--line-dark)] px-2 py-0.5 text-[9.5px] tracking-[0.12em] text-[var(--silver)] uppercase">
+                          {project.year}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className={`font-mono-tech text-sm transition-transform ${
+                            isActive ? 'translate-x-1 text-[var(--phosphor)]' : 'text-[var(--ash)]'
+                          }`}
+                        >
+                          →
+                        </span>
+                      </div>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+
+            {activeProject && (
+              <div
+                key={`desk-work-${activeProject.slug}`}
+                className="relative overflow-hidden border border-[var(--line-dark-strong)] bg-[var(--abyss)]"
+              >
+                <div className="flex items-center justify-between border-b border-[var(--line-dark)] px-4 py-2.5">
+                  <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--azure)] uppercase">
+                    LOCKED // {activeProject.cipherCode} · {activeProject.category}
+                  </span>
+                  <span className="font-mono-tech text-[10px] tracking-[0.14em] text-[var(--phosphor)]">
+                    ● ACTIVE
+                  </span>
+                </div>
+
+                <div
+                  onClick={() => onOpenProject(activeProject)}
+                  className="relative aspect-[16/10] cursor-pointer overflow-hidden bg-[var(--void)]"
+                >
+                  <img
+                    src={activeProject.frames[0].src}
+                    alt={activeProject.frames[0].caption}
+                    className="h-full w-full object-cover"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[var(--cobalt)] mix-blend-hard-light"
+                    style={{ animation: 'klein-knockout-flash 280ms var(--ease-cut) forwards' }}
+                  />
+                  <YReticles color="#FFFFFF" />
+                </div>
+
+                <div className="space-y-3.5 p-5">
+                  <div>
+                    <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-[var(--stark)] uppercase">
+                      <CipherText text={activeProject.title} calmFx={calmFx} />
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--silver)]">
+                      {activeProject.summary}
+                    </p>
                   </div>
-                )}
+
+                  <div className="grid grid-cols-3 gap-2 border-y border-[var(--line-dark)] py-3">
+                    {activeProject.stats.map((st) => (
+                      <div key={st.label}>
+                        <p className="font-display text-lg font-bold text-[var(--stark)]">
+                          {st.value}
+                        </p>
+                        <p className="font-mono-tech text-[9px] tracking-[0.12em] text-[var(--ash)] uppercase">
+                          {st.label}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => onOpenProject(activeProject)}
+                    onMouseEnter={() => foundationAudio.hoverTick()}
+                    className="btn-foundation w-full justify-between"
+                  >
+                    <span>Inspect Full Dossier</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </div>
