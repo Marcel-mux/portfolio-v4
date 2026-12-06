@@ -1,15 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { foundationAudio } from '../audio/FoundationAudio';
 
+export type ExperienceMode = 'maximal' | 'minimal';
+
 interface CinemaFrameProps {
   activeAct: string;
-  audioEnabled: boolean;
+  experienceMode: ExperienceMode;
   scanMode: boolean;
-  calmFx: boolean;
   scrollProgressRef: React.MutableRefObject<number>;
-  onToggleAudio: () => void;
+  onSelectMode: (mode: ExperienceMode) => void;
   onToggleScan: () => void;
-  onToggleCalm: () => void;
   onTriggerInvertBurst: () => void;
   onNavigate: (id: string) => void;
 }
@@ -24,16 +24,17 @@ const NAV_ACTS = [
 
 export const CinemaFrame: React.FC<CinemaFrameProps> = ({
   activeAct,
-  audioEnabled,
+  experienceMode,
   scanMode,
-  calmFx,
   scrollProgressRef,
-  onToggleAudio,
+  onSelectMode,
   onToggleScan,
-  onToggleCalm,
   onTriggerInvertBurst,
   onNavigate,
 }) => {
+  const isMinimal = experienceMode === 'minimal';
+  const audioEnabled = !isMinimal;
+  const calmFx = isMinimal;
   const [menuOpen, setMenuOpen] = useState(false);
   const barRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const railFillRef = useRef<HTMLDivElement | null>(null);
@@ -161,48 +162,52 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
               <span>SCAN</span>
             </button>
 
-            <button
-              type="button"
-              onClick={onToggleCalm}
-              onMouseEnter={() => foundationAudio.hoverTick()}
-              aria-pressed={calmFx}
-              title="Toggle Reduced Flash / Calm Motion Safety Mode"
-              className={`font-mono-tech hidden cursor-pointer border px-2 py-1 text-[9.5px] tracking-[0.14em] uppercase transition-colors sm:inline-flex ${
-                calmFx
-                  ? 'border-[var(--ember)] text-[var(--ember)]'
-                  : 'border-[var(--line-dark)] text-[var(--ash)] hover:border-[var(--stark)] hover:text-[var(--stark)]'
-              }`}
+            {/* Single Minimal (Silence + Calm) / Maximal (Sound ON + FX Full) Mode Switch */}
+            <div
+              role="group"
+              aria-label="Experience mode switch"
+              title="MINIMAL: Silence & Calm · MAXIMAL: Sound ON & FX Full (Shortcut: M)"
+              className="flex items-stretch border border-[var(--line-dark)] bg-[rgba(4,6,12,0.72)]"
             >
-              FX:{calmFx ? 'CALM' : 'FULL'}
-            </button>
-
-            <button
-              type="button"
-              onClick={onToggleAudio}
-              onMouseEnter={() => foundationAudio.hoverTick()}
-              aria-pressed={audioEnabled}
-              title="Toggle Procedural D-Phrygian Audio (Shortcut: M)"
-              className={`font-mono-tech flex cursor-pointer items-center gap-1.5 border px-1.5 py-1 text-[9px] tracking-[0.12em] uppercase transition-colors sm:gap-2 sm:px-2.5 sm:text-[9.5px] ${
-                audioEnabled
-                  ? 'border-[var(--cobalt)] bg-[rgba(27,66,255,0.22)] text-[var(--stark)]'
-                  : 'border-[var(--line-dark)] text-[var(--silver)] hover:border-[var(--stark)] hover:text-[var(--stark)]'
-              }`}
-            >
-              <span className="inline-flex h-2.5 items-end gap-[2px]" aria-hidden="true">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <span
-                    key={i}
-                    ref={(el) => {
-                      barRefs.current[i] = el;
-                    }}
-                    className="w-[2px] bg-[var(--azure)] transition-[height] duration-75"
-                    style={{ height: '2px' }}
-                  />
-                ))}
-              </span>
-              <span className="hidden sm:inline">SND:{audioEnabled ? 'ON' : 'OFF'}</span>
-              <span className="sm:hidden">{audioEnabled ? 'ON' : 'OFF'}</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => onSelectMode('minimal')}
+                onMouseEnter={() => foundationAudio.hoverTick()}
+                aria-pressed={isMinimal}
+                className={`font-mono-tech cursor-pointer px-1.5 py-1 text-[8.5px] tracking-[0.11em] uppercase transition-colors sm:px-2 sm:text-[9.5px] sm:tracking-[0.12em] ${
+                  isMinimal
+                    ? 'bg-[var(--ember)] font-semibold text-[var(--void)]'
+                    : 'text-[var(--ash)] hover:text-[var(--stark)]'
+                }`}
+              >
+                MINIMAL
+              </button>
+              <button
+                type="button"
+                onClick={() => onSelectMode('maximal')}
+                onMouseEnter={() => foundationAudio.hoverTick()}
+                aria-pressed={!isMinimal}
+                className={`font-mono-tech flex cursor-pointer items-center gap-1 border-l border-[var(--line-dark)] px-1.5 py-1 text-[8.5px] tracking-[0.11em] uppercase transition-colors sm:gap-1.5 sm:px-2 sm:text-[9.5px] sm:tracking-[0.12em] ${
+                  !isMinimal
+                    ? 'bg-[var(--cobalt)] font-semibold text-[var(--stark)]'
+                    : 'text-[var(--silver)] hover:text-[var(--stark)]'
+                }`}
+              >
+                <span className="inline-flex h-2.5 items-end gap-[2px]" aria-hidden="true">
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <span
+                      key={i}
+                      ref={(el) => {
+                        barRefs.current[i] = el;
+                      }}
+                      className="w-[2px] bg-[var(--azure)] transition-[height] duration-75"
+                      style={{ height: '2px' }}
+                    />
+                  ))}
+                </span>
+                <span>MAXIMAL</span>
+              </button>
+            </div>
 
             <button
               type="button"
@@ -246,10 +251,14 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
             ))}
             <button
               type="button"
-              onClick={onToggleCalm}
-              className="font-mono-tech mt-2 border border-[var(--line-dark)] px-3 py-2 text-left text-[11px] tracking-[0.15em] text-[var(--silver)] uppercase"
+              onClick={() => onSelectMode(isMinimal ? 'maximal' : 'minimal')}
+              className={`font-mono-tech mt-2 border px-3 py-2 text-left text-[11px] tracking-[0.15em] uppercase ${
+                isMinimal
+                  ? 'border-[var(--ember)] text-[var(--ember)]'
+                  : 'border-[var(--cobalt)] bg-[rgba(27,66,255,0.18)] text-[var(--stark)]'
+              }`}
             >
-              VISUAL FX MODE: {calmFx ? 'CALM (NO FLASHES)' : 'FULL DIRECTOR CUT'}
+              MODE: {isMinimal ? 'MINIMAL (SILENCE · CALM)' : 'MAXIMAL (SOUND ON · FX FULL)'}
             </button>
           </nav>
         </div>

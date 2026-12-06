@@ -4,7 +4,7 @@ import { foundationAudio } from './audio/FoundationAudio';
 import { FoundationCanvas } from './webgl/FoundationCanvas';
 import { GlitchBackdrop, type MontageScene } from './components/GlitchBackdrop';
 import { BootPreloader } from './components/BootPreloader';
-import { CinemaFrame } from './components/CinemaFrame';
+import { CinemaFrame, type ExperienceMode } from './components/CinemaFrame';
 import { ImpactCurtain } from './components/ImpactCurtain';
 import { CaseStudyDrawer } from './components/CaseStudyDrawer';
 import { ActHero } from './sections/ActHero';
@@ -19,12 +19,10 @@ export const App: React.FC = () => {
   // Show Foundation boot sequence cleanly on initial entry & every page refresh
   const [booted, setBooted] = useState<boolean>(false);
 
-  const [audioEnabled, setAudioEnabled] = useState(false);
+  // Default experience mode: MAXIMAL (Sound ON + FX Full); switchable to MINIMAL (Silence + Calm)
+  const [experienceMode, setExperienceMode] = useState<ExperienceMode>('maximal');
   const [scanMode, setScanMode] = useState(false);
-  const [calmFx, setCalmFx] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  });
+  const calmFx = experienceMode === 'minimal';
 
   const [activeAct, setActiveAct] = useState<string>('hero');
 
@@ -219,18 +217,37 @@ export const App: React.FC = () => {
     return () => observer.disconnect();
   }, [calmFx, booted]);
 
-  // Keyboard shortcut: M toggles audio
+  const applyModeAudio = useCallback((mode: ExperienceMode, withClickSfx: boolean) => {
+    if (mode === 'maximal') {
+      void foundationAudio.enable().then((ok) => {
+        if (ok && withClickSfx) foundationAudio.clickLock();
+      });
+    } else {
+      foundationAudio.disable();
+    }
+  }, []);
+
+  // Arm procedural audio in MAXIMAL mode on initial load (auto-unlocks on first gesture if browser suspends autoplay)
+  useEffect(() => {
+    applyModeAudio(experienceMode, false);
+  }, []);
+
+  // Keyboard shortcut: M toggles MAXIMAL <-> MINIMAL
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key.toLowerCase() === 'm') {
-        void foundationAudio.toggle().then((next) => setAudioEnabled(next));
+        setExperienceMode((prev) => {
+          const next: ExperienceMode = prev === 'maximal' ? 'minimal' : 'maximal';
+          applyModeAudio(next, true);
+          return next;
+        });
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [applyModeAudio]);
 
   const triggerManualInvertBurst = useCallback(() => {
     if (calmFx) {
@@ -259,23 +276,27 @@ export const App: React.FC = () => {
     }, 680);
   }, [calmFx]);
 
-  const handleEnterBoot = useCallback(async (withAudio: boolean) => {
-    if (withAudio) {
-      const ok = await foundationAudio.enable();
-      setAudioEnabled(ok);
-      if (ok) foundationAudio.impactSlash();
+  const handleEnterBoot = useCallback(() => {
+    if (experienceMode === 'maximal') {
+      void foundationAudio.enable().then((ok) => {
+        if (ok) foundationAudio.impactSlash();
+      });
     }
-    setImpactNonce((n) => n + 1);
-    setViewportInvertNonce((n) => n + 1);
-    setGlitchPulse((n) => n + 1);
+    if (!calmFx) {
+      setImpactNonce((n) => n + 1);
+      setViewportInvertNonce((n) => n + 1);
+      setGlitchPulse((n) => n + 1);
+    }
     setBooted(true);
-  }, []);
+  }, [experienceMode, calmFx]);
 
-  const handleToggleAudio = useCallback(async () => {
-    const next = await foundationAudio.toggle();
-    setAudioEnabled(next);
-    if (next) foundationAudio.clickLock();
-  }, []);
+  const handleSelectMode = useCallback(
+    (nextMode: ExperienceMode) => {
+      setExperienceMode(nextMode);
+      applyModeAudio(nextMode, true);
+    },
+    [applyModeAudio]
+  );
 
   const handleToggleScan = useCallback(() => {
     setScanMode((prev) => {
@@ -284,11 +305,6 @@ export const App: React.FC = () => {
       foundationAudio.ditherScan();
       return next;
     });
-  }, []);
-
-  const handleToggleCalm = useCallback(() => {
-    setCalmFx((prev) => !prev);
-    foundationAudio.clickLock();
   }, []);
 
   const handleNavigate = useCallback(
@@ -392,19 +408,17 @@ export const App: React.FC = () => {
       {/* Frame 05/11 Blinding White + Black Waveform Slash Cut */}
       <ImpactCurtain nonce={impactNonce} calmFx={calmFx} />
 
-      {/* Opening Eclipse Ignition & Audio Init Gate (plays on entry & refresh) */}
+      {/* Opening Eclipse Ignition (auto-enters at 100% with Maximal default) */}
       {!booted && <BootPreloader calmFx={calmFx} onEnter={handleEnterBoot} />}
 
       {/* Top Cinema Header HUD */}
       <CinemaFrame
         activeAct={activeAct}
-        audioEnabled={audioEnabled}
+        experienceMode={experienceMode}
         scanMode={scanMode}
-        calmFx={calmFx}
         scrollProgressRef={scrollProgressRef}
-        onToggleAudio={handleToggleAudio}
+        onSelectMode={handleSelectMode}
         onToggleScan={handleToggleScan}
-        onToggleCalm={handleToggleCalm}
         onTriggerInvertBurst={triggerManualInvertBurst}
         onNavigate={handleNavigate}
       />

@@ -27,9 +27,54 @@ class FoundationAudioEngine {
   private lastCipherAt = 0;
   private cipherCursor = 0;
   private visibilityBound = false;
+  private unlockHandler: (() => void) | null = null;
 
   public isEnabled(): boolean {
     return this.enabled;
+  }
+
+  private getSfxBus(): { ctx: AudioContext; sfxGain: GainNode; reverb: ConvolverNode | null } | null {
+    if (!this.enabled || !this.ctx || this.ctx.state !== 'running' || !this.sfxGain) {
+      return null;
+    }
+    return { ctx: this.ctx, sfxGain: this.sfxGain, reverb: this.reverbNode };
+  }
+
+  private bindUnlockListeners(): void {
+    if (typeof window === 'undefined' || this.unlockHandler) return;
+    const onUnlock = () => {
+      if (!this.enabled || !this.ctx) {
+        this.unbindUnlockListeners();
+        return;
+      }
+      if (this.ctx.state === 'suspended') {
+        void this.ctx
+          .resume()
+          .then(() => {
+            if (this.ctx?.state === 'running') {
+              this.unbindUnlockListeners();
+            }
+          })
+          .catch(() => {});
+      } else if (this.ctx.state === 'running') {
+        this.unbindUnlockListeners();
+      }
+    };
+    this.unlockHandler = onUnlock;
+    window.addEventListener('pointerdown', onUnlock, { capture: true, passive: true });
+    window.addEventListener('keydown', onUnlock, { capture: true, passive: true });
+    window.addEventListener('touchstart', onUnlock, { capture: true, passive: true });
+    window.addEventListener('click', onUnlock, { capture: true, passive: true });
+  }
+
+  private unbindUnlockListeners(): void {
+    if (typeof window === 'undefined' || !this.unlockHandler) return;
+    const handler = this.unlockHandler;
+    this.unlockHandler = null;
+    window.removeEventListener('pointerdown', handler, { capture: true });
+    window.removeEventListener('keydown', handler, { capture: true });
+    window.removeEventListener('touchstart', handler, { capture: true });
+    window.removeEventListener('click', handler, { capture: true });
   }
 
   private createDarkReverbIR(ctx: AudioContext, seconds = 3.2): AudioBuffer {
@@ -179,19 +224,34 @@ class FoundationAudioEngine {
   public async enable(): Promise<boolean> {
     const ctx = this.ensureContext();
     if (!ctx || !this.masterGain) return false;
-    if (ctx.state === 'suspended') {
-      await ctx.resume();
-    }
-    this.startCathedralDrone(ctx);
     this.enabled = true;
+    this.startCathedralDrone(ctx);
     const now = ctx.currentTime;
     this.masterGain.gain.cancelScheduledValues(now);
-    this.masterGain.gain.setTargetAtTime(0.78, now, 0.22);
+    this.masterGain.gain.setTargetAtTime(document.hidden ? 0.0001 : 0.78, now, 0.22);
+
+    if (ctx.state === 'suspended') {
+      this.bindUnlockListeners();
+      await Promise.race([
+        ctx
+          .resume()
+          .then(() => {
+            if (this.ctx?.state === 'running') {
+              this.unbindUnlockListeners();
+            }
+          })
+          .catch(() => {}),
+        new Promise<void>((resolve) => window.setTimeout(resolve, 40)),
+      ]);
+    } else {
+      this.unbindUnlockListeners();
+    }
     return true;
   }
 
   public disable(): void {
     this.enabled = false;
+    this.unbindUnlockListeners();
     if (!this.ctx || !this.masterGain) return;
     const now = this.ctx.currentTime;
     this.masterGain.gain.cancelScheduledValues(now);
@@ -207,7 +267,7 @@ class FoundationAudioEngine {
   }
 
   public updateScroll(progress: number): void {
-    if (!this.ctx || !this.droneFilter || !this.enabled) return;
+    if (!this.enabled || !this.ctx || this.ctx.state !== 'running' || !this.droneFilter) return;
     const targetCutoff = 190 + Math.min(1, Math.max(0, progress)) * 310;
     this.droneFilter.frequency.setTargetAtTime(targetCutoff, this.ctx.currentTime, 0.25);
   }
@@ -223,12 +283,13 @@ class FoundationAudioEngine {
 
   /** Ultra-crisp tactical hover telemetry chirp (throttled 45ms) */
   public hoverTick(): void {
-    if (!this.enabled || !this.ctx || !this.sfxGain) return;
+    const bus = this.getSfxBus();
+    if (!bus) return;
     const nowMs = performance.now();
     if (nowMs - this.lastHoverAt < 45) return;
     this.lastHoverAt = nowMs;
 
-    const ctx = this.ctx;
+    const { ctx, sfxGain } = bus;
     const t = ctx.currentTime;
 
     const osc = ctx.createOscillator();
@@ -242,19 +303,20 @@ class FoundationAudioEngine {
     gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.026);
 
     osc.connect(gain);
-    gain.connect(this.sfxGain);
+    gain.connect(sfxGain);
     osc.start(t);
     osc.stop(t + 0.03);
   }
 
   /** Quantized D-Phrygian micro tick during cipher scramble decode */
   public cipherStep(): void {
-    if (!this.enabled || !this.ctx || !this.sfxGain) return;
+    const bus = this.getSfxBus();
+    if (!bus) return;
     const nowMs = performance.now();
     if (nowMs - this.lastCipherAt < 34) return;
     this.lastCipherAt = nowMs;
 
-    const ctx = this.ctx;
+    const { ctx, sfxGain } = bus;
     const t = ctx.currentTime;
     const freq = D_PHRYGIAN_UPPER[this.cipherCursor % D_PHRYGIAN_UPPER.length];
     this.cipherCursor++;
@@ -269,15 +331,16 @@ class FoundationAudioEngine {
     gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.018);
 
     osc.connect(gain);
-    gain.connect(this.sfxGain);
+    gain.connect(sfxGain);
     osc.start(t);
     osc.stop(t + 0.022);
   }
 
   /** Mechanical lock click for buttons & category filters */
   public clickLock(): void {
-    if (!this.enabled || !this.ctx || !this.sfxGain) return;
-    const ctx = this.ctx;
+    const bus = this.getSfxBus();
+    if (!bus) return;
+    const { ctx, sfxGain } = bus;
     const t = ctx.currentTime;
 
     // Metallic high transient
@@ -289,7 +352,7 @@ class FoundationAudioEngine {
     hiG.gain.setValueAtTime(0.06, t);
     hiG.gain.exponentialRampToValueAtTime(0.0001, t + 0.02);
     hi.connect(hiG);
-    hiG.connect(this.sfxGain);
+    hiG.connect(sfxGain);
     hi.start(t);
     hi.stop(t + 0.025);
 
@@ -302,15 +365,16 @@ class FoundationAudioEngine {
     loG.gain.setValueAtTime(0.24, t);
     loG.gain.exponentialRampToValueAtTime(0.0001, t + 0.095);
     lo.connect(loG);
-    loG.connect(this.sfxGain);
+    loG.connect(sfxGain);
     lo.start(t);
     lo.stop(t + 0.1);
   }
 
   /** Frame 05/11 Impact Cut: Sub-drop + WaveShaper metallic shear + auto-duck */
   public impactSlash(): void {
-    if (!this.enabled || !this.ctx || !this.sfxGain) return;
-    const ctx = this.ctx;
+    const bus = this.getSfxBus();
+    if (!bus) return;
+    const { ctx, sfxGain } = bus;
     const t = ctx.currentTime;
     this.duckDrone(0.36, 0.24);
 
@@ -323,7 +387,7 @@ class FoundationAudioEngine {
     subG.gain.setValueAtTime(0.42, t);
     subG.gain.exponentialRampToValueAtTime(0.0001, t + 0.26);
     sub.connect(subG);
-    subG.connect(this.sfxGain);
+    subG.connect(sfxGain);
     sub.start(t);
     sub.stop(t + 0.28);
 
@@ -354,14 +418,15 @@ class FoundationAudioEngine {
     noise.connect(bp);
     bp.connect(shaper);
     shaper.connect(nG);
-    nG.connect(this.sfxGain);
+    nG.connect(sfxGain);
     noise.start(t);
   }
 
   /** Subtle granular glitch flutter synced to periodic PV background cuts */
   public glitchFlicker(): void {
-    if (!this.enabled || !this.ctx || !this.sfxGain) return;
-    const ctx = this.ctx;
+    const bus = this.getSfxBus();
+    if (!bus) return;
+    const { ctx, sfxGain } = bus;
     const t = ctx.currentTime;
 
     const len = Math.floor(ctx.sampleRate * 0.045);
@@ -385,14 +450,15 @@ class FoundationAudioEngine {
 
     src.connect(bp);
     bp.connect(g);
-    g.connect(this.sfxGain);
+    g.connect(sfxGain);
     src.start(t);
   }
 
   /** Frame 09 [SCAN MODE] granular CRT/datamosh interference burst */
   public ditherScan(): void {
-    if (!this.enabled || !this.ctx || !this.sfxGain) return;
-    const ctx = this.ctx;
+    const bus = this.getSfxBus();
+    if (!bus) return;
+    const { ctx, sfxGain } = bus;
     const t = ctx.currentTime;
 
     for (let i = 0; i < 6; i++) {
@@ -408,7 +474,7 @@ class FoundationAudioEngine {
       g.gain.exponentialRampToValueAtTime(0.0001, start + 0.019);
 
       osc.connect(g);
-      g.connect(this.sfxGain);
+      g.connect(sfxGain);
       osc.start(start);
       osc.stop(start + 0.021);
     }
@@ -416,8 +482,9 @@ class FoundationAudioEngine {
 
   /** Crisp tactical construct-shift lock SFX for Act II pinned scroll stepping (0..5) */
   public constructShift(index: number): void {
-    if (!this.enabled || !this.ctx || !this.sfxGain || !this.reverbNode) return;
-    const ctx = this.ctx;
+    const bus = this.getSfxBus();
+    if (!bus || !bus.reverb) return;
+    const { ctx, sfxGain, reverb } = bus;
     const t = ctx.currentTime;
     // D Phrygian scale stepping cleanly across 6 constructs
     const scale = [293.66, 311.13, 349.23, 392.0, 440.0, 466.16];
@@ -432,7 +499,7 @@ class FoundationAudioEngine {
     clickG.gain.setValueAtTime(0.045, t);
     clickG.gain.exponentialRampToValueAtTime(0.0001, t + 0.026);
     click.connect(clickG);
-    clickG.connect(this.sfxGain);
+    clickG.connect(sfxGain);
     click.start(t);
     click.stop(t + 0.03);
 
@@ -445,7 +512,7 @@ class FoundationAudioEngine {
     lowG.gain.setValueAtTime(0.16, t);
     lowG.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
     low.connect(lowG);
-    lowG.connect(this.sfxGain);
+    lowG.connect(sfxGain);
     low.start(t);
     low.stop(t + 0.095);
 
@@ -458,16 +525,17 @@ class FoundationAudioEngine {
     glintG.gain.linearRampToValueAtTime(0.075, t + 0.005);
     glintG.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
     glint.connect(glintG);
-    glintG.connect(this.sfxGain);
-    glintG.connect(this.reverbNode);
+    glintG.connect(sfxGain);
+    glintG.connect(reverb);
     glint.start(t);
     glint.stop(t + 0.34);
   }
 
   /** Monumental ascending D-Phrygian blade-lock strike for Act III Doctrine pillars (0, 1, 2) */
   public pillarStrike(index: number): void {
-    if (!this.enabled || !this.ctx || !this.sfxGain || !this.reverbNode) return;
-    const ctx = this.ctx;
+    const bus = this.getSfxBus();
+    if (!bus || !bus.reverb) return;
+    const { ctx, sfxGain, reverb } = bus;
     const t = ctx.currentTime;
     const tones = [293.66, 349.23, 440.0]; // D4 -> F4 -> A4
     const freq = tones[Math.min(2, Math.max(0, index))];
@@ -483,7 +551,7 @@ class FoundationAudioEngine {
     subG.gain.setValueAtTime(0.28, t);
     subG.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
     sub.connect(subG);
-    subG.connect(this.sfxGain);
+    subG.connect(sfxGain);
     sub.start(t);
     sub.stop(t + 0.17);
 
@@ -508,8 +576,8 @@ class FoundationAudioEngine {
     mod.connect(modG);
     modG.connect(carrier.frequency);
     carrier.connect(chimeG);
-    chimeG.connect(this.sfxGain);
-    chimeG.connect(this.reverbNode);
+    chimeG.connect(sfxGain);
+    chimeG.connect(reverb);
 
     carrier.start(t);
     mod.start(t);
@@ -519,8 +587,9 @@ class FoundationAudioEngine {
 
   /** Cold Cathedral FM Bell for Case Study open & Monolith events */
   public monolithBell(): void {
-    if (!this.enabled || !this.ctx || !this.sfxGain || !this.reverbNode) return;
-    const ctx = this.ctx;
+    const bus = this.getSfxBus();
+    if (!bus || !bus.reverb) return;
+    const { ctx, sfxGain, reverb } = bus;
     const t = ctx.currentTime;
     this.duckDrone(0.55, 0.25);
 
@@ -545,8 +614,8 @@ class FoundationAudioEngine {
     mod.connect(modGain);
     modGain.connect(carrier.frequency);
     carrier.connect(outGain);
-    outGain.connect(this.sfxGain);
-    outGain.connect(this.reverbNode);
+    outGain.connect(sfxGain);
+    outGain.connect(reverb);
 
     carrier.start(t);
     mod.start(t);
@@ -556,8 +625,9 @@ class FoundationAudioEngine {
 
   /** Ascending crystalline D-Phrygian triad for Copy Email & Form Send */
   public signalOrdained(): void {
-    if (!this.enabled || !this.ctx || !this.sfxGain) return;
-    const ctx = this.ctx;
+    const bus = this.getSfxBus();
+    if (!bus) return;
+    const { ctx, sfxGain } = bus;
     const t = ctx.currentTime;
     const notes = [587.33, 880.0, 1174.66]; // D5 -> A5 -> D6
 
@@ -572,7 +642,7 @@ class FoundationAudioEngine {
       g.gain.exponentialRampToValueAtTime(0.0001, start + 0.55);
 
       osc.connect(g);
-      g.connect(this.sfxGain!);
+      g.connect(sfxGain);
       osc.start(start);
       osc.stop(start + 0.58);
     });
@@ -580,7 +650,7 @@ class FoundationAudioEngine {
 
   /** Returns 5 normalized FFT bar levels [0.15..1] for the Cinema Header visualizer */
   public getVisualizerBars(): [number, number, number, number, number] {
-    if (!this.enabled || !this.analyser || !this.freqBins) {
+    if (!this.enabled || !this.analyser || !this.freqBins || this.ctx?.state !== 'running') {
       return [0.18, 0.18, 0.18, 0.18, 0.18];
     }
     this.analyser.getByteFrequencyData(this.freqBins);

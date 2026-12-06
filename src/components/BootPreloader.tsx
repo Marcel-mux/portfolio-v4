@@ -1,9 +1,9 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { FoundationCipherSVG, KleinSigilTile, YReticles } from './SacredVectors';
 
 interface BootPreloaderProps {
   calmFx: boolean;
-  onEnter: (withAudio: boolean) => void;
+  onEnter: () => void;
 }
 
 const BOOT_PHASES = [
@@ -36,6 +36,8 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({ calmFx, onEnter })
   const [progress, setProgress] = useState(0);
   const [invertBeat, setInvertBeat] = useState(false);
   const [exiting, setExiting] = useState(false);
+  const exitingRef = useRef(false);
+  const exitTimerRef = useRef<number>(0);
 
   // Lock page scroll while preloader is visible
   useEffect(() => {
@@ -78,19 +80,35 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({ calmFx, onEnter })
     };
   }, [calmFx]);
 
-  const handleExit = useCallback(
-    (withAudio: boolean) => {
-      if (exiting) return;
-      setExiting(true);
-      onEnter(withAudio);
-    },
-    [exiting, onEnter]
-  );
+  const handleExit = useCallback(() => {
+    if (exitingRef.current) return;
+    exitingRef.current = true;
+    setExiting(true);
+    exitTimerRef.current = window.setTimeout(() => {
+      onEnter();
+    }, calmFx ? 80 : 240);
+  }, [calmFx, onEnter]);
+
+  useEffect(() => {
+    return () => {
+      window.clearTimeout(exitTimerRef.current);
+    };
+  }, []);
+
+  // Auto-enter once eclipse ignition locks at 100% (no choice prompt)
+  useEffect(() => {
+    if (progress < 100) return;
+    const t = window.setTimeout(() => {
+      handleExit();
+    }, 160);
+    return () => window.clearTimeout(t);
+  }, [progress, handleExit]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') handleExit(false);
-      if (e.key === 'Enter') handleExit(true);
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+        handleExit();
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -106,7 +124,8 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({ calmFx, onEnter })
       role="dialog"
       aria-modal="true"
       aria-label="Initialize The Foundation portfolio"
-      className={`fixed inset-0 z-[90] flex flex-col justify-between overflow-hidden px-5 py-6 transition-colors duration-150 sm:px-10 sm:py-8 ${
+      onClick={handleExit}
+      className={`fixed inset-0 z-[90] flex cursor-pointer flex-col justify-between overflow-hidden px-5 py-6 transition-colors duration-150 sm:px-10 sm:py-8 ${
         invertBeat
           ? 'bg-[#F4F6FA] text-[#04060C]'
           : 'bg-[#04060C] text-[var(--alabaster)]'
@@ -512,39 +531,21 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({ calmFx, onEnter })
             “We shall be the foundation so every system runs without sleep.”
           </p>
 
-          {/* Entry Gate Actions */}
-          <div
-            className={`mt-6 flex flex-wrap items-center justify-center gap-3 transition-opacity duration-300 ${
-              ready ? 'opacity-100' : 'opacity-85'
-            }`}
+          {/* Single Non-Blocking Status Readout (Maximal Default) */}
+          <p
+            className={`font-mono-tech mt-6 text-[10px] tracking-[0.2em] uppercase transition-opacity duration-300 ${
+              ready ? 'opacity-100' : 'opacity-75'
+            } ${invertBeat ? 'text-[#04060C]' : 'text-[var(--azure)]'}`}
           >
-            <button
-              type="button"
-              onClick={() => handleExit(true)}
-              className={invertBeat ? 'btn-foundation btn-foundation-dark' : 'btn-foundation'}
-            >
-              <span>Initialize With Audio</span>
-              <span aria-hidden="true">→</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleExit(false)}
-              className={`btn-foundation ${
-                invertBeat
-                  ? '!border-[#04060C] !bg-transparent !text-[#04060C]'
-                  : 'btn-foundation-ghost'
-              }`}
-            >
-              <span>Enter Silent</span>
-            </button>
-          </div>
+            {ready ? 'ENTERING // SOUND ON · FX FULL' : 'AUTO-ENGAGING // SOUND ON · FX FULL'}
+          </p>
         </div>
       </div>
 
       {/* BOTTOM SYSTEM SPEC BAR */}
       <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-t border-current/15 pt-3 font-mono-tech text-[9.5px] tracking-[0.16em] uppercase opacity-75">
         <span>RAW WEBGL2 GLSL · D-PHRYGIAN AUDIO</span>
-        <span>[ENTER] AUDIO · [ESC] SILENT</span>
+        <span>MAXIMAL DEFAULT · TAP TO SKIP</span>
       </div>
     </div>
   );
