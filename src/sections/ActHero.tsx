@@ -3,7 +3,6 @@ import { HERO_METRICS } from '../data/portfolio';
 import { CipherText } from '../components/CipherText';
 import type { MontageScene } from '../components/GlitchBackdrop';
 import {
-  AnimatedSwordTotem,
   FoundationCipherSVG,
   KleinSigilTile,
   YReticles,
@@ -49,34 +48,6 @@ export const ActHero: React.FC<ActHeroProps> = ({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[4] bg-[linear-gradient(180deg,rgba(4,6,12,0.72)_0%,rgba(4,6,12,0.58)_45%,rgba(4,6,12,0.84)_100%)] sm:bg-[linear-gradient(90deg,rgba(4,6,12,0.86)_0%,rgba(4,6,12,0.56)_54%,rgba(4,6,12,0.18)_100%)]"
       />
-
-      {/* Animated Heraldic Sword-Pillar & Sunburst Totem (Frames 125340 -> 125344) — Desktop/Tablet only so mobile stays crystal clear */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 right-6 z-[5] hidden h-[400px] w-[144px] -translate-y-1/2 opacity-75 mix-blend-difference sm:block lg:right-14 lg:h-[440px] lg:w-[158px]"
-      >
-        <AnimatedSwordTotem className="h-full w-full" />
-      </div>
-
-      {/* Subtle Kinetic Vector Astrolabe Rings overlaying the WebGL Eclipse */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 right-[8%] hidden -translate-y-1/2 lg:block"
-      >
-        <svg width="460" height="460" viewBox="0 0 460 460" fill="none" className="opacity-45">
-          <g className="orbit-cw" style={{ transformOrigin: '230px 230px' }}>
-            <circle cx="230" cy="230" r="204" stroke="#FFFFFF" strokeWidth="0.7" strokeDasharray="3 7" />
-            <rect x="226" y="22" width="8" height="8" fill="#1B42FF" />
-            <rect x="428" y="226" width="6" height="6" stroke="#FFFFFF" strokeWidth="1" />
-          </g>
-          <g className="orbit-ccw" style={{ transformOrigin: '230px 230px' }}>
-            <circle cx="230" cy="230" r="154" stroke="#38B6FF" strokeWidth="0.6" strokeDasharray="18 10" />
-            <path d="M230 62 L235 72 L225 72 Z" fill="#FFFFFF" />
-          </g>
-          <line x1="20" y1="230" x2="440" y2="230" stroke="rgba(255,255,255,0.14)" strokeWidth="0.7" />
-          <line x1="230" y1="20" x2="230" y2="440" stroke="rgba(255,255,255,0.14)" strokeWidth="0.7" />
-        </svg>
-      </div>
 
       {/* Top Hero Coordinate Telemetry + Live Montage Phase Stamp */}
       <div className="f-container relative z-10 flex flex-wrap items-center justify-between gap-3 pt-2">
