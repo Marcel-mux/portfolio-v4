@@ -585,6 +585,118 @@ html[data-scan="true"] .cad-grid-overlay {
   animation: mesh-node-blink 1.4s ease-in-out infinite;
 }
 
+/* Boot Preloader Living Black Hole & Background Animations */
+@keyframes boot-orbit-fast {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes boot-orbit-rev {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes boot-singularity-ripple {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.68);
+    opacity: 0;
+  }
+}
+
+@keyframes boot-corona-breathe {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes boot-blade-shimmer {
+  0%, 100% {
+    opacity: 0.86;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes boot-scan-sweep {
+  0% {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.55;
+  }
+  88% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+@keyframes boot-grid-pan {
+  from {
+    background-position: 0 0, 0 0, 0 0;
+  }
+  to {
+    background-position: 0 0, 40px 40px, 0 24px;
+  }
+}
+
+.boot-spin-cw {
+  animation: boot-orbit-fast 9s linear infinite;
+}
+
+.boot-spin-ccw {
+  animation: boot-orbit-rev 14s linear infinite;
+}
+
+.boot-spin-slow {
+  animation: boot-orbit-fast 22s linear infinite;
+}
+
+.boot-ripple {
+  animation: boot-singularity-ripple 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.boot-ripple-delay {
+  animation: boot-singularity-ripple 2.8s cubic-bezier(0.16, 1, 0.3, 1) 1.4s infinite;
+}
+
+.boot-corona {
+  animation: boot-corona-breathe 2.6s ease-in-out infinite;
+}
+
+.boot-blade-glow {
+  animation: boot-blade-shimmer 1.8s ease-in-out infinite;
+}
+
+.boot-scan-beam {
+  animation: boot-scan-sweep 4.2s linear infinite;
+}
+
+.boot-grid-drift {
+  animation: boot-grid-pan 6s linear infinite;
+}
+
 /* Calm FX / Reduced Motion Safety */
 html[data-calm="true"] .crt-overlay,
 html[data-calm="true"] .klein-flash-layer,
@@ -600,6 +712,15 @@ html[data-calm="true"] .orbit-ccw,
 html[data-calm="true"] .mesh-flow,
 html[data-calm="true"] .mesh-ping,
 html[data-calm="true"] .mesh-blink,
+html[data-calm="true"] .boot-spin-cw,
+html[data-calm="true"] .boot-spin-ccw,
+html[data-calm="true"] .boot-spin-slow,
+html[data-calm="true"] .boot-ripple,
+html[data-calm="true"] .boot-ripple-delay,
+html[data-calm="true"] .boot-corona,
+html[data-calm="true"] .boot-blade-glow,
+html[data-calm="true"] .boot-scan-beam,
+html[data-calm="true"] .boot-grid-drift,
 html[data-calm="true"] .code-stream-anim {
   animation: none !important;
   opacity: 0.02;
