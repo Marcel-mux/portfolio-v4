@@ -21,7 +21,7 @@ export const App: React.FC = () => {
 
   // Default experience mode: MAXIMAL (Sound ON + FX Full); switchable to MINIMAL (Silence + Calm)
   const [experienceMode, setExperienceMode] = useState<ExperienceMode>('maximal');
-  const [scanMode, setScanMode] = useState(false);
+  const scanMode = false;
   const calmFx = experienceMode === 'minimal';
 
   const [activeAct, setActiveAct] = useState<string>('hero');
@@ -298,15 +298,6 @@ export const App: React.FC = () => {
     [applyModeAudio]
   );
 
-  const handleToggleScan = useCallback(() => {
-    setScanMode((prev) => {
-      const next = !prev;
-      setGlitchPulse((n) => n + 1);
-      foundationAudio.ditherScan();
-      return next;
-    });
-  }, []);
-
   const handleNavigate = useCallback(
     (id: string) => {
       foundationAudio.clickLock();
@@ -415,11 +406,8 @@ export const App: React.FC = () => {
       <CinemaFrame
         activeAct={activeAct}
         experienceMode={experienceMode}
-        scanMode={scanMode}
         scrollProgressRef={scrollProgressRef}
         onSelectMode={handleSelectMode}
-        onToggleScan={handleToggleScan}
-        onTriggerInvertBurst={triggerManualInvertBurst}
         onNavigate={handleNavigate}
       />
 

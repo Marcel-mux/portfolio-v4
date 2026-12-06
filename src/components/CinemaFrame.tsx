@@ -6,11 +6,8 @@ export type ExperienceMode = 'maximal' | 'minimal';
 interface CinemaFrameProps {
   activeAct: string;
   experienceMode: ExperienceMode;
-  scanMode: boolean;
   scrollProgressRef: React.MutableRefObject<number>;
   onSelectMode: (mode: ExperienceMode) => void;
-  onToggleScan: () => void;
-  onTriggerInvertBurst: () => void;
   onNavigate: (id: string) => void;
 }
 
@@ -25,11 +22,8 @@ const NAV_ACTS = [
 export const CinemaFrame: React.FC<CinemaFrameProps> = ({
   activeAct,
   experienceMode,
-  scanMode,
   scrollProgressRef,
   onSelectMode,
-  onToggleScan,
-  onTriggerInvertBurst,
   onNavigate,
 }) => {
   const isMinimal = experienceMode === 'minimal';
@@ -130,38 +124,8 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
             })}
           </nav>
 
-          {/* Right HUD Controls: [INV] [SCAN] [FX] [SND] + Mobile Menu */}
-          <div className="flex items-center gap-1 sm:gap-2">
-            <button
-              type="button"
-              onClick={onTriggerInvertBurst}
-              onMouseEnter={() => foundationAudio.hoverTick()}
-              title="Trigger Negative Invert + Glitch Burst"
-              className="font-mono-tech cursor-pointer border border-[var(--line-dark)] px-1.5 py-1 text-[9px] tracking-[0.12em] text-[var(--stark)] uppercase transition-colors hover:border-[var(--stark)] hover:bg-[var(--stark)] hover:text-[var(--void)] sm:px-2 sm:text-[9.5px]"
-            >
-              INV
-            </button>
-
-            <button
-              type="button"
-              onClick={onToggleScan}
-              onMouseEnter={() => foundationAudio.hoverTick()}
-              aria-pressed={scanMode}
-              title="Toggle Frame 09 Bayer 4x4 Cobalt Dither & CAD Grid"
-              className={`font-mono-tech flex cursor-pointer items-center gap-1 border px-1.5 py-1 text-[9px] tracking-[0.12em] uppercase transition-colors sm:gap-1.5 sm:px-2 sm:text-[9.5px] ${
-                scanMode
-                  ? 'border-[var(--azure)] bg-[var(--cobalt)] text-[var(--stark)]'
-                  : 'border-[var(--line-dark)] text-[var(--silver)] hover:border-[var(--stark)] hover:text-[var(--stark)]'
-              }`}
-            >
-              <span
-                className={`h-1.5 w-1.5 rounded-full ${
-                  scanMode ? 'bg-[var(--phosphor)] shadow-[0_0_6px_var(--phosphor)]' : 'bg-[var(--ash)]'
-                }`}
-              />
-              <span>SCAN</span>
-            </button>
-
+          {/* Right HUD Controls: [MINIMAL | MAXIMAL] + Mobile Menu */}
+          <div className="flex items-center gap-1.5 sm:gap-2">
             {/* Single Minimal (Silence + Calm) / Maximal (Sound ON + FX Full) Mode Switch */}
             <div
               role="group"
