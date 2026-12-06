@@ -23,7 +23,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({ calmFx }) => {
       className="relative z-10 bg-[rgba(4,6,12,0.93)] py-[var(--sec-pad)]"
     >
       <div className="f-container">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[0.82fr_1.18fr]">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-center lg:gap-12">
           {/* Left Column: Lunar Bas-Relief Portrait (Frames 17 & 18) */}
           <div className="space-y-5">
             <figure
@@ -36,7 +36,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({ calmFx }) => {
                 aria-hidden="true"
                 className="pointer-events-none absolute top-0 bottom-0 left-0 z-20 w-1.5 bg-[var(--stark)] transition-colors duration-300 group-hover:bg-[var(--cobalt)]"
               />
-              <div className="relative aspect-[4/4.6] overflow-hidden bg-[var(--void)]">
+              <div className="relative aspect-[4/4.35] overflow-hidden bg-[var(--void)]">
                 <img
                   src="/assets/projects/profile.jpg"
                   alt="Portrait of Marcelino M. Turangan"
@@ -82,8 +82,8 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({ calmFx }) => {
             </div>
           </div>
 
-          {/* Right Column: Editorial Bio + Interactive 6-Node Tailscale Mesh */}
-          <div className="space-y-8">
+          {/* Right Column: Editorial Bio + Structured Facts */}
+          <div className="space-y-7">
             <header>
               <div className="mb-3 flex items-center gap-3">
                 <FoundationCipherSVG text="ARCHITECT" height={15} className="text-[var(--stark)]" />
@@ -129,10 +129,12 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({ calmFx }) => {
                 </div>
               ))}
             </dl>
-
-            {/* Interactive 6-Node Tailscale Constellation */}
-            <MeshSchematic />
           </div>
+        </div>
+
+        {/* Full-Width Interactive 6-Node Tailscale Constellation (balances desktop grid cleanly) */}
+        <div className="mt-10 lg:mt-12">
+          <MeshSchematic />
         </div>
       </div>
     </section>

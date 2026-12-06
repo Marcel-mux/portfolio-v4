@@ -18,6 +18,16 @@ export const MeshSchematic: React.FC = () => {
   const selected: MeshNode = MESH_NODES[selectedIdx] ?? MESH_NODES[0];
   const coreNode = MESH_NODES[0];
 
+  const selectNode = (idx: number, lockSound: boolean) => {
+    setUserPinned(true);
+    setSelectedIdx(idx);
+    if (lockSound) {
+      foundationAudio.clickLock();
+    } else {
+      foundationAudio.hoverTick();
+    }
+  };
+
   // Gentle auto-scan across all 6 nodes when user isn't manually inspecting
   useEffect(() => {
     if (userPinned) return;
@@ -57,12 +67,14 @@ export const MeshSchematic: React.FC = () => {
         </div>
       </div>
 
-      <svg
-        viewBox="0 0 400 250"
-        className="h-auto w-full select-none"
-        role="img"
-        aria-label="Animated Interactive 6-Node Tailscale Mesh Topology"
-      >
+      <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8">
+        <div className="flex items-center justify-center border border-[var(--line-dark)] bg-[rgba(4,6,12,0.55)] p-3 sm:p-4">
+          <svg
+            viewBox="0 0 400 250"
+            className="h-auto max-h-[300px] w-full select-none"
+            role="img"
+            aria-label="Animated Interactive 6-Node Tailscale Mesh Topology"
+          >
         <defs>
           <radialGradient id="mesh-radar-glow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#1B42FF" stopOpacity="0.28" />
@@ -163,16 +175,8 @@ export const MeshSchematic: React.FC = () => {
               key={node.id}
               transform={`translate(${node.x}, ${node.y})`}
               className="cursor-pointer"
-              onMouseEnter={() => {
-                setUserPinned(true);
-                setSelectedIdx(idx);
-                foundationAudio.hoverTick();
-              }}
-              onClick={() => {
-                setUserPinned(true);
-                setSelectedIdx(idx);
-                foundationAudio.clickLock();
-              }}
+              onMouseEnter={() => selectNode(idx, false)}
+              onClick={() => selectNode(idx, true)}
             >
               {/* Active Rotating Lock-On Reticle */}
               {active && (
@@ -214,25 +218,65 @@ export const MeshSchematic: React.FC = () => {
           );
         })}
       </svg>
-
-      {/* Active Node Telemetry Readout */}
-      <div className="mt-3 grid grid-cols-1 gap-2 border-t border-[var(--line-dark)] pt-3 sm:grid-cols-2">
-        <div>
-          <p className="font-mono-tech text-[10px] tracking-[0.14em] text-[var(--ash)] uppercase">
-            {selected.role}
-          </p>
-          <p className="font-display mt-0.5 text-sm font-semibold text-[var(--stark)]">
-            {selected.label}{' '}
-            <span className="font-mono-tech text-[10px] text-[var(--azure)]">({selected.os})</span>
-          </p>
         </div>
-        <div className="sm:text-right">
-          <p className="font-mono-tech text-[10px] tracking-[0.14em] text-[var(--phosphor)]">
-            {selected.status}
-          </p>
-          <p className="font-mono-tech mt-0.5 text-[10.5px] text-[var(--silver)]">
-            {selected.spec}
-          </p>
+
+        {/* Right Telemetry Console: Active Node Readout + Interactive 6-Node Directory */}
+        <div className="flex flex-col gap-4">
+          <div className="border border-[var(--line-dark-strong)] bg-[rgba(4,6,12,0.72)] p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="font-mono-tech text-[10px] tracking-[0.14em] text-[var(--ash)] uppercase">
+                {selected.role}
+              </p>
+              <p className="font-mono-tech text-[10px] tracking-[0.14em] text-[var(--phosphor)]">
+                {selected.status}
+              </p>
+            </div>
+            <p className="font-display mt-1 text-base font-bold text-[var(--stark)] sm:text-lg">
+              {selected.label}{' '}
+              <span className="font-mono-tech text-[10.5px] font-normal text-[var(--azure)]">
+                ({selected.os})
+              </span>
+            </p>
+            <p className="font-mono-tech mt-1.5 text-[11px] leading-relaxed text-[var(--silver)]">
+              {selected.spec}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            {MESH_NODES.map((node, idx) => {
+              const active = selected.id === node.id;
+              return (
+                <button
+                  key={`dir-${node.id}`}
+                  type="button"
+                  onMouseEnter={() => selectNode(idx, false)}
+                  onClick={() => selectNode(idx, true)}
+                  className={`flex cursor-pointer items-center justify-between gap-2 border px-3 py-2 text-left transition-colors ${
+                    active
+                      ? 'border-[var(--cobalt)] bg-[rgba(27,66,255,0.2)] text-[var(--stark)]'
+                      : 'border-[var(--line-dark)] bg-[rgba(4,6,12,0.5)] text-[var(--silver)] hover:border-[var(--line-dark-strong)] hover:text-[var(--stark)]'
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <p className="font-mono-tech truncate text-[10px] tracking-[0.12em] uppercase">
+                      <span className="text-[var(--ash)]">0{idx + 1}</span> {node.label}
+                    </p>
+                    <p className="font-mono-tech truncate text-[9px] text-[var(--ash)] uppercase">
+                      {node.role}
+                    </p>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className={`h-1.5 w-1.5 shrink-0 rotate-45 ${
+                      active
+                        ? 'bg-[var(--phosphor)] shadow-[0_0_6px_var(--phosphor)]'
+                        : 'bg-[var(--line-dark-strong)]'
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
     </div>
