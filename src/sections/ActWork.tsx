@@ -26,8 +26,10 @@ export const ActWork: React.FC<ActWorkProps> = ({
   onConstructStep,
 }) => {
   const runwayRef = useRef<HTMLElement | null>(null);
+  const railFillRef = useRef<HTMLDivElement | null>(null);
+  const railDotRef = useRef<HTMLSpanElement | null>(null);
+  const pctRef = useRef<HTMLSpanElement | null>(null);
   const [category, setCategory] = useState<ProjectCategory>('ALL');
-  const [progress, setProgress] = useState(0);
   const [activeIdx, setActiveIdx] = useState(0);
   const lastIdxRef = useRef(0);
   const isPinnedActiveRef = useRef(false);
@@ -43,12 +45,9 @@ export const ActWork: React.FC<ActWorkProps> = ({
   const safeIdx = Math.min(visibleProjects.length - 1, Math.max(0, activeIdx));
   const activeProject = visibleProjects[safeIdx] ?? visibleProjects[0];
 
-  // Scroll-scrubbed pinned stage controller
+  // Scroll-scrubbed pinned stage controller (ref-driven progress = zero React re-renders per scroll pixel)
   useEffect(() => {
-    if (calmFx) {
-      setProgress(1);
-      return;
-    }
+    if (calmFx) return;
 
     let raf = 0;
     const measure = () => {
@@ -60,7 +59,16 @@ export const ActWork: React.FC<ActWorkProps> = ({
       const totalRunway = Math.max(1, el.offsetHeight - window.innerHeight);
       const scrolled = Math.min(totalRunway, Math.max(0, -rect.top));
       const p = scrolled / totalRunway;
-      setProgress(p);
+
+      if (railFillRef.current) {
+        railFillRef.current.style.transform = `scaleX(${Math.max(0.01, p)})`;
+      }
+      if (railDotRef.current) {
+        railDotRef.current.style.left = `${p * 100}%`;
+      }
+      if (pctRef.current) {
+        pctRef.current.textContent = `${String(Math.round(p * 100)).padStart(3, '0')}%`;
+      }
 
       const inPinnedZone = rect.top <= 48 && rect.bottom >= window.innerHeight - 48;
       const count = visibleProjects.length;
@@ -138,7 +146,6 @@ export const ActWork: React.FC<ActWorkProps> = ({
   };
 
   const runwayHeightSvh = Math.max(195, visibleProjects.length * 56);
-  const pctStr = String(Math.round(progress * 100)).padStart(3, '0');
 
   // Calm / Reduced-Motion static layout
   if (calmFx) {
@@ -217,7 +224,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
       id="work"
       aria-labelledby="work-heading"
       style={{ minHeight: `${runwayHeightSvh}svh` }}
-      className="relative z-10 overflow-x-clip border-t border-[var(--line-dark)] bg-[rgba(4,6,12,0.88)] backdrop-blur-sm"
+      className="relative z-10 overflow-x-clip border-t border-[var(--line-dark)] bg-[rgba(4,6,12,0.92)]"
     >
       {/* STATICALLY PINNED FULL-WIDTH STAGE */}
       <div className="sticky top-[var(--bar-top)] flex h-[calc(100svh-var(--bar-top)-var(--bar-bot))] flex-col justify-center overflow-y-auto py-3 sm:py-6 xl:overflow-hidden">
@@ -288,14 +295,16 @@ export const ActWork: React.FC<ActWorkProps> = ({
               <div className="relative h-[2px] w-full bg-[var(--line-dark)]">
                 {/* Smooth Klein-Blue -> Azure energy fill */}
                 <div
-                  className="h-full origin-left bg-gradient-to-r from-[var(--cobalt)] to-[var(--azure)] transition-transform duration-100"
-                  style={{ transform: `scaleX(${Math.max(0.01, progress)})` }}
+                  ref={railFillRef}
+                  className="h-full origin-left bg-gradient-to-r from-[var(--cobalt)] to-[var(--azure)]"
+                  style={{ transform: 'scaleX(0.01)' }}
                 />
                 {/* Crisp diamond telemetry head tracking exact scroll */}
                 <span
+                  ref={railDotRef}
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-[var(--stark)] bg-[var(--cobalt)] shadow-[0_0_8px_var(--azure)] transition-[left] duration-100"
-                  style={{ left: `${progress * 100}%` }}
+                  className="pointer-events-none absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-[var(--stark)] bg-[var(--cobalt)] shadow-[0_0_8px_var(--azure)]"
+                  style={{ left: '0%' }}
                 />
               </div>
 
@@ -334,8 +343,11 @@ export const ActWork: React.FC<ActWorkProps> = ({
               </div>
             </div>
 
-            <span className="font-mono-tech shrink-0 text-[10px] tracking-[0.16em] text-[var(--azure)]">
-              {pctStr}%
+            <span
+              ref={pctRef}
+              className="font-mono-tech shrink-0 text-[10px] tracking-[0.16em] text-[var(--azure)]"
+            >
+              000%
             </span>
           </div>
 

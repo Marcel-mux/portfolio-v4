@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { foundationAudio } from '../audio/FoundationAudio';
 
 interface CinemaFrameProps {
@@ -6,7 +6,7 @@ interface CinemaFrameProps {
   audioEnabled: boolean;
   scanMode: boolean;
   calmFx: boolean;
-  scrollProgress: number;
+  scrollProgressRef: React.MutableRefObject<number>;
   onToggleAudio: () => void;
   onToggleScan: () => void;
   onToggleCalm: () => void;
@@ -27,31 +27,56 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
   audioEnabled,
   scanMode,
   calmFx,
-  scrollProgress,
+  scrollProgressRef,
   onToggleAudio,
   onToggleScan,
   onToggleCalm,
   onTriggerInvertBurst,
   onNavigate,
 }) => {
-  const [bars, setBars] = useState<[number, number, number, number, number]>([0.2, 0.2, 0.2, 0.2, 0.2]);
   const [menuOpen, setMenuOpen] = useState(false);
+  const barRefs = useRef<Array<HTMLSpanElement | null>>([]);
+  const railFillRef = useRef<HTMLDivElement | null>(null);
+  const railDotRef = useRef<HTMLSpanElement | null>(null);
 
-  // Live 5-bar FFT equalizer driven by FoundationAudio AnalyserNode
+  // Direct DOM FFT equalizer + vertical scroll rail (0 React re-renders per frame)
   useEffect(() => {
-    if (!audioEnabled || calmFx) {
-      setBars([0.2, 0.2, 0.2, 0.2, 0.2]);
-      return;
-    }
     let raf = 0;
-    const loop = () => {
-      raf = requestAnimationFrame(loop);
+    let lastScroll = -1;
+    let lastFftTime = 0;
+
+    const tick = (now: number) => {
+      raf = requestAnimationFrame(tick);
       if (document.hidden) return;
-      setBars(foundationAudio.getVisualizerBars());
+
+      const p = scrollProgressRef.current;
+      if (Math.abs(p - lastScroll) > 0.0015) {
+        lastScroll = p;
+        const pct = `${Math.round(p * 100)}%`;
+        if (railFillRef.current) railFillRef.current.style.height = pct;
+        if (railDotRef.current) railDotRef.current.style.top = pct;
+      }
+
+      if (audioEnabled && !calmFx && now - lastFftTime >= 42) {
+        lastFftTime = now;
+        const bars = foundationAudio.getVisualizerBars();
+        for (let i = 0; i < 5; i++) {
+          const el = barRefs.current[i];
+          if (el) el.style.height = `${Math.round(bars[i] * 10)}px`;
+        }
+      }
     };
-    raf = requestAnimationFrame(loop);
+
+    if (!audioEnabled || calmFx) {
+      for (let i = 0; i < 5; i++) {
+        const el = barRefs.current[i];
+        if (el) el.style.height = '2px';
+      }
+    }
+
+    raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [audioEnabled, calmFx]);
+  }, [audioEnabled, calmFx, scrollProgressRef]);
 
   const currentIdx = Math.max(
     1,
@@ -164,11 +189,14 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
               }`}
             >
               <span className="inline-flex h-2.5 items-end gap-[2px]" aria-hidden="true">
-                {bars.map((v, i) => (
+                {[0, 1, 2, 3, 4].map((i) => (
                   <span
                     key={i}
+                    ref={(el) => {
+                      barRefs.current[i] = el;
+                    }}
                     className="w-[2px] bg-[var(--azure)] transition-[height] duration-75"
-                    style={{ height: `${Math.round(v * 10)}px` }}
+                    style={{ height: '2px' }}
                   />
                 ))}
               </span>
@@ -237,12 +265,14 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
         </span>
         <div className="relative h-36 w-[1px] bg-[var(--line-dark)]">
           <div
-            className="absolute top-0 left-0 w-full bg-[var(--cobalt)] transition-all duration-150"
-            style={{ height: `${Math.round(scrollProgress * 100)}%` }}
+            ref={railFillRef}
+            className="absolute top-0 left-0 w-full bg-[var(--cobalt)]"
+            style={{ height: '0%' }}
           />
           <span
-            className="absolute left-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 border border-[var(--stark)] bg-[var(--void)] transition-all duration-150"
-            style={{ top: `${Math.round(scrollProgress * 100)}%` }}
+            ref={railDotRef}
+            className="absolute left-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 border border-[var(--stark)] bg-[var(--void)]"
+            style={{ top: '0%' }}
           />
         </div>
         <span className="font-mono-tech text-[9px] tracking-[0.18em] text-[var(--ash)]">

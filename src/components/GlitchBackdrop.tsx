@@ -4,6 +4,7 @@ export type MontageScene = 'eclipse' | 'entropy' | 'invert' | 'klein' | 'dither'
 
 interface GlitchBackdropProps {
   calmFx: boolean;
+  paused?: boolean;
   scene: MontageScene;
   scanMode: boolean;
 }
@@ -56,12 +57,14 @@ interface Shard {
  */
 export const GlitchBackdrop: React.FC<GlitchBackdropProps> = ({
   calmFx,
+  paused = false,
   scene,
   scanMode,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const sceneRef = useRef<MontageScene>(scene);
   const scanRef = useRef<boolean>(scanMode);
+  const pausedRef = useRef<boolean>(paused);
 
   useEffect(() => {
     sceneRef.current = scene;
@@ -70,6 +73,10 @@ export const GlitchBackdrop: React.FC<GlitchBackdropProps> = ({
   useEffect(() => {
     scanRef.current = scanMode;
   }, [scanMode]);
+
+  useEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
 
   useEffect(() => {
     if (calmFx) return;
@@ -122,7 +129,7 @@ export const GlitchBackdrop: React.FC<GlitchBackdropProps> = ({
 
     const draw = (now: number) => {
       raf = requestAnimationFrame(draw);
-      if (document.hidden) return;
+      if (document.hidden || pausedRef.current) return;
       // Throttled ~24fps cinematic anime-PV frame cadence (ultra-smooth & light on mobile CPU)
       if (now - lastDraw < 40) return;
       const dt = Math.min(0.1, (now - lastDraw) * 0.001);

@@ -32,7 +32,6 @@ export const App: React.FC = () => {
   });
 
   const [activeAct, setActiveAct] = useState<string>('hero');
-  const [scrollProgress, setScrollProgress] = useState(0);
 
   // Director's Cut visual pulse states
   const [montageScene, setMontageScene] = useState<MontageScene>('eclipse');
@@ -176,7 +175,6 @@ export const App: React.FC = () => {
       scrollVelocityRef.current = y - lastY;
       lastY = y;
       scrollProgressRef.current = prog;
-      setScrollProgress(prog);
       foundationAudio.updateScroll(prog);
     };
 
@@ -371,6 +369,7 @@ export const App: React.FC = () => {
       <FoundationCanvas
         scanMode={scanMode}
         calmFx={calmFx}
+        paused={Boolean(selectedProject) || (activeAct === 'doctrine' && !scanMode)}
         ditherPulse={ditherPulse}
         shockwaveNonce={shockwaveNonce}
         invertPulse={invertPulse}
@@ -381,7 +380,12 @@ export const App: React.FC = () => {
       />
 
       {/* Living Cycling Background Glitching Text, Origami Shards & ENTROPY Reticles */}
-      <GlitchBackdrop calmFx={calmFx} scene={montageScene} scanMode={scanMode} />
+      <GlitchBackdrop
+        calmFx={calmFx}
+        paused={Boolean(selectedProject) || (activeAct !== 'hero' && !scanMode)}
+        scene={montageScene}
+        scanMode={scanMode}
+      />
 
       {/* Global CRT Micro-Scanline & [SCAN MODE] CAD Blueprint Grid */}
       <div className="crt-overlay" aria-hidden="true" />
@@ -407,7 +411,7 @@ export const App: React.FC = () => {
         audioEnabled={audioEnabled}
         scanMode={scanMode}
         calmFx={calmFx}
-        scrollProgress={scrollProgress}
+        scrollProgressRef={scrollProgressRef}
         onToggleAudio={handleToggleAudio}
         onToggleScan={handleToggleScan}
         onToggleCalm={handleToggleCalm}

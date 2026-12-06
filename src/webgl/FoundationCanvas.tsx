@@ -3,6 +3,7 @@ import React, { useEffect, useRef } from 'react';
 interface FoundationCanvasProps {
   scanMode: boolean;
   calmFx: boolean;
+  paused?: boolean;
   ditherPulse: number;
   shockwaveNonce: number;
   invertPulse: number;
@@ -196,17 +197,13 @@ void main() {
     }
   }
 
-  // Velocity + Glitch RGB Chromatic Aberration (Frames 124909 & 124923)
+  // Single-pass analytical RGB Chromatic Aberration (3x faster during scroll than multi-sampling renderScene!)
+  vec3 col = renderScene(uv, t);
   float chroma = (uChroma + glitchPower * 0.015) * (1.0 - uCalm);
-  vec3 col;
-  if (chroma > 0.0002) {
-    vec2 dir = vec2(1.0, 0.15);
-    float r = renderScene(uv + dir * chroma, t).r;
-    float g = renderScene(uv, t).g;
-    float b = renderScene(uv - dir * chroma, t).b;
-    col = vec3(r, g, b);
-  } else {
-    col = renderScene(uv, t);
+  if (chroma > 0.0003) {
+    float shiftPx = chroma * 340.0;
+    vec3 edge = vec3(dFdx(col.r), 0.0, -dFdx(col.b));
+    col = clamp(col + edge * shiftPx, 0.0, 1.35);
   }
 
   // White rectangular redaction / bit-corruption glitch blocks (Frames 124914 & 124923)
@@ -285,6 +282,7 @@ function compileShader(gl: WebGL2RenderingContext, type: number, src: string): W
 export const FoundationCanvas: React.FC<FoundationCanvasProps> = ({
   scanMode,
   calmFx,
+  paused = false,
   ditherPulse,
   shockwaveNonce,
   invertPulse,
@@ -296,6 +294,7 @@ export const FoundationCanvas: React.FC<FoundationCanvasProps> = ({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const scanModeRef = useRef(scanMode);
   const calmFxRef = useRef(calmFx);
+  const pausedRef = useRef(paused);
   const ditherBurstRef = useRef(0);
   const invertBurstRef = useRef(0);
   const kleinBurstRef = useRef(0);
@@ -310,6 +309,10 @@ export const FoundationCanvas: React.FC<FoundationCanvasProps> = ({
   useEffect(() => {
     calmFxRef.current = calmFx;
   }, [calmFx]);
+
+  useEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
 
   useEffect(() => {
     if (ditherPulse > 0 && !calmFxRef.current) ditherBurstRef.current = 0.96;
@@ -381,7 +384,8 @@ export const FoundationCanvas: React.FC<FoundationCanvasProps> = ({
     let height = 1;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      const cap = window.innerWidth < 768 ? 1.2 : 1.5;
+      const dpr = Math.min(window.devicePixelRatio || 1, cap);
       width = Math.max(1, Math.floor(window.innerWidth * dpr));
       height = Math.max(1, Math.floor(window.innerHeight * dpr));
       canvas.width = width;
@@ -408,7 +412,7 @@ export const FoundationCanvas: React.FC<FoundationCanvasProps> = ({
 
     const render = (nowMs: number) => {
       rafId = requestAnimationFrame(render);
-      if (document.hidden) return;
+      if (document.hidden || pausedRef.current) return;
 
       const elapsed = (nowMs - startMs) * 0.001;
       const nowSec = nowMs * 0.001;

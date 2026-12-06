@@ -18,14 +18,15 @@ const THRESHOLDS = [0.04, 0.36, 0.68] as const;
  */
 export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) => {
   const runwayRef = useRef<HTMLElement | null>(null);
-  const [progress, setProgress] = useState(0);
+  const barFillRef = useRef<HTMLDivElement | null>(null);
+  const pctRef = useRef<HTMLSpanElement | null>(null);
+  const orbitRef = useRef<SVGGElement | null>(null);
   const [unlockedCount, setUnlockedCount] = useState<number>(calmFx ? 3 : 0);
   const lastSoundIdxRef = useRef<number>(-1);
 
   useEffect(() => {
     if (calmFx) {
       setUnlockedCount(3);
-      setProgress(1);
       return;
     }
 
@@ -39,7 +40,16 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
       const totalRunway = Math.max(1, el.offsetHeight - window.innerHeight);
       const scrolled = Math.min(totalRunway, Math.max(0, -rect.top));
       const p = scrolled / totalRunway;
-      setProgress(p);
+
+      if (barFillRef.current) {
+        barFillRef.current.style.transform = `scaleX(${Math.max(0.01, p)})`;
+      }
+      if (pctRef.current) {
+        pctRef.current.textContent = `${String(Math.round(p * 100)).padStart(3, '0')}%`;
+      }
+      if (orbitRef.current) {
+        orbitRef.current.style.transform = `rotate(${Math.round(p * 90)}deg)`;
+      }
 
       let nextCount = 0;
       for (let i = 0; i < THRESHOLDS.length; i++) {
@@ -130,9 +140,10 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
           className="pointer-events-none absolute inset-0 h-full w-full opacity-25"
         >
           <g
+            ref={orbitRef}
             style={{
               transformOrigin: '940px 240px',
-              transform: `rotate(${Math.round(progress * 90)}deg)`,
+              transform: 'rotate(0deg)',
             }}
           >
             <circle cx="940" cy="240" r="240" stroke="#04060C" strokeWidth="1" />
@@ -177,12 +188,16 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                 <div className="flex items-center gap-2">
                   <div className="h-[3px] flex-1 overflow-hidden bg-[rgba(4,6,12,0.12)]">
                     <div
-                      className="h-full bg-[var(--cobalt)] transition-all duration-100"
-                      style={{ width: `${Math.round(progress * 100)}%` }}
+                      ref={barFillRef}
+                      className="h-full origin-left bg-[var(--cobalt)]"
+                      style={{ transform: 'scaleX(0.01)' }}
                     />
                   </div>
-                  <span className="font-mono-tech text-[9.5px] tracking-[0.14em] text-[var(--void)]">
-                    {String(Math.round(progress * 100)).padStart(3, '0')}%
+                  <span
+                    ref={pctRef}
+                    className="font-mono-tech text-[9.5px] tracking-[0.14em] text-[var(--void)]"
+                  >
+                    000%
                   </span>
                 </div>
               )}

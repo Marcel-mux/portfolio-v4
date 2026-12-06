@@ -20,7 +20,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({ calmFx }) => {
     <section
       id="architect"
       aria-labelledby="architect-heading"
-      className="relative z-10 bg-[rgba(4,6,12,0.9)] py-[var(--sec-pad)] backdrop-blur-sm"
+      className="relative z-10 bg-[rgba(4,6,12,0.93)] py-[var(--sec-pad)]"
     >
       <div className="f-container">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[0.82fr_1.18fr]">
