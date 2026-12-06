@@ -192,9 +192,9 @@ export const ActWork: React.FC<ActWorkProps> = ({
                 className="cursor-pointer border border-[var(--line-dark)] bg-[var(--abyss)] p-5"
               >
                 <img
-                  src={project.frames[0].src}
+                  src={project.previewPoster}
                   alt={project.title}
-                  className="mb-4 aspect-[16/10] w-full object-cover"
+                  className="mb-4 aspect-[16/11] w-full object-cover"
                 />
                 <p className="font-mono-tech text-[10px] tracking-[0.14em] text-[var(--azure)] uppercase">
                   {project.index} // {project.category}
@@ -348,11 +348,18 @@ export const ActWork: React.FC<ActWorkProps> = ({
               >
                 <div
                   onClick={() => onOpenProject(activeProject)}
-                  className="relative aspect-[16/9] max-h-[clamp(135px,23svh,215px)] w-full cursor-pointer overflow-hidden bg-[var(--void)] sm:max-h-[260px]"
+                  className="relative aspect-[16/11] max-h-[clamp(140px,25svh,235px)] w-full cursor-pointer overflow-hidden bg-[var(--void)] sm:max-h-[280px]"
                 >
-                  <img
-                    src={activeProject.frames[0].src}
-                    alt={activeProject.frames[0].caption}
+                  <video
+                    key={activeProject.previewVideo}
+                    src={activeProject.previewVideo}
+                    poster={activeProject.previewPoster}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-label={`${activeProject.title} animated showcase`}
                     className="h-full w-full object-cover"
                   />
                   <span
@@ -499,11 +506,18 @@ export const ActWork: React.FC<ActWorkProps> = ({
 
                 <div
                   onClick={() => onOpenProject(activeProject)}
-                  className="relative aspect-[16/10] cursor-pointer overflow-hidden bg-[var(--void)]"
+                  className="relative aspect-[16/11] cursor-pointer overflow-hidden bg-[var(--void)]"
                 >
-                  <img
-                    src={activeProject.frames[0].src}
-                    alt={activeProject.frames[0].caption}
+                  <video
+                    key={activeProject.previewVideo}
+                    src={activeProject.previewVideo}
+                    poster={activeProject.previewPoster}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-label={`${activeProject.title} animated showcase`}
                     className="h-full w-full object-cover"
                   />
                   <span

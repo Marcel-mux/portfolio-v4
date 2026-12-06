@@ -29,6 +29,8 @@ export interface ProjectItem {
   github: string;
   live?: string;
   logo: string;
+  previewVideo: string;
+  previewPoster: string;
   sigilVariant: 'orbital' | 'vesica' | 'eclipse' | 'shield' | 'matrix' | 'lattice';
   cinemaQuote: string;
   summary: string;
@@ -93,6 +95,8 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Expo Web', 'TypeScript', 'Tailwind CSS', 'Node.js Proxy', 'WebSockets', 'Docker'],
     github: 'https://github.com/Marcel-mux/hermes-cockpit',
     logo: '/assets/logos/hermes-cockpit.svg',
+    previewVideo: '/assets/video/work-01.mp4',
+    previewPoster: '/assets/video/work-01-poster.webp',
     sigilVariant: 'orbital',
     cinemaQuote: 'Control autonomous intelligence cleanly from the palm of a single hand.',
     summary:
@@ -150,6 +154,8 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Python 3.11+', 'discord.py', 'systemd', 'SQLite FTS5', 'MCP Memory'],
     github: 'https://github.com/Marcel-mux/agy-discord-gateway',
     logo: '/assets/logos/antigravity-gateway.svg',
+    previewVideo: '/assets/video/work-02.mp4',
+    previewPoster: '/assets/video/work-02-poster.webp',
     sigilVariant: 'vesica',
     cinemaQuote: 'Persistent remote command sessions bound by memory, search, and strict channel isolation.',
     summary:
@@ -208,6 +214,8 @@ export const PROJECTS: ProjectItem[] = [
     github: 'https://github.com/Marcel-mux/FInPulse-Project',
     live: 'https://f-in-pulse-project.vercel.app',
     logo: '/assets/logos/finpulse.svg',
+    previewVideo: '/assets/video/work-03.mp4',
+    previewPoster: '/assets/video/work-03-poster.webp',
     sigilVariant: 'eclipse',
     cinemaQuote: 'Multi-account clarity paired with zero-friction conversational capture.',
     summary:
@@ -265,6 +273,8 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Python 3', 'Node.js Proxy', 'OAuth Lifecycle', 'systemd', 'SQLite'],
     github: 'https://github.com/Marcel-mux/antigravity-guard-9router',
     logo: '/assets/logos/antigravity-guard.svg',
+    previewVideo: '/assets/video/work-04.mp4',
+    previewPoster: '/assets/video/work-04-poster.webp',
     sigilVariant: 'shield',
     cinemaQuote: 'Watchdogs that heal silently before a single downstream signal drops.',
     summary:
@@ -322,6 +332,8 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Node.js', 'Baileys WS', 'Hermes Gateway', '9Router', 'systemd'],
     github: 'https://github.com/Marcel-mux',
     logo: '/assets/logos/wa-engine.svg',
+    previewVideo: '/assets/video/work-05.mp4',
+    previewPoster: '/assets/video/work-05-poster.webp',
     sigilVariant: 'matrix',
     cinemaQuote: 'Distinct autonomous personas conversing in disciplined turn-taking without infinite loops.',
     summary:
@@ -379,6 +391,8 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Oracle ARM64', 'Ubuntu 26.04', 'Tailscale Mesh', 'systemd', 'Fail2ban', 'CachyOS'],
     github: 'https://github.com/Marcel-mux',
     logo: '/assets/logos/tailscale-fleet.svg',
+    previewVideo: '/assets/video/work-06.mp4',
+    previewPoster: '/assets/video/work-06-poster.webp',
     sigilVariant: 'lattice',
     cinemaQuote: 'Six hardened machines acting as one silent, zero-trust sovereign substrate.',
     summary:
