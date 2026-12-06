@@ -414,6 +414,56 @@ class FoundationAudioEngine {
     }
   }
 
+  /** Crisp tactical construct-shift lock SFX for Act II pinned scroll stepping (0..5) */
+  public constructShift(index: number): void {
+    if (!this.enabled || !this.ctx || !this.sfxGain || !this.reverbNode) return;
+    const ctx = this.ctx;
+    const t = ctx.currentTime;
+    // D Phrygian scale stepping cleanly across 6 constructs
+    const scale = [293.66, 311.13, 349.23, 392.0, 440.0, 466.16];
+    const freq = scale[((index % scale.length) + scale.length) % scale.length];
+
+    // 1. Short mechanical relay detent
+    const click = ctx.createOscillator();
+    const clickG = ctx.createGain();
+    click.type = 'square';
+    click.frequency.setValueAtTime(2400 + index * 140, t);
+    click.frequency.exponentialRampToValueAtTime(680, t + 0.022);
+    clickG.gain.setValueAtTime(0.045, t);
+    clickG.gain.exponentialRampToValueAtTime(0.0001, t + 0.026);
+    click.connect(clickG);
+    clickG.connect(this.sfxGain);
+    click.start(t);
+    click.stop(t + 0.03);
+
+    // 2. Tight damped low chassis shift
+    const low = ctx.createOscillator();
+    const lowG = ctx.createGain();
+    low.type = 'sine';
+    low.frequency.setValueAtTime(124, t);
+    low.frequency.exponentialRampToValueAtTime(46, t + 0.08);
+    lowG.gain.setValueAtTime(0.16, t);
+    lowG.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+    low.connect(lowG);
+    lowG.connect(this.sfxGain);
+    low.start(t);
+    low.stop(t + 0.095);
+
+    // 3. Crystalline D-Phrygian harmonic glint into dark reverb
+    const glint = ctx.createOscillator();
+    const glintG = ctx.createGain();
+    glint.type = 'triangle';
+    glint.frequency.setValueAtTime(freq * 2, t);
+    glintG.gain.setValueAtTime(0.0001, t);
+    glintG.gain.linearRampToValueAtTime(0.075, t + 0.005);
+    glintG.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+    glint.connect(glintG);
+    glintG.connect(this.sfxGain);
+    glintG.connect(this.reverbNode);
+    glint.start(t);
+    glint.stop(t + 0.34);
+  }
+
   /** Monumental ascending D-Phrygian blade-lock strike for Act III Doctrine pillars (0, 1, 2) */
   public pillarStrike(index: number): void {
     if (!this.enabled || !this.ctx || !this.sfxGain || !this.reverbNode) return;

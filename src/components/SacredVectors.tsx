@@ -120,78 +120,225 @@ export const YReticles: React.FC<{ className?: string; color?: string }> = ({
 
 /**
  * Left Sticky Architectural Vesica Piscis Totem Spine (Frames 08 & 09)
- * Uses stark white vertical pillar + black/difference sacred geometry + cobalt node
+ * Animated live as Act II's sacred scroll-loading gauge:
+ * - Cobalt/Azure plasma core fills smoothly from 0% -> 100% along the spine
+ * - Vesica astrolabe ring rotates scrubbed to scroll progress
+ * - Wireframe crosshair tracks current scroll elevation
+ * - Graduated construct checkpoint nodes illuminate sequentially
  */
-export const VesicaTotemSpine: React.FC<{ className?: string }> = ({
+export const VesicaTotemSpine: React.FC<{
+  className?: string;
+  progress?: number;
+  activeIndex?: number;
+  totalItems?: number;
+  compact?: boolean;
+}> = ({
   className = '',
-}) => (
-  <div
-    className={`pointer-events-none relative select-none ${className}`}
-    aria-hidden="true"
-  >
-    <svg
-      width="74"
-      height="540"
-      viewBox="0 0 74 540"
-      fill="none"
-      className="h-auto w-full"
+  progress = 0,
+  activeIndex = 0,
+  totalItems = 6,
+  compact = false,
+}) => {
+  const clamped = Math.min(1, Math.max(0, progress));
+  const fillH = Math.round(clamped * 540);
+  const crosshairY = Math.round(28 + clamped * 484);
+  const rotDeg = Math.round(clamped * 360);
+  const pct = String(Math.round(clamped * 100)).padStart(3, '0');
+
+  if (compact) {
+    return (
+      <div
+        className={`pointer-events-none relative flex h-full flex-col items-center justify-between select-none ${className}`}
+        aria-hidden="true"
+      >
+        <span className="font-mono-tech text-[8.5px] tracking-[0.14em] text-[var(--azure)]">
+          {pct}%
+        </span>
+        <svg
+          width="30"
+          height="320"
+          viewBox="0 0 36 360"
+          fill="none"
+          className="h-full max-h-[340px] w-[30px]"
+        >
+          {/* Stark white base rail */}
+          <rect x="11" y="0" width="14" height="360" fill="#FFFFFF" opacity="0.92" />
+          {/* Live Cobalt loading fill bar */}
+          <rect x="11" y="0" width="14" height={Math.round(clamped * 360)} fill="#1B42FF" />
+          {/* Central glowing azure spine */}
+          <line x1="18" y1="0" x2="18" y2="360" stroke="#04060C" strokeWidth="1" />
+          <line
+            x1="18"
+            y1="0"
+            x2="18"
+            y2={Math.round(clamped * 360)}
+            stroke="#38B6FF"
+            strokeWidth="2.2"
+          />
+
+          {/* Top rotating Vesica mini-astrolabe */}
+          <g style={{ transformOrigin: '18px 46px', transform: `rotate(${rotDeg}deg)` }}>
+            <circle cx="18" cy="46" r="13" stroke="#04060C" strokeWidth="1.2" fill="none" />
+            <circle cx="18" cy="33" r="2.2" fill="#38B6FF" />
+          </g>
+          <path d="M18 22 C28 36 28 56 18 70 C8 56 8 36 18 22 Z" stroke="#04060C" strokeWidth="1.2" fill="none" />
+
+          {/* Construct checkpoint nodes */}
+          {Array.from({ length: totalItems }).map((_, idx) => {
+            const ny = 96 + (totalItems > 1 ? (idx / (totalItems - 1)) * 224 : 112);
+            const passed = idx <= activeIndex;
+            const current = idx === activeIndex;
+            return (
+              <g key={idx}>
+                <line x1="4" y1={ny} x2="32" y2={ny} stroke={current ? '#38B6FF' : '#04060C'} strokeWidth={current ? 1.6 : 0.9} />
+                <rect
+                  x="14"
+                  y={ny - 4}
+                  width="8"
+                  height="8"
+                  transform={`rotate(45 18 ${ny})`}
+                  fill={current ? '#2CF2C4' : passed ? '#FFFFFF' : '#04060C'}
+                  stroke="#04060C"
+                  strokeWidth="1"
+                />
+              </g>
+            );
+          })}
+
+          {/* Scrubbing laser needle */}
+          <line
+            x1="0"
+            y1={Math.round(clamped * 360)}
+            x2="36"
+            y2={Math.round(clamped * 360)}
+            stroke="#2CF2C4"
+            strokeWidth="1.8"
+          />
+        </svg>
+        <span className="font-mono-tech text-[8.5px] tracking-[0.12em] text-[var(--ash)]">
+          0{activeIndex + 1}/0{totalItems}
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`pointer-events-none relative flex flex-col items-center gap-2 select-none ${className}`}
+      aria-hidden="true"
     >
-      {/* Distressed stark white vertical monolith strip */}
-      <rect x="20" y="0" width="34" height="540" fill="#FFFFFF" />
-      <rect x="14" y="0" width="2" height="540" fill="#FFFFFF" opacity="0.55" />
-      <rect x="58" y="0" width="1.5" height="540" fill="#FFFFFF" opacity="0.4" />
+      <span className="font-mono-tech text-[9.5px] tracking-[0.16em] text-[var(--azure)]">
+        LOAD {pct}%
+      </span>
 
-      {/* Stipple erosion dots */}
-      <g fill="#04060C" opacity="0.45">
-        <circle cx="24" cy="42" r="1.4" />
-        <circle cx="48" cy="64" r="1.2" />
-        <circle cx="27" cy="112" r="1.8" />
-        <circle cx="46" cy="196" r="1.5" />
-        <circle cx="25" cy="310" r="1.3" />
-        <circle cx="49" cy="412" r="1.6" />
-        <circle cx="26" cy="488" r="1.2" />
-      </g>
-
-      {/* Central vertical axis */}
-      <line x1="37" y1="0" x2="37" y2="540" stroke="#04060C" strokeWidth="1.1" />
-
-      {/* Giant Vesica Piscis & Astrolabe Crest (Frame 08) */}
-      <g stroke="#04060C" strokeWidth="1.5" fill="none">
-        <path d="M37 26 C64 68 64 134 37 176 C10 134 10 68 37 26 Z" />
-        <circle cx="37" cy="101" r="24" />
-        <circle cx="37" cy="101" r="11" />
-        <line x1="8" y1="101" x2="66" y2="101" stroke="#1B42FF" strokeWidth="1.6" />
-        <line x1="17" y1="68" x2="57" y2="134" strokeWidth="0.9" />
-        <line x1="57" y1="68" x2="17" y2="134" strokeWidth="0.9" />
-      </g>
-      <circle cx="37" cy="101" r="4" fill="#1B42FF" />
-
-      {/* Checkerboard difference block + Black Eclipse Sunburst (Frame 12) */}
-      <rect x="20" y="218" width="17" height="36" fill="#04060C" />
-      <rect x="37" y="254" width="17" height="36" fill="#04060C" />
-      <circle cx="37" cy="254" r="16" fill="#04060C" />
-      <circle cx="37" cy="254" r="8" fill="#FFFFFF" />
-      <line x1="4" y1="254" x2="70" y2="254" stroke="#04060C" strokeWidth="1.2" />
-
-      {/* Wireframe horizontal sword crosshair (Frame 13) */}
-      <path
-        d="M37 338 L52 362 L37 386 L22 362 Z"
-        stroke="#04060C"
-        strokeWidth="1.4"
+      <svg
+        width="76"
+        height="540"
+        viewBox="0 0 76 540"
         fill="none"
-      />
-      <line x1="2" y1="362" x2="72" y2="362" stroke="#1B42FF" strokeWidth="1.4" />
-      <circle cx="37" cy="362" r="3" fill="#04060C" />
+        className="h-auto max-h-[calc(100svh-180px)] w-full"
+      >
+        <defs>
+          <clipPath id="totem-fill-clip">
+            <rect x="19" y="0" width="38" height={fillH} />
+          </clipPath>
+        </defs>
 
-      {/* Graduated CAD ruler ticks */}
-      <g stroke="#04060C" strokeWidth="1">
-        {[420, 432, 444, 456, 468, 480, 492, 504].map((y, i) => (
-          <line key={y} x1="24" y1={y} x2={i % 2 === 0 ? 48 : 38} y2={y} />
-        ))}
-      </g>
-    </svg>
-  </div>
-);
+        {/* Distressed stark white vertical monolith strip */}
+        <rect x="21" y="0" width="34" height="540" fill="#FFFFFF" />
+        <rect x="14" y="0" width="2" height="540" fill="#FFFFFF" opacity="0.55" />
+        <rect x="60" y="0" width="1.5" height="540" fill="#FFFFFF" opacity="0.4" />
+
+        {/* Live Klein-Blue Scroll Loading Fill inside the pillar */}
+        <rect x="21" y="0" width="34" height={fillH} fill="#1B42FF" opacity="0.92" />
+        <line x1="14" y1="0" x2="14" y2={fillH} stroke="#38B6FF" strokeWidth="2" />
+
+        {/* Stipple erosion dots */}
+        <g fill="#04060C" opacity="0.45">
+          <circle cx="25" cy="42" r="1.4" />
+          <circle cx="49" cy="64" r="1.2" />
+          <circle cx="28" cy="112" r="1.8" />
+          <circle cx="47" cy="196" r="1.5" />
+          <circle cx="26" cy="310" r="1.3" />
+          <circle cx="50" cy="412" r="1.6" />
+          <circle cx="27" cy="488" r="1.2" />
+        </g>
+
+        {/* Central vertical axis + glowing azure energy charge line */}
+        <line x1="38" y1="0" x2="38" y2="540" stroke="#04060C" strokeWidth="1.2" />
+        <line x1="38" y1="0" x2="38" y2={fillH} stroke="#FFFFFF" strokeWidth="2" />
+
+        {/* Giant Vesica Piscis & Scroll-Scrubbed Rotating Astrolabe Crest (Frame 08) */}
+        <g stroke="#04060C" strokeWidth="1.5" fill="none">
+          <path d="M38 22 C65 64 65 130 38 172 C11 130 11 64 38 22 Z" />
+          <g style={{ transformOrigin: '38px 97px', transform: `rotate(${rotDeg}deg)` }}>
+            <circle cx="38" cy="97" r="24" stroke="#04060C" strokeWidth="1.4" />
+            <circle cx="38" cy="97" r="17" stroke="#FFFFFF" strokeWidth="0.9" strokeDasharray="3 4" />
+            <line x1="18" y1="64" x2="58" y2="130" strokeWidth="0.95" />
+            <line x1="58" y1="64" x2="18" y2="130" strokeWidth="0.95" />
+            <circle cx="38" cy="73" r="3.4" fill="#2CF2C4" />
+          </g>
+          <circle cx="38" cy="97" r="10" fill="#04060C" />
+          <circle cx="38" cy="97" r="4" fill="#FFFFFF" />
+        </g>
+
+        {/* Checkerboard difference block + Pulsing Black Eclipse Sunburst (Frame 12) */}
+        <rect x="21" y="206" width="17" height="34" fill="#04060C" />
+        <rect x="38" y="240" width="17" height="34" fill="#04060C" />
+        <g style={{ transformOrigin: '38px 240px', transform: `rotate(${-Math.round(rotDeg * 0.5)}deg)` }}>
+          <circle cx="38" cy="240" r="16" fill="#04060C" />
+          <circle cx="38" cy="240" r="8" fill={clamped > 0.42 ? '#38B6FF' : '#FFFFFF'} />
+        </g>
+        <line x1="4" y1="240" x2="72" y2="240" stroke="#04060C" strokeWidth="1.2" />
+
+        {/* Dynamic Construct Checkpoints (01..N) along lower totem */}
+        {Array.from({ length: totalItems }).map((_, idx) => {
+          const ny = 306 + (totalItems > 1 ? (idx / (totalItems - 1)) * 196 : 98);
+          const passed = idx <= activeIndex;
+          const current = idx === activeIndex;
+          return (
+            <g key={idx}>
+              <line
+                x1={current ? 4 : 18}
+                y1={ny}
+                x2={current ? 72 : 58}
+                y2={ny}
+                stroke={current ? '#2CF2C4' : passed ? '#FFFFFF' : '#04060C'}
+                strokeWidth={current ? 1.8 : 1}
+              />
+              <rect
+                x="33"
+                y={ny - 5}
+                width="10"
+                height="10"
+                transform={`rotate(45 38 ${ny})`}
+                fill={current ? '#2CF2C4' : passed ? '#FFFFFF' : '#04060C'}
+                stroke="#04060C"
+                strokeWidth="1.2"
+              />
+            </g>
+          );
+        })}
+
+        {/* Live Scrubbing Laser Crosshair Tracking Exact Scroll Progress */}
+        <g transform={`translate(0, ${crosshairY})`}>
+          <line x1="0" y1="0" x2="76" y2="0" stroke="#2CF2C4" strokeWidth="1.6" />
+          <path d="M38 -8 L46 0 L38 8 L30 0 Z" stroke="#FFFFFF" strokeWidth="1.3" fill="#1B42FF" />
+        </g>
+
+        {/* Masked bright highlight overlay inside filled portion */}
+        <g clipPath="url(#totem-fill-clip)" opacity="0.25">
+          <line x1="28" y1="0" x2="28" y2="540" stroke="#FFFFFF" strokeWidth="1" strokeDasharray="4 6" />
+          <line x1="48" y1="0" x2="48" y2="540" stroke="#FFFFFF" strokeWidth="1" strokeDasharray="4 6" />
+        </g>
+      </svg>
+
+      <span className="font-mono-tech text-[9px] tracking-[0.16em] text-[var(--silver)]">
+        0{activeIndex + 1} / 0{totalItems}
+      </span>
+    </div>
+  );
+};
 
 /**
  * Floating Klein-Blue Square Sigil Tiles (Frame 19)

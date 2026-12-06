@@ -348,6 +348,15 @@ export const App: React.FC = () => {
     }
   }, [calmFx]);
 
+  const handleConstructStep = useCallback(() => {
+    setGlitchPulse((n) => n + 1);
+  }, []);
+
+  const handleFilterSwitch = useCallback(() => {
+    setDitherPulse((n) => n + 1);
+    setGlitchPulse((n) => n + 1);
+  }, []);
+
   const currentSubtitle = hoverQuote ?? ACT_SUBTITLES[activeAct] ?? ACT_SUBTITLES.hero;
 
   return (
@@ -420,10 +429,8 @@ export const App: React.FC = () => {
           calmFx={calmFx}
           onOpenProject={handleOpenProject}
           onHoverQuote={setHoverQuote}
-          onFilterSwitch={() => {
-            setDitherPulse((n) => n + 1);
-            setGlitchPulse((n) => n + 1);
-          }}
+          onFilterSwitch={handleFilterSwitch}
+          onConstructStep={handleConstructStep}
         />
 
         <ActDoctrine calmFx={calmFx} onNavigate={handleNavigate} />
