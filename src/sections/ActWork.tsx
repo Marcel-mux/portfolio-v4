@@ -435,7 +435,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
 
           {/* DESKTOP (xl+): Full-Width Split Construct Index + Active Spotlight */}
           <div className="hidden min-h-0 flex-1 grid-cols-[1.08fr_0.92fr] items-center gap-7 xl:grid xl:gap-8">
-            <ul className="divide-y divide-[var(--line-dark)] border-y border-[var(--line-dark)]">
+            <ul className="max-h-full divide-y divide-[var(--line-dark)] overflow-y-auto border-y border-[var(--line-dark)]">
               {visibleProjects.map((project, idx) => {
                 const isActive = idx === safeIdx;
                 return (
@@ -450,7 +450,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
                         }
                       }}
                       onMouseEnter={() => foundationAudio.hoverTick()}
-                      className={`relative flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-3 text-left transition-all duration-200 ${
+                      className={`relative flex w-full cursor-pointer items-center justify-between gap-4 px-3.5 py-2 text-left transition-all duration-200 2xl:px-4 2xl:py-2.5 ${
                         isActive
                           ? 'border-l-2 border-[var(--cobalt)] bg-[rgba(27,66,255,0.14)]'
                           : 'border-l-2 border-transparent hover:bg-[rgba(255,255,255,0.03)]'
@@ -466,12 +466,12 @@ export const ActWork: React.FC<ActWorkProps> = ({
                         </span>
                         <KleinSigilTile
                           variant={project.sigilVariant}
-                          size={30}
+                          size={26}
                           className={isActive ? 'rotate-0 shadow-[0_0_16px_var(--cobalt-glow)]' : 'rotate-6 opacity-65'}
                         />
                         <div className="min-w-0">
                           <h3
-                            className={`font-display rgb-hover truncate text-lg font-bold tracking-[-0.02em] uppercase ${
+                            className={`font-display rgb-hover truncate text-base font-bold tracking-[-0.02em] uppercase 2xl:text-lg ${
                               isActive ? 'text-[var(--stark)]' : 'text-[var(--silver)]'
                             }`}
                           >

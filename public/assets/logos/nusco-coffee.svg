@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <radialGradient id="nsc-bg" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#1A1612"/>
+      <stop offset="65%" stop-color="#0A0A0C"/>
+      <stop offset="100%" stop-color="#04060C"/>
+    </radialGradient>
+    <radialGradient id="nsc-glow" cx="50%" cy="45%" r="28%">
+      <stop offset="0%" stop-color="#D4B483" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#1B42FF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#D4B483" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="nsc-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#EDEFF2" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#nsc-bg)"/>
+  <rect width="1200" height="900" fill="url(#nsc-grid)"/>
+  <rect width="1200" height="900" fill="url(#nsc-glow)"/>
+
+  <g stroke="#D4B483" stroke-opacity="0.4" stroke-width="1.5" fill="none">
+    <path d="M 310 238 L 310 214 L 334 214"/>
+    <path d="M 866 214 L 890 214 L 890 238"/>
+    <path d="M 310 644 L 310 668 L 334 668"/>
+    <path d="M 866 668 L 890 668 L 890 644"/>
+  </g>
+
+  <g transform="translate(600, 412)">
+    <circle r="142" fill="none" stroke="#F2F4F8" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="6 8"/>
+    <circle r="102" fill="none" stroke="#D4B483" stroke-opacity="0.65" stroke-width="2.5"/>
+    <!-- Topographic contour crest + coffee bean seam -->
+    <path d="M -68 20 Q -24 -42 0 -10 T 68 -20" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+    <path d="M -52 52 Q -12 4 12 24 T 56 18" fill="none" stroke="#38B6FF" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="0" cy="-14" rx="34" ry="50" transform="rotate(-18)" fill="none" stroke="#D4B483" stroke-width="6"/>
+    <path d="M -8 -58 C 12 -24, -12 6, 8 34" fill="none" stroke="#D4B483" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="0" cy="-102" r="5" fill="#D4B483"/>
+    <circle cx="0" cy="102" r="4" fill="#38B6FF"/>
+  </g>
+
+  <text x="600" y="634" text-anchor="middle" fill="#EDEFF2" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="22" font-weight="500" letter-spacing="8">NUSCO <tspan fill="#D4B483">//</tspan> KIPP.IKN</text>
+</svg>

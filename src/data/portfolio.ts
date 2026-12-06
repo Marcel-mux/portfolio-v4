@@ -437,6 +437,126 @@ export const PROJECTS: ProjectItem[] = [
       '6+ years daily-driver Linux turned into a 24/7 self-hosted cloud & workstation fleet.',
     statusBy: 'PRODUCTION HOST // muxoracle (OCI ARM64)',
   },
+  {
+    slug: 'nusco-coffee',
+    index: '07',
+    cipherCode: 'NSC-07',
+    title: 'Nusco Coffee',
+    kind: 'Editorial Storefront · Next.js 16',
+    category: 'WEB & PWA',
+    year: '2026',
+    client: 'Nusco Coffee · Project DPR 2 IKN',
+    role: 'Full-stack Next.js, Motion & Canvas, UX',
+    stack: ['Next.js 16', 'React 19', 'Framer Motion', 'Lenis', 'HTML5 Canvas', 'Tailwind CSS v4'],
+    github: 'https://github.com/Marcel-mux/nusco-coffee',
+    live: 'https://nusco.my.id',
+    logo: '/assets/logos/nusco-coffee.svg',
+    previewVideo: '/assets/video/work-07.mp4',
+    previewPoster: '/assets/video/work-07-poster.webp',
+    sigilVariant: 'orbital',
+    cinemaQuote: 'Dark-roast editorial craft tailored for Nusantara daily pours.',
+    summary:
+      'Editorial Next.js 16 storefront for Nusco Coffee at Kawasan Legislatif IKN, featuring animated SVG preloader & BeamsCanvas, Hot/Ice menu filtering, order tray, and live WITA hours.',
+    brief: [
+      'Nusco Coffee needed a flagship web experience for its bar at Project DPR 2, Kawasan Legislatif IKN — giving daily guests an interactive way to browse signatures, filter Hot/Ice pours, and check opening status.',
+      'Built on Next.js 16, React 19, Framer Motion, and Lenis smooth scroll with a custom BeamsCanvas backdrop, pointer-reactive SpotlightCards, real-time WITA open/closed telemetry, and a persistent order tray with one-tap clipboard export.',
+    ],
+    steps: [
+      {
+        title: 'Dark-Roast Motion System',
+        detail:
+          'Built a custom SVG preloader, BeamsCanvas light-beam renderer, and Framer Motion SpotlightCard/SplitText choreography driven by Lenis smooth scroll.',
+      },
+      {
+        title: 'Interactive Menu & Tray',
+        detail:
+          'Implemented live search, Coffee/Tea/Snack category tabs, Hot/Ice filters, and a persistent floating order tray with clipboard order summaries.',
+      },
+      {
+        title: 'Live WITA Storefront Status',
+        detail:
+          'Synced navbar & VisitSection badges to real-time Asia/Makassar (09:00–19:00 WITA) operating hours with one-tap IKN address copy.',
+      },
+    ],
+    stats: [
+      { value: 'NEXT 16', label: 'App Router Stack' },
+      { value: 'LIVE', label: 'nusco.my.id' },
+      { value: 'WITA', label: 'Live Open Telemetry' },
+    ],
+    frames: [
+      {
+        src: '/assets/projects/nusco-hero.jpg',
+        caption: 'LIVE BUILD // DARK-ROAST HERO & BEAMS CANVAS',
+      },
+      {
+        src: '/assets/projects/nusco-menu.jpg',
+        caption: 'LIVE BUILD // SIGNATURES & INTERACTIVE MENU',
+      },
+    ],
+    statusNote:
+      'Production deployment serving Nusco Coffee at Project DPR 2, Kawasan Legislatif IKN.',
+    statusBy: 'LIVE SITE // nusco.my.id',
+  },
+  {
+    slug: 'ssbikn',
+    index: '08',
+    cipherCode: 'SSB-08',
+    title: 'Soto Sedaap IKN',
+    kind: '2.5D Storefront · WhatsApp Order',
+    category: 'WEB & PWA',
+    year: '2026',
+    client: 'Soto Sedaap Boyolali Ibu Widodo · Sepaku',
+    role: 'React 19, GSAP 2.5D motion, WA checkout',
+    stack: ['React 19', 'TypeScript', 'GSAP + ScrollTrigger', 'Lenis', 'Tailwind CSS v4', 'WhatsApp API'],
+    github: 'https://github.com/Marcel-mux/soto-sedaap-boyolali-ikn',
+    live: 'https://ssbikn.my.id',
+    logo: '/assets/logos/ssbikn.svg',
+    previewVideo: '/assets/video/work-08.mp4',
+    previewPoster: '/assets/video/work-08-poster.webp',
+    sigilVariant: 'eclipse',
+    cinemaQuote: 'Tactile 2.5D culinary storytelling wired straight into WhatsApp checkout.',
+    summary:
+      '2.5D GSAP & Lenis culinary web app for Soto Sedaap Boyolali Outlet IKN (Sepaku), featuring custom steam canvas particles, 3D tilt dish cards, and a formatted WhatsApp OrderDock.',
+    brief: [
+      'Soto Sedaap Boyolali Ibu Widodo Outlet IKN in Sepaku wanted an engaging web storefront where local workers and families could browse signature dishes and send structured orders effortlessly.',
+      'Built with React 19, Vite, GSAP ScrollTrigger, and Lenis smooth scrolling, combining interactive 2.5D tilt cards, an HTML5 SteamCanvas particle overlay, WITA-aware Friday promo detection, and a one-tap WhatsApp OrderDock.',
+    ],
+    steps: [
+      {
+        title: '2.5D GSAP & Steam Motion',
+        detail:
+          'Choreographed ScrollTrigger parallax reveals, pointer-reactive Tilt25DCard highlights, and live HTML5 SteamCanvas broth particles.',
+      },
+      {
+        title: 'Multi-Category Dish Cart',
+        detail:
+          'Built instant quantity controls across soto, lauk, sate, and minuman menus with automatic Rupiah subtotal calculation.',
+      },
+      {
+        title: 'Direct WhatsApp OrderDock',
+        detail:
+          'Created a floating OrderDock compiling Dine-In/Takeaway selection, itemized totals, and customer notes straight into wa.me checkout links.',
+      },
+    ],
+    stats: [
+      { value: '2.5D', label: 'GSAP ScrollTrigger' },
+      { value: 'LIVE', label: 'ssbikn.my.id' },
+      { value: 'WA', label: 'Direct Order Dock' },
+    ],
+    frames: [
+      {
+        src: '/assets/projects/ssbikn-hero.jpg',
+        caption: 'LIVE BUILD // 2.5D HERO & STEAM CANVAS',
+      },
+      {
+        src: '/assets/projects/ssbikn-menu.jpg',
+        caption: 'LIVE BUILD // MENU SHOWCASE & WA ORDER DOCK',
+      },
+    ],
+    statusNote:
+      'Live storefront serving Soto Sedaap Boyolali Ibu Widodo Outlet IKN at Sepaku.',
+    statusBy: 'LIVE SITE // ssbikn.my.id',
+  },
 ];
 
 export const DOCTRINE_PILLARS: DoctrinePillar[] = [

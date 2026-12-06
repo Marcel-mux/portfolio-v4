@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <radialGradient id="ssb-bg" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#1A1214"/>
+      <stop offset="65%" stop-color="#0A0A0E"/>
+      <stop offset="100%" stop-color="#04060C"/>
+    </radialGradient>
+    <radialGradient id="ssb-glow" cx="50%" cy="45%" r="28%">
+      <stop offset="0%" stop-color="#FACC15" stop-opacity="0.2"/>
+      <stop offset="55%" stop-color="#1B42FF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FACC15" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="ssb-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#EDEFF2" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#ssb-bg)"/>
+  <rect width="1200" height="900" fill="url(#ssb-grid)"/>
+  <rect width="1200" height="900" fill="url(#ssb-glow)"/>
+
+  <g stroke="#FACC15" stroke-opacity="0.38" stroke-width="1.5" fill="none">
+    <path d="M 310 238 L 310 214 L 334 214"/>
+    <path d="M 866 214 L 890 214 L 890 238"/>
+    <path d="M 310 644 L 310 668 L 334 668"/>
+    <path d="M 866 668 L 890 668 L 890 644"/>
+  </g>
+
+  <g transform="translate(600, 412)">
+    <circle r="142" fill="none" stroke="#F2F4F8" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="6 8"/>
+    <!-- Geometric 2.5D layered bowl & rising steam waves -->
+    <path d="M -86 -8 H 86 C 84 48, 48 80, 0 80 C -48 80, -84 48, -86 -8 Z" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round"/>
+    <rect x="-46" y="80" width="92" height="14" rx="2" fill="#FACC15"/>
+    <path d="M -32 -32 C -40 -54, -22 -70, -30 -92" fill="none" stroke="#38B6FF" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 0 -36 C -8 -62, 10 -80, 2 -106" fill="none" stroke="#FACC15" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M 32 -32 C 24 -54, 42 -70, 34 -92" fill="none" stroke="#38B6FF" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="-116" cy="-8" r="5" fill="#FACC15"/>
+    <circle cx="116" cy="-8" r="5" fill="#FACC15"/>
+  </g>
+
+  <text x="600" y="634" text-anchor="middle" fill="#EDEFF2" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="22" font-weight="500" letter-spacing="8">SSB.IKN <tspan fill="#FACC15">//</tspan> 2.5D + WA</text>
+</svg>
