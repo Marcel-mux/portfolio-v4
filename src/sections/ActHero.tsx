@@ -157,13 +157,16 @@ export const ActHero: React.FC<ActHeroProps> = ({
 
       {/* Bottom Production Telemetry Strip */}
       <div className="f-container relative z-10">
-        <div className="grid grid-cols-2 gap-4 border border-[var(--line-dark)] bg-[rgba(4,6,12,0.82)] p-4 backdrop-blur-md sm:grid-cols-4 sm:border-x-0 sm:border-b-0 sm:bg-[rgba(4,6,12,0.68)] sm:px-0 sm:pt-5 sm:pb-0">
+        <div className="grid grid-cols-2 gap-4 border border-[var(--line-dark)] bg-[rgba(4,6,12,0.82)] p-4 backdrop-blur-md sm:grid-cols-4 sm:border-x-0 sm:border-y sm:bg-[rgba(4,6,12,0.68)] sm:px-0 sm:py-5">
           {HERO_METRICS.map((m) => (
-            <div key={m.label} className="border-l border-[var(--line-dark)] pl-3.5 first:border-l-0 first:pl-0">
-              <p className="font-display text-2xl font-bold tracking-[-0.02em] text-[var(--stark)] sm:text-3xl">
+            <div
+              key={m.label}
+              className="border-l border-[var(--line-dark)] pl-3.5 first:border-l-0 first:pl-0 max-sm:odd:border-l-0 max-sm:odd:pl-0"
+            >
+              <p className="font-display text-2xl leading-none font-bold tracking-[-0.02em] text-[var(--stark)] sm:text-3xl">
                 {m.value}
               </p>
-              <p className="font-mono-tech mt-0.5 text-[10px] tracking-[0.16em] text-[var(--ash)] uppercase">
+              <p className="font-mono-tech mt-2 text-[10px] leading-none tracking-[0.16em] text-[var(--ash)] uppercase">
                 {m.label}
               </p>
             </div>
