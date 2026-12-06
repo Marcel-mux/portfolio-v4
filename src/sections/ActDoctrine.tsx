@@ -9,7 +9,7 @@ interface ActDoctrineProps {
   onNavigate: (id: string) => void;
 }
 
-const THRESHOLDS = [0.16, 0.43, 0.70] as const;
+const THRESHOLDS = [0.04, 0.36, 0.68] as const;
 
 /**
  * ACT III // THE DOCTRINE — Scroll-Pinned Stark Alabaster Polarity Inversion (Frames 16 & 19)
@@ -79,6 +79,25 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
   // Active card index for compact mobile pinned deck (0, 1, or 2)
   const mobileActiveIdx = Math.min(2, Math.max(0, unlockedCount - 1));
 
+  // Scroll runway cleanly to the chosen pillar so mobile tab click stays in sync with scroll
+  const jumpToPillar = (idx: number) => {
+    const targetCount = Math.min(3, Math.max(1, idx + 1));
+    setUnlockedCount(targetCount);
+    lastSoundIdxRef.current = idx;
+    foundationAudio.pillarStrike(idx);
+
+    if (!calmFx && runwayRef.current) {
+      const el = runwayRef.current;
+      const topAbs = el.getBoundingClientRect().top + window.scrollY;
+      const totalRunway = Math.max(1, el.offsetHeight - window.innerHeight);
+      const frac = Math.min(0.95, THRESHOLDS[idx] + 0.08);
+      window.scrollTo({
+        top: Math.round(topAbs + totalRunway * frac),
+        behavior: 'smooth',
+      });
+    }
+  };
+
   return (
     <section
       ref={runwayRef}
@@ -93,7 +112,7 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
         className={
           calmFx
             ? 'relative'
-            : 'sticky top-[var(--bar-top)] flex h-[calc(100svh-var(--bar-top)-var(--bar-bot))] flex-col justify-center overflow-hidden py-6 sm:py-10'
+            : 'sticky top-[var(--bar-top)] flex h-[calc(100svh-var(--bar-top)-var(--bar-bot))] flex-col justify-center overflow-y-auto py-4 sm:py-8 lg:overflow-hidden'
         }
       >
         {/* Diagonal Stippled Graphic Plane (Frame 16) */}
@@ -182,10 +201,7 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                     <button
                       key={pillar.index}
                       type="button"
-                      onClick={() => {
-                        setUnlockedCount(idx + 1);
-                        foundationAudio.pillarStrike(idx);
-                      }}
+                      onClick={() => jumpToPillar(idx)}
                       className={`font-mono-tech border px-2 py-1.5 text-left text-[9.5px] tracking-[0.12em] uppercase transition-colors ${
                         isCurrent
                           ? 'border-[var(--cobalt)] bg-[var(--cobalt)] text-[var(--stark)]'

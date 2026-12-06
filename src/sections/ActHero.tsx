@@ -44,10 +44,16 @@ export const ActHero: React.FC<ActHeroProps> = ({
       {/* 4-Corner Viewfinder Reticles (Frames 125340, 125344, 125521) */}
       <YReticles color="rgba(255,255,255,0.72)" />
 
+      {/* Subtle left contrast scrim so Hero typography stays crisp over WebGL & glitch montage */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 z-[4] w-full bg-gradient-to-r from-[rgba(4,6,12,0.72)] via-[rgba(4,6,12,0.34)] to-transparent lg:w-3/5"
+      />
+
       {/* Animated Heraldic Sword-Pillar & Sunburst Totem (Frames 125340 -> 125344) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 right-2 z-[5] h-[300px] w-[108px] -translate-y-1/2 opacity-40 mix-blend-difference sm:right-6 sm:h-[420px] sm:w-[152px] sm:opacity-85 lg:right-14"
+        className="pointer-events-none absolute top-1/2 -right-4 z-[5] h-[280px] w-[96px] -translate-y-1/2 opacity-20 mix-blend-difference sm:right-6 sm:h-[420px] sm:w-[152px] sm:opacity-80 lg:right-14"
       >
         <AnimatedSwordTotem className="h-full w-full" />
       </div>

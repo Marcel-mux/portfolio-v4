@@ -220,8 +220,8 @@ export const ActWork: React.FC<ActWorkProps> = ({
       className="relative z-10 overflow-x-clip border-t border-[var(--line-dark)] bg-[rgba(4,6,12,0.88)] backdrop-blur-sm"
     >
       {/* STATICALLY PINNED FULL-WIDTH STAGE */}
-      <div className="sticky top-[var(--bar-top)] flex h-[calc(100svh-var(--bar-top)-var(--bar-bot))] flex-col justify-center overflow-hidden py-4 sm:py-6">
-        <div className="f-container flex h-full flex-col justify-center gap-4 sm:gap-5">
+      <div className="sticky top-[var(--bar-top)] flex h-[calc(100svh-var(--bar-top)-var(--bar-bot))] flex-col justify-center overflow-y-auto py-3 sm:py-6 xl:overflow-hidden">
+        <div className="f-container flex min-h-0 flex-col justify-center gap-3.5 sm:gap-5">
           {/* Header + Discipline Filter Bar */}
           <header className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
             <div className="min-w-0">
@@ -248,11 +248,11 @@ export const ActWork: React.FC<ActWorkProps> = ({
               </h2>
             </div>
 
-            {/* Filter Tabs */}
+            {/* Filter Tabs — single-row horizontal scroll on compact phones */}
             <div
               role="tablist"
               aria-label="Filter projects by discipline"
-              className="flex flex-wrap gap-1.5"
+              className="flex flex-nowrap gap-1.5 overflow-x-auto pb-0.5 md:flex-wrap md:overflow-visible"
             >
               {CATEGORIES.map((cat) => {
                 const count =
@@ -268,7 +268,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
                     aria-selected={active}
                     onClick={() => handleCategory(cat)}
                     onMouseEnter={() => foundationAudio.hoverTick()}
-                    className={`font-mono-tech cursor-pointer border px-2.5 py-1 text-[9.5px] tracking-[0.12em] uppercase transition-colors sm:text-[10px] ${
+                    className={`font-mono-tech shrink-0 cursor-pointer border px-2.5 py-1 text-[9.5px] tracking-[0.12em] uppercase transition-colors sm:text-[10px] ${
                       active
                         ? 'border-[var(--cobalt)] bg-[var(--cobalt)] text-[var(--stark)]'
                         : 'border-[var(--line-dark)] bg-[var(--abyss)] text-[var(--silver)] hover:border-[var(--stark)] hover:text-[var(--stark)]'
@@ -348,7 +348,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
               >
                 <div
                   onClick={() => onOpenProject(activeProject)}
-                  className="relative aspect-[16/9] max-h-[220px] w-full cursor-pointer overflow-hidden bg-[var(--void)] sm:max-h-[270px]"
+                  className="relative aspect-[16/9] max-h-[clamp(135px,23svh,215px)] w-full cursor-pointer overflow-hidden bg-[var(--void)] sm:max-h-[260px]"
                 >
                   <img
                     src={activeProject.frames[0].src}

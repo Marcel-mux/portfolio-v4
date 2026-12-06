@@ -89,10 +89,11 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
               onNavigate('hero');
             }}
             onMouseEnter={() => foundationAudio.hoverTick()}
-            className="font-mono-tech flex items-center gap-2.5 text-[10px] tracking-[0.16em] text-[var(--alabaster)] uppercase sm:text-[11px]"
+            className="font-mono-tech flex shrink-0 items-center gap-2 text-[10px] tracking-[0.15em] text-[var(--alabaster)] uppercase sm:text-[11px]"
           >
             <span className="inline-block h-2 w-2 bg-[var(--cobalt)] shadow-[0_0_8px_var(--cobalt)]" />
-            <span className="font-medium">FOUNDATION</span>
+            <span className="font-medium sm:hidden">FND</span>
+            <span className="hidden font-medium sm:inline">FOUNDATION</span>
             <span className="hidden text-[var(--ash)] md:inline">// MARCEL-MUX</span>
           </a>
 
@@ -122,13 +123,13 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
           </nav>
 
           {/* Right HUD Controls: [INV] [SCAN] [FX] [SND] + Mobile Menu */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
             <button
               type="button"
               onClick={onTriggerInvertBurst}
               onMouseEnter={() => foundationAudio.hoverTick()}
               title="Trigger Negative Invert + Glitch Burst"
-              className="font-mono-tech cursor-pointer border border-[var(--line-dark)] px-2 py-1 text-[9.5px] tracking-[0.14em] text-[var(--stark)] uppercase transition-colors hover:border-[var(--stark)] hover:bg-[var(--stark)] hover:text-[var(--void)]"
+              className="font-mono-tech cursor-pointer border border-[var(--line-dark)] px-1.5 py-1 text-[9px] tracking-[0.12em] text-[var(--stark)] uppercase transition-colors hover:border-[var(--stark)] hover:bg-[var(--stark)] hover:text-[var(--void)] sm:px-2 sm:text-[9.5px]"
             >
               INV
             </button>
@@ -139,7 +140,7 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
               onMouseEnter={() => foundationAudio.hoverTick()}
               aria-pressed={scanMode}
               title="Toggle Frame 09 Bayer 4x4 Cobalt Dither & CAD Grid"
-              className={`font-mono-tech flex cursor-pointer items-center gap-1.5 border px-2 py-1 text-[9.5px] tracking-[0.14em] uppercase transition-colors ${
+              className={`font-mono-tech flex cursor-pointer items-center gap-1 border px-1.5 py-1 text-[9px] tracking-[0.12em] uppercase transition-colors sm:gap-1.5 sm:px-2 sm:text-[9.5px] ${
                 scanMode
                   ? 'border-[var(--azure)] bg-[var(--cobalt)] text-[var(--stark)]'
                   : 'border-[var(--line-dark)] text-[var(--silver)] hover:border-[var(--stark)] hover:text-[var(--stark)]'
@@ -174,7 +175,7 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
               onMouseEnter={() => foundationAudio.hoverTick()}
               aria-pressed={audioEnabled}
               title="Toggle Procedural D-Phrygian Audio (Shortcut: M)"
-              className={`font-mono-tech flex cursor-pointer items-center gap-2 border px-2.5 py-1 text-[9.5px] tracking-[0.14em] uppercase transition-colors ${
+              className={`font-mono-tech flex cursor-pointer items-center gap-1.5 border px-1.5 py-1 text-[9px] tracking-[0.12em] uppercase transition-colors sm:gap-2 sm:px-2.5 sm:text-[9.5px] ${
                 audioEnabled
                   ? 'border-[var(--cobalt)] bg-[rgba(27,66,255,0.22)] text-[var(--stark)]'
                   : 'border-[var(--line-dark)] text-[var(--silver)] hover:border-[var(--stark)] hover:text-[var(--stark)]'
@@ -189,7 +190,8 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
                   />
                 ))}
               </span>
-              <span>SND:{audioEnabled ? 'ON' : 'OFF'}</span>
+              <span className="hidden sm:inline">SND:{audioEnabled ? 'ON' : 'OFF'}</span>
+              <span className="sm:hidden">{audioEnabled ? 'ON' : 'OFF'}</span>
             </button>
 
             <button
@@ -200,7 +202,7 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
               }}
               aria-expanded={menuOpen}
               aria-label="Toggle chapter navigation"
-              className="font-mono-tech border border-[var(--line-dark)] px-2 py-1 text-[10px] tracking-[0.14em] text-[var(--stark)] uppercase lg:hidden"
+              className="font-mono-tech border border-[var(--line-dark)] px-1.5 py-1 text-[9.5px] tracking-[0.12em] text-[var(--stark)] uppercase sm:px-2 sm:text-[10px] lg:hidden"
             >
               {menuOpen ? 'CLOSE' : 'ACT'}
             </button>

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import type { ProjectItem } from '../data/portfolio';
 import { FoundationCipherSVG, KleinSigilTile, YReticles } from './SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
@@ -16,8 +16,13 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
   onSelectProject,
   allProjects,
 }) => {
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+
   useEffect(() => {
     if (!project) return;
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTop = 0;
+    }
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
@@ -47,7 +52,10 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative h-full w-full max-w-4xl overflow-y-auto border-l border-[var(--line-dark-strong)] bg-[var(--void)] text-[var(--alabaster)]">
+      <div
+        ref={scrollContainerRef}
+        className="relative h-full w-full max-w-4xl overflow-y-auto border-l border-[var(--line-dark-strong)] bg-[var(--void)] text-[var(--alabaster)]"
+      >
         {/* Sticky Top Dossier Bar */}
         <div className="sticky top-0 z-30 flex items-center justify-between border-b border-[var(--line-dark)] bg-[rgba(4,6,12,0.95)] px-6 py-4 backdrop-blur-md sm:px-10">
           <div className="flex items-center gap-3">

@@ -74,9 +74,9 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('hashchange', syncHash);
   }, []);
 
-  // Automatic PV Director's Cut Background Cycling (Frames 124918 -> 124923 -> 124944 -> 124948 -> 125040 -> 125319)
+  // Automatic PV Director's Cut Background Cycling — scoped to Act I (Hero) so reading/typing in Acts IV–V stays uninterrupted
   useEffect(() => {
-    if (!booted || calmFx || selectedProject) {
+    if (!booted || calmFx || selectedProject || activeAct !== 'hero') {
       setMontageScene('eclipse');
       return;
     }
@@ -163,7 +163,7 @@ export const App: React.FC = () => {
       window.clearInterval(interval);
       timers.forEach((id) => window.clearTimeout(id));
     };
-  }, [booted, calmFx, selectedProject]);
+  }, [booted, calmFx, selectedProject, activeAct]);
 
   // Scroll velocity + normalized progress feeding WebGL2 shader & Web Audio LPF
   useEffect(() => {
