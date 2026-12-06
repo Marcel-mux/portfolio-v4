@@ -33,8 +33,8 @@
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   /* Fluid Type Scale (375px -> 1440px) */
-  --text-hero: clamp(2.4rem, 1.35rem + 4.8vw, 5.75rem);
-  --text-hero-sub: clamp(1.35rem, 0.9rem + 1.8vw, 2.55rem);
+  --text-hero: clamp(3.1rem, 1.5rem + 7.4vw, 7.75rem);
+  --text-hero-sub: clamp(1.45rem, 1rem + 2vw, 2.85rem);
   --text-h2: clamp(1.9rem, 1.1rem + 3.2vw, 3.75rem);
   --text-h3: clamp(1.2rem, 0.95rem + 0.9vw, 1.75rem);
   --text-subtitle: clamp(0.92rem, 0.84rem + 0.3vw, 1.18rem);

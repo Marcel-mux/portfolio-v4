@@ -44,16 +44,16 @@ export const ActHero: React.FC<ActHeroProps> = ({
       {/* 4-Corner Viewfinder Reticles (Frames 125340, 125344, 125521) */}
       <YReticles color="rgba(255,255,255,0.72)" />
 
-      {/* Subtle left contrast scrim so Hero typography stays crisp over WebGL & glitch montage */}
+      {/* Strong responsive contrast scrim so Hero typography punches out cleanly on mobile & desktop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 z-[4] w-full bg-gradient-to-r from-[rgba(4,6,12,0.72)] via-[rgba(4,6,12,0.34)] to-transparent lg:w-3/5"
+        className="pointer-events-none absolute inset-0 z-[4] bg-[linear-gradient(180deg,rgba(4,6,12,0.72)_0%,rgba(4,6,12,0.58)_45%,rgba(4,6,12,0.84)_100%)] sm:bg-[linear-gradient(90deg,rgba(4,6,12,0.86)_0%,rgba(4,6,12,0.56)_54%,rgba(4,6,12,0.18)_100%)]"
       />
 
-      {/* Animated Heraldic Sword-Pillar & Sunburst Totem (Frames 125340 -> 125344) */}
+      {/* Animated Heraldic Sword-Pillar & Sunburst Totem (Frames 125340 -> 125344) — Desktop/Tablet only so mobile stays crystal clear */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 -right-4 z-[5] h-[280px] w-[96px] -translate-y-1/2 opacity-20 mix-blend-difference sm:right-6 sm:h-[420px] sm:w-[152px] sm:opacity-80 lg:right-14"
+        className="pointer-events-none absolute top-1/2 right-6 z-[5] hidden h-[400px] w-[144px] -translate-y-1/2 opacity-75 mix-blend-difference sm:block lg:right-14 lg:h-[440px] lg:w-[158px]"
       >
         <AnimatedSwordTotem className="h-full w-full" />
       </div>
@@ -106,9 +106,9 @@ export const ActHero: React.FC<ActHeroProps> = ({
       </div>
 
       {/* Main Editorial Monolith Content */}
-      <div className="f-container relative z-10 my-auto py-10 sm:py-12">
-        <div className="max-w-3xl">
-          <div className="mb-5 flex items-center gap-3.5">
+      <div className="f-container relative z-10 my-auto py-8 sm:py-12">
+        <div className="max-w-5xl">
+          <div className="mb-4 flex items-center gap-3.5 sm:mb-5">
             <KleinSigilTile variant="eclipse" size={34} className="-rotate-6" />
             <FoundationCipherSVG text="FND-01" height={17} className="text-[var(--stark)]" />
             <span className="font-mono-tech text-[10.5px] tracking-[0.18em] text-[var(--azure)] uppercase">
@@ -116,7 +116,7 @@ export const ActHero: React.FC<ActHeroProps> = ({
             </span>
           </div>
 
-          <h1 className="font-display text-[var(--text-hero)] leading-[0.94] font-bold tracking-[-0.035em] text-[var(--stark)] uppercase">
+          <h1 className="font-display text-[var(--text-hero)] leading-[0.9] font-bold tracking-[-0.04em] text-[var(--stark)] uppercase drop-shadow-[0_6px_28px_rgba(4,6,12,0.95)]">
             <span className="glitch-title" data-text="MARCELINO">
               <CipherText
                 text="MARCELINO"
@@ -132,12 +132,12 @@ export const ActHero: React.FC<ActHeroProps> = ({
                 onStep={() => foundationAudio.cipherStep()}
               />
             </span>
-            <span className="font-serif-cinema mt-3 block text-[var(--text-hero-sub)] leading-[1.08] font-medium tracking-[0.01em] text-[var(--silver)] normal-case italic">
+            <span className="font-serif-cinema mt-3 block text-[var(--text-hero-sub)] leading-[1.08] font-medium tracking-[0.01em] text-[var(--alabaster)] normal-case italic drop-shadow-[0_2px_16px_rgba(4,6,12,0.95)]">
               Foundations that run themselves.
             </span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-[var(--text-body)] leading-[1.68] text-[var(--silver)]">
+          <p className="mt-5 max-w-xl text-[var(--text-body)] leading-[1.68] text-[var(--alabaster)]/90 drop-shadow-[0_2px_12px_rgba(4,6,12,0.95)] sm:mt-6">
             Autonomous AI agent gateways, sharp Web/PWA interfaces, and 24/7 self-hosted Linux
             infrastructure. Built solo with production discipline — zero fragile glue code.
           </p>
@@ -177,7 +177,7 @@ export const ActHero: React.FC<ActHeroProps> = ({
 
       {/* Bottom Production Telemetry Strip */}
       <div className="f-container relative z-10">
-        <div className="grid grid-cols-2 gap-4 border-t border-[var(--line-dark)] bg-[rgba(4,6,12,0.62)] pt-5 backdrop-blur-sm sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 border border-[var(--line-dark)] bg-[rgba(4,6,12,0.82)] p-4 backdrop-blur-md sm:grid-cols-4 sm:border-x-0 sm:border-b-0 sm:bg-[rgba(4,6,12,0.68)] sm:px-0 sm:pt-5 sm:pb-0">
           {HERO_METRICS.map((m) => (
             <div key={m.label} className="border-l border-[var(--line-dark)] pl-3.5 first:border-l-0 first:pl-0">
               <p className="font-display text-2xl font-bold tracking-[-0.02em] text-[var(--stark)] sm:text-3xl">
