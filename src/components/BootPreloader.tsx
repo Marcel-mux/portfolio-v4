@@ -476,7 +476,7 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({ calmFx, onEnter })
           />
 
           <p
-            className={`font-display glitch-title mt-3 text-2xl font-bold tracking-[-0.03em] uppercase sm:text-3xl ${
+            className={`font-endfield glitch-title mt-3 text-[clamp(18px,4.8vw,30px)] leading-[1.08] font-bold tracking-[-0.015em] uppercase ${
               invertBeat ? 'text-[#04060C]' : 'text-[var(--stark)]'
             }`}
             data-text="MARCELINO TURANGAN"

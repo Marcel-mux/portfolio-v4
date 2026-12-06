@@ -116,7 +116,7 @@ export const ActHero: React.FC<ActHeroProps> = ({
             </span>
           </div>
 
-          <h1 className="font-display text-[length:var(--text-hero)] leading-[0.9] font-bold tracking-[-0.04em] text-[var(--stark)] uppercase drop-shadow-[0_6px_28px_rgba(4,6,12,0.95)]">
+          <h1 className="font-endfield text-[length:var(--text-hero)] leading-[0.96] font-bold tracking-[-0.015em] text-[var(--stark)] uppercase drop-shadow-[0_6px_28px_rgba(4,6,12,0.95)]">
             <span className="glitch-title" data-text="MARCELINO">
               <CipherText
                 text="MARCELINO"

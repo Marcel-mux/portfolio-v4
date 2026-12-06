@@ -28,6 +28,7 @@
 
   /* Typography Stacks */
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-endfield: 'Endfield Display', 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;

@@ -51,9 +51,22 @@ body {
   background: var(--cobalt);
 }
 
+/* Custom Endfield-inspired wide geometric display font (SIL OFL, derived from Archivo) */
+@font-face {
+  font-family: 'Endfield Display';
+  src: url('/assets/fonts/EndfieldDisplay.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Typography utilities */
 .font-display {
   font-family: var(--font-display);
+}
+.font-endfield {
+  font-family: var(--font-endfield);
+  font-synthesis: none;
 }
 .font-serif-cinema {
   font-family: var(--font-serif);
