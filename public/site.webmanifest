@@ -1,0 +1,22 @@
+{
+  "name": "MARCELINO TURANGAN — THE FOUNDATION",
+  "short_name": "FOUNDATION",
+  "description": "Sacred Telemetry portfolio of Marcelino M. Turangan — AI Systems, Web/PWA Engineering & Linux Infrastructure.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#04060C",
+  "theme_color": "#04060C",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
