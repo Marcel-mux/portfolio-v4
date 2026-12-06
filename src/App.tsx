@@ -359,7 +359,7 @@ export const App: React.FC = () => {
       <FoundationCanvas
         scanMode={scanMode}
         calmFx={calmFx}
-        paused={Boolean(selectedProject) || (booted && activeAct === 'doctrine' && !scanMode)}
+        paused={!booted || Boolean(selectedProject) || (activeAct === 'doctrine' && !scanMode)}
         ditherPulse={ditherPulse}
         shockwaveNonce={shockwaveNonce}
         invertPulse={invertPulse}
@@ -372,7 +372,7 @@ export const App: React.FC = () => {
       {/* Living Cycling Background Glitching Text, Origami Shards & ENTROPY Reticles */}
       <GlitchBackdrop
         calmFx={calmFx}
-        paused={Boolean(selectedProject) || (booted && activeAct !== 'hero' && !scanMode)}
+        paused={!booted || Boolean(selectedProject) || (activeAct !== 'hero' && !scanMode)}
         scene={montageScene}
         scanMode={scanMode}
       />

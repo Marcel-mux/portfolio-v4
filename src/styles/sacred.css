@@ -635,66 +635,100 @@ html[data-scan="true"] .cad-grid-overlay {
   }
 }
 
-@keyframes boot-scan-sweep {
+@keyframes boot-strata-glide {
   0% {
-    transform: translateY(-10vh);
-    opacity: 0;
+    transform: translate3d(0, 0, 0) skewX(-18deg);
   }
-  12% {
-    opacity: 0.55;
-  }
-  88% {
-    opacity: 0.45;
+  50% {
+    transform: translate3d(-3%, -2%, 0) skewX(-18deg);
   }
   100% {
-    transform: translateY(110vh);
-    opacity: 0;
+    transform: translate3d(0, 0, 0) skewX(-18deg);
   }
 }
 
-@keyframes boot-grid-pan {
-  from {
-    background-position: 0 0, 0 0, 0 0;
+@keyframes boot-circuit-trace {
+  0% {
+    stroke-dashoffset: 620;
   }
-  to {
-    background-position: 0 0, 40px 40px, 0 24px;
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes boot-tile-bob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-12deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(-8deg);
+  }
+}
+
+@keyframes boot-dust-rise {
+  0% {
+    transform: translate3d(0, 12px, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(18px, -28px, 0);
+    opacity: 0;
   }
 }
 
 .boot-spin-cw {
-  animation: boot-orbit-fast 9s linear infinite;
+  animation: boot-orbit-fast 10s linear infinite;
 }
 
 .boot-spin-ccw {
-  animation: boot-orbit-rev 14s linear infinite;
+  animation: boot-orbit-rev 16s linear infinite;
 }
 
 .boot-spin-slow {
-  animation: boot-orbit-fast 22s linear infinite;
+  animation: boot-orbit-fast 24s linear infinite;
 }
 
 .boot-ripple {
-  animation: boot-singularity-ripple 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation: boot-singularity-ripple 3s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
 .boot-ripple-delay {
-  animation: boot-singularity-ripple 2.8s cubic-bezier(0.16, 1, 0.3, 1) 1.4s infinite;
+  animation: boot-singularity-ripple 3s cubic-bezier(0.16, 1, 0.3, 1) 1.5s infinite;
 }
 
 .boot-corona {
-  animation: boot-corona-breathe 2.6s ease-in-out infinite;
+  animation: boot-corona-breathe 2.8s ease-in-out infinite;
 }
 
 .boot-blade-glow {
-  animation: boot-blade-shimmer 1.8s ease-in-out infinite;
+  animation: boot-blade-shimmer 2s ease-in-out infinite;
 }
 
-.boot-scan-beam {
-  animation: boot-scan-sweep 4.2s linear infinite;
+.boot-strata {
+  animation: boot-strata-glide 14s ease-in-out infinite;
 }
 
-.boot-grid-drift {
-  animation: boot-grid-pan 6s linear infinite;
+.boot-circuit-pulse {
+  stroke-dasharray: 120 500;
+  animation: boot-circuit-trace 5.5s linear infinite;
+}
+
+.boot-tile-float {
+  animation: boot-tile-bob 5.2s ease-in-out infinite;
+}
+
+.boot-tile-float-alt {
+  animation: boot-tile-bob 6.4s ease-in-out 1.2s infinite;
+}
+
+.boot-dust {
+  animation: boot-dust-rise 6s ease-in-out infinite;
 }
 
 /* Calm FX / Reduced Motion Safety */
@@ -719,8 +753,11 @@ html[data-calm="true"] .boot-ripple,
 html[data-calm="true"] .boot-ripple-delay,
 html[data-calm="true"] .boot-corona,
 html[data-calm="true"] .boot-blade-glow,
-html[data-calm="true"] .boot-scan-beam,
-html[data-calm="true"] .boot-grid-drift,
+html[data-calm="true"] .boot-strata,
+html[data-calm="true"] .boot-circuit-pulse,
+html[data-calm="true"] .boot-tile-float,
+html[data-calm="true"] .boot-tile-float-alt,
+html[data-calm="true"] .boot-dust,
 html[data-calm="true"] .code-stream-anim {
   animation: none !important;
   opacity: 0.02;

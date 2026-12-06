@@ -13,12 +13,24 @@ const BOOT_PHASES = [
   'FOUNDATION PROTOCOL // READY',
 ];
 
+const DUST_SPECKS = [
+  { x: '10%', y: '24%', size: 2.5, delay: '0s' },
+  { x: '18%', y: '68%', size: 2, delay: '1.6s' },
+  { x: '28%', y: '38%', size: 1.8, delay: '3.1s' },
+  { x: '72%', y: '22%', size: 2.2, delay: '0.8s' },
+  { x: '84%', y: '62%', size: 2.5, delay: '2.4s' },
+  { x: '66%', y: '78%', size: 1.8, delay: '4.0s' },
+  { x: '14%', y: '82%', size: 2.1, delay: '2.9s' },
+  { x: '90%', y: '34%', size: 2, delay: '1.1s' },
+];
+
 /**
  * Opening Title & Loading Sequence ("THE FOUNDATION")
- * - Translucent veil over the live WebGL2 Eclipse + GlitchBackdrop text/shards
- * - Continuous 60fps animated Black Hole / Orbital Eclipse Singularity emblem:
- *   rotating accretion arcs, continuous orbiting satellite moon, expanding gravitational
- *   ripples, pulsing cobalt corona, shimmering vertical monolith blade, and sweeping scanline.
+ * 100% Solid Opaque background (zero Hero bleed-through) combining both reference frames:
+ * 1. Diagonal abyssal iridescent striations (indigo / violet / faint teal streaks + cosmic dust)
+ * 2. Clean modern 45° chamfered architectural circuit lines + luminous flowing pulse +
+ *    floating Klein-Blue sigil tiles & dotted orbital trajectory
+ * 3. Continuously animated Black Hole / Orbital Eclipse Singularity emblem
  */
 export const BootPreloader: React.FC<BootPreloaderProps> = ({ calmFx, onEnter }) => {
   const [progress, setProgress] = useState(0);
@@ -34,7 +46,7 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({ calmFx, onEnter })
     };
   }, []);
 
-  // Crisp 1.2s ignition curve + 155ms Frame-125319 negative invert beat at ~72%
+  // Crisp 1.2s ignition curve + 155ms negative invert beat at ~72%
   useEffect(() => {
     const start = performance.now();
     const duration = calmFx ? 650 : 1200;
@@ -94,65 +106,166 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({ calmFx, onEnter })
       role="dialog"
       aria-modal="true"
       aria-label="Initialize The Foundation portfolio"
-      className={`fixed inset-0 z-[90] flex flex-col justify-between overflow-hidden px-5 py-6 transition-all duration-200 sm:px-10 sm:py-8 ${
+      className={`fixed inset-0 z-[90] flex flex-col justify-between overflow-hidden px-5 py-6 transition-colors duration-150 sm:px-10 sm:py-8 ${
         invertBeat
           ? 'bg-[#F4F6FA] text-[#04060C]'
-          : 'bg-[rgba(4,6,12,0.58)] text-[var(--alabaster)]'
-      } ${exiting ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
+          : 'bg-[#04060C] text-[var(--alabaster)]'
+      } ${exiting ? 'pointer-events-none opacity-0 transition-opacity duration-300' : 'opacity-100'}`}
     >
-      {/* Living Drifting Bayer Cobalt Dot-Matrix + Scanlines over Live WebGL2 Canvas */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 ${calmFx ? '' : 'boot-grid-drift'}`}
-        style={{
-          backgroundImage: invertBeat
-            ? 'radial-gradient(rgba(4,6,12,0.16) 1px, transparent 1px)'
-            : 'radial-gradient(circle at 50% 44%, rgba(27,66,255,0.24) 0%, rgba(13,32,138,0.1) 30%, rgba(4,6,12,0.45) 70%), radial-gradient(rgba(56,182,255,0.18) 1px, transparent 1px), repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 1px, transparent 1px, transparent 3px)',
-          backgroundSize: invertBeat ? '8px 8px' : '100% 100%, 20px 20px, 100% 3px',
-        }}
-      />
-
-      {/* Sweeping Horizontal Telemetry Scan Beam */}
-      {!calmFx && !invertBeat && (
+      {/* LAYER 1 (Ref 2): Solid Obsidian Void + Slow Diagonal Iridescent Cosmic Striations */}
+      {!invertBeat && (
         <div
           aria-hidden="true"
-          className="boot-scan-beam pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-transparent via-[rgba(56,182,255,0.16)] to-transparent"
-        />
+          className="pointer-events-none absolute inset-0 overflow-hidden bg-[#04060C]"
+        >
+          <div
+            className={`absolute -inset-[22%] opacity-85 ${calmFx ? '' : 'boot-strata'}`}
+            style={{
+              transform: 'skewX(-18deg)',
+              backgroundImage: `
+                linear-gradient(90deg,
+                  transparent 0%,
+                  rgba(24, 38, 110, 0.22) 8%,
+                  rgba(92, 34, 146, 0.16) 13%,
+                  transparent 20%,
+                  rgba(18, 92, 118, 0.14) 29%,
+                  rgba(27, 66, 255, 0.18) 36%,
+                  transparent 46%,
+                  rgba(86, 30, 138, 0.14) 58%,
+                  rgba(22, 108, 128, 0.12) 64%,
+                  transparent 74%,
+                  rgba(27, 66, 255, 0.2) 84%,
+                  rgba(96, 38, 152, 0.15) 90%,
+                  transparent 100%
+                )
+              `,
+            }}
+          />
+          {/* Deep center radial vignette keeping focus razor-clean on the Singularity logo */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(circle at 50% 44%, rgba(27,66,255,0.16) 0%, rgba(4,6,12,0.52) 48%, rgba(4,6,12,0.92) 100%)',
+            }}
+          />
+
+          {/* Minimal drifting cosmic dust specks (Ref 2) */}
+          {!calmFx &&
+            DUST_SPECKS.map((d, i) => (
+              <span
+                key={i}
+                className="boot-dust absolute rounded-full bg-white/80"
+                style={{
+                  left: d.x,
+                  top: d.y,
+                  width: d.size,
+                  height: d.size,
+                  animationDelay: d.delay,
+                }}
+              />
+            ))}
+        </div>
       )}
 
-      {/* Giant Slowly Rotating Sacred Astrolabe Backdrop */}
+      {/* LAYER 2 (Ref 1): Clean Modern 45° Architectural Blueprint Circuit Traces + Floating Sigils */}
       <svg
         aria-hidden="true"
-        viewBox="0 0 900 900"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
         fill="none"
-        className="pointer-events-none absolute top-1/2 left-1/2 h-[min(115vw,760px)] w-[min(115vw,760px)] -translate-x-1/2 -translate-y-1/2 opacity-20"
+        className="pointer-events-none absolute inset-0 h-full w-full"
       >
-        <g className={calmFx ? '' : 'orbit-ccw'} style={{ transformOrigin: '450px 450px' }}>
-          <circle
-            cx="450"
-            cy="450"
-            r="390"
-            stroke={invertBeat ? '#04060C' : '#FFFFFF'}
-            strokeWidth="0.9"
-            strokeDasharray="6 10"
-          />
-          <circle
-            cx="450"
-            cy="450"
-            r="310"
-            stroke={invertBeat ? '#04060C' : '#1B42FF'}
-            strokeWidth="1.2"
-            strokeDasharray="24 14"
-          />
-          <line x1="60" y1="450" x2="840" y2="450" stroke={invertBeat ? '#04060C' : '#FFFFFF'} strokeWidth="0.6" />
-          <line x1="450" y1="60" x2="450" y2="840" stroke={invertBeat ? '#04060C' : '#FFFFFF'} strokeWidth="0.6" />
-          <rect x="444" y="54" width="12" height="12" fill="#1B42FF" />
-          <rect x="834" y="444" width="10" height="10" stroke="#38B6FF" strokeWidth="1.2" />
+        {/* Crisp orthogonal structural crosshairs (Ref 1) */}
+        <line
+          x1="460"
+          y1="0"
+          x2="460"
+          y2="900"
+          stroke={invertBeat ? 'rgba(4,6,12,0.16)' : 'rgba(242,244,248,0.12)'}
+          strokeWidth="1"
+        />
+        <line
+          x1="0"
+          y1="470"
+          x2="1440"
+          y2="470"
+          stroke={invertBeat ? 'rgba(4,6,12,0.14)' : 'rgba(242,244,248,0.1)'}
+          strokeWidth="1"
+        />
+
+        {/* Subtle luminous golden-white specular flare at axis intersection (Ref 1) */}
+        {!invertBeat && (
+          <g opacity="0.65">
+            <circle cx="460" cy="470" r="18" fill="url(#flare-spark)" />
+            <line x1="444" y1="470" x2="476" y2="470" stroke="#FFFFFF" strokeWidth="0.9" />
+            <line x1="460" y1="454" x2="460" y2="486" stroke="#FFFFFF" strokeWidth="0.9" />
+          </g>
+        )}
+
+        <defs>
+          <radialGradient id="flare-spark" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.95" />
+            <stop offset="40%" stopColor="#D4B483" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="#1B42FF" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        {/* Top-Right 45° Chamfered Architectural Circuit Lines (Ref 1) */}
+        <g stroke={invertBeat ? 'rgba(4,6,12,0.22)' : 'rgba(242,244,248,0.16)'} strokeWidth="1.4">
+          <path d="M 960 0 L 820 140 L 1440 140" />
+          <path d="M 1030 0 L 870 160 L 1440 160" />
+          <path d="M 1180 0 L 1040 140 L 1040 280 L 1120 360 L 1440 360" />
         </g>
+
+        {/* Bottom-Right Parallel Angular Circuit Traces (Ref 1) */}
+        <g stroke={invertBeat ? 'rgba(4,6,12,0.22)' : 'rgba(242,244,248,0.14)'} strokeWidth="1.4">
+          <path d="M 880 900 L 1040 740 L 1440 740" />
+          <path d="M 950 900 L 1090 760 L 1440 760" />
+          <path d="M 760 660 L 1060 660 L 1180 780 L 1440 780" />
+        </g>
+
+        {/* Smooth Glowing Electric Cobalt/White Light Pulse Flowing Along Circuit Lines */}
+        {!calmFx && (
+          <g stroke={invertBeat ? '#04060C' : '#38B6FF'} strokeWidth="1.8" opacity="0.8">
+            <path
+              className="boot-circuit-pulse"
+              d="M 960 0 L 820 140 L 1440 140"
+            />
+            <path
+              className="boot-circuit-pulse"
+              style={{ animationDelay: '2.2s' }}
+              d="M 760 660 L 1060 660 L 1180 780 L 1440 780"
+            />
+          </g>
+        )}
+
+        {/* Left Sweeping Dotted Orbital Arc (Ref 1) */}
+        <path
+          d="M -60 220 Q 220 340 140 780"
+          stroke={invertBeat ? 'rgba(4,6,12,0.25)' : 'rgba(242,244,248,0.22)'}
+          strokeWidth="1.1"
+          strokeDasharray="3 7"
+        />
       </svg>
 
+      {/* Two Minimal Floating Klein-Blue Sigil Tiles on Left Margin (Ref 1) */}
+      {!invertBeat && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden overflow-hidden sm:block"
+        >
+          <div className={`absolute top-[28%] left-[9%] ${calmFx ? '-rotate-12' : 'boot-tile-float'}`}>
+            <KleinSigilTile variant="vesica" size={34} className="shadow-[0_0_24px_rgba(27,66,255,0.45)]" />
+          </div>
+          <div className={`absolute bottom-[25%] left-[15%] ${calmFx ? 'rotate-6' : 'boot-tile-float-alt'}`}>
+            <KleinSigilTile variant="lattice" size={28} className="opacity-85 shadow-[0_0_20px_rgba(27,66,255,0.4)]" />
+          </div>
+        </div>
+      )}
+
       {/* 4-Corner Crisp Y-Viewfinder Reticles */}
-      <YReticles color={invertBeat ? '#04060C' : 'rgba(255,255,255,0.75)'} />
+      <YReticles color={invertBeat ? '#04060C' : 'rgba(255,255,255,0.72)'} />
 
       {/* TOP TELEMETRY BAR */}
       <div className="relative z-10 flex items-center justify-between border-b border-current/15 pb-3">
@@ -169,7 +282,7 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({ calmFx, onEnter })
 
       {/* CENTERPIECE: LIVING BLACK HOLE / ORBITAL ECLIPSE SINGULARITY */}
       <div className="relative z-10 my-auto flex flex-col items-center text-center">
-        <div className="relative flex h-[220px] w-[220px] items-center justify-center sm:h-[264px] sm:w-[264px]">
+        <div className="relative flex h-[216px] w-[216px] items-center justify-center sm:h-[260px] sm:w-[260px]">
           <svg
             viewBox="0 0 240 240"
             fill="none"
@@ -179,7 +292,7 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({ calmFx, onEnter })
             <defs>
               <radialGradient id="bh-core" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stopColor="#010206" stopOpacity="1" />
-                <stop offset="68%" stopColor="#04060C" stopOpacity="0.96" />
+                <stop offset="68%" stopColor="#04060C" stopOpacity="0.98" />
                 <stop offset="86%" stopColor="#1B42FF" stopOpacity="0.65" />
                 <stop offset="100%" stopColor="#1B42FF" stopOpacity="0" />
               </radialGradient>
@@ -240,7 +353,7 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({ calmFx, onEnter })
               />
             </g>
 
-            {/* Spinning Inner Accretion Plasma Arcs (Continuous 60fps) */}
+            {/* Spinning Inner Accretion Plasma Arcs */}
             <g
               className={calmFx ? '' : 'boot-spin-cw'}
               style={{ transformOrigin: '120px 120px' }}
@@ -250,7 +363,7 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({ calmFx, onEnter })
                 cy="120"
                 r="56"
                 stroke={invertBeat ? '#04060C' : '#38B6FF'}
-                strokeWidth="2.2"
+                strokeWidth="2.1"
                 strokeDasharray="48 34 18 46"
                 strokeLinecap="round"
                 opacity="0.9"
@@ -260,14 +373,13 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({ calmFx, onEnter })
                 cy="120"
                 r="76"
                 stroke={invertBeat ? '#04060C' : '#1B42FF'}
-                strokeWidth="1.6"
+                strokeWidth="1.5"
                 strokeDasharray="64 52 24 68"
                 opacity="0.85"
               />
-              <rect x="117" y="40" width="6" height="6" transform="rotate(45 120 43)" fill="#2CF2C4" />
             </g>
 
-            {/* Counter-Rotating Outer Accretion Ring & Continuously Orbiting Satellite Moon */}
+            {/* Counter-Rotating Outer Orbital Track & Continuously Orbiting White Satellite Moon */}
             <g
               className={calmFx ? '' : 'boot-spin-ccw'}
               style={{ transformOrigin: '120px 120px' }}
@@ -276,11 +388,10 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({ calmFx, onEnter })
                 cx="120"
                 cy="120"
                 r="92"
-                stroke={invertBeat ? 'rgba(4,6,12,0.4)' : 'rgba(242,244,248,0.34)'}
+                stroke={invertBeat ? 'rgba(4,6,12,0.4)' : 'rgba(242,244,248,0.32)'}
                 strokeWidth="1"
                 strokeDasharray="4 6"
               />
-              {/* Trailing orbital arc behind moon */}
               <path
                 d="M 120 28 A 92 92 0 0 1 198 72"
                 stroke={invertBeat ? '#04060C' : '#38B6FF'}
@@ -293,7 +404,7 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({ calmFx, onEnter })
                 y1="120"
                 x2="198"
                 y2="72"
-                stroke={invertBeat ? 'rgba(4,6,12,0.28)' : 'rgba(255,255,255,0.28)'}
+                stroke={invertBeat ? 'rgba(4,6,12,0.28)' : 'rgba(255,255,255,0.26)'}
                 strokeWidth="0.9"
               />
               <circle
@@ -303,7 +414,6 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({ calmFx, onEnter })
                 fill={invertBeat ? '#04060C' : '#FFFFFF'}
                 filter={invertBeat ? undefined : 'url(#boot-glow)'}
               />
-              {/* Opposite micro satellite */}
               <circle cx="42" cy="168" r="3.2" fill="#1B42FF" stroke="#FFFFFF" strokeWidth="1" />
             </g>
 
@@ -343,16 +453,6 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({ calmFx, onEnter })
                 />
               </g>
             </g>
-
-            {/* Rotating Subtle Crosshair Reticle */}
-            <g
-              className={calmFx ? '' : 'boot-spin-slow'}
-              style={{ transformOrigin: '120px 120px' }}
-              opacity="0.3"
-            >
-              <line x1="10" y1="120" x2="230" y2="120" stroke={invertBeat ? '#04060C' : '#FFFFFF'} strokeWidth="0.8" />
-              <line x1="120" y1="10" x2="120" y2="230" stroke={invertBeat ? '#04060C' : '#38B6FF'} strokeWidth="0.7" />
-            </g>
           </svg>
 
           {/* Center Numeric Percentage Lock */}
@@ -360,7 +460,7 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({ calmFx, onEnter })
             className={`font-mono-tech absolute -bottom-2 border px-2.5 py-0.5 text-[11px] tracking-[0.2em] ${
               invertBeat
                 ? 'border-[#04060C] bg-[#04060C] text-[#FFFFFF]'
-                : 'border-[var(--cobalt)] bg-[var(--void)] text-[var(--stark)]'
+                : 'border-[var(--cobalt)] bg-[#04060C] text-[var(--stark)]'
             }`}
           >
             {String(progress).padStart(3, '0')}%
