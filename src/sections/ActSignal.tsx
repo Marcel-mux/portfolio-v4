@@ -84,7 +84,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onScrollTop }) => 
 
             <h2
               id="signal-heading"
-              className="font-display text-[var(--text-h2)] leading-[1.02] font-bold tracking-[-0.03em] text-[var(--stark)] uppercase"
+              className="font-display text-[length:var(--text-h2)] leading-[1.02] font-bold tracking-[-0.03em] text-[var(--stark)] uppercase"
             >
               <CipherText
                 text="GOT SOMETHING THAT SHOULD RUN ITSELF?"

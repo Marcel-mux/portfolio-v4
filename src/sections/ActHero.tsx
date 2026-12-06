@@ -116,7 +116,7 @@ export const ActHero: React.FC<ActHeroProps> = ({
             </span>
           </div>
 
-          <h1 className="font-display text-[var(--text-hero)] leading-[0.9] font-bold tracking-[-0.04em] text-[var(--stark)] uppercase drop-shadow-[0_6px_28px_rgba(4,6,12,0.95)]">
+          <h1 className="font-display text-[length:var(--text-hero)] leading-[0.9] font-bold tracking-[-0.04em] text-[var(--stark)] uppercase drop-shadow-[0_6px_28px_rgba(4,6,12,0.95)]">
             <span className="glitch-title" data-text="MARCELINO">
               <CipherText
                 text="MARCELINO"
@@ -132,12 +132,12 @@ export const ActHero: React.FC<ActHeroProps> = ({
                 onStep={() => foundationAudio.cipherStep()}
               />
             </span>
-            <span className="font-serif-cinema mt-3 block text-[var(--text-hero-sub)] leading-[1.08] font-medium tracking-[0.01em] text-[var(--alabaster)] normal-case italic drop-shadow-[0_2px_16px_rgba(4,6,12,0.95)]">
+            <span className="font-serif-cinema mt-3 block text-[length:var(--text-hero-sub)] leading-[1.08] font-medium tracking-[0.01em] text-[var(--alabaster)] normal-case italic drop-shadow-[0_2px_16px_rgba(4,6,12,0.95)]">
               Foundations that run themselves.
             </span>
           </h1>
 
-          <p className="mt-5 max-w-xl text-[var(--text-body)] leading-[1.68] text-[var(--alabaster)]/90 drop-shadow-[0_2px_12px_rgba(4,6,12,0.95)] sm:mt-6">
+          <p className="mt-5 max-w-xl text-[length:var(--text-body)] leading-[1.68] text-[var(--alabaster)]/90 drop-shadow-[0_2px_12px_rgba(4,6,12,0.95)] sm:mt-6">
             Autonomous AI agent gateways, sharp Web/PWA interfaces, and 24/7 self-hosted Linux
             infrastructure. Built solo with production discipline — zero fragile glue code.
           </p>

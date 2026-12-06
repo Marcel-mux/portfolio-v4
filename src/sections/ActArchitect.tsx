@@ -93,7 +93,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({ calmFx }) => {
               </div>
               <h2
                 id="architect-heading"
-                className="font-display text-[var(--text-h2)] leading-[1.03] font-bold tracking-[-0.03em] text-[var(--stark)] uppercase"
+                className="font-display text-[length:var(--text-h2)] leading-[1.03] font-bold tracking-[-0.03em] text-[var(--stark)] uppercase"
               >
                 <CipherText
                   text="QUIETLY OBSESSIVE ABOUT HOW SYSTEMS HOLD UP."
@@ -103,7 +103,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({ calmFx }) => {
               </h2>
             </header>
 
-            <div className="space-y-4 text-[var(--text-body)] leading-[1.72] text-[var(--silver)]">
+            <div className="space-y-4 text-[length:var(--text-body)] leading-[1.72] text-[var(--silver)]">
               <p>
                 Six-plus years running Linux daily — from EndeavourOS and CachyOS workstations to
                 hardened Oracle Cloud ARM64 servers. I got tired of brittle glue code and built my

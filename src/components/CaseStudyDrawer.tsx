@@ -129,7 +129,7 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
                 01 // ARCHITECTURAL BRIEF
               </h3>
               {project.brief.map((para, i) => (
-                <p key={i} className="text-[var(--text-body)] leading-[1.7] text-[var(--silver)]">
+                <p key={i} className="text-[length:var(--text-body)] leading-[1.7] text-[var(--silver)]">
                   {para}
                 </p>
               ))}
