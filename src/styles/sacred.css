@@ -252,20 +252,46 @@ html[data-scan="true"] .cad-grid-overlay {
   transform: scale(1.025);
 }
 
-/* Diagonal polarity breaks (Frame 16) */
+/* Diagonal polarity breaks (Frame 16) — overflow-x: clip preserves position: sticky! */
 .act-doctrine-clip {
   position: relative;
   background: var(--alabaster);
   color: var(--void);
+  overflow-x: clip;
   clip-path: polygon(0 44px, 100% 0, 100% calc(100% - 44px), 0 100%);
   margin-block: -24px;
-  padding-block: calc(var(--sec-pad) + 28px);
 }
 
 @media (max-width: 768px) {
   .act-doctrine-clip {
     clip-path: polygon(0 24px, 100% 0, 100% calc(100% - 24px), 0 100%);
   }
+}
+
+/* Act III Pinned Card Strike Entrance Flash */
+@keyframes pillar-strike-burst {
+  0% {
+    opacity: 0.92;
+    transform: scaleX(0.15);
+  }
+  35% {
+    opacity: 0.78;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1.04);
+  }
+}
+
+.pillar-strike-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(27, 66, 255, 0.92), rgba(56, 182, 255, 0.55), rgba(4, 6, 12, 0.85));
+  mix-blend-mode: hard-light;
+  transform-origin: left center;
+  animation: pillar-strike-burst 420ms var(--ease-cut) forwards;
 }
 
 /* Impact slash curtain (Frames 05 & 11) */

@@ -414,6 +414,59 @@ class FoundationAudioEngine {
     }
   }
 
+  /** Monumental ascending D-Phrygian blade-lock strike for Act III Doctrine pillars (0, 1, 2) */
+  public pillarStrike(index: number): void {
+    if (!this.enabled || !this.ctx || !this.sfxGain || !this.reverbNode) return;
+    const ctx = this.ctx;
+    const t = ctx.currentTime;
+    const tones = [293.66, 349.23, 440.0]; // D4 -> F4 -> A4
+    const freq = tones[Math.min(2, Math.max(0, index))];
+
+    this.duckDrone(0.52, 0.18);
+
+    // 1. Tight architectural sub-impact
+    const sub = ctx.createOscillator();
+    const subG = ctx.createGain();
+    sub.type = 'sine';
+    sub.frequency.setValueAtTime(132 + index * 18, t);
+    sub.frequency.exponentialRampToValueAtTime(42, t + 0.14);
+    subG.gain.setValueAtTime(0.28, t);
+    subG.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+    sub.connect(subG);
+    subG.connect(this.sfxGain);
+    sub.start(t);
+    sub.stop(t + 0.17);
+
+    // 2. Metallic FM blade chime
+    const carrier = ctx.createOscillator();
+    const mod = ctx.createOscillator();
+    const modG = ctx.createGain();
+    const chimeG = ctx.createGain();
+
+    carrier.type = 'triangle';
+    carrier.frequency.setValueAtTime(freq, t);
+    mod.type = 'sine';
+    mod.frequency.setValueAtTime(freq * 2.0, t);
+
+    modG.gain.setValueAtTime(220, t);
+    modG.gain.exponentialRampToValueAtTime(12, t + 0.35);
+
+    chimeG.gain.setValueAtTime(0.0001, t);
+    chimeG.gain.linearRampToValueAtTime(0.16, t + 0.006);
+    chimeG.gain.exponentialRampToValueAtTime(0.0001, t + 0.85);
+
+    mod.connect(modG);
+    modG.connect(carrier.frequency);
+    carrier.connect(chimeG);
+    chimeG.connect(this.sfxGain);
+    chimeG.connect(this.reverbNode);
+
+    carrier.start(t);
+    mod.start(t);
+    carrier.stop(t + 0.88);
+    mod.stop(t + 0.88);
+  }
+
   /** Cold Cathedral FM Bell for Case Study open & Monolith events */
   public monolithBell(): void {
     if (!this.enabled || !this.ctx || !this.sfxGain || !this.reverbNode) return;
