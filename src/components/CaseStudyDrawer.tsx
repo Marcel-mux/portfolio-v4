@@ -47,14 +47,14 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="case-study-title"
-      className="fixed inset-0 z-[75] flex justify-end bg-[rgba(4,6,12,0.82)] backdrop-blur-md"
+      className="fixed inset-0 z-[75] flex items-center justify-center bg-[rgba(4,6,12,0.82)] p-0 backdrop-blur-md sm:p-6 md:p-8"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div
         ref={scrollContainerRef}
-        className="relative h-full w-full max-w-4xl overflow-y-auto border-l border-[var(--line-dark-strong)] bg-[var(--void)] text-[var(--alabaster)]"
+        className="relative h-full w-full max-w-4xl overflow-y-auto border border-[var(--line-dark-strong)] bg-[var(--void)] text-[var(--alabaster)] shadow-[0_24px_96px_rgba(0,0,0,0.85)] sm:h-auto sm:max-h-[90vh]"
       >
         {/* Sticky Top Dossier Bar */}
         <div className="sticky top-0 z-30 flex items-center justify-between border-b border-[var(--line-dark)] bg-[rgba(4,6,12,0.95)] px-6 py-4 backdrop-blur-md sm:px-10">
