@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <radialGradient id="ts-bg" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#1A1A1A"/>
+      <stop offset="65%" stop-color="#0A0A0A"/>
+      <stop offset="100%" stop-color="#050505"/>
+    </radialGradient>
+    <radialGradient id="ts-glow" cx="50%" cy="45%" r="30%">
+      <stop offset="0%" stop-color="#C6FF3D" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#C6FF3D" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#C6FF3D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ts-chrome" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EDEFF2"/>
+      <stop offset="55%" stop-color="#C9CDD2"/>
+      <stop offset="100%" stop-color="#585D65"/>
+    </linearGradient>
+    <pattern id="ts-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#EDEFF2" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#ts-bg)"/>
+  <rect width="1200" height="900" fill="url(#ts-grid)"/>
+  <rect width="1200" height="900" fill="url(#ts-glow)"/>
+
+  <!-- Reticle brackets -->
+  <g stroke="#C6FF3D" stroke-opacity="0.35" stroke-width="1.5" fill="none">
+    <path d="M 310 238 L 310 214 L 334 214"/>
+    <path d="M 866 214 L 890 214 L 890 238"/>
+    <path d="M 310 644 L 310 668 L 334 668"/>
+    <path d="M 866 668 L 890 668 L 890 644"/>
+  </g>
+
+  <!-- Tailscale-Inspired 3x3 Matrix with 6 Active Mesh Nodes & Encrypted Links -->
+  <g transform="translate(600, 412) scale(1.18)">
+    <!-- Outer frame bezel -->
+    <rect x="-126" y="-126" width="252" height="252" rx="34" fill="#0B0C0D" stroke="url(#ts-chrome)" stroke-width="3" stroke-opacity="0.5"/>
+
+    <!-- Encrypted mesh topology links between active nodes -->
+    <g stroke="#C6FF3D" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round">
+      <line x1="-68" y1="-68" x2="0" y2="0"/>
+      <line x1="68" y1="-68" x2="0" y2="0"/>
+      <line x1="-68" y1="0" x2="0" y2="0"/>
+      <line x1="68" y1="0" x2="0" y2="0"/>
+      <line x1="0" y1="68" x2="0" y2="0"/>
+      <line x1="-68" y1="-68" x2="-68" y2="0" stroke="#C9CDD2" stroke-opacity="0.35"/>
+      <line x1="68" y1="-68" x2="68" y2="0" stroke="#C9CDD2" stroke-opacity="0.35"/>
+    </g>
+
+    <!-- Standby/Dim grid dots (3x3 Tailscale silhouette cue) -->
+    <circle cx="0" cy="-68" r="14" fill="#2A2D32"/>
+    <circle cx="-68" cy="68" r="14" fill="#2A2D32"/>
+    <circle cx="68" cy="68" r="14" fill="#2A2D32"/>
+
+    <!-- 5 Active Edge/Sandbox Nodes (Chrome) -->
+    <circle cx="-68" cy="-68" r="17" fill="url(#ts-chrome)"/>
+    <circle cx="68" cy="-68" r="17" fill="url(#ts-chrome)"/>
+    <circle cx="-68" cy="0" r="17" fill="url(#ts-chrome)"/>
+    <circle cx="68" cy="0" r="17" fill="url(#ts-chrome)"/>
+    <circle cx="0" cy="68" r="17" fill="#C6FF3D"/>
+
+    <!-- Primary Core Node: muxoracle ARM64 (center acid-lime beacon) -->
+    <circle cx="0" cy="0" r="28" fill="none" stroke="#C6FF3D" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="4 4"/>
+    <circle cx="0" cy="0" r="19" fill="#C6FF3D"/>
+    <circle cx="0" cy="0" r="6" fill="#050505"/>
+  </g>
+
+  <text x="600" y="634" text-anchor="middle" fill="#EDEFF2" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="22" font-weight="500" letter-spacing="8">TAILSCALE <tspan fill="#C6FF3D">//</tspan> CLOUD FLEET</text>
+</svg>

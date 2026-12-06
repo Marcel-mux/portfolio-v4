@@ -1,0 +1,558 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--void);
+  color: var(--alabaster);
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--void);
+  color: var(--alabaster);
+  overflow-x: clip;
+  padding-top: var(--bar-top);
+  padding-bottom: var(--bar-bot);
+}
+
+::selection {
+  background: var(--cobalt);
+  color: var(--stark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--azure);
+  outline-offset: 3px;
+}
+
+/* Custom hairline scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--void);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(184, 194, 216, 0.28);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cobalt);
+}
+
+/* Typography utilities */
+.font-display {
+  font-family: var(--font-display);
+}
+.font-serif-cinema {
+  font-family: var(--font-serif);
+}
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Container */
+.f-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Subtle global CRT micro-scanlines & film texture */
+.crt-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.045;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.5) 0px,
+    rgba(255, 255, 255, 0.5) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  transition: opacity 220ms var(--ease-out);
+}
+
+html[data-scan="true"] .crt-overlay {
+  opacity: 0.17;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(56, 182, 255, 0.45) 0px,
+      rgba(56, 182, 255, 0.45) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(rgba(27, 66, 255, 0.16) 1px, transparent 1px);
+  background-size: 100% 3px, 6px 6px;
+}
+
+/* Architectural CAD blueprint grid overlay (Frame 09) */
+.cad-grid-overlay {
+  position: fixed;
+  inset: var(--bar-top) 0 var(--bar-bot) 0;
+  pointer-events: none;
+  z-index: 39;
+  opacity: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transition: opacity 260ms var(--ease-out);
+}
+
+html[data-scan="true"] .cad-grid-overlay {
+  opacity: 1;
+}
+
+/* Stippled noise background pattern for diagonal planes (Frame 16) */
+.stipple-plane {
+  background-image:
+    radial-gradient(rgba(4, 6, 12, 0.24) 0.9px, transparent 0.9px),
+    radial-gradient(rgba(27, 66, 255, 0.18) 0.9px, transparent 0.9px);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+
+.stipple-dark {
+  background-image:
+    radial-gradient(rgba(242, 244, 248, 0.12) 0.85px, transparent 0.85px);
+  background-size: 10px 10px;
+}
+
+/* Architectural button diagonal sweep */
+.btn-foundation {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 13px 22px;
+  border: 1px solid var(--stark);
+  background: var(--stark);
+  color: var(--void);
+  overflow: hidden;
+  cursor: pointer;
+  transition: color 220ms var(--ease-cut), border-color 220ms var(--ease-cut), transform 180ms var(--ease-out);
+}
+
+.btn-foundation::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cobalt);
+  transform: translateX(-104%) skewX(-18deg);
+  transform-origin: left;
+  transition: transform 280ms var(--ease-cut);
+  z-index: 0;
+}
+
+.btn-foundation:hover {
+  color: var(--stark);
+  border-color: var(--cobalt);
+}
+
+.btn-foundation:hover::before {
+  transform: translateX(-4%) skewX(-18deg) scaleX(1.16);
+}
+
+.btn-foundation > * {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-foundation-ghost {
+  background: transparent;
+  color: var(--alabaster);
+  border-color: var(--line-dark-strong);
+}
+
+.btn-foundation-ghost::before {
+  background: var(--stark);
+}
+
+.btn-foundation-ghost:hover {
+  color: var(--void);
+  border-color: var(--stark);
+}
+
+/* Light-section inverted button (Act III) */
+.btn-foundation-dark {
+  background: var(--void);
+  color: var(--stark);
+  border-color: var(--void);
+}
+
+.btn-foundation-dark::before {
+  background: var(--cobalt);
+}
+
+.btn-foundation-dark:hover {
+  color: var(--stark);
+  border-color: var(--cobalt);
+}
+
+/* Klein-Blue knockout hover flash (Frame 07) */
+@keyframes klein-knockout-flash {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.94;
+  }
+  58% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.klein-flash-layer {
+  position: absolute;
+  inset: 0;
+  background: var(--cobalt);
+  mix-blend-mode: hard-light;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.project-row:hover .klein-flash-layer,
+.project-row:focus-within .klein-flash-layer {
+  animation: klein-knockout-flash 260ms var(--ease-cut) forwards;
+}
+
+/* Lunar Bas-Relief portrait shader treatment (Frame 17) */
+.lunar-relief {
+  filter: grayscale(100%) contrast(124%) brightness(0.92) sepia(24%) hue-rotate(192deg) saturate(165%);
+  transition: filter 420ms var(--ease-cut), transform 520ms var(--ease-cut);
+}
+
+.portrait-frame:hover .lunar-relief,
+.portrait-frame:focus-within .lunar-relief {
+  filter: grayscale(10%) contrast(106%) brightness(1.02) saturate(108%);
+  transform: scale(1.025);
+}
+
+/* Diagonal polarity breaks (Frame 16) */
+.act-doctrine-clip {
+  position: relative;
+  background: var(--alabaster);
+  color: var(--void);
+  clip-path: polygon(0 44px, 100% 0, 100% calc(100% - 44px), 0 100%);
+  margin-block: -24px;
+  padding-block: calc(var(--sec-pad) + 28px);
+}
+
+@media (max-width: 768px) {
+  .act-doctrine-clip {
+    clip-path: polygon(0 24px, 100% 0, 100% calc(100% - 24px), 0 100%);
+  }
+}
+
+/* Impact slash curtain (Frames 05 & 11) */
+@keyframes impact-flash-seq {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  62% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes slash-wipe {
+  0% {
+    transform: scaleX(0.05) scaleY(1.35);
+    opacity: 0;
+  }
+  25% {
+    transform: scaleX(1.04) scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1.12) scaleY(0.18);
+    opacity: 0;
+  }
+}
+
+.impact-curtain-active {
+  animation: impact-flash-seq 260ms var(--ease-cut) forwards;
+}
+
+.impact-slash-active {
+  animation: slash-wipe 250ms var(--ease-cut) forwards;
+}
+
+/* Subtle RGB split hover micro-accent */
+.rgb-hover:hover {
+  text-shadow: -2px 0 0 rgba(0, 229, 255, 0.85), 2px 0 0 rgba(232, 56, 245, 0.85);
+}
+
+/* =====================================================================
+ * TRUE PV GLITCH & INVERT SYSTEM (Frames 124923, 124944, 124948, 125040, 125319, 125344)
+ * ===================================================================== */
+
+/* Full-screen true negative invert pulse layer (flips ALL UI + text + canvas!) */
+@keyframes viewport-invert-beat {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  68% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.viewport-invert-pulse {
+  position: fixed;
+  inset: 0;
+  z-index: 82;
+  pointer-events: none;
+  backdrop-filter: invert(1) contrast(1.28) saturate(1.1);
+  -webkit-backdrop-filter: invert(1) contrast(1.28) saturate(1.1);
+  animation: viewport-invert-beat 210ms steps(2, end) forwards;
+}
+
+/* Full-screen Klein Blue knockout tint pulse (Frame 124948) */
+@keyframes viewport-klein-beat {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.72;
+  }
+  70% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.viewport-klein-pulse {
+  position: fixed;
+  inset: 0;
+  z-index: 81;
+  pointer-events: none;
+  background: var(--cobalt);
+  mix-blend-mode: exclusion;
+  animation: viewport-klein-beat 280ms var(--ease-cut) forwards;
+}
+
+/* True Dual-Layer RGB Sliced Glitch Typography */
+@keyframes glitch-slice-a {
+  0%, 84%, 100% {
+    clip-path: inset(0 0 100% 0);
+    transform: translate(0, 0);
+  }
+  86% {
+    clip-path: inset(12% 0 64% 0);
+    transform: translate(-5px, -1px);
+  }
+  89% {
+    clip-path: inset(56% 0 18% 0);
+    transform: translate(6px, 1px);
+  }
+  92% {
+    clip-path: inset(28% 0 48% 0);
+    transform: translate(-3px, 0);
+  }
+  95% {
+    clip-path: inset(72% 0 8% 0);
+    transform: translate(4px, -1px);
+  }
+}
+
+@keyframes glitch-slice-b {
+  0%, 82%, 100% {
+    clip-path: inset(100% 0 0 0);
+    transform: translate(0, 0);
+  }
+  85% {
+    clip-path: inset(62% 0 14% 0);
+    transform: translate(5px, 1px);
+  }
+  88% {
+    clip-path: inset(8% 0 70% 0);
+    transform: translate(-6px, -1px);
+  }
+  93% {
+    clip-path: inset(40% 0 34% 0);
+    transform: translate(3px, 0);
+  }
+}
+
+.glitch-title {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch-title::before,
+.glitch-title::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.glitch-title::before {
+  color: var(--rgb-c);
+  text-shadow: -2px 0 var(--cobalt);
+  animation: glitch-slice-a 3.4s infinite linear;
+}
+
+.glitch-title::after {
+  color: var(--rgb-m);
+  text-shadow: 2px 0 var(--stark);
+  animation: glitch-slice-b 3.4s infinite linear;
+}
+
+/* Hard Invert-on-hover / active tap for cards & rows */
+.invert-interactive {
+  transition: filter 120ms steps(2, end), transform 180ms var(--ease-cut), border-color 180ms ease;
+}
+
+.invert-interactive:active {
+  filter: invert(1) contrast(1.2);
+}
+
+/* Frame 125340 -> 125344 Animated Wireframe Sword Extension & Sunburst Pulse */
+@keyframes sword-shoot {
+  0%, 58%, 100% {
+    transform: scaleX(0.32) translateX(48px);
+    opacity: 0.65;
+  }
+  65% {
+    transform: scaleX(1.06) translateX(0px);
+    opacity: 1;
+  }
+  82% {
+    transform: scaleX(1) translateX(0px);
+    opacity: 0.95;
+  }
+  88% {
+    transform: scaleX(0.55) translateX(26px);
+    opacity: 0.72;
+  }
+}
+
+@keyframes sunburst-beat {
+  0%, 75%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  80% {
+    transform: scale(1.12) rotate(12deg);
+  }
+  86% {
+    transform: scale(0.95) rotate(-6deg);
+  }
+}
+
+.sword-extend {
+  animation: sword-shoot 4.2s var(--ease-cut) infinite;
+}
+
+.sunburst-pulse {
+  animation: sunburst-beat 4.2s var(--ease-cut) infinite;
+}
+
+/* Phosphor code stream animation (Frame 01) */
+@keyframes code-scroll {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.code-stream-anim {
+  animation: code-scroll 9s linear infinite;
+}
+
+/* Orbital slow rotation */
+@keyframes slow-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-cw {
+  animation: slow-orbit 48s linear infinite;
+}
+.orbit-ccw {
+  animation: slow-orbit 64s linear infinite reverse;
+}
+
+/* Calm FX / Reduced Motion Safety */
+html[data-calm="true"] .crt-overlay,
+html[data-calm="true"] .klein-flash-layer,
+html[data-calm="true"] .impact-curtain-active,
+html[data-calm="true"] .viewport-invert-pulse,
+html[data-calm="true"] .viewport-klein-pulse,
+html[data-calm="true"] .glitch-title::before,
+html[data-calm="true"] .glitch-title::after,
+html[data-calm="true"] .sword-extend,
+html[data-calm="true"] .sunburst-pulse,
+html[data-calm="true"] .orbit-cw,
+html[data-calm="true"] .orbit-ccw,
+html[data-calm="true"] .code-stream-anim {
+  animation: none !important;
+  opacity: 0.02;
+}
+
+html[data-calm="true"] .viewport-invert-pulse,
+html[data-calm="true"] .viewport-klein-pulse,
+html[data-calm="true"] .glitch-title::before,
+html[data-calm="true"] .glitch-title::after {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .crt-overlay {
+    display: none;
+  }
+}

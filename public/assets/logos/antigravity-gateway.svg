@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <radialGradient id="agw-bg" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#1A1A1A"/>
+      <stop offset="65%" stop-color="#0A0A0A"/>
+      <stop offset="100%" stop-color="#050505"/>
+    </radialGradient>
+    <radialGradient id="agw-glow" cx="50%" cy="45%" r="28%">
+      <stop offset="0%" stop-color="#C6FF3D" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#C6FF3D" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#C6FF3D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="agw-chrome" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EDEFF2"/>
+      <stop offset="48%" stop-color="#C9CDD2"/>
+      <stop offset="100%" stop-color="#5B6068"/>
+    </linearGradient>
+    <linearGradient id="agw-chrome-rev" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EDEFF2"/>
+      <stop offset="55%" stop-color="#9CA2AA"/>
+      <stop offset="100%" stop-color="#3E4249"/>
+    </linearGradient>
+    <pattern id="agw-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#EDEFF2" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Obsidian backdrop + subtle drafting grid -->
+  <rect width="1200" height="900" fill="url(#agw-bg)"/>
+  <rect width="1200" height="900" fill="url(#agw-grid)"/>
+  <rect width="1200" height="900" fill="url(#agw-glow)"/>
+
+  <!-- Subtle outer reticle ticks -->
+  <g stroke="#C6FF3D" stroke-opacity="0.35" stroke-width="1.5" fill="none">
+    <path d="M 310 238 L 310 214 L 334 214"/>
+    <path d="M 866 214 L 890 214 L 890 238"/>
+    <path d="M 310 644 L 310 668 L 334 668"/>
+    <path d="M 866 668 L 890 668 L 890 644"/>
+  </g>
+
+  <!-- Centered Gateway Emblem (safe within 21:9 band) -->
+  <g transform="translate(600, 412) scale(1.18)">
+    <!-- Outer orbital ring -->
+    <circle r="136" fill="none" stroke="#EDEFF2" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="6 8"/>
+
+    <!-- Left & Right Bridge Portals (bidirectional gateway arcs) -->
+    <path d="M -98 -64 A 118 118 0 0 0 -98 64" fill="none" stroke="url(#agw-chrome)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M 98 -64 A 118 118 0 0 1 98 64" fill="none" stroke="url(#agw-chrome-rev)" stroke-width="10" stroke-linecap="round"/>
+
+    <!-- Bidirectional channel conduit rails -->
+    <line x1="-116" y1="-16" x2="-48" y2="-16" stroke="#C9CDD2" stroke-width="4" stroke-linecap="round"/>
+    <line x1="48" y1="16" x2="116" y2="16" stroke="#C9CDD2" stroke-width="4" stroke-linecap="round"/>
+    <line x1="-116" y1="16" x2="-62" y2="16" stroke="#C6FF3D" stroke-width="3" stroke-linecap="round"/>
+    <line x1="62" y1="-16" x2="116" y2="-16" stroke="#C6FF3D" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Suspended Antigravity Delta-A Core -->
+    <path d="M 0 -76 L 64 56 L 34 56 L 0 -16 L -34 56 L -64 56 Z" fill="url(#agw-chrome)"/>
+    <!-- Floating acid-lime zero-gravity nucleus inside delta -->
+    <polygon points="0,10 18,42 -18,42" fill="#C6FF3D"/>
+    <circle cx="0" cy="-98" r="6" fill="#C6FF3D"/>
+    <circle cx="0" cy="98" r="4" fill="#C9CDD2"/>
+
+    <!-- Endpoint relay nodes -->
+    <circle cx="-118" cy="-16" r="6" fill="#EDEFF2"/>
+    <circle cx="118" cy="16" r="6" fill="#EDEFF2"/>
+    <circle cx="-118" cy="16" r="5" fill="#C6FF3D"/>
+    <circle cx="118" cy="-16" r="5" fill="#C6FF3D"/>
+  </g>
+
+  <!-- Crisp geometric wordmark inside safe zone -->
+  <text x="600" y="634" text-anchor="middle" fill="#EDEFF2" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="22" font-weight="500" letter-spacing="8">ANTIGRAVITY <tspan fill="#C6FF3D">//</tspan> GATEWAY</text>
+</svg>

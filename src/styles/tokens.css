@@ -1,0 +1,64 @@
+:root {
+  /* Core Polarity Palette — extracted from Arknights: Endfield "The Foundation" PV */
+  --void: #04060C;
+  --abyss: #080C17;
+  --slate: #101729;
+  --stark: #FFFFFF;
+  --alabaster: #F2F4F8;
+  --silver: #B8C2D8;
+  --ash: #74819E;
+
+  /* Signature Energy & Diagnostic Accents */
+  --cobalt: #1B42FF;
+  --cobalt-deep: #0D208A;
+  --cobalt-flare: #3D6BFF;
+  --azure: #38B6FF;
+  --phosphor: #2CF2C4;
+  --rgb-c: #00E5FF;
+  --rgb-m: #E838F5;
+  --ember: #D4B483;
+
+  /* Hairlines & Surfaces */
+  --line-dark: rgba(242, 244, 248, 0.14);
+  --line-dark-strong: rgba(242, 244, 248, 0.28);
+  --line-light: rgba(4, 6, 12, 0.14);
+  --line-light-strong: rgba(4, 6, 12, 0.34);
+  --cobalt-soft: rgba(27, 66, 255, 0.18);
+  --cobalt-glow: rgba(27, 66, 255, 0.55);
+
+  /* Typography Stacks */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Fluid Type Scale (375px -> 1440px) */
+  --text-hero: clamp(2.4rem, 1.35rem + 4.8vw, 5.75rem);
+  --text-hero-sub: clamp(1.35rem, 0.9rem + 1.8vw, 2.55rem);
+  --text-h2: clamp(1.9rem, 1.1rem + 3.2vw, 3.75rem);
+  --text-h3: clamp(1.2rem, 0.95rem + 0.9vw, 1.75rem);
+  --text-subtitle: clamp(0.92rem, 0.84rem + 0.3vw, 1.18rem);
+  --text-body: clamp(0.95rem, 0.92rem + 0.14vw, 1.0625rem);
+  --text-micro: clamp(0.66rem, 0.62rem + 0.12vw, 0.75rem);
+
+  /* Layout & Cinema Frame */
+  --bar-top: 40px;
+  --bar-bot: 42px;
+  --container-max: 1320px;
+  --gutter: clamp(16px, 3vw, 44px);
+  --sec-pad: clamp(84px, 10vw, 152px);
+
+  /* Motion */
+  --ease-cut: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-snap: 140ms;
+  --dur-mid: 380ms;
+  --dur-slow: 680ms;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --bar-top: 44px;
+    --bar-bot: 38px;
+  }
+}

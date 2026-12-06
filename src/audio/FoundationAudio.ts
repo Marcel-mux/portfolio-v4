@@ -1,0 +1,489 @@
+/**
+ * Procedural D-Phrygian Web Audio Engine ("THE FOUNDATION")
+ * Zero external audio assets — pure Web Audio API synthesis:
+ * - Cathedral sub-drone (D1/D2 + fifth shimmer pad + scroll-linked 24dB LPF)
+ * - Procedural 3.2s algorithmic dark hall convolution reverb IR
+ * - True sidechain auto-ducking (-7dB) during impact slashes & monolith bells
+ * - Quantized D-Phrygian micro-SFX (hover ticks, cipher decode, lock clicks, dither scan)
+ * - Live AnalyserNode driving the 5-bar Cinema Header FFT meter
+ */
+
+const D_PHRYGIAN_UPPER = [587.33, 622.25, 698.46, 783.99, 880.0, 932.33, 1046.5, 1174.66];
+
+class FoundationAudioEngine {
+  private ctx: AudioContext | null = null;
+  private masterGain: GainNode | null = null;
+  private sfxGain: GainNode | null = null;
+  private droneDuckGain: GainNode | null = null;
+  private droneFilter: BiquadFilterNode | null = null;
+  private reverbNode: ConvolverNode | null = null;
+  private analyser: AnalyserNode | null = null;
+  private freqBins: Uint8Array<ArrayBuffer> | null = null;
+  private waveShaperCurve: Float32Array<ArrayBuffer> | null = null;
+
+  private enabled = false;
+  private droneStarted = false;
+  private lastHoverAt = 0;
+  private lastCipherAt = 0;
+  private cipherCursor = 0;
+  private visibilityBound = false;
+
+  public isEnabled(): boolean {
+    return this.enabled;
+  }
+
+  private createDarkReverbIR(ctx: AudioContext, seconds = 3.2): AudioBuffer {
+    const rate = ctx.sampleRate;
+    const length = Math.floor(rate * seconds);
+    const buffer = ctx.createBuffer(2, length, rate);
+
+    for (let ch = 0; ch < 2; ch++) {
+      const data = buffer.getChannelData(ch);
+      let lp = 0;
+      for (let i = 0; i < length; i++) {
+        const progress = i / length;
+        const decay = Math.pow(1 - progress, 2.8);
+        const white = Math.random() * 2 - 1;
+        // Dark cathedral damping low-pass inside IR generation
+        lp = lp * 0.84 + white * 0.16;
+        data[i] = lp * decay * 0.65;
+      }
+    }
+    return buffer;
+  }
+
+  private createDistortionCurve(amount = 42): Float32Array<ArrayBuffer> {
+    const n = 256;
+    const curve = new Float32Array(new ArrayBuffer(n * 4));
+    for (let i = 0; i < n; i++) {
+      const x = (i * 2) / n - 1;
+      curve[i] = ((3 + amount) * x * 20 * (Math.PI / 180)) / (Math.PI + amount * Math.abs(x));
+    }
+    return curve;
+  }
+
+  private ensureContext(): AudioContext | null {
+    if (typeof window === 'undefined') return null;
+    if (this.ctx) return this.ctx;
+
+    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return null;
+
+    const ctx = new AudioCtx();
+    this.ctx = ctx;
+
+    const compressor = ctx.createDynamicsCompressor();
+    compressor.threshold.value = -14;
+    compressor.knee.value = 18;
+    compressor.ratio.value = 5;
+    compressor.attack.value = 0.005;
+    compressor.release.value = 0.18;
+
+    const masterGain = ctx.createGain();
+    masterGain.gain.value = 0.0001;
+
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 64;
+    analyser.smoothingTimeConstant = 0.78;
+    this.analyser = analyser;
+    this.freqBins = new Uint8Array(new ArrayBuffer(analyser.frequencyBinCount));
+
+    const reverb = ctx.createConvolver();
+    reverb.buffer = this.createDarkReverbIR(ctx, 3.1);
+    const reverbWet = ctx.createGain();
+    reverbWet.gain.value = 0.32;
+
+    const sfxGain = ctx.createGain();
+    sfxGain.gain.value = 0.72;
+
+    const droneDuck = ctx.createGain();
+    droneDuck.gain.value = 1.0;
+
+    // Routing graph
+    sfxGain.connect(masterGain);
+    sfxGain.connect(reverb);
+    droneDuck.connect(masterGain);
+    droneDuck.connect(reverb);
+    reverb.connect(reverbWet);
+    reverbWet.connect(masterGain);
+
+    masterGain.connect(compressor);
+    compressor.connect(analyser);
+    analyser.connect(ctx.destination);
+
+    this.masterGain = masterGain;
+    this.sfxGain = sfxGain;
+    this.droneDuckGain = droneDuck;
+    this.reverbNode = reverb;
+    this.waveShaperCurve = this.createDistortionCurve(48);
+
+    if (!this.visibilityBound) {
+      this.visibilityBound = true;
+      document.addEventListener('visibilitychange', () => {
+        if (!this.ctx || !this.masterGain || !this.enabled) return;
+        const now = this.ctx.currentTime;
+        this.masterGain.gain.cancelScheduledValues(now);
+        this.masterGain.gain.setTargetAtTime(document.hidden ? 0.0001 : 0.78, now, 0.14);
+      });
+    }
+
+    return ctx;
+  }
+
+  private startCathedralDrone(ctx: AudioContext) {
+    if (this.droneStarted || !this.droneDuckGain) return;
+    this.droneStarted = true;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 210;
+    filter.Q.value = 1.8;
+    this.droneFilter = filter;
+
+    const droneBus = ctx.createGain();
+    droneBus.gain.value = 0.14;
+    filter.connect(droneBus);
+    droneBus.connect(this.droneDuckGain);
+
+    // Slow atmospheric breathing LFO on cutoff
+    const lfo = ctx.createOscillator();
+    const lfoGain = ctx.createGain();
+    lfo.type = 'sine';
+    lfo.frequency.value = 0.07;
+    lfoGain.gain.value = 65;
+    lfo.connect(lfoGain);
+    lfoGain.connect(filter.frequency);
+    lfo.start();
+
+    // D1 sub + D2 dark triangle + A2/E3 cold fifth shimmer
+    const voices: Array<{ type: OscillatorType; freq: number; detune: number; gain: number }> = [
+      { type: 'sine', freq: 36.71, detune: -2, gain: 0.55 },
+      { type: 'triangle', freq: 73.42, detune: 3, gain: 0.28 },
+      { type: 'sawtooth', freq: 110.0, detune: -5, gain: 0.09 },
+      { type: 'sawtooth', freq: 164.81, detune: 5, gain: 0.055 },
+    ];
+
+    for (const v of voices) {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = v.type;
+      osc.frequency.value = v.freq;
+      osc.detune.value = v.detune;
+      g.gain.value = v.gain;
+      osc.connect(g);
+      g.connect(filter);
+      osc.start();
+    }
+  }
+
+  public async enable(): Promise<boolean> {
+    const ctx = this.ensureContext();
+    if (!ctx || !this.masterGain) return false;
+    if (ctx.state === 'suspended') {
+      await ctx.resume();
+    }
+    this.startCathedralDrone(ctx);
+    this.enabled = true;
+    const now = ctx.currentTime;
+    this.masterGain.gain.cancelScheduledValues(now);
+    this.masterGain.gain.setTargetAtTime(0.78, now, 0.22);
+    return true;
+  }
+
+  public disable(): void {
+    this.enabled = false;
+    if (!this.ctx || !this.masterGain) return;
+    const now = this.ctx.currentTime;
+    this.masterGain.gain.cancelScheduledValues(now);
+    this.masterGain.gain.setTargetAtTime(0.0001, now, 0.14);
+  }
+
+  public async toggle(): Promise<boolean> {
+    if (this.enabled) {
+      this.disable();
+      return false;
+    }
+    return this.enable();
+  }
+
+  public updateScroll(progress: number): void {
+    if (!this.ctx || !this.droneFilter || !this.enabled) return;
+    const targetCutoff = 190 + Math.min(1, Math.max(0, progress)) * 310;
+    this.droneFilter.frequency.setTargetAtTime(targetCutoff, this.ctx.currentTime, 0.25);
+  }
+
+  private duckDrone(depth = 0.42, holdSec = 0.18): void {
+    if (!this.ctx || !this.droneDuckGain) return;
+    const now = this.ctx.currentTime;
+    this.droneDuckGain.gain.cancelScheduledValues(now);
+    this.droneDuckGain.gain.setValueAtTime(this.droneDuckGain.gain.value, now);
+    this.droneDuckGain.gain.linearRampToValueAtTime(depth, now + 0.03);
+    this.droneDuckGain.gain.exponentialRampToValueAtTime(1.0, now + holdSec + 0.34);
+  }
+
+  /** Ultra-crisp tactical hover telemetry chirp (throttled 45ms) */
+  public hoverTick(): void {
+    if (!this.enabled || !this.ctx || !this.sfxGain) return;
+    const nowMs = performance.now();
+    if (nowMs - this.lastHoverAt < 45) return;
+    this.lastHoverAt = nowMs;
+
+    const ctx = this.ctx;
+    const t = ctx.currentTime;
+
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(1760, t);
+    osc.frequency.exponentialRampToValueAtTime(2640, t + 0.022);
+
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.linearRampToValueAtTime(0.055, t + 0.003);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.026);
+
+    osc.connect(gain);
+    gain.connect(this.sfxGain);
+    osc.start(t);
+    osc.stop(t + 0.03);
+  }
+
+  /** Quantized D-Phrygian micro tick during cipher scramble decode */
+  public cipherStep(): void {
+    if (!this.enabled || !this.ctx || !this.sfxGain) return;
+    const nowMs = performance.now();
+    if (nowMs - this.lastCipherAt < 34) return;
+    this.lastCipherAt = nowMs;
+
+    const ctx = this.ctx;
+    const t = ctx.currentTime;
+    const freq = D_PHRYGIAN_UPPER[this.cipherCursor % D_PHRYGIAN_UPPER.length];
+    this.cipherCursor++;
+
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, t);
+
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.linearRampToValueAtTime(0.028, t + 0.002);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.018);
+
+    osc.connect(gain);
+    gain.connect(this.sfxGain);
+    osc.start(t);
+    osc.stop(t + 0.022);
+  }
+
+  /** Mechanical lock click for buttons & category filters */
+  public clickLock(): void {
+    if (!this.enabled || !this.ctx || !this.sfxGain) return;
+    const ctx = this.ctx;
+    const t = ctx.currentTime;
+
+    // Metallic high transient
+    const hi = ctx.createOscillator();
+    const hiG = ctx.createGain();
+    hi.type = 'square';
+    hi.frequency.setValueAtTime(3100, t);
+    hi.frequency.exponentialRampToValueAtTime(920, t + 0.018);
+    hiG.gain.setValueAtTime(0.06, t);
+    hiG.gain.exponentialRampToValueAtTime(0.0001, t + 0.02);
+    hi.connect(hiG);
+    hiG.connect(this.sfxGain);
+    hi.start(t);
+    hi.stop(t + 0.025);
+
+    // Tight low latch thud
+    const lo = ctx.createOscillator();
+    const loG = ctx.createGain();
+    lo.type = 'sine';
+    lo.frequency.setValueAtTime(148, t);
+    lo.frequency.exponentialRampToValueAtTime(48, t + 0.085);
+    loG.gain.setValueAtTime(0.24, t);
+    loG.gain.exponentialRampToValueAtTime(0.0001, t + 0.095);
+    lo.connect(loG);
+    loG.connect(this.sfxGain);
+    lo.start(t);
+    lo.stop(t + 0.1);
+  }
+
+  /** Frame 05/11 Impact Cut: Sub-drop + WaveShaper metallic shear + auto-duck */
+  public impactSlash(): void {
+    if (!this.enabled || !this.ctx || !this.sfxGain) return;
+    const ctx = this.ctx;
+    const t = ctx.currentTime;
+    this.duckDrone(0.36, 0.24);
+
+    // 1. Sub drop punch (115Hz -> 32Hz)
+    const sub = ctx.createOscillator();
+    const subG = ctx.createGain();
+    sub.type = 'sine';
+    sub.frequency.setValueAtTime(118, t);
+    sub.frequency.exponentialRampToValueAtTime(32, t + 0.22);
+    subG.gain.setValueAtTime(0.42, t);
+    subG.gain.exponentialRampToValueAtTime(0.0001, t + 0.26);
+    sub.connect(subG);
+    subG.connect(this.sfxGain);
+    sub.start(t);
+    sub.stop(t + 0.28);
+
+    // 2. Metallic bit-crushed noise shear
+    const len = Math.floor(ctx.sampleRate * 0.15);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 1.3);
+    }
+
+    const noise = ctx.createBufferSource();
+    noise.buffer = buf;
+
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(4200, t);
+    bp.frequency.exponentialRampToValueAtTime(580, t + 0.13);
+    bp.Q.value = 3.2;
+
+    const shaper = ctx.createWaveShaper();
+    if (this.waveShaperCurve) shaper.curve = this.waveShaperCurve;
+
+    const nG = ctx.createGain();
+    nG.gain.setValueAtTime(0.18, t);
+    nG.gain.exponentialRampToValueAtTime(0.0001, t + 0.145);
+
+    noise.connect(bp);
+    bp.connect(shaper);
+    shaper.connect(nG);
+    nG.connect(this.sfxGain);
+    noise.start(t);
+  }
+
+  /** Subtle granular glitch flutter synced to periodic PV background cuts */
+  public glitchFlicker(): void {
+    if (!this.enabled || !this.ctx || !this.sfxGain) return;
+    const ctx = this.ctx;
+    const t = ctx.currentTime;
+
+    const len = Math.floor(ctx.sampleRate * 0.045);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      data[i] = (Math.random() * 2 - 1) * (i % 7 < 3 ? 1 : 0.15) * (1 - i / len);
+    }
+
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(2400 + Math.random() * 1400, t);
+    bp.Q.value = 4.5;
+
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.055, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+
+    src.connect(bp);
+    bp.connect(g);
+    g.connect(this.sfxGain);
+    src.start(t);
+  }
+
+  /** Frame 09 [SCAN MODE] granular CRT/datamosh interference burst */
+  public ditherScan(): void {
+    if (!this.enabled || !this.ctx || !this.sfxGain) return;
+    const ctx = this.ctx;
+    const t = ctx.currentTime;
+
+    for (let i = 0; i < 6; i++) {
+      const start = t + i * 0.022;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sawtooth';
+      const base = D_PHRYGIAN_UPPER[(i * 2) % D_PHRYGIAN_UPPER.length];
+      osc.frequency.setValueAtTime(base * 0.5, start);
+      osc.frequency.setValueAtTime(base * 1.5, start + 0.009);
+
+      g.gain.setValueAtTime(0.06, start);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + 0.019);
+
+      osc.connect(g);
+      g.connect(this.sfxGain);
+      osc.start(start);
+      osc.stop(start + 0.021);
+    }
+  }
+
+  /** Cold Cathedral FM Bell for Case Study open & Monolith events */
+  public monolithBell(): void {
+    if (!this.enabled || !this.ctx || !this.sfxGain || !this.reverbNode) return;
+    const ctx = this.ctx;
+    const t = ctx.currentTime;
+    this.duckDrone(0.55, 0.25);
+
+    const carrier = ctx.createOscillator();
+    const mod = ctx.createOscillator();
+    const modGain = ctx.createGain();
+    const outGain = ctx.createGain();
+
+    carrier.type = 'sine';
+    carrier.frequency.setValueAtTime(293.66, t); // D4
+
+    mod.type = 'sine';
+    mod.frequency.setValueAtTime(293.66 * 2.41, t); // Inharmonic bell partial
+
+    modGain.gain.setValueAtTime(340, t);
+    modGain.gain.exponentialRampToValueAtTime(8, t + 0.9);
+
+    outGain.gain.setValueAtTime(0.0001, t);
+    outGain.gain.linearRampToValueAtTime(0.2, t + 0.008);
+    outGain.gain.exponentialRampToValueAtTime(0.0001, t + 1.85);
+
+    mod.connect(modGain);
+    modGain.connect(carrier.frequency);
+    carrier.connect(outGain);
+    outGain.connect(this.sfxGain);
+    outGain.connect(this.reverbNode);
+
+    carrier.start(t);
+    mod.start(t);
+    carrier.stop(t + 1.9);
+    mod.stop(t + 1.9);
+  }
+
+  /** Ascending crystalline D-Phrygian triad for Copy Email & Form Send */
+  public signalOrdained(): void {
+    if (!this.enabled || !this.ctx || !this.sfxGain) return;
+    const ctx = this.ctx;
+    const t = ctx.currentTime;
+    const notes = [587.33, 880.0, 1174.66]; // D5 -> A5 -> D6
+
+    notes.forEach((freq, idx) => {
+      const start = t + idx * 0.068;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, start);
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.linearRampToValueAtTime(0.11, start + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + 0.55);
+
+      osc.connect(g);
+      g.connect(this.sfxGain!);
+      osc.start(start);
+      osc.stop(start + 0.58);
+    });
+  }
+
+  /** Returns 5 normalized FFT bar levels [0.15..1] for the Cinema Header visualizer */
+  public getVisualizerBars(): [number, number, number, number, number] {
+    if (!this.enabled || !this.analyser || !this.freqBins) {
+      return [0.18, 0.18, 0.18, 0.18, 0.18];
+    }
+    this.analyser.getByteFrequencyData(this.freqBins);
+    const pick = (i: number) => Math.max(0.18, Math.min(1, (this.freqBins![i] ?? 0) / 185));
+    return [pick(1), pick(3), pick(6), pick(10), pick(15)];
+  }
+}
+
+export const foundationAudio = new FoundationAudioEngine();

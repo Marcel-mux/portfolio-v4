@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <radialGradient id="ma-bg" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#1A1A1A"/>
+      <stop offset="65%" stop-color="#0A0A0A"/>
+      <stop offset="100%" stop-color="#050505"/>
+    </radialGradient>
+    <radialGradient id="ma-glow" cx="50%" cy="45%" r="30%">
+      <stop offset="0%" stop-color="#C6FF3D" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#C6FF3D" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#C6FF3D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ma-chrome" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EDEFF2"/>
+      <stop offset="50%" stop-color="#C9CDD2"/>
+      <stop offset="100%" stop-color="#575C64"/>
+    </linearGradient>
+    <pattern id="ma-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#EDEFF2" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#ma-bg)"/>
+  <rect width="1200" height="900" fill="url(#ma-grid)"/>
+  <rect width="1200" height="900" fill="url(#ma-glow)"/>
+
+  <!-- Reticle brackets -->
+  <g stroke="#C6FF3D" stroke-opacity="0.35" stroke-width="1.5" fill="none">
+    <path d="M 310 238 L 310 214 L 334 214"/>
+    <path d="M 866 214 L 890 214 L 890 238"/>
+    <path d="M 310 644 L 310 668 L 334 668"/>
+    <path d="M 866 668 L 890 668 L 890 644"/>
+  </g>
+
+  <!-- Centered Tri-Channel Multi-Agent Constellation -->
+  <g transform="translate(600, 420) scale(1.18)">
+    <!-- Outer sync orbit -->
+    <circle r="132" fill="none" stroke="#EDEFF2" stroke-opacity="0.14" stroke-width="1.5"/>
+    <circle r="88" fill="none" stroke="#C6FF3D" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="4 6"/>
+
+    <!-- Inter-agent triangle links (WA / TG / Hermes) -->
+    <polygon points="0,-96 86,56 -86,56" fill="none" stroke="url(#ma-chrome)" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Spokes from central 9Router hub to the 3 agent personas -->
+    <line x1="0" y1="0" x2="0" y2="-96" stroke="#C6FF3D" stroke-width="3.5"/>
+    <line x1="0" y1="0" x2="86" y2="56" stroke="#C6FF3D" stroke-width="3.5"/>
+    <line x1="0" y1="0" x2="-86" y2="56" stroke="#C6FF3D" stroke-width="3.5"/>
+
+    <!-- Top Agent Node (Hermes Orchestrator) -->
+    <g transform="translate(0, -96)">
+      <circle r="28" fill="#0D0E10" stroke="url(#ma-chrome)" stroke-width="6"/>
+      <circle r="9" fill="#C6FF3D"/>
+    </g>
+
+    <!-- Bottom-Left Agent Node (WhatsApp Baileys) -->
+    <g transform="translate(-86, 56)">
+      <circle r="28" fill="#0D0E10" stroke="url(#ma-chrome)" stroke-width="6"/>
+      <circle r="9" fill="#EDEFF2"/>
+    </g>
+
+    <!-- Bottom-Right Agent Node (Telegram Forum Bot) -->
+    <g transform="translate(86, 56)">
+      <circle r="28" fill="#0D0E10" stroke="url(#ma-chrome)" stroke-width="6"/>
+      <circle r="9" fill="#EDEFF2"/>
+    </g>
+
+    <!-- Central 9Router Swarm Nucleus -->
+    <circle r="26" fill="#C6FF3D"/>
+    <circle r="13" fill="#050505"/>
+    <circle r="5" fill="#C6FF3D"/>
+  </g>
+
+  <text x="600" y="634" text-anchor="middle" fill="#EDEFF2" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="22" font-weight="500" letter-spacing="8">MULTI-AGENT <tspan fill="#C6FF3D">//</tspan> ENGINE</text>
+</svg>
