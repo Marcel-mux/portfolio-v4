@@ -227,10 +227,10 @@ export const ActWork: React.FC<ActWorkProps> = ({
       className="relative z-10 overflow-x-clip border-t border-[var(--line-dark)] bg-[rgba(4,6,12,0.92)]"
     >
       {/* STATICALLY PINNED FULL-WIDTH STAGE */}
-      <div className="sticky top-[var(--bar-top)] flex h-[calc(100svh-var(--bar-top)-var(--bar-bot))] flex-col justify-center overflow-y-auto py-3 sm:py-6 xl:overflow-hidden">
-        <div className="f-container flex min-h-0 flex-col justify-center gap-3.5 sm:gap-5">
+      <div className="sticky top-[var(--bar-top)] flex h-[calc(100svh-var(--bar-top)-var(--bar-bot))] flex-col justify-center overflow-y-auto py-3 sm:py-4 xl:overflow-hidden xl:py-5">
+        <div className="f-container flex h-full min-h-0 flex-col justify-center gap-3 sm:gap-4">
           {/* Header + Discipline Filter Bar */}
-          <header className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+          <header className="flex shrink-0 flex-col justify-between gap-3 md:flex-row md:items-end">
             <div className="min-w-0">
               <div className="mb-1.5 flex flex-wrap items-center gap-2.5">
                 <FoundationCipherSVG text="ARCHIVE" height={13} className="text-[var(--stark)]" />
@@ -289,7 +289,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
           </header>
 
           {/* MINIMAL HAIRLINE CAD SCROLL-SYNC RAIL (Replaces bulky left totem) */}
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-3">
             <div className="relative flex-1 py-2">
               {/* Hairline base track */}
               <div className="relative h-[2px] w-full bg-[var(--line-dark)]">
@@ -434,7 +434,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
           </div>
 
           {/* DESKTOP (xl+): Full-Width Split Construct Index + Active Spotlight */}
-          <div className="hidden min-h-0 grid-cols-[1.08fr_0.92fr] items-center gap-8 xl:grid">
+          <div className="hidden min-h-0 flex-1 grid-cols-[1.08fr_0.92fr] items-center gap-7 xl:grid xl:gap-8">
             <ul className="divide-y divide-[var(--line-dark)] border-y border-[var(--line-dark)]">
               {visibleProjects.map((project, idx) => {
                 const isActive = idx === safeIdx;
@@ -450,7 +450,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
                         }
                       }}
                       onMouseEnter={() => foundationAudio.hoverTick()}
-                      className={`relative flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-3.5 text-left transition-all duration-200 ${
+                      className={`relative flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-3 text-left transition-all duration-200 ${
                         isActive
                           ? 'border-l-2 border-[var(--cobalt)] bg-[rgba(27,66,255,0.14)]'
                           : 'border-l-2 border-transparent hover:bg-[rgba(255,255,255,0.03)]'
@@ -505,9 +505,9 @@ export const ActWork: React.FC<ActWorkProps> = ({
             {activeProject && (
               <div
                 key={`desk-work-${activeProject.slug}`}
-                className="relative overflow-hidden border border-[var(--line-dark-strong)] bg-[var(--abyss)]"
+                className="relative flex max-h-full flex-col overflow-hidden border border-[var(--line-dark-strong)] bg-[var(--abyss)]"
               >
-                <div className="flex items-center justify-between border-b border-[var(--line-dark)] px-4 py-2.5">
+                <div className="flex shrink-0 items-center justify-between border-b border-[var(--line-dark)] px-4 py-2">
                   <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--azure)] uppercase">
                     LOCKED // {activeProject.cipherCode} · {activeProject.category}
                   </span>
@@ -518,7 +518,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
 
                 <div
                   onClick={() => onOpenProject(activeProject)}
-                  className="relative aspect-[16/11] cursor-pointer overflow-hidden bg-[var(--void)]"
+                  className="relative aspect-[16/10] max-h-[clamp(160px,31svh,295px)] w-full shrink-0 cursor-pointer overflow-hidden bg-[var(--void)]"
                 >
                   <video
                     key={activeProject.previewVideo}
@@ -540,17 +540,17 @@ export const ActWork: React.FC<ActWorkProps> = ({
                   <YReticles color="#FFFFFF" />
                 </div>
 
-                <div className="space-y-3.5 p-5">
+                <div className="space-y-3 p-4 xl:p-5">
                   <div>
-                    <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-[var(--stark)] uppercase">
+                    <h3 className="font-display truncate text-xl font-bold tracking-[-0.02em] text-[var(--stark)] uppercase xl:text-2xl">
                       <CipherText text={activeProject.title} calmFx={calmFx} />
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--silver)]">
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--silver)] xl:text-sm">
                       {activeProject.summary}
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 border-y border-[var(--line-dark)] py-3">
+                  <div className="grid grid-cols-3 gap-2 border-y border-[var(--line-dark)] py-2.5">
                     {activeProject.stats.map((st) => (
                       <div key={st.label}>
                         <p className="font-display text-lg font-bold text-[var(--stark)]">
