@@ -742,9 +742,9 @@ html[data-scan="true"] .cad-grid-overlay {
   background: var(--alabaster);
   color: var(--void);
   overflow-x: clip;
-  padding-block: var(--doc-cut);
+  padding-block: calc(var(--doc-cut) + 4px);
   clip-path: polygon(0 var(--doc-cut), 100% 0, 100% calc(100% - var(--doc-cut)), 0 100%);
-  margin-block: -24px;
+  margin-block: calc(var(--doc-cut) * -1 - 2px);
 }
 
 @media (max-width: 768px) {
