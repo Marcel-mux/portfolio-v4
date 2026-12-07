@@ -321,6 +321,19 @@ export const App: React.FC = () => {
     }, 680);
   }, [calmFx]);
 
+  const triggerPortraitPulse = useCallback(() => {
+    if (calmFx) {
+      foundationAudio.clickLock();
+      return;
+    }
+    setViewportInvertNonce((n) => n + 1);
+    setInvertPulse((n) => n + 1);
+    setKleinPulse((n) => n + 1);
+    setGlitchPulse((n) => n + 1);
+    setShockwaveNonce((n) => n + 1);
+    foundationAudio.impactSlash();
+  }, [calmFx]);
+
   const handleBootExitStart = useCallback(() => {
     clearBootTimers();
     setBootExiting(true);
@@ -550,7 +563,7 @@ export const App: React.FC = () => {
 
         <ActDoctrine calmFx={calmFx} onNavigate={handleNavigate} />
 
-        <ActArchitect calmFx={calmFx} />
+        <ActArchitect calmFx={calmFx} onTriggerPulse={triggerPortraitPulse} />
 
         <ActSignal
           calmFx={calmFx}
