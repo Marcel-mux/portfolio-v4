@@ -95,13 +95,14 @@ class FoundationAudioEngine {
   }
 
   private attachOstToContext(ctx: AudioContext): void {
-    if (!this.masterGain || this.ostSource) return;
+    if (!this.analyser || this.ostSource) return;
     const el = this.ensureOstElement();
     if (!el) return;
 
     const ostGain = ctx.createGain();
     ostGain.gain.value = this.ostVolume;
-    ostGain.connect(this.masterGain);
+    // Bypass synth DynamicsCompressor so mastered OST audio stays clean and uncompressed
+    ostGain.connect(this.analyser);
     this.ostGain = ostGain;
 
     try {
@@ -116,7 +117,7 @@ class FoundationAudioEngine {
   private syncDroneBalance(): void {
     if (!this.ctx || !this.droneBusGain) return;
     const now = this.ctx.currentTime;
-    const target = this.ostPlaying ? 0.02 : 0.14;
+    const target = this.ostPlaying ? 0.0001 : 0.14;
     this.droneBusGain.gain.cancelScheduledValues(now);
     this.droneBusGain.gain.setTargetAtTime(target, now, 0.25);
   }
@@ -258,6 +259,10 @@ class FoundationAudioEngine {
         const now = this.ctx.currentTime;
         this.masterGain.gain.cancelScheduledValues(now);
         this.masterGain.gain.setTargetAtTime(document.hidden ? 0.0001 : 0.78, now, 0.14);
+        if (this.ostGain) {
+          this.ostGain.gain.cancelScheduledValues(now);
+          this.ostGain.gain.setTargetAtTime(document.hidden ? 0.0001 : this.ostVolume, now, 0.14);
+        }
       });
     }
 
