@@ -296,7 +296,7 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
           05
         </span>
 
-        {/* Foundation Vertical Scroll-Down Cue below rail */}
+        {/* Foundation Vertical Scroll-Down Cue (pure animated vector below rail, no box/text) */}
         {currentIdx < NAV_ACTS.length && (
           <button
             type="button"
@@ -306,25 +306,62 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
             }}
             onMouseEnter={() => foundationAudio.hoverTick()}
             aria-label={`Scroll down to ${NAV_ACTS[currentIdx]?.label ?? 'next section'}`}
-            className="pointer-events-auto group mt-1 flex w-full cursor-pointer flex-col items-center gap-1.5 border border-[var(--line-dark-strong)] bg-[rgba(4,6,12,0.88)] px-0.5 py-2 transition-colors hover:border-[var(--azure)] hover:bg-[rgba(27,66,255,0.22)]"
+            className="pointer-events-auto group mt-1.5 flex w-full cursor-pointer flex-col items-center py-1 transition-transform duration-200 hover:translate-y-0.5"
           >
-            <span
-              className="h-1.5 w-1.5 rotate-45 border border-[var(--azure)] bg-[var(--cobalt)] shadow-[0_0_6px_var(--cobalt)]"
-              aria-hidden="true"
-            />
-            <span className="font-mono-tech text-[7.5px] tracking-[0.2em] text-[var(--silver)] uppercase transition-colors group-hover:text-[var(--stark)] [writing-mode:vertical-rl] rotate-180">
-              SCROLL
-            </span>
             <svg
-              viewBox="0 0 14 16"
+              viewBox="0 0 16 74"
               fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              className="h-3 w-2.5 text-[var(--azure)]"
+              className="h-[74px] w-4 drop-shadow-[0_0_8px_rgba(27,66,255,0.45)]"
               aria-hidden="true"
             >
-              <path d="M2.5 3.5 L7 8 L11.5 3.5" className="hero-scroll-chevron-1" strokeLinecap="square" />
-              <path d="M2.5 8.5 L7 13 L11.5 8.5" className="hero-scroll-chevron-2" strokeLinecap="square" />
+              {/* Top diamond anchor */}
+              <polygon
+                points="8,1 11.5,4.5 8,8 4.5,4.5"
+                stroke="#38B6FF"
+                strokeWidth="1.1"
+                fill="#1B42FF"
+              />
+              {/* Long vertical telemetry stem */}
+              <line
+                x1="8"
+                y1="10"
+                x2="8"
+                y2="50"
+                stroke="rgba(184,194,216,0.38)"
+                strokeWidth="1.2"
+              />
+              {/* Descending luminous pulse along stem */}
+              <rect
+                x="7.1"
+                y="10"
+                width="1.8"
+                height="9"
+                fill="#38B6FF"
+                className="hero-scroll-beam"
+              />
+              {/* Triple cascading downward chevrons */}
+              <path
+                d="M3 51 L8 56 L13 51"
+                stroke="#38B6FF"
+                strokeWidth="1.6"
+                strokeLinecap="square"
+                className="hero-scroll-chevron-1"
+              />
+              <path
+                d="M3 58 L8 63 L13 58"
+                stroke="#38B6FF"
+                strokeWidth="1.6"
+                strokeLinecap="square"
+                className="hero-scroll-chevron-2"
+              />
+              <path
+                d="M3 65 L8 70 L13 65"
+                stroke="#FFFFFF"
+                strokeOpacity="0.88"
+                strokeWidth="1.6"
+                strokeLinecap="square"
+                className="hero-scroll-chevron-3"
+              />
             </svg>
           </button>
         )}

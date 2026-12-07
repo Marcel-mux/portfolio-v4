@@ -513,7 +513,7 @@ export const ActHero: React.FC<ActHeroProps> = ({
           </div>
 
           {/* Foundation Tactical Scroll-Down Cue (Mobile/Tablet only; Desktop cue sits under right rail) */}
-          <div className="mt-4 flex items-center gap-3 sm:mt-5 lg:hidden">
+          <div className="mt-3 flex items-center gap-3 sm:mt-4 lg:hidden">
             <span
               aria-hidden="true"
               className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[var(--line-dark)] to-[var(--azure)]/45"
@@ -523,22 +523,24 @@ export const ActHero: React.FC<ActHeroProps> = ({
               onClick={() => onNavigate('work')}
               onMouseEnter={() => foundationAudio.hoverTick()}
               aria-label="Scroll down to Act II Constructs"
-              className="hud-chamfer-sm group inline-flex cursor-pointer items-center gap-2.5 border border-[var(--line-dark-strong)] bg-[rgba(4,6,12,0.82)] px-3.5 py-1.5 backdrop-blur-sm transition-colors hover:border-[var(--azure)] hover:bg-[rgba(27,66,255,0.18)]"
+              className="group inline-flex cursor-pointer items-center justify-center px-2 py-1"
             >
-              <span className="h-1.5 w-1.5 rotate-45 border border-[var(--azure)] bg-[var(--cobalt)] shadow-[0_0_6px_var(--cobalt)]" aria-hidden="true" />
-              <span className="font-mono-tech text-[9px] tracking-[0.18em] text-[var(--silver)] uppercase transition-colors group-hover:text-[var(--stark)] sm:text-[9.5px]">
-                SCROLL // DESCEND TO ACT II
-              </span>
               <svg
-                viewBox="0 0 14 16"
+                viewBox="0 0 16 44"
                 fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                className="h-3.5 w-3 text-[var(--azure)]"
+                className="h-11 w-4 drop-shadow-[0_0_8px_rgba(27,66,255,0.45)]"
                 aria-hidden="true"
               >
-                <path d="M2.5 3.5 L7 8 L11.5 3.5" className="hero-scroll-chevron-1" strokeLinecap="square" />
-                <path d="M2.5 8.5 L7 13 L11.5 8.5" className="hero-scroll-chevron-2" strokeLinecap="square" />
+                <polygon
+                  points="8,1 11,4 8,7 5,4"
+                  stroke="#38B6FF"
+                  strokeWidth="1.1"
+                  fill="#1B42FF"
+                />
+                <line x1="8" y1="8.5" x2="8" y2="25" stroke="rgba(184,194,216,0.42)" strokeWidth="1.2" />
+                <path d="M3 26 L8 31 L13 26" stroke="#38B6FF" strokeWidth="1.6" strokeLinecap="square" className="hero-scroll-chevron-1" />
+                <path d="M3 32.5 L8 37.5 L13 32.5" stroke="#38B6FF" strokeWidth="1.6" strokeLinecap="square" className="hero-scroll-chevron-2" />
+                <path d="M3 39 L8 44 L13 39" stroke="#FFFFFF" strokeOpacity="0.88" strokeWidth="1.6" strokeLinecap="square" className="hero-scroll-chevron-3" />
               </svg>
             </button>
             <span
