@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { HERO_METRICS } from '../data/portfolio';
 import { CipherText } from '../components/CipherText';
 import {
@@ -8,6 +8,15 @@ import {
   YReticles,
 } from '../components/SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
+
+const formatIknTime = (): string =>
+  new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Makassar',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  }).format(new Date());
 
 interface ActHeroProps {
   calmFx: boolean;
@@ -20,6 +29,15 @@ export const ActHero: React.FC<ActHeroProps> = ({
   onNavigate,
   onTriggerShockwave,
 }) => {
+  const [clock, setClock] = useState<string>(formatIknTime);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setClock(formatIknTime());
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
   return (
     <section
       id="hero"
@@ -47,17 +65,31 @@ export const ActHero: React.FC<ActHeroProps> = ({
         <AnimatedSwordTotem className="h-full w-full" />
       </div>
 
-      {/* Top Hero Coordinate Telemetry */}
-      <div className="f-container relative z-10 flex flex-wrap items-center justify-between gap-3 pt-2">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center gap-2 border border-[var(--line-dark-strong)] bg-[rgba(4,6,12,0.78)] px-3 py-1 font-mono-tech text-[10px] tracking-[0.16em] text-[var(--alabaster)] uppercase backdrop-blur-sm">
+      {/* Top Hero Coordinate Telemetry & Digital Clock */}
+      <div className="f-container relative z-10 flex items-center justify-between gap-2 pt-2">
+        <div className="flex items-center gap-2.5">
+          <span className="inline-flex items-center gap-2 border border-[var(--line-dark-strong)] bg-[rgba(4,6,12,0.78)] px-2.5 py-1 font-mono-tech text-[9.5px] tracking-[0.14em] text-[var(--alabaster)] uppercase backdrop-blur-sm sm:px-3 sm:text-[10px] sm:tracking-[0.16em]">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--phosphor)] shadow-[0_0_7px_var(--phosphor)]" />
             AVAILABLE REMOTE · IKN
           </span>
         </div>
 
-        <div className="font-mono-tech hidden items-center gap-4 text-[10px] tracking-[0.16em] text-[var(--silver)] uppercase sm:flex">
-          <span>0.9714° S · 116.7056° E</span>
+        <div className="flex items-center gap-3.5">
+          <span className="font-mono-tech hidden text-[10px] tracking-[0.16em] text-[var(--silver)] uppercase sm:inline">
+            0.9714° S · 116.7056° E
+          </span>
+          <span className="hidden text-[var(--ash)] sm:inline" aria-hidden="true">
+            |
+          </span>
+          <time
+            dateTime={clock}
+            aria-label={`Local Nusantara time ${clock} WITA`}
+            className="inline-flex items-center gap-2 border border-[var(--line-dark-strong)] bg-[rgba(4,6,12,0.78)] px-2.5 py-1 font-mono-tech text-[9.5px] tracking-[0.14em] text-[var(--stark)] uppercase tabular-nums backdrop-blur-sm sm:px-3 sm:text-[10px] sm:tracking-[0.16em]"
+          >
+            <span className="h-1.5 w-1.5 bg-[var(--cobalt)] shadow-[0_0_7px_var(--cobalt)]" />
+            <span>{clock}</span>
+            <span className="text-[var(--azure)]">WITA</span>
+          </time>
         </div>
       </div>
 
