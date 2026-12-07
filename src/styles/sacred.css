@@ -260,7 +260,7 @@ html[data-scan="true"] .cad-grid-overlay {
   animation: klein-knockout-flash 260ms var(--ease-cut) forwards;
 }
 
-/* FIG.01 Portrait — Clean monochrome base + periodic Foundation sunglasses invert & glitch slice */
+/* FIG.01 Portrait — Clean monochrome base + Foundation negative-invert & redaction slices on sunglasses */
 .portrait-base {
   transition: transform 480ms var(--ease-cut);
 }
@@ -270,9 +270,8 @@ html[data-scan="true"] .cad-grid-overlay {
   transform: scale(1.024);
 }
 
-.visor-lens-invert,
-.visor-slice-c,
-.visor-slice-m {
+.visor-neg-band,
+.visor-tear-shift {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -284,257 +283,220 @@ html[data-scan="true"] .cad-grid-overlay {
   opacity: 0;
 }
 
-.visor-lens-invert {
-  clip-path: url(#sunglasses-lens-clip);
-  filter: invert(1) contrast(1.48) brightness(1.08);
-  animation: visor-invert-cycle 4.2s steps(1, end) infinite;
+.visor-neg-band {
+  filter: invert(1) contrast(1.65) brightness(1.06);
+  animation: visor-neg-cycle 4.6s steps(1, end) infinite;
 }
 
-.visor-slice-c {
-  filter: invert(1) drop-shadow(-3px 0 0 rgba(0, 229, 255, 0.95)) sepia(100%) hue-rotate(150deg) saturate(3.2) contrast(1.3);
-  mix-blend-mode: screen;
-  animation: visor-slice-cycle-a 4.2s steps(1, end) infinite;
+.visor-tear-shift {
+  filter: contrast(1.45) brightness(1.08);
+  animation: visor-tear-cycle 4.6s steps(1, end) infinite;
 }
 
-.visor-slice-m {
-  filter: invert(1) drop-shadow(3px 0 0 rgba(232, 56, 245, 0.92)) sepia(100%) hue-rotate(252deg) saturate(3.1) contrast(1.3);
-  mix-blend-mode: screen;
-  animation: visor-slice-cycle-b 4.2s steps(1, end) infinite;
-}
-
-.visor-slice-k {
+.visor-redact-cobalt,
+.visor-redact-stark {
   position: absolute;
-  top: 28.4%;
-  left: 34.5%;
-  width: 20.5%;
-  height: 1.5%;
   pointer-events: none;
-  background: linear-gradient(90deg, var(--rgb-c) 0%, var(--cobalt) 42%, var(--stark) 72%, var(--rgb-m) 100%);
-  mix-blend-mode: screen;
   opacity: 0;
-  animation: visor-bar-cycle 4.2s steps(1, end) infinite;
 }
 
-@keyframes visor-invert-cycle {
-  0%, 75%, 100% {
+.visor-redact-cobalt {
+  top: 29.2%;
+  left: 36.2%;
+  width: 14.5%;
+  height: 0.75%;
+  background: var(--cobalt);
+  animation: visor-cobalt-cycle 4.6s steps(1, end) infinite;
+}
+
+.visor-redact-stark {
+  top: 27.8%;
+  left: 43.5%;
+  width: 9.5%;
+  height: 0.55%;
+  background: var(--stark);
+  animation: visor-stark-cycle 4.6s steps(1, end) infinite;
+}
+
+@keyframes visor-neg-cycle {
+  0%, 87%, 100% {
     opacity: 0;
+    clip-path: inset(28.4% 47.4% 69.8% 35.6%);
     transform: translate3d(0, 0, 0);
-  }
-  76% {
-    opacity: 0.92;
-    transform: translate3d(-2px, 0, 0);
-  }
-  79% {
-    opacity: 0;
-    transform: translate3d(0, 0, 0);
-  }
-  82% {
-    opacity: 1;
-    transform: translate3d(2px, 0, 0);
   }
   88% {
     opacity: 0.96;
-    transform: translate3d(-1px, 0, 0);
-  }
-  92% {
-    opacity: 0;
-  }
-  94% {
-    opacity: 0.85;
-    transform: translate3d(3px, 0, 0);
-  }
-  96% {
-    opacity: 0;
-  }
-}
-
-@keyframes visor-slice-cycle-a {
-  0%, 75%, 100% {
-    opacity: 0;
-    clip-path: inset(26% 45% 74% 35%);
-    transform: translate3d(0, 0, 0);
-  }
-  76% {
-    opacity: 0.9;
-    clip-path: inset(26% 45% 70.6% 35%);
-    transform: translate3d(-7px, 0, 0);
-  }
-  82% {
-    opacity: 0.86;
-    clip-path: inset(29.2% 46% 67.2% 35%);
-    transform: translate3d(8px, -1px, 0);
-  }
-  88% {
-    opacity: 0.78;
-    clip-path: inset(27.2% 44% 69.5% 36%);
+    clip-path: inset(27.8% 46.8% 70.6% 35.8%);
     transform: translate3d(-5px, 0, 0);
   }
-  94% {
-    opacity: 0.84;
-    clip-path: inset(28.5% 45% 68.5% 35%);
-    transform: translate3d(6px, 0, 0);
+  90% {
+    opacity: 1;
+    clip-path: inset(28.4% 47.4% 69.8% 35.6%);
+    transform: translate3d(4px, 0, 0);
   }
-  96% {
+  92% {
+    opacity: 0.95;
+    clip-path: inset(29.8% 48% 68.6% 36.2%);
+    transform: translate3d(-3px, 0, 0);
+  }
+  94% {
     opacity: 0;
   }
 }
 
-@keyframes visor-slice-cycle-b {
-  0%, 75%, 100% {
+@keyframes visor-tear-cycle {
+  0%, 87%, 100% {
     opacity: 0;
-    clip-path: inset(30% 46% 70% 34%);
+    clip-path: inset(29.9% 46.2% 68.7% 35%);
     transform: translate3d(0, 0, 0);
   }
-  77% {
-    opacity: 0.86;
-    clip-path: inset(29.6% 46% 66.8% 34%);
-    transform: translate3d(7px, 1px, 0);
+  88% {
+    opacity: 0.94;
+    clip-path: inset(29.9% 46.2% 68.7% 35%);
+    transform: translate3d(7px, 0, 0);
   }
-  83% {
-    opacity: 0.9;
-    clip-path: inset(26.2% 45% 70.2% 36%);
-    transform: translate3d(-8px, -1px, 0);
+  90% {
+    opacity: 0;
   }
-  89% {
-    opacity: 0.74;
-    clip-path: inset(30.2% 47% 66.6% 35%);
-    transform: translate3d(5px, 0, 0);
+  91% {
+    opacity: 0.95;
+    clip-path: inset(27.4% 46% 71.2% 35.5%);
+    transform: translate3d(-7px, 0, 0);
   }
   94% {
-    opacity: 0.82;
-    clip-path: inset(27% 45% 69.6% 35%);
-    transform: translate3d(-6px, 0, 0);
-  }
-  96% {
     opacity: 0;
   }
 }
 
-@keyframes visor-bar-cycle {
-  0%, 75%, 100% {
+@keyframes visor-cobalt-cycle {
+  0%, 87%, 100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scaleX(0.5);
+  }
+  89% {
+    opacity: 0.96;
+    transform: translate3d(-6px, 0, 0) scaleX(1.04);
+  }
+  91% {
+    opacity: 0;
+  }
+  93% {
+    opacity: 0.9;
+    transform: translate3d(5px, 4px, 0) scaleX(0.72);
+  }
+  95% {
+    opacity: 0;
+  }
+}
+
+@keyframes visor-stark-cycle {
+  0%, 87%, 100% {
     opacity: 0;
     transform: translate3d(0, 0, 0) scaleX(0.4);
   }
-  76% {
-    opacity: 0.85;
-    transform: translate3d(-8px, -1px, 0) scaleX(0.95);
-  }
-  82% {
-    opacity: 0;
-  }
   88% {
-    opacity: 0.92;
-    transform: translate3d(10px, 2px, 0) scaleX(1.08);
+    opacity: 0.96;
+    transform: translate3d(6px, 0, 0) scaleX(0.92);
+  }
+  90% {
+    opacity: 0;
   }
   92% {
-    opacity: 0;
+    opacity: 0.94;
+    transform: translate3d(-12px, 5px, 0) scaleX(1.06);
   }
   94% {
-    opacity: 0.78;
-    transform: translate3d(-6px, 0, 0) scaleX(0.7);
-  }
-  96% {
     opacity: 0;
   }
 }
 
-@keyframes visor-invert-burst {
+@keyframes visor-neg-burst {
   0% {
     opacity: 1;
-    transform: translate3d(-3px, 0, 0);
-  }
-  32% {
-    opacity: 1;
-    transform: translate3d(3px, 0, 0);
-  }
-  66% {
-    opacity: 0.92;
-    transform: translate3d(-1px, 0, 0);
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes visor-slice-burst-a {
-  0% {
-    opacity: 0.95;
-    clip-path: inset(26% 45% 70.6% 35%);
-    transform: translate3d(-9px, 0, 0);
-  }
-  38% {
-    opacity: 0.9;
-    clip-path: inset(29.2% 46% 67.2% 35%);
-    transform: translate3d(9px, -1px, 0);
-  }
-  74% {
-    opacity: 0.78;
-    clip-path: inset(27.2% 44% 69.5% 36%);
+    clip-path: inset(27.8% 46.8% 70.6% 35.8%);
     transform: translate3d(-5px, 0, 0);
   }
-  100% {
-    opacity: 0;
+  34% {
+    opacity: 1;
+    clip-path: inset(28.4% 47.4% 69.8% 35.6%);
+    transform: translate3d(4px, 0, 0);
   }
-}
-
-@keyframes visor-slice-burst-b {
-  0% {
-    opacity: 0.92;
-    clip-path: inset(29.6% 46% 66.8% 34%);
-    transform: translate3d(9px, 1px, 0);
-  }
-  38% {
-    opacity: 0.88;
-    clip-path: inset(26.2% 45% 70.2% 36%);
-    transform: translate3d(-9px, -1px, 0);
-  }
-  74% {
-    opacity: 0.74;
-    clip-path: inset(30.2% 47% 66.6% 35%);
-    transform: translate3d(5px, 0, 0);
+  68% {
+    opacity: 0.95;
+    clip-path: inset(29.8% 48% 68.6% 36.2%);
+    transform: translate3d(-3px, 0, 0);
   }
   100% {
     opacity: 0;
   }
 }
 
-@keyframes visor-bar-burst {
+@keyframes visor-tear-burst {
   0% {
     opacity: 0.95;
-    transform: translate3d(-10px, -1px, 0) scaleX(1.05);
+    clip-path: inset(29.9% 46.2% 68.7% 35%);
+    transform: translate3d(8px, 0, 0);
   }
-  50% {
-    opacity: 0.88;
-    transform: translate3d(10px, 2px, 0) scaleX(0.85);
+  48% {
+    opacity: 0.95;
+    clip-path: inset(27.4% 46% 71.2% 35.5%);
+    transform: translate3d(-8px, 0, 0);
   }
   100% {
     opacity: 0;
   }
 }
 
-.portrait-frame:hover .visor-lens-invert,
-.portrait-frame:focus-within .visor-lens-invert,
-.portrait-frame.portrait-pulsing .visor-lens-invert {
-  animation: visor-invert-burst 320ms steps(1, end) forwards;
+@keyframes visor-cobalt-burst {
+  0% {
+    opacity: 0.96;
+    transform: translate3d(-7px, 0, 0) scaleX(1.04);
+  }
+  52% {
+    opacity: 0.9;
+    transform: translate3d(6px, 4px, 0) scaleX(0.75);
+  }
+  100% {
+    opacity: 0;
+  }
 }
 
-.portrait-frame:hover .visor-slice-c,
-.portrait-frame:focus-within .visor-slice-c,
-.portrait-frame.portrait-pulsing .visor-slice-c {
-  animation: visor-slice-burst-a 320ms steps(1, end) forwards;
+@keyframes visor-stark-burst {
+  0% {
+    opacity: 0.96;
+    transform: translate3d(6px, 0, 0) scaleX(0.92);
+  }
+  54% {
+    opacity: 0.94;
+    transform: translate3d(-12px, 5px, 0) scaleX(1.06);
+  }
+  100% {
+    opacity: 0;
+  }
 }
 
-.portrait-frame:hover .visor-slice-m,
-.portrait-frame:focus-within .visor-slice-m,
-.portrait-frame.portrait-pulsing .visor-slice-m {
-  animation: visor-slice-burst-b 320ms steps(1, end) forwards;
+.portrait-frame:hover .visor-neg-band,
+.portrait-frame:focus-within .visor-neg-band,
+.portrait-frame.portrait-pulsing .visor-neg-band {
+  animation: visor-neg-burst 260ms steps(1, end) forwards;
 }
 
-.portrait-frame:hover .visor-slice-k,
-.portrait-frame:focus-within .visor-slice-k,
-.portrait-frame.portrait-pulsing .visor-slice-k {
-  animation: visor-bar-burst 320ms steps(1, end) forwards;
+.portrait-frame:hover .visor-tear-shift,
+.portrait-frame:focus-within .visor-tear-shift,
+.portrait-frame.portrait-pulsing .visor-tear-shift {
+  animation: visor-tear-burst 260ms steps(1, end) forwards;
+}
+
+.portrait-frame:hover .visor-redact-cobalt,
+.portrait-frame:focus-within .visor-redact-cobalt,
+.portrait-frame.portrait-pulsing .visor-redact-cobalt {
+  animation: visor-cobalt-burst 260ms steps(1, end) forwards;
+}
+
+.portrait-frame:hover .visor-redact-stark,
+.portrait-frame:focus-within .visor-redact-stark,
+.portrait-frame.portrait-pulsing .visor-redact-stark {
+  animation: visor-stark-burst 260ms steps(1, end) forwards;
 }
 
 @keyframes portrait-invert-flash {
@@ -1462,10 +1424,10 @@ html[data-calm="true"] .media-portal-anim {
 
 html[data-calm="true"] .viewport-invert-pulse,
 html[data-calm="true"] .viewport-klein-pulse,
-html[data-calm="true"] .visor-lens-invert,
-html[data-calm="true"] .visor-slice-c,
-html[data-calm="true"] .visor-slice-m,
-html[data-calm="true"] .visor-slice-k,
+html[data-calm="true"] .visor-neg-band,
+html[data-calm="true"] .visor-tear-shift,
+html[data-calm="true"] .visor-redact-cobalt,
+html[data-calm="true"] .visor-redact-stark,
 html[data-calm="true"] .glitch-title::before,
 html[data-calm="true"] .glitch-title::after {
   display: none !important;

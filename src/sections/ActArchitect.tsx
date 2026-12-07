@@ -83,36 +83,23 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({ calmFx, onTriggerPul
                     className="h-full w-full object-cover object-top"
                   />
 
-                  {/* Periodic Foundation Invert & Glitch Slice locked onto the sunglasses */}
+                  {/* Periodic Foundation Negative-Invert & Redaction Slices across the sunglasses */}
                   {!calmFx && (
                     <>
-                      <svg width="0" height="0" className="pointer-events-none absolute" aria-hidden="true">
-                        <defs>
-                          <clipPath id="sunglasses-lens-clip" clipPathUnits="objectBoundingBox">
-                            <ellipse cx="0.398" cy="0.305" rx="0.036" ry="0.0265" />
-                            <ellipse cx="0.4865" cy="0.289" rx="0.0355" ry="0.0285" />
-                          </clipPath>
-                        </defs>
-                      </svg>
                       <img
                         src="/assets/projects/profile.jpg"
                         alt=""
                         aria-hidden="true"
-                        className="visor-lens-invert"
+                        className="visor-neg-band"
                       />
                       <img
                         src="/assets/projects/profile.jpg"
                         alt=""
                         aria-hidden="true"
-                        className="visor-slice-c"
+                        className="visor-tear-shift"
                       />
-                      <img
-                        src="/assets/projects/profile.jpg"
-                        alt=""
-                        aria-hidden="true"
-                        className="visor-slice-m"
-                      />
-                      <div aria-hidden="true" className="visor-slice-k" />
+                      <div aria-hidden="true" className="visor-redact-cobalt" />
+                      <div aria-hidden="true" className="visor-redact-stark" />
                     </>
                   )}
                 </div>
