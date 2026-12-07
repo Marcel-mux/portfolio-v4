@@ -74,31 +74,35 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({ calmFx, onTriggerPul
                   pulsing && !calmFx ? 'portrait-pulse-invert' : ''
                 }`}
               >
-                <img
-                  src="/assets/projects/profile.jpg"
-                  alt="Portrait of Marcelino M. Turangan"
-                  loading="lazy"
-                  decoding="async"
-                  className="lunar-relief h-full w-full object-cover object-top"
-                />
+                <div className="portrait-base relative h-full w-full">
+                  <img
+                    src="/assets/projects/profile.jpg"
+                    alt="Portrait of Marcelino M. Turangan"
+                    loading="lazy"
+                    decoding="async"
+                    className="lunar-relief h-full w-full object-cover object-top"
+                  />
 
-                {/* Dual-layer Cyan / Magenta RGB Glitch Slice Ghosts */}
-                {!calmFx && (
-                  <>
-                    <img
-                      src="/assets/projects/profile.jpg"
-                      alt=""
-                      aria-hidden="true"
-                      className="portrait-glitch-c"
-                    />
-                    <img
-                      src="/assets/projects/profile.jpg"
-                      alt=""
-                      aria-hidden="true"
-                      className="portrait-glitch-m"
-                    />
-                  </>
-                )}
+                  {/* Periodic Foundation Negative-Invert & Redaction Slices across the sunglasses */}
+                  {!calmFx && (
+                    <>
+                      <img
+                        src="/assets/projects/profile.jpg"
+                        alt=""
+                        aria-hidden="true"
+                        className="visor-neg-band"
+                      />
+                      <img
+                        src="/assets/projects/profile.jpg"
+                        alt=""
+                        aria-hidden="true"
+                        className="visor-tear-shift"
+                      />
+                      <div aria-hidden="true" className="visor-redact-cobalt" />
+                      <div aria-hidden="true" className="visor-redact-stark" />
+                    </>
+                  )}
+                </div>
 
                 {/* Bayer / Halftone dot matrix & Cobalt moonlight rim */}
                 <div aria-hidden="true" className="portrait-halftone pointer-events-none absolute inset-0" />
