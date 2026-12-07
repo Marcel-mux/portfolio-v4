@@ -74,73 +74,48 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({ calmFx, onTriggerPul
                   pulsing && !calmFx ? 'portrait-pulse-invert' : ''
                 }`}
               >
-                <img
-                  src="/assets/projects/profile.jpg"
-                  alt="Portrait of Marcelino M. Turangan"
-                  loading="lazy"
-                  decoding="async"
-                  className="lunar-relief h-full w-full object-cover object-top"
-                />
+                <div className="portrait-base relative h-full w-full">
+                  <img
+                    src="/assets/projects/profile.jpg"
+                    alt="Portrait of Marcelino M. Turangan"
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-top"
+                  />
 
-                {/* Orbital Eclipse Halo aligned behind the silhouette in screen blend */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-[30%] left-1/2 h-[74%] w-[74%] -translate-x-1/2 -translate-y-1/2 mix-blend-screen opacity-50 transition-opacity duration-300 group-hover:opacity-95"
-                >
-                  <div className="absolute inset-[14%] rounded-full bg-[radial-gradient(circle,rgba(27,66,255,0.42)_0%,rgba(56,182,255,0.16)_46%,transparent_72%)]" />
-                  <svg viewBox="0 0 240 240" fill="none" className="h-full w-full">
-                    <g className="orbit-cw" style={{ transformOrigin: '120px 120px' }}>
-                      <circle
-                        cx="120"
-                        cy="120"
-                        r="98"
-                        stroke="#38B6FF"
-                        strokeWidth="0.9"
-                        strokeDasharray="4 6"
-                        opacity="0.55"
+                  {/* Periodic Foundation Invert & Glitch Slice locked onto the sunglasses */}
+                  {!calmFx && (
+                    <>
+                      <svg width="0" height="0" className="pointer-events-none absolute" aria-hidden="true">
+                        <defs>
+                          <clipPath id="sunglasses-lens-clip" clipPathUnits="objectBoundingBox">
+                            <ellipse cx="0.398" cy="0.305" rx="0.036" ry="0.0265" />
+                            <ellipse cx="0.4865" cy="0.289" rx="0.0355" ry="0.0285" />
+                          </clipPath>
+                        </defs>
+                      </svg>
+                      <img
+                        src="/assets/projects/profile.jpg"
+                        alt=""
+                        aria-hidden="true"
+                        className="visor-lens-invert"
                       />
-                      <circle cx="120" cy="22" r="3" fill="#FFFFFF" opacity="0.85" />
-                    </g>
-                    <circle
-                      cx="120"
-                      cy="120"
-                      r="74"
-                      stroke="#1B42FF"
-                      strokeWidth="1.2"
-                      opacity="0.7"
-                    />
-                    <line x1="120" y1="6" x2="120" y2="234" stroke="#38B6FF" strokeWidth="0.6" opacity="0.28" />
-                  </svg>
+                      <img
+                        src="/assets/projects/profile.jpg"
+                        alt=""
+                        aria-hidden="true"
+                        className="visor-slice-c"
+                      />
+                      <img
+                        src="/assets/projects/profile.jpg"
+                        alt=""
+                        aria-hidden="true"
+                        className="visor-slice-m"
+                      />
+                      <div aria-hidden="true" className="visor-slice-k" />
+                    </>
+                  )}
                 </div>
-
-                {/* Dual-layer Cyan / Magenta RGB Glitch Slice Ghosts */}
-                {!calmFx && (
-                  <>
-                    <img
-                      src="/assets/projects/profile.jpg"
-                      alt=""
-                      aria-hidden="true"
-                      className="portrait-glitch-c"
-                    />
-                    <img
-                      src="/assets/projects/profile.jpg"
-                      alt=""
-                      aria-hidden="true"
-                      className="portrait-glitch-m"
-                    />
-                  </>
-                )}
-
-                {/* Bayer / Halftone dot matrix & Cobalt moonlight rim */}
-                <div aria-hidden="true" className="portrait-halftone pointer-events-none absolute inset-0" />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[rgba(27,66,255,0.26)] via-transparent to-[rgba(56,182,255,0.14)] mix-blend-screen transition-opacity duration-300 group-hover:opacity-45"
-                />
-
-                {/* Biometric Scan Sweep + Klein-Blue Knockout Burst */}
-                {!calmFx && <div aria-hidden="true" className="portrait-scan-beam" />}
-                <div aria-hidden="true" className="klein-flash-layer" />
 
                 {/* Top Biometric Telemetry HUD (clears 4-corner YReticles) */}
                 <div
@@ -152,7 +127,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({ calmFx, onTriggerPul
                     MUX-01
                   </span>
                   <span className="font-mono-tech border border-[var(--line-dark)] bg-[rgba(4,6,12,0.74)] px-1.5 py-0.5 text-[8.5px] tracking-[0.14em] text-[var(--azure)] uppercase backdrop-blur-[2px] transition-colors group-hover:border-[var(--cobalt)] group-hover:text-[var(--stark)]">
-                    {pulsing ? 'INVERT // BURST' : 'ECLIPSE SYNC'}
+                    {pulsing ? 'INVERT // BURST' : 'VISOR // SYNC'}
                   </span>
                 </div>
 
