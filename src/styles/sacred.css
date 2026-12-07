@@ -262,13 +262,13 @@ html[data-scan="true"] .cad-grid-overlay {
 
 /* Lunar Bas-Relief portrait shader treatment + Foundation signal sync (Frames 17 & 18) */
 .lunar-relief {
-  filter: grayscale(100%) contrast(122%) brightness(0.95) sepia(22%) hue-rotate(192deg) saturate(165%);
+  filter: grayscale(100%) brightness(1.18) contrast(108%) sepia(15%) hue-rotate(192deg) saturate(145%);
   transition: filter 380ms var(--ease-cut), transform 520ms var(--ease-cut);
 }
 
 .portrait-frame:hover .lunar-relief,
 .portrait-frame:focus-within .lunar-relief {
-  filter: grayscale(100%) contrast(132%) brightness(1.04) sepia(26%) hue-rotate(196deg) saturate(185%);
+  filter: grayscale(100%) brightness(1.25) contrast(114%) sepia(16%) hue-rotate(195deg) saturate(155%);
   transform: scale(1.028);
 }
 
@@ -279,51 +279,16 @@ html[data-scan="true"] .cad-grid-overlay {
 }
 
 .portrait-halftone {
-  background-image: radial-gradient(rgba(56, 182, 255, 0.28) 0.85px, transparent 0.85px);
+  background-image: radial-gradient(rgba(56, 182, 255, 0.24) 0.85px, transparent 0.85px);
   background-size: 4px 4px;
   mix-blend-mode: screen;
-  opacity: 0.34;
+  opacity: 0.24;
   transition: opacity 280ms var(--ease-cut);
 }
 
 .portrait-frame:hover .portrait-halftone,
 .portrait-frame:focus-within .portrait-halftone {
-  opacity: 0.14;
-}
-
-@keyframes portrait-scan-sweep {
-  0% {
-    transform: translateY(-10%);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.55;
-  }
-  90% {
-    opacity: 0.55;
-  }
-  100% {
-    transform: translateY(112%);
-    opacity: 0;
-  }
-}
-
-.portrait-scan-beam {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 22px;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(27, 66, 255, 0.14) 55%,
-    rgba(56, 182, 255, 0.72) 94%,
-    rgba(255, 255, 255, 0.92) 100%
-  );
-  mix-blend-mode: screen;
-  animation: portrait-scan-sweep 6.2s linear infinite;
+  opacity: 0.1;
 }
 
 @keyframes portrait-slice-a {
@@ -1366,7 +1331,6 @@ html[data-calm="true"] .hud-boot-sync,
 html[data-calm="true"] .boot-deck-enter,
 html[data-calm="true"] .work-breach-sync,
 html[data-calm="true"] .seam-breach-pulse,
-html[data-calm="true"] .portrait-scan-beam,
 html[data-calm="true"] .portrait-pulse-invert,
 html[data-calm="true"] .code-stream-anim,
 html[data-calm="true"] .media-cover-anim,
@@ -1380,7 +1344,6 @@ html[data-calm="true"] .viewport-invert-pulse,
 html[data-calm="true"] .viewport-klein-pulse,
 html[data-calm="true"] .portrait-glitch-c,
 html[data-calm="true"] .portrait-glitch-m,
-html[data-calm="true"] .portrait-scan-beam,
 html[data-calm="true"] .glitch-title::before,
 html[data-calm="true"] .glitch-title::after {
   display: none !important;

@@ -107,8 +107,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({ calmFx, onTriggerPul
                   className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[rgba(27,66,255,0.26)] via-transparent to-[rgba(56,182,255,0.14)] mix-blend-screen transition-opacity duration-300 group-hover:opacity-45"
                 />
 
-                {/* Biometric Scan Sweep + Klein-Blue Knockout Burst */}
-                {!calmFx && <div aria-hidden="true" className="portrait-scan-beam" />}
+                {/* Klein-Blue Knockout Burst */}
                 <div aria-hidden="true" className="klein-flash-layer" />
 
                 {/* Top Biometric Telemetry HUD (clears 4-corner YReticles) */}
