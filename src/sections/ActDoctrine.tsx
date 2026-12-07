@@ -9,7 +9,7 @@ interface ActDoctrineProps {
   onNavigate: (id: string) => void;
 }
 
-const THRESHOLDS = [0.04, 0.36, 0.68] as const;
+const THRESHOLDS = [0.0, 0.34, 0.66] as const;
 
 /**
  * ACT III // THE DOCTRINE — Scroll-Pinned Stark Alabaster Polarity Inversion (Frames 16 & 19)
@@ -21,7 +21,7 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
   const barFillRef = useRef<HTMLDivElement | null>(null);
   const pctRef = useRef<HTMLSpanElement | null>(null);
   const orbitRef = useRef<SVGGElement | null>(null);
-  const [unlockedCount, setUnlockedCount] = useState<number>(calmFx ? 3 : 0);
+  const [unlockedCount, setUnlockedCount] = useState<number>(calmFx ? 3 : 1);
   const lastSoundIdxRef = useRef<number>(-1);
 
   useEffect(() => {
@@ -237,14 +237,14 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                 return (
                   <article
                     key={`mob-${pillar.index}-${isLocked}`}
-                    className={`relative border bg-[rgba(255,255,255,0.92)] p-5 transition-all duration-300 ${
+                    className={`relative border bg-[rgba(255,255,255,0.92)] px-6 pt-7 pb-8 transition-all duration-300 ${
                       isLocked
                         ? 'border-[var(--cobalt)] opacity-100 shadow-[0_14px_34px_rgba(27,66,255,0.14)]'
-                        : 'border-dashed border-[var(--line-light-strong)] opacity-45'
+                        : 'border-dashed border-[var(--line-light-strong)] opacity-55'
                     }`}
                   >
                     {isLocked && <span className="pillar-strike-flash" aria-hidden="true" />}
-                    {isLocked && <YReticles color="#1B42FF" />}
+                    {isLocked && <YReticles color="#1B42FF" className="opacity-65" />}
 
                     <div className="flex items-start justify-between gap-3">
                       <div>
@@ -304,8 +304,8 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                   key={pillar.index}
                   onMouseEnter={() => foundationAudio.hoverTick()}
                   style={{
-                    transform: locked ? 'translateY(0px) scale(1)' : 'translateY(34px) scale(0.95)',
-                    opacity: locked ? 1 : 0.22,
+                    transform: locked ? 'translateY(0px) scale(1)' : 'translateY(24px) scale(0.97)',
+                    opacity: locked ? 1 : 0.48,
                     transition: 'transform 420ms cubic-bezier(0.19, 1, 0.22, 1), opacity 340ms ease, border-color 220ms ease, box-shadow 260ms ease',
                   }}
                   className={`group relative flex flex-col justify-between overflow-hidden border p-6 xl:p-7 ${

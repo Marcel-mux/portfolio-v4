@@ -298,7 +298,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onScrollTop }) => 
       </div>
 
       {/* Monumental Watermark Footer */}
-      <footer className="border-t border-[var(--line-dark)] bg-[var(--void)] pt-12 pb-10">
+      <footer className="border-t border-[var(--line-dark)] bg-[var(--void)] pt-12 pb-24 sm:pb-20">
         <div className="f-container">
           <div
             aria-hidden="true"
@@ -309,7 +309,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onScrollTop }) => 
 
           <div className="font-mono-tech mt-8 flex flex-col items-center justify-between gap-4 border-t border-[var(--line-dark)] pt-6 text-[10.5px] tracking-[0.14em] text-[var(--ash)] uppercase sm:flex-row">
             <span>© 2026 MARCELINO M. TURANGAN // IKN {clock} WITA</span>
-            <span>RAW WEBGL2 GLSL · PROCEDURAL D-PHRYGIAN AUDIO</span>
+            <span>RAW WEBGL2 GLSL · D-PHRYGIAN AUDIO + OST</span>
             <button
               type="button"
               onClick={onScrollTop}

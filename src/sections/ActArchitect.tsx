@@ -52,9 +52,9 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({ calmFx }) => {
                 <YReticles color="#FFFFFF" />
               </div>
 
-              <figcaption className="font-mono-tech flex items-center justify-between border-t border-[var(--line-dark)] bg-[var(--void)] px-4 py-3 text-[10px] tracking-[0.15em] text-[var(--silver)] uppercase">
+              <figcaption className="font-mono-tech flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line-dark)] bg-[var(--void)] px-4 py-3 text-[10px] tracking-[0.15em] text-[var(--silver)] uppercase">
                 <span>FIG.01 // MARCELINO M.T</span>
-                <span className="text-[var(--azure)]">HOVER: CHROMA REVEAL</span>
+                <span className="hidden text-[var(--azure)] sm:inline">HOVER: CHROMA REVEAL</span>
               </figcaption>
             </figure>
 
