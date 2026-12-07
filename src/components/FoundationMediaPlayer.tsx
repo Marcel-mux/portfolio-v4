@@ -223,7 +223,7 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
     >
       {expanded ? (
         /* EXPANDED CONSOLE WITH ANIMATED RESTORED JUSTICE COVER ARTWORK */
-        <div className="relative ml-auto w-full max-w-[390px] overflow-hidden border border-[var(--line-dark-strong)] bg-[rgba(4,6,12,0.95)] text-[var(--alabaster)] shadow-[0_24px_80px_rgba(0,0,0,0.88)] backdrop-blur-md">
+        <div className="relative ml-auto w-full max-w-[390px] overflow-hidden border border-[var(--line-dark-strong)] bg-[rgba(4,6,12,0.96)] text-[var(--alabaster)] shadow-[0_24px_80px_rgba(0,0,0,0.88)] sm:backdrop-blur-md">
           {/* Top Console Bar */}
           <div className="flex items-center justify-between border-b border-[var(--line-dark)] px-3.5 py-2">
             <div className="flex items-center gap-2">
@@ -479,7 +479,7 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
         </div>
       ) : (
         /* COMPACT MINI-DECK CAPSULE WITH ANIMATED THUMBNAIL COVER */
-        <div className="ml-auto flex w-[258px] items-center gap-2 border border-[var(--line-dark-strong)] bg-[rgba(4,6,12,0.92)] p-1.5 pr-1.5 shadow-[0_14px_40px_rgba(0,0,0,0.75)] backdrop-blur-md sm:w-[276px]">
+        <div className="ml-auto flex w-[258px] items-center gap-2 border border-[var(--line-dark-strong)] bg-[rgba(4,6,12,0.96)] p-1.5 pr-1.5 shadow-[0_14px_40px_rgba(0,0,0,0.75)] sm:w-[276px] sm:backdrop-blur-md">
           {/* Animated Square Restored Justice Thumbnail */}
           <button
             type="button"

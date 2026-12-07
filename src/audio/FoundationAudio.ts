@@ -23,13 +23,12 @@ class FoundationAudioEngine {
   private waveShaperCurve: Float32Array<ArrayBuffer> | null = null;
 
   private ostEl: HTMLAudioElement | null = null;
-  private ostSource: MediaElementAudioSourceNode | null = null;
-  private ostGain: GainNode | null = null;
   private ostPlaying = false;
   private ostUserPaused = false;
   private ostVolume = 0.72;
   private ostDuration = 187.9;
   private ostTime = 0;
+  private ostLastSec = -1;
   private ostSubscribers = new Set<() => void>();
 
   private enabled = false;
@@ -67,7 +66,8 @@ class FoundationAudioEngine {
 
     const el = new Audio('/assets/audio/the-foundation-ost.mp3');
     el.loop = true;
-    el.preload = 'metadata';
+    el.preload = 'auto';
+    el.volume = this.ostVolume;
 
     el.addEventListener('loadedmetadata', () => {
       if (Number.isFinite(el.duration) && el.duration > 0) {
@@ -77,7 +77,11 @@ class FoundationAudioEngine {
     });
     el.addEventListener('timeupdate', () => {
       this.ostTime = el.currentTime || 0;
-      this.notifyOst();
+      const wholeSec = Math.floor(this.ostTime);
+      if (wholeSec !== this.ostLastSec) {
+        this.ostLastSec = wholeSec;
+        this.notifyOst();
+      }
     });
     el.addEventListener('play', () => {
       this.ostPlaying = true;
@@ -94,24 +98,10 @@ class FoundationAudioEngine {
     return el;
   }
 
-  private attachOstToContext(ctx: AudioContext): void {
-    if (!this.analyser || this.ostSource) return;
-    const el = this.ensureOstElement();
-    if (!el) return;
-
-    const ostGain = ctx.createGain();
-    ostGain.gain.value = this.ostVolume;
-    // Bypass synth DynamicsCompressor so mastered OST audio stays clean and uncompressed
-    ostGain.connect(this.analyser);
-    this.ostGain = ostGain;
-
-    try {
-      const source = ctx.createMediaElementSource(el);
-      source.connect(ostGain);
-      this.ostSource = source;
-    } catch {
-      // Fallback: element already attached or unsupported
-    }
+  private syncNativeOstVolume(): void {
+    if (!this.ostEl) return;
+    const silent = typeof document !== 'undefined' && document.hidden;
+    this.ostEl.volume = !this.enabled || silent ? 0 : this.ostVolume;
   }
 
   private syncDroneBalance(): void {
@@ -125,28 +115,26 @@ class FoundationAudioEngine {
   private bindUnlockListeners(): void {
     if (typeof window === 'undefined' || this.unlockHandler) return;
     const onUnlock = () => {
-      if (!this.enabled || !this.ctx) {
+      if (!this.enabled) {
         this.unbindUnlockListeners();
         return;
       }
-      const tryStartOst = () => {
-        if (this.enabled && !this.ostUserPaused) {
-          void this.playOst(false);
-        }
-      };
-      if (this.ctx.state === 'suspended') {
+      // Call el.play() synchronously in user gesture so iOS/Android Safari never rejects async autoplay
+      if (!this.ostUserPaused && this.ostEl && this.ostEl.paused) {
+        this.syncNativeOstVolume();
+        void this.ostEl.play().catch(() => {});
+      }
+      if (this.ctx && this.ctx.state === 'suspended') {
         void this.ctx
           .resume()
           .then(() => {
-            if (this.ctx?.state === 'running') {
+            if (this.ctx?.state === 'running' && (!this.ostEl?.paused || this.ostUserPaused)) {
               this.unbindUnlockListeners();
-              tryStartOst();
             }
           })
           .catch(() => {});
-      } else if (this.ctx.state === 'running') {
+      } else if (!this.ostEl?.paused || this.ostUserPaused) {
         this.unbindUnlockListeners();
-        tryStartOst();
       }
     };
     this.unlockHandler = onUnlock;
@@ -250,19 +238,15 @@ class FoundationAudioEngine {
     this.droneDuckGain = droneDuck;
     this.reverbNode = reverb;
     this.waveShaperCurve = this.createDistortionCurve(48);
-    this.attachOstToContext(ctx);
 
     if (!this.visibilityBound) {
       this.visibilityBound = true;
       document.addEventListener('visibilitychange', () => {
+        this.syncNativeOstVolume();
         if (!this.ctx || !this.masterGain || !this.enabled) return;
         const now = this.ctx.currentTime;
         this.masterGain.gain.cancelScheduledValues(now);
         this.masterGain.gain.setTargetAtTime(document.hidden ? 0.0001 : 0.78, now, 0.14);
-        if (this.ostGain) {
-          this.ostGain.gain.cancelScheduledValues(now);
-          this.ostGain.gain.setTargetAtTime(document.hidden ? 0.0001 : this.ostVolume, now, 0.14);
-        }
       });
     }
 
@@ -769,18 +753,11 @@ class FoundationAudioEngine {
     }
 
     if (ctx && ctx.state === 'suspended') {
-      try {
-        await ctx.resume();
-      } catch {
-        // Defer play until next user gesture
-      }
+      void ctx.resume().catch(() => {});
     }
 
-    if (ctx && ctx.state !== 'running') {
-      this.bindUnlockListeners();
-      return false;
-    }
-
+    // Play natively via OS media pipeline so mobile scrolling never underruns AudioContext buffers
+    this.syncNativeOstVolume();
     try {
       if (el.paused) {
         await el.play();
@@ -809,6 +786,7 @@ class FoundationAudioEngine {
     const clamped = Math.max(0, Math.min(dur, seconds));
     el.currentTime = clamped;
     this.ostTime = clamped;
+    this.ostLastSec = Math.floor(clamped);
     this.notifyOst();
   }
 
@@ -821,11 +799,7 @@ class FoundationAudioEngine {
   public setOstVolume(vol: number): void {
     const clamped = Math.max(0, Math.min(1, vol));
     this.ostVolume = clamped;
-    if (this.ctx && this.ostGain) {
-      this.ostGain.gain.setTargetAtTime(clamped, this.ctx.currentTime, 0.04);
-    } else if (this.ostEl) {
-      this.ostEl.volume = clamped;
-    }
+    this.syncNativeOstVolume();
     this.notifyOst();
   }
 
@@ -855,31 +829,54 @@ class FoundationAudioEngine {
     };
   }
 
-  /** Returns normalized FFT bar levels across music bins for visualizers */
+  /** Returns normalized FFT + native-OST-reactive bar levels for visualizers */
   public getSpectrumBars(count = 16): number[] {
     const out: number[] = [];
-    if (!this.enabled || !this.analyser || !this.freqBins || this.ctx?.state !== 'running') {
-      for (let i = 0; i < count; i++) out.push(0.14);
-      return out;
+    const hasCtx = this.enabled && this.analyser && this.freqBins && this.ctx?.state === 'running';
+    if (hasCtx) {
+      this.analyser!.getByteFrequencyData(this.freqBins!);
     }
-    this.analyser.getByteFrequencyData(this.freqBins);
-    const maxBin = Math.min(24, this.freqBins.length - 1);
+    const maxBin = hasCtx ? Math.min(24, this.freqBins!.length - 1) : 15;
+    const t = typeof performance !== 'undefined' ? performance.now() * 0.0045 : 0;
+
     for (let i = 0; i < count; i++) {
-      const binIdx = Math.min(maxBin, 1 + Math.floor((i / count) * maxBin));
-      const raw = this.freqBins[binIdx] ?? 0;
-      out.push(Math.max(0.12, Math.min(1, raw / 185)));
+      let level = 0.12;
+      if (hasCtx) {
+        const binIdx = Math.min(maxBin, 1 + Math.floor((i / count) * maxBin));
+        level = Math.max(level, Math.min(1, (this.freqBins![binIdx] ?? 0) / 185));
+      }
+      if (this.enabled && this.ostPlaying) {
+        const pulse =
+          0.26 +
+          0.32 * Math.abs(Math.sin(t * 1.15 + i * 0.55)) +
+          0.22 * Math.abs(Math.cos(t * 2.1 - i * 0.38));
+        level = Math.max(level, Math.min(0.96, pulse));
+      }
+      out.push(level);
     }
     return out;
   }
 
-  /** Returns 5 normalized FFT bar levels [0.15..1] for the Cinema Header visualizer */
+  /** Returns 5 normalized equalizer levels [0.18..1] for the Cinema Header visualizer */
   public getVisualizerBars(): [number, number, number, number, number] {
-    if (!this.enabled || !this.analyser || !this.freqBins || this.ctx?.state !== 'running') {
+    if (!this.enabled) {
       return [0.18, 0.18, 0.18, 0.18, 0.18];
     }
-    this.analyser.getByteFrequencyData(this.freqBins);
-    const pick = (i: number) => Math.max(0.18, Math.min(1, (this.freqBins![i] ?? 0) / 185));
-    return [pick(1), pick(3), pick(6), pick(10), pick(15)];
+    const hasCtx = this.analyser && this.freqBins && this.ctx?.state === 'running';
+    if (hasCtx) {
+      this.analyser!.getByteFrequencyData(this.freqBins!);
+    }
+    const t = typeof performance !== 'undefined' ? performance.now() * 0.005 : 0;
+    const picks = [1, 3, 6, 10, 15];
+    const bars = picks.map((bin, i) => {
+      let v = hasCtx ? Math.max(0.18, Math.min(1, (this.freqBins![bin] ?? 0) / 185)) : 0.18;
+      if (this.ostPlaying) {
+        const osc = 0.28 + 0.55 * Math.abs(Math.sin(t + i * 0.95));
+        v = Math.max(v, Math.min(1, osc));
+      }
+      return v;
+    });
+    return [bars[0], bars[1], bars[2], bars[3], bars[4]];
   }
 }
 

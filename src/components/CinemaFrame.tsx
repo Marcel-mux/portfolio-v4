@@ -81,7 +81,7 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
   return (
     <>
       {/* TOP CINEMA LETTERBOX HEADER */}
-      <header className="fixed top-0 right-0 left-0 z-50 h-[var(--bar-top)] border-b border-[var(--line-dark)] bg-[rgba(4,6,12,0.92)] backdrop-blur-md">
+      <header className="fixed top-0 right-0 left-0 z-50 h-[var(--bar-top)] border-b border-[var(--line-dark)] bg-[rgba(4,6,12,0.96)] sm:bg-[rgba(4,6,12,0.92)] sm:backdrop-blur-md">
         <div className="f-container flex h-full items-center justify-between gap-3">
           {/* Left Identity Telemetry */}
           <a
