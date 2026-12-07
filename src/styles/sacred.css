@@ -286,11 +286,11 @@ html[data-scan="true"] .cad-grid-overlay {
 }
 
 .marquee-track-fwd {
-  animation: marquee-scroll-fwd 34s linear infinite;
+  animation: marquee-scroll-fwd 72s linear infinite;
 }
 
 .marquee-track-rev {
-  animation: marquee-scroll-rev 38s linear infinite;
+  animation: marquee-scroll-rev 80s linear infinite;
 }
 
 .marquee-shell:hover .marquee-track,
