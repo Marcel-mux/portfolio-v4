@@ -2,11 +2,15 @@ import React, { useEffect, useRef, useState } from 'react';
 import { CipherText } from '../components/CipherText';
 import { MeshSchematic } from '../components/MeshSchematic';
 import { StackMarquee } from '../components/StackMarquee';
+import { FoundationMediaPlayer } from '../components/FoundationMediaPlayer';
+import type { ExperienceMode } from '../components/CinemaFrame';
 import { FoundationCipherSVG, TacticalBrackets, YReticles } from '../components/SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
 
 interface ActArchitectProps {
   calmFx: boolean;
+  experienceMode: ExperienceMode;
+  onEnsureMaximal: () => void;
   onTriggerPulse?: () => void;
 }
 
@@ -17,7 +21,12 @@ const FACTS = [
   { label: 'CORE STACK', value: 'Python, TypeScript, React/Next.js, Node.js, Linux, Tailscale' },
 ];
 
-export const ActArchitect: React.FC<ActArchitectProps> = ({ calmFx, onTriggerPulse }) => {
+export const ActArchitect: React.FC<ActArchitectProps> = ({
+  calmFx,
+  experienceMode,
+  onEnsureMaximal,
+  onTriggerPulse,
+}) => {
   const [pulsing, setPulsing] = useState(false);
   const [pulseCount, setPulseCount] = useState(0);
   const pulseTimerRef = useRef<number | null>(null);
@@ -242,6 +251,15 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({ calmFx, onTriggerPul
         {/* Full-Width Interactive 6-Node Tailscale Constellation (balances desktop grid cleanly) */}
         <div className="mt-6 lg:mt-8">
           <MeshSchematic calmFx={calmFx} />
+        </div>
+
+        {/* Dedicated OST Media Player Card below Telemetry */}
+        <div className="mt-6 lg:mt-8">
+          <FoundationMediaPlayer
+            calmFx={calmFx}
+            experienceMode={experienceMode}
+            onEnsureMaximal={onEnsureMaximal}
+          />
         </div>
       </div>
     </section>

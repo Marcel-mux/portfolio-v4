@@ -309,7 +309,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onScrollTop }) => 
       </div>
 
       {/* Monumental Watermark Footer */}
-      <footer className="border-t border-[var(--line-dark)] bg-[var(--void)] pt-12 pb-10 sm:pb-10">
+      <footer className="border-t border-[var(--line-dark)] bg-[var(--void)] pt-12 pb-12 sm:pb-12">
         <div className="f-container">
           <div
             aria-hidden="true"

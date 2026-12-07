@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { foundationAudio } from '../audio/FoundationAudio';
+import { CipherText } from './CipherText';
 import { TacticalBrackets, YReticles } from './SacredVectors';
 
 const IconPlay = ({ className = 'h-3.5 w-3.5' }: { className?: string }) => (
@@ -12,18 +13,6 @@ const IconPause = ({ className = 'h-3.5 w-3.5' }: { className?: string }) => (
   <svg viewBox="0 0 16 16" fill="currentColor" className={className} aria-hidden="true">
     <rect x="3.2" y="2.8" width="3.2" height="10.4" />
     <rect x="9.6" y="2.8" width="3.2" height="10.4" />
-  </svg>
-);
-
-const IconChevronUp = ({ className = 'h-3.5 w-3.5' }: { className?: string }) => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" className={className} aria-hidden="true">
-    <path d="M3.5 10 L8 5.5 L12.5 10" strokeLinecap="square" />
-  </svg>
-);
-
-const IconChevronDown = ({ className = 'h-3.5 w-3.5' }: { className?: string }) => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" className={className} aria-hidden="true">
-    <path d="M3.5 6 L8 10.5 L12.5 6" strokeLinecap="square" />
   </svg>
 );
 
@@ -58,7 +47,6 @@ const IconVolume = ({ muted, className = 'h-3.5 w-3.5' }: { muted: boolean; clas
 interface FoundationMediaPlayerProps {
   calmFx: boolean;
   experienceMode: 'maximal' | 'minimal';
-  hidden?: boolean;
   onEnsureMaximal: () => void;
 }
 
@@ -77,17 +65,17 @@ const formatTime = (sec: number): string => {
 export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
   calmFx,
   experienceMode,
-  hidden = false,
   onEnsureMaximal,
 }) => {
-  const [expanded, setExpanded] = useState(false);
   const [playing, setPlaying] = useState(() => foundationAudio.getOstState().playing);
   const [currentTime, setCurrentTime] = useState(() => foundationAudio.getOstState().currentTime);
   const [duration, setDuration] = useState(() => foundationAudio.getOstState().duration);
   const [volume, setVolume] = useState(() => foundationAudio.getOstState().volume);
   const [muted, setMuted] = useState(false);
   const [coverFlashNonce, setCoverFlashNonce] = useState(0);
+  const [inView, setInView] = useState(true);
 
+  const cardRef = useRef<HTMLDivElement | null>(null);
   const prevVolumeRef = useRef(0.72);
   const miniBarRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const spectrumBarRefs = useRef<Array<HTMLSpanElement | null>>([]);
@@ -105,29 +93,23 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
     return foundationAudio.subscribeOst(sync);
   }, []);
 
-  // Close expanded deck on Escape
+  // Pause spectrum animation when card is scrolled offscreen
   useEffect(() => {
-    if (!expanded) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        foundationAudio.clickLock();
-        setExpanded(false);
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [expanded]);
-
-  // Collapse deck if player becomes hidden (e.g. CaseStudyDrawer opens)
-  useEffect(() => {
-    if (hidden && expanded) {
-      setExpanded(false);
-    }
-  }, [hidden, expanded]);
+    const node = cardRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setInView(entries[0]?.isIntersecting ?? true);
+      },
+      { rootMargin: '120px' }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   // Audio-reactive DOM spectrum animation loop (zero React re-renders per frame)
   useEffect(() => {
-    if (hidden) return;
+    if (!inView) return;
     let raf = 0;
     let lastDraw = 0;
 
@@ -140,7 +122,7 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
       if (!playing || experienceMode === 'minimal') {
         for (let i = 0; i < 4; i++) {
           const el = miniBarRefs.current[i];
-          if (el) el.style.height = '2px';
+          if (el) el.style.height = '3px';
         }
         for (let i = 0; i < 16; i++) {
           const el = spectrumBarRefs.current[i];
@@ -157,25 +139,23 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
         if (!el) continue;
         const energy = bins[i * 3] ?? 0.2;
         const organic = calmFx ? 0 : Math.abs(Math.sin(t + i * 1.1)) * 0.16;
-        const h = Math.round(Math.min(1, energy + organic) * 12);
-        el.style.height = `${Math.max(2, h)}px`;
+        const h = Math.round(Math.min(1, energy + organic) * 14);
+        el.style.height = `${Math.max(3, h)}px`;
       }
 
-      if (expanded) {
-        for (let i = 0; i < 16; i++) {
-          const el = spectrumBarRefs.current[i];
-          if (!el) continue;
-          const energy = bins[i] ?? 0.18;
-          const organic = calmFx ? 0 : Math.abs(Math.sin(t * 1.15 + i * 0.6)) * 0.12;
-          const h = Math.round(Math.min(1, energy + organic) * 26);
-          el.style.height = `${Math.max(3, h)}px`;
-        }
+      for (let i = 0; i < 16; i++) {
+        const el = spectrumBarRefs.current[i];
+        if (!el) continue;
+        const energy = bins[i] ?? 0.18;
+        const organic = calmFx ? 0 : Math.abs(Math.sin(t * 1.15 + i * 0.6)) * 0.12;
+        const h = Math.round(Math.min(1, energy + organic) * 30);
+        el.style.height = `${Math.max(3, h)}px`;
       }
     };
 
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [playing, calmFx, experienceMode, expanded, hidden]);
+  }, [playing, calmFx, experienceMode, inView]);
 
   const handleTogglePlay = async () => {
     if (playing) {
@@ -226,348 +206,155 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
     foundationAudio.setOstVolume(v);
   };
 
-  const toggleExpanded = () => {
-    foundationAudio.clickLock();
-    setExpanded((prev) => !prev);
-  };
-
-  if (hidden) return null;
-
   const progressRatio = duration > 0 ? Math.min(1, Math.max(0, currentTime / duration)) : 0;
   const isActiveAnim = playing && !calmFx;
 
   return (
-    <>
-      {/* Click-outside scrim when expanded deck is open */}
-      {expanded && (
-        <div
-          aria-hidden="true"
-          onClick={() => {
-            foundationAudio.clickLock();
-            setExpanded(false);
-          }}
-          className="fixed inset-0 bottom-[var(--bar-bot)] z-[54] bg-[rgba(4,6,12,0.58)] backdrop-blur-[2px] sm:bg-[rgba(4,6,12,0.22)] sm:backdrop-blur-none"
-        />
-      )}
+    <div
+      ref={cardRef}
+      aria-label="The Foundation OST Media Player"
+      className="hud-grid-dark relative border border-[var(--line-dark)] bg-[rgba(8,12,23,0.86)] p-4 sm:p-5"
+    >
+      <TacticalBrackets color="var(--azure)" size={9} />
 
-      {/* EXPANDED ARTWORK CONSOLE POPOVER (anchored above bottom cinema bar) */}
-      {expanded && (
-        <section
-          aria-label="Expanded OST Deck Console"
-          className={`fixed inset-x-3 bottom-[calc(var(--bar-bot)+8px)] z-[56] sm:inset-x-auto sm:right-[var(--gutter)] sm:w-[390px] ${
-            !calmFx ? 'boot-deck-enter' : ''
-          }`}
-        >
-          <div className="hud-grid-dark relative overflow-hidden border border-[var(--line-dark-strong)] bg-[rgba(4,6,12,0.97)] text-[var(--alabaster)] shadow-[0_24px_80px_rgba(0,0,0,0.88)] sm:backdrop-blur-md">
-            <TacticalBrackets color="var(--azure)" size={8} />
-
-            {/* Top Console Bar */}
-            <div className="flex items-center justify-between border-b border-[var(--line-dark)] px-3.5 py-2">
-              <div className="flex items-center gap-2">
-                <span
-                  className={`h-2 w-2 rounded-full ${
-                    playing
-                      ? 'bg-[var(--azure)] shadow-[0_0_8px_var(--azure)]'
-                      : 'bg-[var(--ash)]'
-                  }`}
-                />
-                <span className="font-mono-tech text-[9.5px] tracking-[0.16em] text-[var(--silver)] uppercase">
-                  OST DECK // FND-THEME
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="font-mono-tech text-[9px] tracking-[0.14em] text-[var(--azure)] uppercase">
-                  {playing ? 'LIVE STREAM' : 'STANDBY'}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    foundationAudio.clickLock();
-                    setExpanded(false);
-                  }}
-                  aria-label="Minimize media player"
-                  className="cursor-pointer border border-[var(--line-dark)] p-1 text-[var(--silver)] transition-colors hover:border-[var(--cobalt)] hover:text-[var(--stark)]"
-                >
-                  <IconChevronDown className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            </div>
-
-            {/* Animated Widescreen Cover Stage (Restored Justice) */}
-            <div
-              onClick={handleCoverTrigger}
-              role="button"
-              tabIndex={0}
-              aria-label={`${playing ? 'Pause' : 'Play'} ${TRACK_TITLE}`}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  handleCoverTrigger();
-                }
-              }}
-              className="group relative aspect-[16/6.5] w-full cursor-pointer overflow-hidden border-b border-[var(--line-dark)] bg-[#04060C] sm:aspect-[16/7]"
-            >
-              <img
-                src={COVER_SRC}
-                alt="The Foundation — Restored Justice artwork"
-                className={`h-full w-full object-cover object-center transition-transform duration-500 ${
-                  isActiveAnim ? 'media-cover-anim' : 'group-hover:scale-[1.03]'
-                }`}
-              />
-
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 120 120"
-                fill="none"
-                className={`pointer-events-none absolute top-[-18%] left-1/2 h-[66%] w-auto -translate-x-1/2 ${
-                  isActiveAnim ? 'boot-spin-cw opacity-85' : 'opacity-40'
-                }`}
-              >
-                <circle
-                  cx="60"
-                  cy="60"
-                  r="46"
-                  stroke="#38B6FF"
-                  strokeWidth="1.2"
-                  strokeDasharray="24 14 8 18"
-                />
-                <circle
-                  cx="60"
-                  cy="60"
-                  r="38"
-                  stroke="#FFFFFF"
-                  strokeOpacity="0.6"
-                  strokeWidth="0.8"
-                  strokeDasharray="6 10"
-                />
-              </svg>
-
-              <div
-                aria-hidden="true"
-                className={`pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(27,66,255,0.28)_0%,transparent_64%)] ${
-                  isActiveAnim ? 'media-portal-anim' : 'opacity-45'
-                }`}
-              />
-
-              {isActiveAnim && (
-                <div
-                  aria-hidden="true"
-                  className="media-sweep-anim pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[rgba(56,182,255,0.28)] to-transparent"
-                />
-              )}
-
-              {!calmFx && coverFlashNonce > 0 && (
-                <span
-                  key={`cov-${coverFlashNonce}`}
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[var(--cobalt)] mix-blend-hard-light"
-                  style={{ animation: 'klein-knockout-flash 260ms var(--ease-cut) forwards' }}
-                />
-              )}
-
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#04060C] via-transparent to-[rgba(4,6,12,0.3)]"
-              />
-              <YReticles color="rgba(255,255,255,0.82)" />
-
-              {/* Live 16-Band Audio Spectrum Overlay */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute right-7 bottom-2.5 left-7 z-10 flex h-7 items-end gap-[3px]"
-              >
-                {Array.from({ length: 16 }).map((_, i) => (
-                  <span
-                    key={i}
-                    ref={(el) => {
-                      spectrumBarRefs.current[i] = el;
-                    }}
-                    className="flex-1 bg-gradient-to-t from-[var(--cobalt)] to-[var(--azure)] opacity-85 transition-[height] duration-75"
-                    style={{ height: '3px' }}
-                  />
-                ))}
-              </div>
-            </div>
-
-            {/* Track Metadata, Seek Bar & Transport */}
-            <div className="p-3.5 sm:p-4">
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <h3 className="font-endfield truncate text-sm font-bold tracking-[0.02em] text-[var(--stark)] uppercase">
-                    {TRACK_TITLE}
-                  </h3>
-                  <p className="font-mono-tech mt-0.5 truncate text-[10px] tracking-[0.12em] text-[var(--silver)] uppercase">
-                    {TRACK_SUB}
-                  </p>
-                </div>
-                <span className="font-mono-tech shrink-0 border border-[var(--line-dark-strong)] px-1.5 py-0.5 text-[9px] tracking-[0.12em] text-[var(--azure)] uppercase">
-                  ∞ LOOP
-                </span>
-              </div>
-
-              {/* Interactive Scrubber */}
-              <div className="mt-3">
-                <div
-                  role="slider"
-                  tabIndex={0}
-                  aria-label="Seek track position"
-                  aria-valuemin={0}
-                  aria-valuemax={Math.round(duration)}
-                  aria-valuenow={Math.round(currentTime)}
-                  onClick={handleSeekClick}
-                  onKeyDown={(e) => {
-                    if (e.key === 'ArrowRight') foundationAudio.skipOst(5);
-                    if (e.key === 'ArrowLeft') foundationAudio.skipOst(-5);
-                  }}
-                  className="group relative flex h-4 cursor-pointer items-center"
-                >
-                  <div className="relative h-[3px] w-full overflow-hidden bg-white/15">
-                    <div
-                      className="h-full origin-left bg-gradient-to-r from-[var(--cobalt)] to-[var(--azure)] transition-transform duration-75"
-                      style={{ transform: `scaleX(${Math.max(0.005, progressRatio)})` }}
-                    />
-                  </div>
-                  <span
-                    aria-hidden="true"
-                    className="absolute h-2.5 w-2.5 -translate-x-1/2 border border-[var(--stark)] bg-[var(--cobalt)] transition-transform group-hover:scale-125"
-                    style={{ left: `${progressRatio * 100}%` }}
-                  />
-                </div>
-                <div className="font-mono-tech mt-0.5 flex justify-between text-[9.5px] tracking-[0.12em] text-[var(--ash)] tabular-nums">
-                  <span>{formatTime(currentTime)}</span>
-                  <span>{formatTime(duration)}</span>
-                </div>
-              </div>
-
-              {/* Transport & Volume */}
-              <div className="mt-3 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      foundationAudio.clickLock();
-                      foundationAudio.skipOst(-10);
-                    }}
-                    aria-label="Rewind 10 seconds"
-                    className="cursor-pointer border border-[var(--line-dark-strong)] p-2 text-[var(--silver)] transition-colors hover:border-[var(--cobalt)] hover:text-[var(--stark)]"
-                  >
-                    <IconSeekBack className="h-3.5 w-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => void handleTogglePlay()}
-                    aria-label={playing ? 'Pause soundtrack' : 'Play soundtrack'}
-                    className="hud-chamfer-sm flex cursor-pointer items-center gap-1.5 bg-[var(--cobalt)] px-3.5 py-2 font-mono-tech text-[10px] font-semibold tracking-[0.14em] text-[var(--stark)] uppercase transition-colors hover:bg-[var(--azure)] hover:text-[var(--void)]"
-                  >
-                    {playing ? (
-                      <>
-                        <IconPause className="h-3.5 w-3.5" />
-                        <span>PAUSE</span>
-                      </>
-                    ) : (
-                      <>
-                        <IconPlay className="h-3.5 w-3.5" />
-                        <span>PLAY</span>
-                      </>
-                    )}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      foundationAudio.clickLock();
-                      foundationAudio.skipOst(10);
-                    }}
-                    aria-label="Forward 10 seconds"
-                    className="cursor-pointer border border-[var(--line-dark-strong)] p-2 text-[var(--silver)] transition-colors hover:border-[var(--cobalt)] hover:text-[var(--stark)]"
-                  >
-                    <IconSeekFwd className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={handleToggleMute}
-                    aria-label={muted ? 'Unmute track' : 'Mute track'}
-                    className="cursor-pointer text-[var(--silver)] hover:text-[var(--stark)]"
-                  >
-                    <IconVolume muted={muted || volume <= 0.01} className="h-3.5 w-3.5" />
-                  </button>
-                  <input
-                    type="range"
-                    min={0}
-                    max={1}
-                    step={0.02}
-                    value={muted ? 0 : volume}
-                    onChange={handleVolumeChange}
-                    aria-label="Track volume"
-                    className="h-1 w-16 cursor-pointer accent-[var(--cobalt)]"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* DOCKED BOTTOM CINEMA TELEMETRY BAR (zero content overlap on mobile & desktop) */}
-      <aside
-        aria-label="The Foundation OST Media Player"
-        className={`fixed inset-x-0 bottom-0 z-[55] border-t border-[var(--line-dark)] bg-[rgba(4,6,12,0.96)] pb-[env(safe-area-inset-bottom,0px)] sm:bg-[rgba(4,6,12,0.92)] sm:backdrop-blur-md ${
-          !calmFx ? 'boot-deck-enter' : ''
-        }`}
-      >
-        {/* Top-Edge Interactive Hairline Scrub Rail */}
-        <div
-          role="slider"
-          tabIndex={0}
-          aria-label="Seek track position"
-          aria-valuemin={0}
-          aria-valuemax={Math.round(duration)}
-          aria-valuenow={Math.round(currentTime)}
-          onClick={handleSeekClick}
-          onKeyDown={(e) => {
-            if (e.key === 'ArrowRight') foundationAudio.skipOst(5);
-            if (e.key === 'ArrowLeft') foundationAudio.skipOst(-5);
-          }}
-          className="group absolute inset-x-0 -top-[5px] z-20 flex h-[10px] cursor-pointer items-center"
-        >
-          <div className="relative h-[2px] w-full overflow-hidden bg-white/10 transition-[height] duration-150 group-hover:h-[3px]">
-            <div
-              className="h-full origin-left bg-gradient-to-r from-[var(--cobalt)] to-[var(--azure)] transition-transform duration-75"
-              style={{ transform: `scaleX(${Math.max(0.002, progressRatio)})` }}
+      {/* Card Header Strip (matches MeshSchematic telemetry header) */}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line-dark)] pb-2.5">
+        <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--azure)] uppercase">
+          <CipherText text="AUDIO DECK // THE FOUNDATION OST" calmFx={calmFx} />
+        </span>
+        <div className="font-mono-tech flex items-center gap-3 text-[10px] tracking-[0.14em] uppercase">
+          <span className="border border-[var(--line-dark)] bg-[rgba(4,6,12,0.72)] px-1.5 py-0.5 text-[9px] text-[var(--silver)]">
+            ∞ LOOP
+          </span>
+          <span className={`flex items-center gap-1.5 ${playing ? 'text-[var(--phosphor)]' : 'text-[var(--ash)]'}`}>
+            <span
+              className={`inline-block h-1.5 w-1.5 rounded-full ${
+                playing
+                  ? 'mesh-blink bg-[var(--phosphor)] shadow-[0_0_6px_var(--phosphor)]'
+                  : 'bg-[var(--ash)]'
+              }`}
             />
+            {playing ? 'LIVE STREAM' : 'STANDBY'}
+          </span>
+        </div>
+      </div>
+
+      {/* Main 2-Column Audio Stage & Tactical Controls */}
+      <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-[0.92fr_1.08fr] lg:gap-7">
+        {/* Left: Animated Widescreen Cover Stage (Restored Justice) */}
+        <div
+          onClick={handleCoverTrigger}
+          role="button"
+          tabIndex={0}
+          aria-label={`${playing ? 'Pause' : 'Play'} ${TRACK_TITLE}`}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              handleCoverTrigger();
+            }
+          }}
+          className="group relative aspect-[16/8.2] w-full cursor-pointer overflow-hidden border border-[var(--line-dark-strong)] bg-[#04060C] sm:aspect-[16/7.4]"
+        >
+          <img
+            src={COVER_SRC}
+            alt="The Foundation — Restored Justice artwork"
+            loading="lazy"
+            decoding="async"
+            className={`h-full w-full object-cover object-center transition-transform duration-500 ${
+              isActiveAnim ? 'media-cover-anim' : 'group-hover:scale-[1.03]'
+            }`}
+          />
+
+          {/* Orbital Eclipse Ring Overlay */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 120 120"
+            fill="none"
+            className={`pointer-events-none absolute top-[-18%] left-1/2 h-[68%] w-auto -translate-x-1/2 ${
+              isActiveAnim ? 'boot-spin-cw opacity-85' : 'opacity-40'
+            }`}
+          >
+            <circle
+              cx="60"
+              cy="60"
+              r="46"
+              stroke="#38B6FF"
+              strokeWidth="1.2"
+              strokeDasharray="24 14 8 18"
+            />
+            <circle
+              cx="60"
+              cy="60"
+              r="38"
+              stroke="#FFFFFF"
+              strokeOpacity="0.6"
+              strokeWidth="0.8"
+              strokeDasharray="6 10"
+            />
+          </svg>
+
+          {/* Pulsing Abyssal Cobalt Corona Glow */}
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(27,66,255,0.28)_0%,transparent_64%)] ${
+              isActiveAnim ? 'media-portal-anim' : 'opacity-45'
+            }`}
+          />
+
+          {/* Diagonal Iridescent Light Sweep */}
+          {isActiveAnim && (
+            <div
+              aria-hidden="true"
+              className="media-sweep-anim pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[rgba(56,182,255,0.28)] to-transparent"
+            />
+          )}
+
+          {/* Interactive Klein Knockout Flash */}
+          {!calmFx && coverFlashNonce > 0 && (
+            <span
+              key={`cov-${coverFlashNonce}`}
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[var(--cobalt)] mix-blend-hard-light"
+              style={{ animation: 'klein-knockout-flash 260ms var(--ease-cut) forwards' }}
+            />
+          )}
+
+          {/* Bottom Scrim & Reticles */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#04060C] via-transparent to-[rgba(4,6,12,0.3)]"
+          />
+          <YReticles color="rgba(255,255,255,0.82)" />
+
+          {/* Top-left Play Hint */}
+          <span className="font-mono-tech pointer-events-none absolute top-2.5 left-7 z-20 border border-[var(--line-dark)] bg-[rgba(4,6,12,0.78)] px-2 py-0.5 text-[8.5px] tracking-[0.14em] text-[var(--alabaster)] uppercase">
+            {playing ? 'ACTIVE // CLICK TO PAUSE' : 'READY // CLICK ARTWORK'}
+          </span>
+
+          {/* Live 16-Band Audio Spectrum Overlay */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute right-7 bottom-2.5 left-7 z-10 flex h-8 items-end gap-[3px]"
+          >
+            {Array.from({ length: 16 }).map((_, i) => (
+              <span
+                key={i}
+                ref={(el) => {
+                  spectrumBarRefs.current[i] = el;
+                }}
+                className="flex-1 bg-gradient-to-t from-[var(--cobalt)] to-[var(--azure)] opacity-85 transition-[height] duration-75"
+                style={{ height: '3px' }}
+              />
+            ))}
           </div>
         </div>
 
-        <div className="f-container flex h-[45px] items-center justify-between gap-2.5 sm:h-[43px] sm:gap-4">
-          {/* Left: Cover Thumb + Live EQ + Track Title */}
-          <button
-            type="button"
-            onClick={toggleExpanded}
-            aria-expanded={expanded}
-            aria-label={expanded ? 'Collapse OST artwork console' : 'Expand OST artwork console'}
-            className="group flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-left sm:flex-initial"
-          >
-            <span className="relative h-7 w-7 shrink-0 overflow-hidden border border-[var(--line-dark-strong)] bg-[#04060C] sm:h-7.5 sm:w-7.5">
-              <img
-                src={COVER_SRC}
-                alt="The Foundation Cover"
-                className={`h-full w-full object-cover object-[50%_22%] ${
-                  isActiveAnim ? 'media-cover-anim' : ''
-                }`}
-              />
-              {isActiveAnim && (
-                <span
-                  aria-hidden="true"
-                  className="boot-spin-cw pointer-events-none absolute inset-0.5 rounded-full border border-dashed border-[rgba(56,182,255,0.68)]"
-                />
-              )}
-            </span>
-
-            <span className="min-w-0 flex-1">
-              <span className="flex items-center gap-1.5">
-                <span className="inline-flex h-2.5 items-end gap-[1.5px]" aria-hidden="true">
+        {/* Right: Track Metadata, Scrubber, Transport & Volume */}
+        <div className="flex flex-col justify-between gap-4 border border-[var(--line-dark)] bg-[rgba(4,6,12,0.58)] p-4 sm:p-5">
+          <div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono-tech flex items-center gap-2 text-[9.5px] tracking-[0.15em] text-[var(--azure)] uppercase">
+                <span className="inline-flex h-3.5 items-end gap-[2px]" aria-hidden="true">
                   {[0, 1, 2, 3].map((i) => (
                     <span
                       key={i}
@@ -575,42 +362,31 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
                         miniBarRefs.current[i] = el;
                       }}
                       className="w-[2px] bg-[var(--azure)] transition-[height] duration-75"
-                      style={{ height: '2px' }}
+                      style={{ height: '3px' }}
                     />
                   ))}
                 </span>
-                <span
-                  className={`font-mono-tech text-[8.5px] tracking-[0.14em] uppercase ${
-                    playing ? 'text-[var(--azure)]' : 'text-[var(--silver)]'
-                  }`}
-                >
-                  {playing ? 'LIVE' : 'OST'}
-                </span>
-                <span className="font-mono-tech hidden text-[8.5px] tracking-[0.14em] text-[var(--ash)] uppercase md:inline">
-                  // FND-THEME
-                </span>
+                <span>{TRACK_SUB}</span>
               </span>
-
-              <span className="mt-0.5 flex items-baseline gap-2">
-                <span className="font-endfield truncate text-[11px] font-bold tracking-[0.02em] text-[var(--stark)] uppercase transition-colors group-hover:text-[var(--azure)] sm:text-[11.5px]">
-                  {TRACK_TITLE}
-                </span>
-                <span className="font-mono-tech hidden truncate text-[9px] tracking-[0.1em] text-[var(--ash)] uppercase lg:inline">
-                  · ENDFIELD INST.
-                </span>
+              <span className="font-mono-tech text-[9px] tracking-[0.14em] text-[var(--ash)] uppercase">
+                CH::FND-01
               </span>
-            </span>
-          </button>
+            </div>
 
-          {/* Center (Desktop md+): Inline Scrub Track + Timecode */}
-          <div className="hidden max-w-[340px] flex-1 items-center gap-2.5 md:flex">
-            <span className="font-mono-tech w-9 text-right text-[9.5px] tracking-[0.1em] text-[var(--silver)] tabular-nums">
-              {formatTime(currentTime)}
-            </span>
+            <h3 className="font-endfield mt-2 text-lg font-bold tracking-[0.02em] text-[var(--stark)] uppercase sm:text-xl">
+              {TRACK_TITLE}
+            </h3>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--silver)]">
+              Ambient cathedral synth &amp; D-Phrygian motif — continues streaming smoothly across all acts while you browse.
+            </p>
+          </div>
+
+          {/* Interactive Scrubber */}
+          <div>
             <div
               role="slider"
               tabIndex={0}
-              aria-label="Seek soundtrack"
+              aria-label="Seek track position"
               aria-valuemin={0}
               aria-valuemax={Math.round(duration)}
               aria-valuenow={Math.round(currentTime)}
@@ -619,9 +395,9 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
                 if (e.key === 'ArrowRight') foundationAudio.skipOst(5);
                 if (e.key === 'ArrowLeft') foundationAudio.skipOst(-5);
               }}
-              className="group relative flex h-5 flex-1 cursor-pointer items-center"
+              className="group relative flex h-5 cursor-pointer items-center"
             >
-              <div className="relative h-[2px] w-full overflow-hidden bg-white/15">
+              <div className="relative h-[3px] w-full overflow-hidden bg-white/15">
                 <div
                   className="h-full origin-left bg-gradient-to-r from-[var(--cobalt)] to-[var(--azure)] transition-transform duration-75"
                   style={{ transform: `scaleX(${Math.max(0.005, progressRatio)})` }}
@@ -629,79 +405,67 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
               </div>
               <span
                 aria-hidden="true"
-                className="absolute h-2 w-2 -translate-x-1/2 border border-[var(--stark)] bg-[var(--cobalt)] transition-transform group-hover:scale-125"
+                className="absolute h-2.5 w-2.5 -translate-x-1/2 border border-[var(--stark)] bg-[var(--cobalt)] transition-transform group-hover:scale-125"
                 style={{ left: `${progressRatio * 100}%` }}
               />
             </div>
-            <span className="font-mono-tech w-9 text-[9.5px] tracking-[0.1em] text-[var(--ash)] tabular-nums">
-              {formatTime(duration)}
-            </span>
+            <div className="font-mono-tech mt-0.5 flex justify-between text-[10px] tracking-[0.12em] text-[var(--ash)] tabular-nums">
+              <span>{formatTime(currentTime)}</span>
+              <span>{formatTime(duration)}</span>
+            </div>
           </div>
 
-          {/* Right: Transport, Volume (xl+), and Deck Toggle */}
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            {/* Mobile Compact Timecode */}
-            <span className="font-mono-tech text-[9px] tracking-[0.08em] text-[var(--ash)] tabular-nums md:hidden">
-              {formatTime(currentTime)}
-            </span>
+          {/* Transport & Volume */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line-dark)] pt-3.5">
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  foundationAudio.clickLock();
+                  foundationAudio.skipOst(-10);
+                }}
+                aria-label="Rewind 10 seconds"
+                className="cursor-pointer border border-[var(--line-dark-strong)] p-2 text-[var(--silver)] transition-colors hover:border-[var(--cobalt)] hover:text-[var(--stark)]"
+              >
+                <IconSeekBack className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleTogglePlay()}
+                aria-label={playing ? 'Pause soundtrack' : 'Play soundtrack'}
+                className="hud-chamfer-sm flex cursor-pointer items-center gap-1.5 bg-[var(--cobalt)] px-4 py-2 font-mono-tech text-[10px] font-semibold tracking-[0.14em] text-[var(--stark)] uppercase transition-colors hover:bg-[var(--azure)] hover:text-[var(--void)]"
+              >
+                {playing ? (
+                  <>
+                    <IconPause className="h-3.5 w-3.5" />
+                    <span>PAUSE</span>
+                  </>
+                ) : (
+                  <>
+                    <IconPlay className="h-3.5 w-3.5" />
+                    <span>PLAY OST</span>
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  foundationAudio.clickLock();
+                  foundationAudio.skipOst(10);
+                }}
+                aria-label="Forward 10 seconds"
+                className="cursor-pointer border border-[var(--line-dark-strong)] p-2 text-[var(--silver)] transition-colors hover:border-[var(--cobalt)] hover:text-[var(--stark)]"
+              >
+                <IconSeekFwd className="h-3.5 w-3.5" />
+              </button>
+            </div>
 
-            {/* Rewind -10s (sm+) */}
-            <button
-              type="button"
-              onClick={() => {
-                foundationAudio.clickLock();
-                foundationAudio.skipOst(-10);
-              }}
-              aria-label="Rewind 10 seconds"
-              className="hidden h-7 w-7 cursor-pointer items-center justify-center border border-[var(--line-dark)] text-[var(--silver)] transition-colors hover:border-[var(--cobalt)] hover:text-[var(--stark)] sm:flex"
-            >
-              <IconSeekBack className="h-3 w-3" />
-            </button>
-
-            {/* Primary Play / Pause */}
-            <button
-              type="button"
-              onClick={() => void handleTogglePlay()}
-              aria-label={playing ? 'Pause The Foundation OST' : 'Play The Foundation OST'}
-              className={`hud-chamfer-sm flex h-8 cursor-pointer items-center justify-center gap-1.5 px-2.5 font-mono-tech text-[9.5px] font-semibold tracking-[0.12em] uppercase transition-colors sm:h-7 sm:px-3 ${
-                playing
-                  ? 'bg-[var(--cobalt)] text-[var(--stark)] hover:bg-[var(--azure)] hover:text-[var(--void)]'
-                  : 'border border-[var(--line-dark-strong)] bg-[var(--abyss)] text-[var(--stark)] hover:border-[var(--cobalt)] hover:bg-[var(--cobalt)]'
-              }`}
-            >
-              {playing ? (
-                <>
-                  <IconPause className="h-3 w-3" />
-                  <span className="hidden sm:inline">PAUSE</span>
-                </>
-              ) : (
-                <>
-                  <IconPlay className="h-3 w-3 translate-x-[0.5px]" />
-                  <span className="hidden sm:inline">PLAY</span>
-                </>
-              )}
-            </button>
-
-            {/* Forward +10s (sm+) */}
-            <button
-              type="button"
-              onClick={() => {
-                foundationAudio.clickLock();
-                foundationAudio.skipOst(10);
-              }}
-              aria-label="Forward 10 seconds"
-              className="hidden h-7 w-7 cursor-pointer items-center justify-center border border-[var(--line-dark)] text-[var(--silver)] transition-colors hover:border-[var(--cobalt)] hover:text-[var(--stark)] sm:flex"
-            >
-              <IconSeekFwd className="h-3 w-3" />
-            </button>
-
-            {/* Inline Volume (xl+) */}
-            <div className="hidden items-center gap-1.5 border-l border-[var(--line-dark)] pl-2.5 xl:flex">
+            <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={handleToggleMute}
                 aria-label={muted ? 'Unmute track' : 'Mute track'}
-                className="cursor-pointer text-[var(--silver)] hover:text-[var(--stark)]"
+                className="cursor-pointer p-1 text-[var(--silver)] hover:text-[var(--stark)]"
               >
                 <IconVolume muted={muted || volume <= 0.01} className="h-3.5 w-3.5" />
               </button>
@@ -713,32 +477,12 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
                 value={muted ? 0 : volume}
                 onChange={handleVolumeChange}
                 aria-label="Track volume"
-                className="h-1 w-14 cursor-pointer accent-[var(--cobalt)]"
+                className="h-1 w-20 cursor-pointer accent-[var(--cobalt)] sm:w-24"
               />
             </div>
-
-            {/* Expand / Collapse Artwork Deck */}
-            <button
-              type="button"
-              onClick={toggleExpanded}
-              aria-expanded={expanded}
-              aria-label={expanded ? 'Minimize OST player' : 'Expand OST player'}
-              className={`flex h-8 cursor-pointer items-center justify-center gap-1 border px-2 font-mono-tech text-[9px] tracking-[0.12em] uppercase transition-colors sm:h-7 ${
-                expanded
-                  ? 'border-[var(--azure)] bg-[rgba(56,182,255,0.14)] text-[var(--azure)]'
-                  : 'border-[var(--line-dark)] text-[var(--silver)] hover:border-[var(--cobalt)] hover:text-[var(--stark)]'
-              }`}
-            >
-              <span className="hidden lg:inline">DECK</span>
-              {expanded ? (
-                <IconChevronDown className="h-3.5 w-3.5" />
-              ) : (
-                <IconChevronUp className="h-3.5 w-3.5" />
-              )}
-            </button>
           </div>
         </div>
-      </aside>
-    </>
+      </div>
+    </div>
   );
 };

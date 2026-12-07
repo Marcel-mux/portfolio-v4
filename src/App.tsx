@@ -7,7 +7,6 @@ import { BootPreloader } from './components/BootPreloader';
 import { CinemaFrame, type ExperienceMode } from './components/CinemaFrame';
 import { ImpactCurtain } from './components/ImpactCurtain';
 import { CaseStudyDrawer } from './components/CaseStudyDrawer';
-import { FoundationMediaPlayer } from './components/FoundationMediaPlayer';
 import { ActHero } from './sections/ActHero';
 import { ActWork } from './sections/ActWork';
 import { ActDoctrine } from './sections/ActDoctrine';
@@ -564,21 +563,18 @@ export const App: React.FC = () => {
 
         <ActDoctrine calmFx={calmFx} onNavigate={handleNavigate} />
 
-        <ActArchitect calmFx={calmFx} onTriggerPulse={triggerPortraitPulse} />
+        <ActArchitect
+          calmFx={calmFx}
+          experienceMode={experienceMode}
+          onEnsureMaximal={() => handleSelectMode('maximal')}
+          onTriggerPulse={triggerPortraitPulse}
+        />
 
         <ActSignal
           calmFx={calmFx}
           onScrollTop={() => handleNavigate('hero')}
         />
       </main>
-
-      {/* Arknights: Endfield — The Foundation OST Media Player */}
-      <FoundationMediaPlayer
-        calmFx={calmFx}
-        experienceMode={experienceMode}
-        hidden={!booted || Boolean(selectedProject)}
-        onEnsureMaximal={() => handleSelectMode('maximal')}
-      />
 
       {/* Fullscreen Case Study Dossier */}
       <CaseStudyDrawer
