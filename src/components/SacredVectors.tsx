@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 /**
  * Custom Constructivist Foundation Glyph Alphabet (Frames 08, 10, 14, 15, 18)
@@ -285,3 +285,125 @@ export const AnimatedSwordTotem: React.FC<{ className?: string }> = ({ className
     </svg>
   </div>
 );
+
+/**
+ * Endfield-style 4-Corner L-Brackets ([ ]) for tactical terminal framing.
+ * Automatically triggers a crisp 420ms stepped glitch-reveal sequence on its
+ * containing box when scrolled into view or mounted (disabled in calm/reduced-motion).
+ */
+export const TacticalBrackets: React.FC<{
+  className?: string;
+  color?: string;
+  size?: number;
+  inset?: string;
+  reveal?: boolean;
+  ready?: boolean;
+}> = ({
+  className = '',
+  color = 'var(--azure)',
+  size = 9,
+  inset = '0px',
+  reveal = true,
+  ready = true,
+}) => {
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const [phase, setPhase] = useState<'idle' | 'glitching' | 'locked'>(
+    reveal ? 'idle' : 'locked'
+  );
+
+  useEffect(() => {
+    if (!reveal) {
+      setPhase('locked');
+      return;
+    }
+
+    if (!ready) {
+      setPhase('idle');
+      return;
+    }
+
+    const isCalm = document.documentElement.dataset.calm === 'true';
+    const reduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (isCalm || reduced) {
+      setPhase('locked');
+      return;
+    }
+
+    const node = rootRef.current;
+    const host = node?.parentElement ?? node;
+    if (!host) return;
+
+    let timer = 0;
+    let triggered = false;
+
+    const triggerGlitch = () => {
+      if (triggered) return;
+      triggered = true;
+      setPhase('glitching');
+      if (node?.parentElement) {
+        node.parentElement.classList.add('hud-box-glitch-reveal');
+      }
+      timer = window.setTimeout(() => {
+        if (node?.parentElement) {
+          node.parentElement.classList.remove('hud-box-glitch-reveal');
+        }
+        setPhase('locked');
+      }, 720);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            observer.disconnect();
+            triggerGlitch();
+            break;
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -4% 0px' }
+    );
+
+    observer.observe(host);
+
+    return () => {
+      observer.disconnect();
+      if (timer) window.clearTimeout(timer);
+      if (node?.parentElement) {
+        node.parentElement.classList.remove('hud-box-glitch-reveal');
+      }
+    };
+  }, [reveal, ready]);
+
+  const snapClass = phase === 'glitching' ? 'hud-bracket-snap' : '';
+
+  return (
+    <div
+      ref={rootRef}
+      className={`pointer-events-none absolute z-20 ${className}`}
+      style={{ inset }}
+      aria-hidden="true"
+    >
+      {phase === 'glitching' && <span className="hud-glitch-scan-layer" />}
+      <span
+        className={`absolute top-0 left-0 border-t-2 border-l-2 ${snapClass}`}
+        style={{ width: size, height: size, borderColor: color }}
+      />
+      <span
+        className={`absolute top-0 right-0 border-t-2 border-r-2 ${snapClass}`}
+        style={{ width: size, height: size, borderColor: color }}
+      />
+      <span
+        className={`absolute bottom-0 left-0 border-b-2 border-l-2 ${snapClass}`}
+        style={{ width: size, height: size, borderColor: color }}
+      />
+      <span
+        className={`absolute right-0 bottom-0 border-r-2 border-b-2 ${snapClass}`}
+        style={{ width: size, height: size, borderColor: color }}
+      />
+    </div>
+  );
+};

@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { CipherText } from '../components/CipherText';
 import { MeshSchematic } from '../components/MeshSchematic';
 import { StackMarquee } from '../components/StackMarquee';
-import { FoundationCipherSVG, YReticles } from '../components/SacredVectors';
+import { FoundationCipherSVG, TacticalBrackets, YReticles } from '../components/SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
 
 interface ActArchitectProps {
@@ -130,6 +130,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({ calmFx, onTriggerPul
                 </div>
 
                 <YReticles color="#FFFFFF" />
+                <TacticalBrackets color="var(--azure)" size={8} />
               </div>
 
               <figcaption className="font-mono-tech flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line-dark)] bg-[var(--void)] px-4 py-3 text-[10px] tracking-[0.15em] text-[var(--silver)] uppercase">
@@ -207,16 +208,29 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({ calmFx, onTriggerPul
             </div>
 
             {/* Structured Facts Grid */}
-            <dl className="grid grid-cols-1 gap-4 border-y border-[var(--line-dark)] py-5 sm:grid-cols-2">
-              {FACTS.map((f) => (
-                <div key={f.label}>
-                  <dt className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--ash)] uppercase">
-                    {f.label}
-                  </dt>
-                  <dd className="mt-1 text-sm text-[var(--alabaster)]">{f.value}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="hud-grid-dark relative border border-[var(--line-dark)] bg-[rgba(8,12,23,0.65)] p-4 sm:p-5">
+              <TacticalBrackets color="var(--azure)" size={8} />
+              <div className="mb-3 flex items-center justify-between border-b border-[var(--line-dark)] pb-2">
+                <span className="font-mono-tech text-[9.5px] tracking-[0.16em] text-[var(--azure)] uppercase">
+                  <CipherText text="OPERATOR PROFILE // SPEC" calmFx={calmFx} />
+                </span>
+                <span className="font-mono-tech text-[9px] tracking-[0.14em] text-[var(--phosphor)] uppercase">
+                  ● VERIFIED
+                </span>
+              </div>
+              <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {FACTS.map((f, idx) => (
+                  <div key={f.label}>
+                    <dt className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--ash)] uppercase">
+                      [0{idx + 1}] {f.label}
+                    </dt>
+                    <dd className="mt-1 text-sm text-[var(--alabaster)]">
+                      <CipherText text={f.value} calmFx={calmFx} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         </div>
 
@@ -227,7 +241,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({ calmFx, onTriggerPul
 
         {/* Full-Width Interactive 6-Node Tailscale Constellation (balances desktop grid cleanly) */}
         <div className="mt-6 lg:mt-8">
-          <MeshSchematic />
+          <MeshSchematic calmFx={calmFx} />
         </div>
       </div>
     </section>

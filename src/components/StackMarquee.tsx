@@ -5,17 +5,168 @@ import {
   type StackItem,
 } from '../data/portfolio';
 import { CipherText } from './CipherText';
+import { StackBrandLogo } from './StackBrandLogo';
+import { TacticalBrackets } from './SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
 
 interface StackMarqueeProps {
   calmFx: boolean;
 }
 
-const DOMAIN_DOT_CLASS: Record<StackItem['domain'], string> = {
-  CORE: 'bg-[var(--stark)]',
-  WEB: 'bg-[var(--azure)] shadow-[0_0_6px_var(--azure)]',
-  AI: 'bg-[var(--phosphor)] shadow-[0_0_6px_var(--phosphor)]',
-  OPS: 'bg-[var(--cobalt)] shadow-[0_0_8px_var(--cobalt)]',
+interface BrandTypography {
+  label: string;
+  fontFamily: string;
+  fontWeight: number;
+  letterSpacing: string;
+  fontStyle?: 'normal' | 'italic';
+}
+
+const BRAND_TYPOGRAPHY: Record<string, BrandTypography> = {
+  py: {
+    label: 'Python 3',
+    fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif",
+    fontWeight: 600,
+    letterSpacing: '-0.01em',
+  },
+  ts: {
+    label: 'TypeScript',
+    fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+    fontWeight: 700,
+    letterSpacing: '-0.025em',
+  },
+  react: {
+    label: 'React 19',
+    fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+    fontWeight: 600,
+    letterSpacing: '-0.015em',
+  },
+  next: {
+    label: 'Next.js 16',
+    fontFamily: "'Geist', 'Inter', sans-serif",
+    fontWeight: 600,
+    letterSpacing: '-0.03em',
+  },
+  node: {
+    label: 'Node.js',
+    fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+    fontWeight: 700,
+    letterSpacing: '-0.015em',
+  },
+  tw: {
+    label: 'tailwindcss v4',
+    fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+    fontWeight: 700,
+    letterSpacing: '-0.025em',
+  },
+  expo: {
+    label: 'Expo Web / PWA',
+    fontFamily: "'Inter', sans-serif",
+    fontWeight: 700,
+    letterSpacing: '-0.02em',
+  },
+  webgl: {
+    label: 'WebGL2',
+    fontFamily: "'Barlow Condensed', 'Space Grotesk', sans-serif",
+    fontWeight: 700,
+    letterSpacing: '0.03em',
+  },
+  gsap: {
+    label: 'GSAP + Lenis',
+    fontFamily: "'Space Grotesk', sans-serif",
+    fontWeight: 700,
+    letterSpacing: '-0.02em',
+    fontStyle: 'italic',
+  },
+  motion: {
+    label: 'Framer Motion',
+    fontFamily: "'Geist', 'Inter', sans-serif",
+    fontWeight: 600,
+    letterSpacing: '-0.025em',
+  },
+  ws: {
+    label: 'WebSockets',
+    fontFamily: "'JetBrains Mono', monospace",
+    fontWeight: 600,
+    letterSpacing: '-0.02em',
+  },
+  prisma: {
+    label: 'Prisma + Turso',
+    fontFamily: "'Plus Jakarta Sans', sans-serif",
+    fontWeight: 700,
+    letterSpacing: '-0.02em',
+  },
+  linux: {
+    label: 'Linux (Arch / Ubuntu)',
+    fontFamily: "'Ubuntu', 'Inter', sans-serif",
+    fontWeight: 700,
+    letterSpacing: '-0.01em',
+  },
+  oci: {
+    label: 'ORACLE ARM64',
+    fontFamily: "'Barlow Condensed', sans-serif",
+    fontWeight: 700,
+    letterSpacing: '0.08em',
+  },
+  tailscale: {
+    label: 'Tailscale',
+    fontFamily: "'Inter', sans-serif",
+    fontWeight: 600,
+    letterSpacing: '-0.025em',
+  },
+  systemd: {
+    label: 'systemd',
+    fontFamily: "'JetBrains Mono', monospace",
+    fontWeight: 600,
+    letterSpacing: '-0.02em',
+  },
+  '9router': {
+    label: '9Router Gateway',
+    fontFamily: "'Space Grotesk', sans-serif",
+    fontWeight: 700,
+    letterSpacing: '-0.02em',
+  },
+  hermes: {
+    label: 'Hermes Agent',
+    fontFamily: "'Cormorant Garamond', Georgia, serif",
+    fontWeight: 600,
+    letterSpacing: '0.01em',
+  },
+  fts5: {
+    label: 'SQLite FTS5',
+    fontFamily: "'Geist', 'Inter', sans-serif",
+    fontWeight: 600,
+    letterSpacing: '-0.015em',
+  },
+  mcp: {
+    label: 'MCP Memory',
+    fontFamily: "'Geist', 'Inter', sans-serif",
+    fontWeight: 600,
+    letterSpacing: '-0.01em',
+  },
+  docker: {
+    label: 'docker',
+    fontFamily: "'Outfit', sans-serif",
+    fontWeight: 700,
+    letterSpacing: '-0.01em',
+  },
+  discordpy: {
+    label: 'discord.py',
+    fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif",
+    fontWeight: 800,
+    letterSpacing: '-0.02em',
+  },
+  baileys: {
+    label: 'Baileys WS',
+    fontFamily: "'Plus Jakarta Sans', sans-serif",
+    fontWeight: 700,
+    letterSpacing: '-0.015em',
+  },
+  fail2ban: {
+    label: 'Fail2ban + UFW',
+    fontFamily: "'JetBrains Mono', monospace",
+    fontWeight: 600,
+    letterSpacing: '-0.01em',
+  },
 };
 
 const DOMAIN_TAG_CLASS: Record<StackItem['domain'], string> = {
@@ -28,9 +179,9 @@ const DOMAIN_TAG_CLASS: Record<StackItem['domain'], string> = {
 const ALL_ITEMS = [...TECH_STACK_ROW_A, ...TECH_STACK_ROW_B];
 
 /**
- * Infinite Dual-Track Core & Tech Stack Telemetry Marquee (Foundation Style)
+ * Infinite Dual-Track Core & Tech Stack Telemetry Marquee (Foundation × Endfield Tactical HUD)
+ * - Enlarged brand-authentic chips with original vector logos and signature brand typography
  * - Counter-scrolling GPU-accelerated tracks with edge fade masks & pause-on-hover
- * - Klein-Blue knockout hover flash, RGB split hover & interactive module lock readout
  * - Falls back to a static wrapped grid in MINIMAL (calmFx) or reduced-motion mode
  */
 export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
@@ -45,6 +196,9 @@ export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
 
   const renderChip = (item: StackItem, keyPrefix: string, ariaHidden = false) => {
     const active = selected.id === item.id;
+    const brand = BRAND_TYPOGRAPHY[item.id];
+    const isSerif = item.id === 'hermes';
+
     return (
       <button
         key={`${keyPrefix}-${item.id}`}
@@ -53,46 +207,60 @@ export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
         aria-hidden={ariaHidden || undefined}
         onClick={() => handleSelect(item)}
         onMouseEnter={() => foundationAudio.hoverTick()}
-        className={`stack-chip invert-interactive group/chip relative flex shrink-0 cursor-pointer items-center gap-3 overflow-hidden border px-3.5 py-2 text-left transition-colors duration-200 ${
+        className={`stack-chip hud-chamfer-sm invert-interactive group/chip relative flex shrink-0 cursor-pointer items-center gap-3.5 overflow-hidden border px-5 py-3 text-left transition-colors duration-200 sm:gap-4 sm:px-6 sm:py-3.5 ${
           active
-            ? 'border-[var(--cobalt)] bg-[rgba(27,66,255,0.18)] text-[var(--stark)]'
-            : 'border-[var(--line-dark)] bg-[rgba(4,6,12,0.88)] text-[var(--alabaster)] hover:border-[var(--cobalt)] hover:bg-[rgba(27,66,255,0.12)]'
+            ? 'border-[var(--cobalt)] bg-[rgba(27,66,255,0.2)] text-[var(--stark)]'
+            : 'border-[var(--line-dark)] bg-[rgba(4,6,12,0.9)] text-[var(--alabaster)] hover:border-[var(--cobalt)] hover:bg-[rgba(27,66,255,0.12)]'
         }`}
       >
         {/* Klein-Blue knockout flash layer on hover/focus */}
         <span aria-hidden="true" className="klein-flash-layer stack-chip-flash" />
 
-        <span
-          aria-hidden="true"
-          className={`relative z-10 inline-block h-1.5 w-1.5 shrink-0 rotate-45 transition-transform duration-200 group-hover/chip:scale-125 ${
-            DOMAIN_DOT_CLASS[item.domain]
-          }`}
-        />
-
-        <span
-          className={`font-mono-tech relative z-10 text-[9px] tracking-[0.16em] uppercase ${
-            DOMAIN_TAG_CLASS[item.domain]
-          }`}
-        >
-          {item.domain}
+        <span className="relative z-10 flex h-6 w-6 shrink-0 items-center justify-center transition-transform duration-200 group-hover/chip:scale-110 sm:h-7 sm:w-7">
+          <StackBrandLogo id={item.id} size={24} />
         </span>
 
-        <span className="font-mono-tech rgb-hover relative z-10 text-xs font-medium tracking-[0.08em] text-[var(--stark)] uppercase whitespace-nowrap">
-          {item.name}
+        <span className="relative z-10 flex flex-col leading-none">
+          <span
+            className={`rgb-hover whitespace-nowrap text-[var(--stark)] ${
+              isSerif ? 'text-[19px] sm:text-[21px]' : 'text-[15px] sm:text-[17px]'
+            }`}
+            style={
+              brand
+                ? {
+                    fontFamily: brand.fontFamily,
+                    fontWeight: brand.fontWeight,
+                    letterSpacing: brand.letterSpacing,
+                    fontStyle: brand.fontStyle ?? 'normal',
+                  }
+                : undefined
+            }
+          >
+            {brand ? brand.label : item.name}
+          </span>
+          <span
+            className={`font-mono-tech mt-1 text-[8.5px] tracking-[0.16em] uppercase ${
+              DOMAIN_TAG_CLASS[item.domain]
+            }`}
+          >
+            [{item.domain}]
+          </span>
         </span>
       </button>
     );
   };
 
   return (
-    <div className="border border-[var(--line-dark)] bg-[rgba(8,12,23,0.84)] p-4 sm:p-5">
+    <div className="hud-grid-dark relative border border-[var(--line-dark)] bg-[rgba(8,12,23,0.86)] p-5 sm:p-6">
+      <TacticalBrackets color="var(--azure)" size={9} />
+
       {/* Header Bar */}
-      <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line-dark)] pb-2.5">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line-dark)] pb-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--azure)] uppercase">
             ARSENAL // CORE &amp; TECH STACK
           </span>
-          <span className="font-mono-tech border border-[var(--line-dark)] bg-[rgba(4,6,12,0.8)] px-2 py-0.5 text-[9px] tracking-[0.14em] text-[var(--silver)] uppercase">
+          <span className="font-mono-tech hud-chamfer-sm border border-[var(--line-dark)] bg-[rgba(4,6,12,0.8)] px-2.5 py-0.5 text-[9px] tracking-[0.14em] text-[var(--silver)] uppercase">
             {ALL_ITEMS.length} MODULES
           </span>
         </div>
@@ -110,24 +278,24 @@ export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
 
       {/* Marquee Tracks (or static wrap in calmFx) */}
       {calmFx ? (
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-3">
           {ALL_ITEMS.map((item) => renderChip(item, 'calm'))}
         </div>
       ) : (
-        <div className="marquee-shell relative space-y-2.5 overflow-hidden py-1">
+        <div className="marquee-shell relative space-y-3.5 overflow-hidden py-1.5">
           {/* Edge fade masks */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 z-20 w-8 bg-gradient-to-r from-[rgba(8,12,23,0.98)] to-transparent sm:w-14"
+            className="pointer-events-none absolute inset-y-0 left-0 z-20 w-8 bg-gradient-to-r from-[rgba(8,12,23,0.98)] to-transparent sm:w-16"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 z-20 w-8 bg-gradient-to-l from-[rgba(8,12,23,0.98)] to-transparent sm:w-14"
+            className="pointer-events-none absolute inset-y-0 right-0 z-20 w-8 bg-gradient-to-l from-[rgba(8,12,23,0.98)] to-transparent sm:w-16"
           />
 
           {/* Track A -> Left */}
           <div className="marquee-row overflow-hidden">
-            <div className="marquee-track marquee-track-fwd flex w-max gap-2.5 pr-2.5">
+            <div className="marquee-track marquee-track-fwd flex w-max gap-3.5 pr-3.5">
               {TECH_STACK_ROW_A.map((item) => renderChip(item, 'a1'))}
               {TECH_STACK_ROW_A.map((item) => renderChip(item, 'a2', true))}
             </div>
@@ -135,7 +303,7 @@ export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
 
           {/* Track B -> Right */}
           <div className="marquee-row overflow-hidden">
-            <div className="marquee-track marquee-track-rev flex w-max gap-2.5 pr-2.5">
+            <div className="marquee-track marquee-track-rev flex w-max gap-3.5 pr-3.5">
               {TECH_STACK_ROW_B.map((item) => renderChip(item, 'b1'))}
               {TECH_STACK_ROW_B.map((item) => renderChip(item, 'b2', true))}
             </div>
@@ -144,16 +312,17 @@ export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
       )}
 
       {/* Selected Module Telemetry Footer */}
-      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line-dark)] pt-2.5">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="font-mono-tech shrink-0 border border-[var(--cobalt)] bg-[var(--cobalt-soft)] px-2 py-0.5 text-[9px] tracking-[0.14em] text-[var(--stark)] uppercase">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line-dark)] pt-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <StackBrandLogo id={selected.id} size={18} />
+          <span className="font-mono-tech hud-chamfer-sm shrink-0 border border-[var(--cobalt)] bg-[var(--cobalt-soft)] px-2.5 py-0.5 text-[9.5px] tracking-[0.14em] text-[var(--stark)] uppercase">
             <CipherText
               text={selected.name}
               calmFx={calmFx}
               replayKey={selectNonce}
             />
           </span>
-          <p className="truncate font-mono-tech text-[10.5px] tracking-[0.06em] text-[var(--silver)]">
+          <p className="truncate font-mono-tech text-[11px] tracking-[0.06em] text-[var(--silver)]">
             {selected.detail}
           </p>
         </div>

@@ -118,13 +118,23 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
                     onNavigate(act.id);
                   }}
                   onMouseEnter={() => foundationAudio.hoverTick()}
-                  className={`font-mono-tech px-2.5 py-1 text-[10px] tracking-[0.15em] uppercase transition-colors ${
+                  className={`font-mono-tech relative px-2.5 py-1 text-[10px] tracking-[0.15em] uppercase transition-colors ${
                     active
-                      ? 'bg-[var(--cobalt)] text-[var(--stark)]'
+                      ? 'hud-chamfer-sm bg-[var(--cobalt)] text-[var(--stark)]'
                       : 'text-[var(--silver)] hover:text-[var(--stark)]'
                   }`}
                 >
-                  <span className="opacity-65">{act.roman}</span> {act.label}
+                  {active ? (
+                    <>
+                      <span className="text-[var(--azure)]">[</span>
+                      <span className="mx-1">{act.roman} {act.label}</span>
+                      <span className="text-[var(--azure)]">]</span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="opacity-65">{act.roman}</span> {act.label}
+                    </>
+                  )}
                 </a>
               );
             })}
@@ -132,6 +142,13 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
 
           {/* Right HUD Controls: [MINIMAL | MAXIMAL] + Mobile Menu */}
           <div className="flex items-center gap-1.5 sm:gap-2">
+            <span
+              aria-hidden="true"
+              className="font-mono-tech hidden items-center gap-1.5 border border-[var(--line-dark)] bg-[rgba(8,12,23,0.85)] px-2 py-1 text-[9px] tracking-[0.15em] text-[var(--ash)] uppercase xl:inline-flex"
+            >
+              <span className="h-1.5 w-1.5 bg-[var(--phosphor)] shadow-[0_0_6px_var(--phosphor)]" />
+              <span>SYS::SEC-0{currentIdx}</span>
+            </span>
             {/* Single Minimal (Silence + Calm) / Maximal (Sound ON + FX Full) Mode Switch */}
             <div
               role="group"
@@ -237,10 +254,10 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
       {/* RIGHT VERTICAL ASTROLABE SCROLL PROGRESS RAIL (Desktop) */}
       <aside
         aria-hidden="true"
-        className="pointer-events-none fixed top-1/2 right-4 z-40 hidden -translate-y-1/2 flex-col items-center gap-3 xl:flex"
+        className="pointer-events-none fixed top-1/2 right-4 z-40 hidden -translate-y-1/2 flex-col items-center gap-2.5 xl:flex"
       >
-        <span className="font-mono-tech text-[9px] tracking-[0.18em] text-[var(--ash)]">
-          0{currentIdx}
+        <span className="font-mono-tech border border-[var(--line-dark)] bg-[rgba(4,6,12,0.82)] px-1.5 py-0.5 text-[8.5px] tracking-[0.18em] text-[var(--azure)]">
+          SEC·0{currentIdx}
         </span>
         <div className="relative h-36 w-[1px] bg-[var(--line-dark)]">
           <div
@@ -250,11 +267,11 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
           />
           <span
             ref={railDotRef}
-            className="absolute left-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 border border-[var(--stark)] bg-[var(--void)]"
+            className="absolute left-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-[var(--stark)] bg-[var(--void)]"
             style={{ top: '0%' }}
           />
         </div>
-        <span className="font-mono-tech text-[9px] tracking-[0.18em] text-[var(--ash)]">
+        <span className="font-mono-tech text-[8.5px] tracking-[0.18em] text-[var(--ash)]">
           05
         </span>
       </aside>

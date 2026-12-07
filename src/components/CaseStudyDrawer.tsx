@@ -1,10 +1,12 @@
 import React, { useEffect, useRef } from 'react';
 import type { ProjectItem } from '../data/portfolio';
-import { FoundationCipherSVG, KleinSigilTile, YReticles } from './SacredVectors';
+import { CipherText } from './CipherText';
+import { FoundationCipherSVG, KleinSigilTile, TacticalBrackets, YReticles } from './SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
 
 interface CaseStudyDrawerProps {
   project: ProjectItem | null;
+  calmFx?: boolean;
   onClose: () => void;
   onSelectProject: (p: ProjectItem) => void;
   allProjects: ProjectItem[];
@@ -12,6 +14,7 @@ interface CaseStudyDrawerProps {
 
 export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
   project,
+  calmFx = false,
   onClose,
   onSelectProject,
   allProjects,
@@ -56,12 +59,16 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
         ref={scrollContainerRef}
         className="relative h-full w-full max-w-4xl overflow-y-auto border border-[var(--line-dark-strong)] bg-[var(--void)] text-[var(--alabaster)] shadow-[0_24px_96px_rgba(0,0,0,0.85)] sm:h-auto sm:max-h-[90vh]"
       >
+        <TacticalBrackets key={project.slug} color="var(--azure)" size={11} />
         {/* Sticky Top Dossier Bar */}
         <div className="sticky top-0 z-30 flex items-center justify-between border-b border-[var(--line-dark)] bg-[rgba(4,6,12,0.95)] px-6 py-4 backdrop-blur-md sm:px-10">
           <div className="flex items-center gap-3">
             <KleinSigilTile variant={project.sigilVariant} size={28} />
             <span className="font-mono-tech text-[11px] tracking-[0.16em] text-[var(--silver)] uppercase">
-              DOSSIER {project.index} // {project.cipherCode}
+              DOSSIER [{project.index}] // {project.cipherCode}
+            </span>
+            <span className="font-mono-tech hidden border border-[var(--line-dark)] bg-[rgba(8,12,23,0.85)] px-2 py-0.5 text-[9px] tracking-[0.14em] text-[var(--phosphor)] uppercase sm:inline-block">
+              ● SYS::VERIFIED
             </span>
           </div>
           <button
@@ -70,14 +77,14 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
               foundationAudio.clickLock();
               onClose();
             }}
-            className="font-mono-tech cursor-pointer border border-[var(--line-dark-strong)] px-3 py-1.5 text-[10.5px] tracking-[0.16em] text-[var(--stark)] uppercase transition-colors hover:border-[var(--cobalt)] hover:bg-[var(--cobalt)]"
+            className="font-mono-tech hud-chamfer-sm cursor-pointer border border-[var(--line-dark-strong)] px-3 py-1.5 text-[10.5px] tracking-[0.16em] text-[var(--stark)] uppercase transition-colors hover:border-[var(--cobalt)] hover:bg-[var(--cobalt)]"
           >
             CLOSE [ESC]
           </button>
         </div>
 
         {/* Diagonal Split Editorial Header (Frame 16) */}
-        <div className="relative overflow-hidden border-b border-[var(--line-dark)] bg-[var(--abyss)] px-6 py-10 sm:px-10 sm:py-12">
+        <div className="hud-grid-dark relative overflow-hidden border-b border-[var(--line-dark)] bg-[var(--abyss)] px-6 py-10 sm:px-10 sm:py-12">
           <div
             aria-hidden="true"
             className="stipple-dark pointer-events-none absolute top-0 right-0 h-full w-2/5 opacity-60"
@@ -98,7 +105,7 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
               id="case-study-title"
               className="font-display text-3xl font-bold tracking-[-0.03em] text-[var(--stark)] uppercase sm:text-5xl"
             >
-              {project.title}
+              <CipherText key={`title-${project.slug}`} text={project.title} calmFx={calmFx} />
             </h2>
             <p className="font-serif-cinema mt-3 text-xl italic text-[var(--silver)] sm:text-2xl">
               “{project.cinemaQuote}”
@@ -108,8 +115,8 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
             <div className="mt-8 grid grid-cols-3 gap-3 border-t border-[var(--line-dark)] pt-6">
               {project.stats.map((st) => (
                 <div key={st.label}>
-                  <p className="font-display text-2xl font-bold text-[var(--stark)] sm:text-3xl">
-                    {st.value}
+                  <p className="font-display text-2xl font-bold text-[var(--stark)] tabular-nums sm:text-3xl">
+                    <CipherText key={`stat-${project.slug}-${st.label}`} text={st.value} calmFx={calmFx} />
                   </p>
                   <p className="font-mono-tech mt-1 text-[10px] tracking-[0.14em] text-[var(--ash)] uppercase">
                     {st.label}
@@ -126,7 +133,7 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             <div className="space-y-4 md:col-span-2">
               <h3 className="font-mono-tech text-[11px] tracking-[0.16em] text-[var(--azure)] uppercase">
-                01 // ARCHITECTURAL BRIEF
+                [01] // ARCHITECTURAL BRIEF
               </h3>
               {project.brief.map((para, i) => (
                 <p key={i} className="text-[length:var(--text-body)] leading-[1.7] text-[var(--silver)]">
@@ -187,7 +194,7 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
           {/* Real Build Screenshots framed in Y-Reticles */}
           <div>
             <h3 className="font-mono-tech mb-4 text-[11px] tracking-[0.16em] text-[var(--azure)] uppercase">
-              02 // VERIFIED BUILD CAPTURES
+              [02] // VERIFIED BUILD CAPTURES
             </h3>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               {project.frames.map((frame) => (
@@ -195,6 +202,7 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
                   key={frame.src}
                   className="group relative overflow-hidden border border-[var(--line-dark)] bg-[var(--abyss)]"
                 >
+                  <TacticalBrackets color="var(--azure)" size={7} />
                   <div className="relative aspect-[16/10] overflow-hidden bg-[var(--void)]">
                     <img
                       src={frame.src}
@@ -216,16 +224,17 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
           {/* Engineering Execution Steps */}
           <div>
             <h3 className="font-mono-tech mb-4 text-[11px] tracking-[0.16em] text-[var(--azure)] uppercase">
-              03 // EXECUTION PROTOCOL
+              [03] // EXECUTION PROTOCOL
             </h3>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               {project.steps.map((s, idx) => (
                 <div
                   key={s.title}
-                  className="border border-[var(--line-dark)] bg-[var(--abyss)] p-4"
+                  className="hud-grid-dark relative border border-[var(--line-dark)] bg-[var(--abyss)] p-4"
                 >
+                  <TacticalBrackets color="var(--cobalt-flare)" size={7} />
                   <p className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--cobalt-flare)]">
-                    STEP 0{idx + 1}
+                    [STEP 0{idx + 1}]
                   </p>
                   <h4 className="font-display mt-1.5 text-base font-semibold text-[var(--stark)]">
                     {s.title}

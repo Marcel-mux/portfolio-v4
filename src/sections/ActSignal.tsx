@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { CipherText } from '../components/CipherText';
-import { FoundationCipherSVG, KleinSigilTile } from '../components/SacredVectors';
+import { FoundationCipherSVG, KleinSigilTile, TacticalBrackets } from '../components/SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
 
 interface ActSignalProps {
@@ -98,10 +98,16 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onScrollTop }) => 
             </p>
 
             {/* Click-to-Copy Email Terminal */}
-            <div className="mt-10 border border-[var(--line-dark-strong)] bg-[var(--abyss)] p-5">
-              <p className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--ash)] uppercase">
-                DIRECT TRANSMISSION ADDRESS
-              </p>
+            <div className="hud-grid-dark relative mt-10 border border-[var(--line-dark-strong)] bg-[var(--abyss)] p-5">
+              <TacticalBrackets color="var(--azure)" size={8} />
+              <div className="flex items-center justify-between gap-2">
+                <p className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--ash)] uppercase">
+                  <CipherText text="DIRECT TRANSMISSION ADDRESS" calmFx={calmFx} />
+                </p>
+                <span className="font-mono-tech text-[9px] tracking-[0.14em] text-[var(--azure)] uppercase">
+                  <CipherText text="[NODE::IKN]" calmFx={calmFx} />
+                </span>
+              </div>
               <button
                 type="button"
                 onClick={handleCopyEmail}
@@ -135,7 +141,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onScrollTop }) => 
                   target="_blank"
                   rel="noopener noreferrer"
                   onMouseEnter={() => foundationAudio.hoverTick()}
-                  className="font-mono-tech flex items-center justify-between border border-[var(--line-dark)] px-3 py-2.5 text-[10.5px] tracking-[0.14em] text-[var(--silver)] uppercase transition-colors hover:border-[var(--cobalt)] hover:bg-[var(--cobalt)] hover:text-[var(--stark)]"
+                  className="font-mono-tech hud-chamfer-sm flex items-center justify-between border border-[var(--line-dark)] px-3 py-2.5 text-[10.5px] tracking-[0.14em] text-[var(--silver)] uppercase transition-colors hover:border-[var(--cobalt)] hover:bg-[var(--cobalt)] hover:text-[var(--stark)]"
                 >
                   <span>{link.label}</span>
                   <span aria-hidden="true">↗</span>
@@ -155,10 +161,15 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onScrollTop }) => 
           }}
         >
           <div className="relative z-10">
-            <p className="font-mono-tech text-[10.5px] tracking-[0.18em] text-[var(--cobalt)] uppercase">
-              TRANSMISSION BRIEF // PROTOCOL 05
-            </p>
-            <h3 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-[var(--void)] uppercase">
+            <div className="flex items-center justify-between gap-2 border-b border-[var(--line-light)] pb-2.5">
+              <p className="font-mono-tech text-[10.5px] tracking-[0.18em] text-[var(--cobalt)] uppercase">
+                [PROTOCOL 05] // TRANSMISSION BRIEF
+              </p>
+              <span className="font-mono-tech text-[9px] tracking-[0.14em] text-[#4C5770] uppercase">
+                SYS::READY
+              </span>
+            </div>
+            <h3 className="font-display mt-3 text-2xl font-bold tracking-[-0.02em] text-[var(--void)] uppercase">
               Send Project Specifications
             </h3>
 
@@ -220,7 +231,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onScrollTop }) => 
                             setSelectedScope(sc);
                             foundationAudio.clickLock();
                           }}
-                          className={`font-mono-tech cursor-pointer border px-3 py-1.5 text-[10px] tracking-[0.12em] uppercase transition-colors ${
+                          className={`font-mono-tech hud-chamfer-sm cursor-pointer border px-3 py-1.5 text-[10px] tracking-[0.12em] uppercase transition-colors ${
                             active
                               ? 'border-[var(--cobalt)] bg-[var(--cobalt)] text-[var(--stark)]'
                               : 'border-[var(--line-light-strong)] bg-[var(--stark)] text-[var(--void)] hover:border-[var(--cobalt)]'

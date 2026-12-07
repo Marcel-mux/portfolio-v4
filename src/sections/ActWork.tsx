@@ -4,6 +4,7 @@ import { CipherText } from '../components/CipherText';
 import {
   FoundationCipherSVG,
   KleinSigilTile,
+  TacticalBrackets,
   YReticles,
 } from '../components/SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
@@ -195,7 +196,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
                   role="tab"
                   aria-selected={cat === category}
                   onClick={() => handleCategory(cat)}
-                  className={`font-mono-tech cursor-pointer border px-3 py-1.5 text-[10px] tracking-[0.14em] uppercase ${
+                  className={`font-mono-tech hud-chamfer-sm cursor-pointer border px-3 py-1.5 text-[10px] tracking-[0.14em] uppercase ${
                     cat === category
                       ? 'border-[var(--cobalt)] bg-[var(--cobalt)] text-[var(--stark)]'
                       : 'border-[var(--line-dark)] bg-[var(--abyss)] text-[var(--silver)]'
@@ -212,16 +213,22 @@ export const ActWork: React.FC<ActWorkProps> = ({
               <article
                 key={project.slug}
                 onClick={() => onOpenProject(project)}
-                className="cursor-pointer border border-[var(--line-dark)] bg-[var(--abyss)] p-5"
+                className="hud-grid-dark relative cursor-pointer border border-[var(--line-dark)] bg-[var(--abyss)] p-5 transition-colors hover:border-[var(--cobalt)]"
               >
+                <TacticalBrackets color="var(--azure)" size={8} />
+                <div className="mb-3 flex items-center justify-between border-b border-[var(--line-dark)] pb-2">
+                  <span className="font-mono-tech text-[9.5px] tracking-[0.14em] text-[var(--azure)] uppercase">
+                    [{project.index}] // {project.category}
+                  </span>
+                  <span className="font-mono-tech text-[9px] tracking-[0.14em] text-[var(--phosphor)] uppercase">
+                    ● DEPLOYED
+                  </span>
+                </div>
                 <img
                   src={project.previewPoster}
                   alt={project.title}
                   className="mb-4 aspect-[16/11] w-full bg-[#090807] object-contain"
                 />
-                <p className="font-mono-tech text-[10px] tracking-[0.14em] text-[var(--azure)] uppercase">
-                  {project.index} // {project.category}
-                </p>
                 <h3 className="font-display mt-1 text-xl font-bold text-[var(--stark)] uppercase">
                   {project.title}
                 </h3>
@@ -310,7 +317,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
                     aria-selected={active}
                     onClick={() => handleCategory(cat)}
                     onMouseEnter={() => foundationAudio.hoverTick()}
-                    className={`font-mono-tech shrink-0 cursor-pointer border px-2.5 py-1 text-[9.5px] tracking-[0.12em] uppercase transition-colors sm:text-[10px] ${
+                    className={`font-mono-tech hud-chamfer-sm shrink-0 cursor-pointer border px-2.5 py-1 text-[9.5px] tracking-[0.12em] uppercase transition-colors sm:text-[10px] ${
                       active
                         ? 'border-[var(--cobalt)] bg-[var(--cobalt)] text-[var(--stark)]'
                         : 'border-[var(--line-dark)] bg-[var(--abyss)] text-[var(--silver)] hover:border-[var(--stark)] hover:text-[var(--stark)]'
@@ -391,8 +398,17 @@ export const ActWork: React.FC<ActWorkProps> = ({
             {activeProject && (
               <article
                 key={`mob-work-${activeProject.slug}`}
-                className="relative overflow-hidden border border-[var(--line-dark-strong)] bg-[var(--abyss)]"
+                className="hud-grid-dark relative overflow-hidden border border-[var(--line-dark-strong)] bg-[var(--abyss)]"
               >
+                <TacticalBrackets color="var(--azure)" size={9} />
+                <div className="flex items-center justify-between border-b border-[var(--line-dark)] bg-[rgba(4,6,12,0.88)] px-4 py-1.5">
+                  <span className="font-mono-tech text-[9.5px] tracking-[0.15em] text-[var(--azure)] uppercase">
+                    [{activeProject.index}] // {activeProject.cipherCode}
+                  </span>
+                  <span className="font-mono-tech text-[9px] tracking-[0.14em] text-[var(--phosphor)] uppercase">
+                    ● ACTIVE
+                  </span>
+                </div>
                 <div
                   onClick={() => onOpenProject(activeProject)}
                   className="relative aspect-[16/11] max-h-[clamp(140px,25svh,235px)] w-full cursor-pointer overflow-hidden bg-[var(--void)] sm:max-h-[280px]"
@@ -445,8 +461,8 @@ export const ActWork: React.FC<ActWorkProps> = ({
                   <div className="grid grid-cols-3 gap-2 border-y border-[var(--line-dark)] py-2">
                     {activeProject.stats.map((st) => (
                       <div key={st.label}>
-                        <p className="font-display text-sm font-bold text-[var(--stark)] sm:text-base">
-                          {st.value}
+                        <p className="font-display text-sm font-bold text-[var(--stark)] tabular-nums sm:text-base">
+                          <CipherText text={st.value} calmFx={calmFx} />
                         </p>
                         <p className="font-mono-tech truncate text-[8.5px] tracking-[0.1em] text-[var(--ash)] uppercase">
                           {st.label}
@@ -470,84 +486,96 @@ export const ActWork: React.FC<ActWorkProps> = ({
 
           {/* DESKTOP (xl+): Full-Width Split Construct Index + Active Spotlight */}
           <div className="hidden min-h-0 flex-1 grid-cols-[1.08fr_0.92fr] items-center gap-7 xl:grid xl:gap-8">
-            <ul className="max-h-full divide-y divide-[var(--line-dark)] overflow-y-auto border-y border-[var(--line-dark)]">
-              {visibleProjects.map((project, idx) => {
-                const isActive = idx === safeIdx;
-                return (
-                  <li key={project.slug} className="project-row relative">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (isActive) {
-                          onOpenProject(project);
-                        } else {
-                          jumpToIndex(idx);
-                        }
-                      }}
-                      onMouseEnter={() => foundationAudio.hoverTick()}
-                      className={`relative flex w-full cursor-pointer items-center justify-between gap-4 px-3.5 py-2 text-left transition-all duration-200 2xl:px-4 2xl:py-2.5 ${
-                        isActive
-                          ? 'border-l-2 border-[var(--cobalt)] bg-[rgba(27,66,255,0.14)]'
-                          : 'border-l-2 border-transparent hover:bg-[rgba(255,255,255,0.03)]'
-                      }`}
-                    >
-                      <div className="flex min-w-0 items-center gap-3.5">
-                        <span
-                          className={`font-mono-tech w-6 shrink-0 text-xs tracking-[0.14em] ${
-                            isActive ? 'text-[var(--phosphor)]' : 'text-[var(--ash)]'
-                          }`}
-                        >
-                          {project.index}
-                        </span>
-                        <KleinSigilTile
-                          variant={project.sigilVariant}
-                          size={26}
-                          className={isActive ? 'rotate-0 shadow-[0_0_16px_var(--cobalt-glow)]' : 'rotate-6 opacity-65'}
-                        />
-                        <div className="min-w-0">
-                          <h3
-                            className={`font-display rgb-hover truncate text-base font-bold tracking-[-0.02em] uppercase 2xl:text-lg ${
-                              isActive ? 'text-[var(--stark)]' : 'text-[var(--silver)]'
+            <div className="relative flex max-h-full min-h-0 flex-col border border-[var(--line-dark)] bg-[rgba(8,12,23,0.72)]">
+              <TacticalBrackets color="var(--azure)" size={8} />
+              <div className="flex shrink-0 items-center justify-between border-b border-[var(--line-dark)] bg-[rgba(4,6,12,0.9)] px-3.5 py-2">
+                <span className="font-mono-tech text-[9.5px] tracking-[0.16em] text-[var(--silver)] uppercase">
+                  CONSTRUCT ROSTER // INDEX [01–0{visibleProjects.length}]
+                </span>
+                <span className="font-mono-tech text-[9px] tracking-[0.16em] text-[var(--azure)] uppercase">
+                  SYS::DEPLOYED
+                </span>
+              </div>
+              <ul className="max-h-full divide-y divide-[var(--line-dark)] overflow-y-auto">
+                {visibleProjects.map((project, idx) => {
+                  const isActive = idx === safeIdx;
+                  return (
+                    <li key={project.slug} className="project-row relative">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (isActive) {
+                            onOpenProject(project);
+                          } else {
+                            jumpToIndex(idx);
+                          }
+                        }}
+                        onMouseEnter={() => foundationAudio.hoverTick()}
+                        className={`relative flex w-full cursor-pointer items-center justify-between gap-4 px-3.5 py-2 text-left transition-all duration-200 2xl:px-4 2xl:py-2.5 ${
+                          isActive
+                            ? 'border-l-2 border-[var(--cobalt)] bg-[rgba(27,66,255,0.16)]'
+                            : 'border-l-2 border-transparent hover:bg-[rgba(255,255,255,0.03)]'
+                        }`}
+                      >
+                        <div className="flex min-w-0 items-center gap-3.5">
+                          <span
+                            className={`font-mono-tech w-9 shrink-0 text-[11px] tracking-[0.14em] ${
+                              isActive ? 'text-[var(--phosphor)]' : 'text-[var(--ash)]'
                             }`}
                           >
-                            {project.title}
-                          </h3>
-                          <p className="font-mono-tech truncate text-[10px] tracking-[0.12em] text-[var(--ash)] uppercase">
-                            {project.kind}
-                          </p>
+                            [{project.index}]
+                          </span>
+                          <KleinSigilTile
+                            variant={project.sigilVariant}
+                            size={26}
+                            className={isActive ? 'rotate-0 shadow-[0_0_16px_var(--cobalt-glow)]' : 'rotate-6 opacity-65'}
+                          />
+                          <div className="min-w-0">
+                            <h3
+                              className={`font-display rgb-hover truncate text-base font-bold tracking-[-0.02em] uppercase 2xl:text-lg ${
+                                isActive ? 'text-[var(--stark)]' : 'text-[var(--silver)]'
+                              }`}
+                            >
+                              {project.title}
+                            </h3>
+                            <p className="font-mono-tech truncate text-[10px] tracking-[0.12em] text-[var(--ash)] uppercase">
+                              {project.kind}
+                            </p>
+                          </div>
                         </div>
-                      </div>
 
-                      <div className="flex shrink-0 items-center gap-3">
-                        <span className="font-mono-tech border border-[var(--line-dark)] px-2 py-0.5 text-[9.5px] tracking-[0.12em] text-[var(--silver)] uppercase">
-                          {project.year}
-                        </span>
-                        <span
-                          aria-hidden="true"
-                          className={`font-mono-tech text-sm transition-transform ${
-                            isActive ? 'translate-x-1 text-[var(--phosphor)]' : 'text-[var(--ash)]'
-                          }`}
-                        >
-                          →
-                        </span>
-                      </div>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+                        <div className="flex shrink-0 items-center gap-3">
+                          <span className="font-mono-tech hud-chamfer-sm border border-[var(--line-dark)] bg-[rgba(4,6,12,0.65)] px-2 py-0.5 text-[9.5px] tracking-[0.12em] text-[var(--silver)] uppercase">
+                            {project.year}
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className={`font-mono-tech text-sm transition-transform ${
+                              isActive ? 'translate-x-1 text-[var(--phosphor)]' : 'text-[var(--ash)]'
+                            }`}
+                          >
+                            →
+                          </span>
+                        </div>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
 
             {activeProject && (
               <div
                 key={`desk-work-${activeProject.slug}`}
-                className="relative flex max-h-full flex-col overflow-hidden border border-[var(--line-dark-strong)] bg-[var(--abyss)]"
+                className="hud-grid-dark relative flex max-h-full flex-col overflow-hidden border border-[var(--line-dark-strong)] bg-[var(--abyss)]"
               >
-                <div className="flex shrink-0 items-center justify-between border-b border-[var(--line-dark)] px-4 py-2">
+                <TacticalBrackets color="var(--azure)" size={10} />
+                <div className="flex shrink-0 items-center justify-between border-b border-[var(--line-dark)] bg-[rgba(4,6,12,0.88)] px-4 py-2">
                   <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--azure)] uppercase">
-                    LOCKED // {activeProject.cipherCode} · {activeProject.category}
+                    LOCKED // [{activeProject.index}] {activeProject.cipherCode} · {activeProject.category}
                   </span>
                   <span className="font-mono-tech text-[10px] tracking-[0.14em] text-[var(--phosphor)]">
-                    ● ACTIVE
+                    ● REC ACTIVE
                   </span>
                 </div>
 
@@ -588,8 +616,8 @@ export const ActWork: React.FC<ActWorkProps> = ({
                   <div className="grid grid-cols-3 gap-2 border-y border-[var(--line-dark)] py-2.5">
                     {activeProject.stats.map((st) => (
                       <div key={st.label}>
-                        <p className="font-display text-lg font-bold text-[var(--stark)]">
-                          {st.value}
+                        <p className="font-display text-lg font-bold text-[var(--stark)] tabular-nums">
+                          <CipherText text={st.value} calmFx={calmFx} />
                         </p>
                         <p className="font-mono-tech text-[9px] tracking-[0.12em] text-[var(--ash)] uppercase">
                           {st.label}

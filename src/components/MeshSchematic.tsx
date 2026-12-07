@@ -1,6 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { MESH_NODES, type MeshNode } from '../data/portfolio';
+import { CipherText } from './CipherText';
+import { TacticalBrackets } from './SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
+
+interface MeshSchematicProps {
+  calmFx?: boolean;
+}
 
 /**
  * Interactive Animated 6-Node Tailscale Mesh Constellation (Frames 04, 14, 15, 19)
@@ -10,13 +16,23 @@ import { foundationAudio } from '../audio/FoundationAudio';
  * - Expanding cobalt heartbeat ping on MUXORACLE core
  * - Live RTT ping ticker + gentle auto-scan across nodes (pauses on user hover/tap)
  */
-export const MeshSchematic: React.FC = () => {
+export const MeshSchematic: React.FC<MeshSchematicProps> = ({ calmFx = false }) => {
   const [selectedIdx, setSelectedIdx] = useState<number>(0);
+  const [nodeSwitchNonce, setNodeSwitchNonce] = useState<number>(0);
   const [userPinned, setUserPinned] = useState<boolean>(false);
   const [rttMs, setRttMs] = useState<number>(12);
+  const mountedRef = useRef(false);
 
   const selected: MeshNode = MESH_NODES[selectedIdx] ?? MESH_NODES[0];
   const coreNode = MESH_NODES[0];
+
+  useEffect(() => {
+    if (!mountedRef.current) {
+      mountedRef.current = true;
+      return;
+    }
+    setNodeSwitchNonce((n) => n + 1);
+  }, [selectedIdx]);
 
   const selectNode = (idx: number, lockSound: boolean) => {
     setUserPinned(true);
@@ -50,13 +66,14 @@ export const MeshSchematic: React.FC = () => {
 
   return (
     <div
-      className="border border-[var(--line-dark)] bg-[rgba(8,12,23,0.84)] p-4 sm:p-5"
+      className="hud-grid-dark relative border border-[var(--line-dark)] bg-[rgba(8,12,23,0.86)] p-4 sm:p-5"
       onMouseEnter={() => setUserPinned(true)}
       onMouseLeave={() => setUserPinned(false)}
     >
+      <TacticalBrackets color="var(--azure)" size={9} />
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line-dark)] pb-2.5">
         <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--azure)] uppercase">
-          TELEMETRY // 6-NODE ZERO-TRUST MESH
+          <CipherText text="TELEMETRY // 6-NODE ZERO-TRUST MESH" calmFx={calmFx} />
         </span>
         <div className="font-mono-tech flex items-center gap-3 text-[10px] tracking-[0.14em]">
           <span className="text-[var(--silver)]">RTT {String(rttMs).padStart(2, '0')}ms</span>
@@ -68,7 +85,8 @@ export const MeshSchematic: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8">
-        <div className="flex items-center justify-center border border-[var(--line-dark)] bg-[rgba(4,6,12,0.55)] p-3 sm:p-4">
+        <div className="relative flex items-center justify-center border border-[var(--line-dark)] bg-[rgba(4,6,12,0.55)] p-3 sm:p-4">
+          <TacticalBrackets color="var(--cobalt-flare)" size={7} />
           <svg
             viewBox="0 0 400 250"
             className="h-auto max-h-[300px] w-full select-none"
@@ -222,17 +240,18 @@ export const MeshSchematic: React.FC = () => {
 
         {/* Right Telemetry Console: Active Node Readout + Interactive 6-Node Directory */}
         <div className="flex flex-col gap-4">
-          <div className="border border-[var(--line-dark-strong)] bg-[rgba(4,6,12,0.72)] p-4">
+          <div className="relative border border-[var(--line-dark-strong)] bg-[rgba(4,6,12,0.72)] p-4">
+            <TacticalBrackets color="var(--azure)" size={7} />
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono-tech text-[10px] tracking-[0.14em] text-[var(--ash)] uppercase">
-                {selected.role}
+                <CipherText text={selected.role} calmFx={calmFx} replayKey={nodeSwitchNonce} />
               </p>
               <p className="font-mono-tech text-[10px] tracking-[0.14em] text-[var(--phosphor)]">
-                {selected.status}
+                <CipherText text={selected.status} calmFx={calmFx} replayKey={nodeSwitchNonce} />
               </p>
             </div>
             <p className="font-display mt-1 text-base font-bold text-[var(--stark)] sm:text-lg">
-              {selected.label}{' '}
+              <CipherText text={selected.label} calmFx={calmFx} replayKey={nodeSwitchNonce} />{' '}
               <span className="font-mono-tech text-[10.5px] font-normal text-[var(--azure)]">
                 ({selected.os})
               </span>

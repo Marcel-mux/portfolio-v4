@@ -546,6 +546,7 @@ export const App: React.FC = () => {
       <main id="main" className="relative z-10">
         <ActHero
           calmFx={calmFx}
+          booted={booted}
           heroReveal={heroReveal}
           bootSync={bootSyncActive}
           onNavigate={handleNavigate}
@@ -582,6 +583,7 @@ export const App: React.FC = () => {
       {/* Fullscreen Case Study Dossier */}
       <CaseStudyDrawer
         project={selectedProject}
+        calmFx={calmFx}
         onClose={handleCloseProject}
         onSelectProject={handleOpenProject}
         allProjects={PROJECTS}

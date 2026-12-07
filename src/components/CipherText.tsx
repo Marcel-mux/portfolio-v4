@@ -39,7 +39,7 @@ export const CipherText: React.FC<CipherTextProps> = ({
     if (rafRef.current) cancelAnimationFrame(rafRef.current);
 
     const start = performance.now();
-    const duration = Math.min(460, Math.max(240, text.length * 22));
+    const duration = Math.min(1104, Math.max(576, text.length * 53));
     let lastSoundStep = -1;
 
     const tick = (now: number) => {
