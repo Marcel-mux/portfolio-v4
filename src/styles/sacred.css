@@ -737,17 +737,19 @@ html[data-scan="true"] .cad-grid-overlay {
 
 /* Diagonal polarity breaks (Frame 16) — overflow-x: clip preserves position: sticky! */
 .act-doctrine-clip {
+  --doc-cut: 44px;
   position: relative;
   background: var(--alabaster);
   color: var(--void);
   overflow-x: clip;
-  clip-path: polygon(0 44px, 100% 0, 100% calc(100% - 44px), 0 100%);
+  padding-block: var(--doc-cut);
+  clip-path: polygon(0 var(--doc-cut), 100% 0, 100% calc(100% - var(--doc-cut)), 0 100%);
   margin-block: -24px;
 }
 
 @media (max-width: 768px) {
   .act-doctrine-clip {
-    clip-path: polygon(0 24px, 100% 0, 100% calc(100% - 24px), 0 100%);
+    --doc-cut: 24px;
   }
 }
 

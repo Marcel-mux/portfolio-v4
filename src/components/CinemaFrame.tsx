@@ -35,6 +35,7 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
   const barRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const railFillRef = useRef<HTMLDivElement | null>(null);
   const railDotRef = useRef<HTMLSpanElement | null>(null);
+  const headerProgressRef = useRef<HTMLDivElement | null>(null);
 
   // Direct DOM FFT equalizer + vertical scroll rail (0 React re-renders per frame)
   useEffect(() => {
@@ -52,6 +53,9 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
         const pct = `${Math.round(p * 100)}%`;
         if (railFillRef.current) railFillRef.current.style.height = pct;
         if (railDotRef.current) railDotRef.current.style.top = pct;
+        if (headerProgressRef.current) {
+          headerProgressRef.current.style.transform = `scaleX(${Math.max(0.005, p)})`;
+        }
       }
 
       if (audioEnabled && !calmFx && now - lastFftTime >= 42) {
@@ -210,6 +214,17 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
             </button>
           </div>
         </div>
+        {/* Hairline Scroll Progress Bar along bottom edge of Cinema Header */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] overflow-hidden bg-transparent"
+        >
+          <div
+            ref={headerProgressRef}
+            className="h-full w-full origin-left bg-gradient-to-r from-[var(--cobalt)] via-[var(--azure)] to-[var(--phosphor)] opacity-80"
+            style={{ transform: 'scaleX(0.005)' }}
+          />
+        </div>
       </header>
 
       {/* Mobile Chapter Drawer */}
@@ -251,10 +266,10 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
         </div>
       )}
 
-      {/* RIGHT VERTICAL ASTROLABE SCROLL PROGRESS RAIL (Desktop) */}
+      {/* RIGHT VERTICAL ASTROLABE SCROLL PROGRESS RAIL (only on wide 1480px+ screens with clear outer margin) */}
       <aside
         aria-hidden="true"
-        className="pointer-events-none fixed top-1/2 right-4 z-40 hidden -translate-y-1/2 flex-col items-center gap-2.5 xl:flex"
+        className="pointer-events-none fixed top-1/2 right-3 z-40 hidden -translate-y-1/2 flex-col items-center gap-2.5 min-[1480px]:flex"
       >
         <span className="font-mono-tech border border-[var(--line-dark)] bg-[rgba(4,6,12,0.82)] px-1.5 py-0.5 text-[8.5px] tracking-[0.18em] text-[var(--azure)]">
           SEC·0{currentIdx}

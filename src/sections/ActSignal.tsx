@@ -61,7 +61,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onScrollTop }) => 
     <section
       id="signal"
       aria-labelledby="signal-heading"
-      className="relative z-10 border-t border-[var(--line-dark)] bg-[var(--void)]"
+      className="relative z-10 scroll-mt-[var(--bar-top)] border-t border-[var(--line-dark)] bg-[var(--void)]"
     >
       {/* Frame 19 Inspired 50/50 Dark Abyss vs Stark White Blueprint Split */}
       <div className="grid grid-cols-1 lg:grid-cols-2">

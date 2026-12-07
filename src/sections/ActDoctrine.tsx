@@ -113,7 +113,7 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
       ref={runwayRef}
       id="doctrine"
       aria-labelledby="doctrine-heading"
-      className={`act-doctrine-clip relative z-20 ${
+      className={`act-doctrine-clip relative z-20 scroll-mt-[var(--bar-top)] ${
         calmFx ? 'py-[calc(var(--sec-pad)+28px)]' : 'min-h-[245svh]'
       }`}
     >
@@ -122,7 +122,7 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
         className={
           calmFx
             ? 'relative'
-            : 'sticky top-[var(--bar-top)] flex h-[calc(100svh-var(--bar-top)-var(--bar-bot))] flex-col justify-center overflow-y-auto py-4 sm:py-8 lg:overflow-hidden'
+            : 'sticky top-[var(--bar-top)] flex h-[calc(100svh-var(--bar-top)-var(--bar-bot))] flex-col overflow-y-auto py-5 sm:py-6'
         }
       >
         {/* Diagonal Stippled Graphic Plane (Frame 16) */}
@@ -153,9 +153,9 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
           <line x1="0" y1="410" x2="1200" y2="75" stroke="#04060C" strokeWidth="0.9" />
         </svg>
 
-        <div className="f-container relative z-10">
+        <div className="f-container relative z-10 my-auto">
           {/* Header + Live Pinning Telemetry Progress Bar */}
-          <header className="flex flex-col justify-between gap-4 border-b border-[var(--line-light)] pb-5 md:flex-row md:items-end">
+          <header className="flex flex-col justify-between gap-4 border-b border-[var(--line-light)] pb-4 md:flex-row md:items-end xl:pb-5">
             <div>
               <div className="mb-2 flex items-center gap-3">
                 <FoundationCipherSVG text="DOCTRINE" height={14} className="text-[var(--void)]" />
@@ -297,7 +297,7 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
           )}
 
           {/* DESKTOP 3-COLUMN PINNED GRID (or Calm FX static fallback) */}
-          <div className={`mt-7 grid-cols-1 gap-5 lg:grid lg:grid-cols-3 ${calmFx ? 'grid' : 'hidden'}`}>
+          <div className={`mt-5 grid-cols-1 gap-4 lg:grid lg:grid-cols-3 xl:mt-6 xl:gap-5 ${calmFx ? 'grid' : 'hidden'}`}>
             {DOCTRINE_PILLARS.map((pillar, idx) => {
               const locked = calmFx || unlockedCount > idx;
               return (
@@ -309,7 +309,7 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                     opacity: locked ? 1 : 0.48,
                     transition: 'transform 420ms cubic-bezier(0.19, 1, 0.22, 1), opacity 340ms ease, border-color 220ms ease, box-shadow 260ms ease',
                   }}
-                  className={`hud-grid-light group relative flex flex-col justify-between overflow-hidden border p-6 xl:p-7 ${
+                  className={`hud-grid-light group relative flex flex-col justify-between overflow-hidden border p-5 xl:p-6 ${
                     locked
                       ? 'border-[var(--line-light-strong)] bg-[rgba(255,255,255,0.94)] shadow-[0_18px_42px_rgba(27,66,255,0.09)] hover:-translate-y-1 hover:border-[var(--cobalt)]'
                       : 'border-dashed border-[var(--line-light-strong)] bg-[rgba(255,255,255,0.35)]'

@@ -51,7 +51,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
     <section
       id="architect"
       aria-labelledby="architect-heading"
-      className="relative z-10 bg-[rgba(4,6,12,0.93)] py-[var(--sec-pad)]"
+      className="relative z-10 scroll-mt-[var(--bar-top)] bg-[rgba(4,6,12,0.93)] py-[var(--sec-pad)]"
     >
       <div className="f-container">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-center lg:gap-12">
