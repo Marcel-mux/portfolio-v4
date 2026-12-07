@@ -247,7 +247,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
       id="work"
       aria-labelledby="work-heading"
       style={{ minHeight: `${runwayHeightSvh}svh` }}
-      className="act-work-chamfer relative z-[16] scroll-mt-[var(--bar-top)] bg-[rgba(4,6,12,0.94)]"
+      className="act-work-chamfer relative z-[16] scroll-mt-[var(--bar-top)] bg-[rgba(4,6,12,0.94)] pb-14"
     >
       {/* Architectural 45° Chamfer Signal Rail + Breach Glow */}
       <div aria-hidden="true" className="act-work-seam-glow" />

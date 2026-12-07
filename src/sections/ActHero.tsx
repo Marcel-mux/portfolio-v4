@@ -488,7 +488,7 @@ export const ActHero: React.FC<ActHeroProps> = ({
       </div>
 
       {/* Bottom Production Telemetry Strip */}
-      <div ref={metricsRef} className="f-container relative z-10 pb-8 will-change-transform sm:pb-10">
+      <div ref={metricsRef} className="f-container relative z-10 pb-10 will-change-transform sm:pb-12">
         <div ref={mouseMetricsRef} className="will-change-transform">
           <div className="hud-grid-dark relative grid grid-cols-2 gap-4 border border-[var(--line-dark)] bg-[rgba(4,6,12,0.84)] p-4 backdrop-blur-md sm:grid-cols-4 sm:px-6 sm:py-5">
           <TacticalBrackets ready={booted} color="var(--azure)" size={8} />
