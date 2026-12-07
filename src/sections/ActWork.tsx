@@ -10,6 +10,7 @@ import { foundationAudio } from '../audio/FoundationAudio';
 
 interface ActWorkProps {
   calmFx: boolean;
+  breachNonce?: number;
   onOpenProject: (project: ProjectItem) => void;
   onHoverQuote: (quote: string | null) => void;
   onFilterSwitch: () => void;
@@ -20,6 +21,7 @@ const CATEGORIES: ProjectCategory[] = ['ALL', 'AI & AGENTS', 'WEB & PWA', 'LINUX
 
 export const ActWork: React.FC<ActWorkProps> = ({
   calmFx,
+  breachNonce = 0,
   onOpenProject,
   onHoverQuote,
   onFilterSwitch,
@@ -31,8 +33,19 @@ export const ActWork: React.FC<ActWorkProps> = ({
   const pctRef = useRef<HTMLSpanElement | null>(null);
   const [category, setCategory] = useState<ProjectCategory>('ALL');
   const [activeIdx, setActiveIdx] = useState(0);
+  const [breaching, setBreaching] = useState(false);
   const lastIdxRef = useRef(0);
   const isPinnedActiveRef = useRef(false);
+
+  useEffect(() => {
+    if (calmFx || breachNonce <= 0) {
+      setBreaching(false);
+      return;
+    }
+    setBreaching(true);
+    const id = window.setTimeout(() => setBreaching(false), 340);
+    return () => window.clearTimeout(id);
+  }, [calmFx, breachNonce]);
 
   const visibleProjects = useMemo(
     () =>
@@ -153,8 +166,11 @@ export const ActWork: React.FC<ActWorkProps> = ({
       <section
         id="work"
         aria-labelledby="work-heading"
-        className="relative z-10 border-t border-[var(--line-dark)] bg-[rgba(4,6,12,0.9)] py-[var(--sec-pad)]"
+        className="act-work-chamfer relative z-[16] bg-[rgba(4,6,12,0.92)] pb-[var(--sec-pad)]"
+        style={{ paddingTop: 'calc(var(--sec-pad) + var(--chamfer))' }}
       >
+        <div aria-hidden="true" className="act-work-seam-glow" />
+        <div aria-hidden="true" className="act-work-seam-rail" />
         <div className="f-container">
           <header className="flex flex-col justify-between gap-6 border-b border-[var(--line-dark)] pb-8 md:flex-row md:items-end">
             <div>
@@ -224,13 +240,31 @@ export const ActWork: React.FC<ActWorkProps> = ({
       id="work"
       aria-labelledby="work-heading"
       style={{ minHeight: `${runwayHeightSvh}svh` }}
-      className="relative z-10 overflow-x-clip border-t border-[var(--line-dark)] bg-[rgba(4,6,12,0.92)]"
+      className="act-work-chamfer relative z-[16] bg-[rgba(4,6,12,0.94)]"
     >
+      {/* Architectural 45° Chamfer Signal Rail + Breach Glow */}
+      <div aria-hidden="true" className="act-work-seam-glow" />
+      <div
+        aria-hidden="true"
+        className={`act-work-seam-rail ${breaching ? 'seam-breach-pulse' : ''}`}
+      />
+      <span
+        aria-hidden="true"
+        className="font-mono-tech pointer-events-none absolute top-[10px] right-[var(--gutter)] z-30 hidden items-center gap-2 text-[9px] tracking-[0.18em] text-[var(--azure)]/90 uppercase sm:inline-flex"
+      >
+        <span className="h-1.5 w-1.5 bg-[var(--cobalt)] shadow-[0_0_6px_var(--azure)]" />
+        SEAM-02 // CONSTRUCTS BREACH
+      </span>
+
       {/* STATICALLY PINNED FULL-WIDTH STAGE */}
       <div className="sticky top-[var(--bar-top)] flex h-[calc(100svh-var(--bar-top)-var(--bar-bot))] flex-col justify-center overflow-y-auto pt-3 pb-16 sm:pt-4 sm:pb-16 xl:overflow-hidden xl:pt-3 xl:pb-14">
         <div className="f-container flex h-full min-h-0 flex-col justify-center gap-3 sm:gap-4">
           {/* Header + Discipline Filter Bar */}
-          <header className="flex shrink-0 flex-col justify-between gap-3 md:flex-row md:items-end">
+          <header
+            className={`flex shrink-0 flex-col justify-between gap-3 md:flex-row md:items-end ${
+              breaching ? 'work-breach-sync' : ''
+            }`}
+          >
             <div className="min-w-0">
               <div className="mb-1.5 flex flex-wrap items-center gap-2.5">
                 <FoundationCipherSVG text="ARCHIVE" height={13} className="text-[var(--stark)]" />
@@ -249,6 +283,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
                   <CipherText
                     text="SELECTED CONSTRUCTS"
                     calmFx={calmFx}
+                    replayKey={breachNonce}
                     onStep={() => foundationAudio.cipherStep()}
                   />
                 </span>

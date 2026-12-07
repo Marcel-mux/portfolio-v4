@@ -6,6 +6,7 @@ export type ExperienceMode = 'maximal' | 'minimal';
 interface CinemaFrameProps {
   activeAct: string;
   experienceMode: ExperienceMode;
+  bootSync?: boolean;
   scrollProgressRef: React.MutableRefObject<number>;
   onSelectMode: (mode: ExperienceMode) => void;
   onNavigate: (id: string) => void;
@@ -22,6 +23,7 @@ const NAV_ACTS = [
 export const CinemaFrame: React.FC<CinemaFrameProps> = ({
   activeAct,
   experienceMode,
+  bootSync = false,
   scrollProgressRef,
   onSelectMode,
   onNavigate,
@@ -81,7 +83,11 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
   return (
     <>
       {/* TOP CINEMA LETTERBOX HEADER */}
-      <header className="fixed top-0 right-0 left-0 z-50 h-[var(--bar-top)] border-b border-[var(--line-dark)] bg-[rgba(4,6,12,0.96)] sm:bg-[rgba(4,6,12,0.92)] sm:backdrop-blur-md">
+      <header
+        className={`fixed top-0 right-0 left-0 z-50 h-[var(--bar-top)] border-b border-[var(--line-dark)] bg-[rgba(4,6,12,0.96)] sm:bg-[rgba(4,6,12,0.92)] sm:backdrop-blur-md ${
+          bootSync ? 'hud-boot-sync' : ''
+        }`}
+      >
         <div className="f-container flex h-full items-center justify-between gap-3">
           {/* Left Identity Telemetry */}
           <a

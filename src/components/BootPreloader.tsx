@@ -1,18 +1,117 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { YReticles } from './SacredVectors';
 
 interface BootPreloaderProps {
   calmFx: boolean;
+  onExitStart?: () => void;
   onEnter: () => void;
 }
 
+const CURTAIN_SLICES = [
+  { top: '0%', delay: '35ms', duration: '155ms', dx1: '22px', dx2: '-30px' },
+  { top: '20%', delay: '105ms', duration: '175ms', dx1: '-18px', dx2: '28px' },
+  { top: '40%', delay: '175ms', duration: '215ms', dx1: '-22px', dx2: '34px' },
+  { top: '60%', delay: '65ms', duration: '170ms', dx1: '-26px', dx2: '32px' },
+  { top: '80%', delay: '135ms', duration: '185ms', dx1: '24px', dx2: '-20px' },
+] as const;
+
+const GLITCH_TEAR_BARS = [
+  {
+    top: '14%',
+    left: '0%',
+    width: '100%',
+    height: '2px',
+    bg: 'rgba(0, 229, 255, 0.88)',
+    delay: '20ms',
+    duration: '180ms',
+    dx: '-16px',
+    dx2: '22px',
+    blend: 'screen' as const,
+  },
+  {
+    top: '31%',
+    left: '8%',
+    width: '44%',
+    height: '8px',
+    bg: 'rgba(27, 66, 255, 0.84)',
+    delay: '75ms',
+    duration: '190ms',
+    dx: '26px',
+    dx2: '-36px',
+    blend: 'normal' as const,
+  },
+  {
+    top: '49%',
+    left: '0%',
+    width: '100%',
+    height: '3px',
+    bg: 'rgba(255, 255, 255, 0.94)',
+    delay: '135ms',
+    duration: '210ms',
+    dx: '-24px',
+    dx2: '30px',
+    blend: 'normal' as const,
+  },
+  {
+    top: '53%',
+    left: '0%',
+    width: '100%',
+    height: '2px',
+    bg: 'rgba(232, 56, 245, 0.86)',
+    delay: '145ms',
+    duration: '210ms',
+    dx: '20px',
+    dx2: '-28px',
+    blend: 'screen' as const,
+  },
+  {
+    top: '68%',
+    left: '46%',
+    width: '48%',
+    height: '10px',
+    bg: 'rgba(255, 255, 255, 0.85)',
+    delay: '95ms',
+    duration: '195ms',
+    dx: '-28px',
+    dx2: '22px',
+    blend: 'difference' as const,
+  },
+  {
+    top: '84%',
+    left: '14%',
+    width: '62%',
+    height: '3px',
+    bg: 'rgba(56, 182, 255, 0.85)',
+    delay: '185ms',
+    duration: '190ms',
+    dx: '18px',
+    dx2: '-24px',
+    blend: 'screen' as const,
+  },
+] as const;
+
 /**
- * Minimalist opening loader displayed cleanly on initial entry and page refresh.
+ * Minimalist opening loader that fractures via synchronized PV glitch slices into Act I.
  */
-export const BootPreloader: React.FC<BootPreloaderProps> = ({ calmFx, onEnter }) => {
+export const BootPreloader: React.FC<BootPreloaderProps> = ({
+  calmFx,
+  onExitStart,
+  onEnter,
+}) => {
   const [progress, setProgress] = useState(0);
   const [exiting, setExiting] = useState(false);
   const exitingRef = useRef(false);
   const exitTimerRef = useRef<number>(0);
+  const onExitStartRef = useRef(onExitStart);
+  const onEnterRef = useRef(onEnter);
+
+  onExitStartRef.current = onExitStart;
+  onEnterRef.current = onEnter;
+
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const skipGlitch = calmFx || prefersReducedMotion;
 
   useEffect(() => {
     const prev = document.body.style.overflow;
@@ -24,7 +123,7 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({ calmFx, onEnter })
 
   useEffect(() => {
     const start = performance.now();
-    const duration = calmFx ? 400 : 750;
+    const duration = skipGlitch ? 400 : 750;
     let raf = 0;
 
     const tick = (now: number) => {
@@ -38,16 +137,18 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({ calmFx, onEnter })
 
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [calmFx]);
+  }, [skipGlitch]);
 
   const handleExit = useCallback(() => {
     if (exitingRef.current) return;
     exitingRef.current = true;
+    setProgress(100);
     setExiting(true);
+    onExitStartRef.current?.();
     exitTimerRef.current = window.setTimeout(() => {
-      onEnter();
-    }, calmFx ? 120 : 220);
-  }, [calmFx, onEnter]);
+      onEnterRef.current();
+    }, skipGlitch ? 140 : 420);
+  }, [skipGlitch]);
 
   useEffect(() => {
     return () => window.clearTimeout(exitTimerRef.current);
@@ -55,7 +156,7 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({ calmFx, onEnter })
 
   useEffect(() => {
     if (progress < 100) return;
-    const t = window.setTimeout(handleExit, 120);
+    const t = window.setTimeout(handleExit, 90);
     return () => window.clearTimeout(t);
   }, [progress, handleExit]);
 
@@ -72,65 +173,157 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({ calmFx, onEnter })
   const radius = 24;
   const circumference = 2 * Math.PI * radius;
   const dashOffset = circumference * (1 - progress / 100);
+  const glitchExiting = exiting && !skipGlitch;
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Loading portfolio"
-      onClick={handleExit}
-      className={`fixed inset-0 z-[90] flex cursor-pointer items-center justify-center bg-[#04060C] px-6 text-[var(--alabaster)] transition-opacity duration-200 ${
-        exiting ? 'pointer-events-none opacity-0' : 'opacity-100'
-      }`}
-    >
+    <>
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(circle at 50% 48%, rgba(27,66,255,0.12) 0%, rgba(4,6,12,0) 55%)',
-        }}
-      />
-
-      <div className="relative z-10 flex flex-col items-center text-center">
-        {/* Clean minimal orbital ring + hairline monolith mark */}
-        <svg viewBox="0 0 64 64" fill="none" className="h-14 w-14" aria-hidden="true">
-          <circle cx="32" cy="32" r={radius} stroke="rgba(255,255,255,0.12)" strokeWidth="1.5" />
-          <circle
-            cx="32"
-            cy="32"
-            r={radius}
-            stroke="#38B6FF"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeDasharray={circumference}
-            strokeDashoffset={dashOffset}
-            transform="rotate(-90 32 32)"
-          />
-          <path d="M32 15 L34.5 32 L32 49 L29.5 32 Z" fill="#FFFFFF" opacity="0.9" />
-        </svg>
-
-        <span className="font-mono-tech mt-6 text-[9.5px] tracking-[0.28em] text-[var(--azure)] uppercase">
-          THE FOUNDATION
-        </span>
-
-        <p className="font-endfield mt-2 text-[clamp(18px,4.4vw,26px)] leading-none font-bold tracking-[-0.015em] text-[var(--stark)] uppercase">
-          MARCELINO TURANGAN
-        </p>
-
-        {/* Single slim progress hairline + percentage */}
-        <div className="mt-5 flex items-center gap-3">
-          <div className="h-[2px] w-40 overflow-hidden bg-white/12 sm:w-48">
-            <div
-              className="h-full origin-left bg-gradient-to-r from-[var(--cobalt)] to-[var(--azure)] transition-transform duration-75"
-              style={{ transform: `scaleX(${Math.max(0.02, progress / 100)})` }}
-            />
+        role="dialog"
+        aria-modal="true"
+        aria-label="Loading portfolio"
+        onClick={handleExit}
+        className={`fixed inset-0 z-[80] flex items-center justify-center overflow-hidden px-6 text-[var(--alabaster)] ${
+          glitchExiting
+            ? 'pointer-events-none bg-transparent'
+            : `cursor-pointer bg-[#04060C] transition-opacity duration-150 ${
+                exiting ? 'pointer-events-none opacity-0' : 'opacity-100'
+              }`
+        }`}
+      >
+        {/* Staggered horizontal scan-slices that tear open to reveal the live Hero & WebGL */}
+        {glitchExiting && (
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+            {CURTAIN_SLICES.map((slice, idx) => (
+              <div
+                key={idx}
+                className="boot-curtain-slice absolute inset-x-0 bg-[#04060C]"
+                style={
+                  {
+                    top: slice.top,
+                    height: 'calc(20% + 1px)',
+                    animationDuration: slice.duration,
+                    animationDelay: slice.delay,
+                    '--slice-dx1': slice.dx1,
+                    '--slice-dx2': slice.dx2,
+                  } as React.CSSProperties
+                }
+              />
+            ))}
           </div>
-          <span className="font-mono-tech w-9 text-right text-[10px] tracking-[0.14em] text-[var(--mist)] tabular-nums">
-            {String(progress).padStart(3, '0')}%
+        )}
+
+        {/* Ambient cobalt core glow */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 transition-opacity duration-100 ${
+            glitchExiting ? 'opacity-0' : 'opacity-100'
+          }`}
+          style={{
+            background:
+              'radial-gradient(circle at 50% 48%, rgba(27,66,255,0.12) 0%, rgba(4,6,12,0) 55%)',
+          }}
+        />
+
+        {/* Subtle 4-corner Y-reticles while loading, hidden once slices tear open */}
+        {!glitchExiting && (
+          <YReticles color="rgba(242,244,248,0.16)" />
+        )}
+
+        <div
+          className={`relative z-10 flex flex-col items-center text-center ${
+            glitchExiting ? 'boot-core-glitch' : ''
+          }`}
+        >
+          {/* Clean minimal orbital ring + hairline monolith mark */}
+          <svg
+            viewBox="0 0 64 64"
+            fill="none"
+            className={`h-14 w-14 ${glitchExiting ? 'scale-105' : ''}`}
+            aria-hidden="true"
+          >
+            <circle cx="32" cy="32" r={radius} stroke="rgba(255,255,255,0.12)" strokeWidth="1.5" />
+            <circle
+              cx="32"
+              cy="32"
+              r={radius}
+              stroke={glitchExiting ? '#00E5FF' : '#38B6FF'}
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeDasharray={circumference}
+              strokeDashoffset={dashOffset}
+              transform="rotate(-90 32 32)"
+            />
+            <path d="M32 15 L34.5 32 L32 49 L29.5 32 Z" fill="#FFFFFF" opacity="0.9" />
+          </svg>
+
+          <span
+            className={`font-mono-tech mt-6 text-[9.5px] tracking-[0.28em] uppercase ${
+              glitchExiting ? 'text-[var(--rgb-c)]' : 'text-[var(--azure)]'
+            }`}
+          >
+            {glitchExiting ? 'SIGNAL // BREACH' : 'THE FOUNDATION'}
           </span>
+
+          <p
+            data-text="MARCELINO TURANGAN"
+            className={`font-endfield mt-2 text-[clamp(18px,4.4vw,26px)] leading-none font-bold tracking-[-0.015em] text-[var(--stark)] uppercase ${
+              glitchExiting ? 'glitch-title boot-title-glitch-fast' : ''
+            }`}
+          >
+            MARCELINO TURANGAN
+          </p>
+
+          {/* Single slim progress hairline + percentage / sync lock */}
+          <div className="mt-5 flex items-center gap-3">
+            <div className="h-[2px] w-40 overflow-hidden bg-white/12 sm:w-48">
+              <div
+                className={`h-full origin-left transition-transform duration-75 ${
+                  glitchExiting
+                    ? 'bg-[var(--stark)] shadow-[0_0_12px_var(--rgb-c)]'
+                    : 'bg-gradient-to-r from-[var(--cobalt)] to-[var(--azure)]'
+                }`}
+                style={{ transform: `scaleX(${Math.max(0.02, progress / 100)})` }}
+              />
+            </div>
+            <span
+              className={`font-mono-tech w-9 text-right text-[10px] tracking-[0.14em] tabular-nums ${
+                glitchExiting ? 'text-[var(--rgb-c)]' : 'text-[var(--silver)]'
+              }`}
+            >
+              {glitchExiting ? 'SYNC' : `${String(progress).padStart(3, '0')}%`}
+            </span>
+          </div>
         </div>
       </div>
-    </div>
+
+      {/* Full-viewport RGB scan-tear & redaction strips compositing across preloader + emerging page */}
+      {glitchExiting && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-[83] overflow-hidden"
+        >
+          {GLITCH_TEAR_BARS.map((bar, idx) => (
+            <span
+              key={idx}
+              className="boot-tear-bar absolute block"
+              style={
+                {
+                  top: bar.top,
+                  left: bar.left,
+                  width: bar.width,
+                  height: bar.height,
+                  backgroundColor: bar.bg,
+                  mixBlendMode: bar.blend,
+                  animationDelay: bar.delay,
+                  animationDuration: bar.duration,
+                  '--bar-dx': bar.dx,
+                  '--bar-dx2': bar.dx2,
+                } as React.CSSProperties
+              }
+            />
+          ))}
+        </div>
+      )}
+    </>
   );
 };

@@ -219,7 +219,9 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
   return (
     <aside
       aria-label="The Foundation OST Media Player"
-      className="fixed right-3 bottom-3 left-3 z-[55] sm:right-5 sm:bottom-4 sm:left-auto"
+      className={`fixed right-3 bottom-3 left-3 z-[55] sm:right-5 sm:bottom-4 sm:left-auto ${
+        !calmFx ? 'boot-deck-enter' : ''
+      }`}
     >
       {expanded ? (
         /* EXPANDED CONSOLE WITH ANIMATED RESTORED JUSTICE COVER ARTWORK */

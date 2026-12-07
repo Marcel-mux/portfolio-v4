@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { HERO_METRICS } from '../data/portfolio';
 import { CipherText } from '../components/CipherText';
 import {
@@ -20,16 +20,26 @@ const formatIknTime = (): string =>
 
 interface ActHeroProps {
   calmFx: boolean;
+  heroReveal?: boolean;
+  bootSync?: boolean;
   onNavigate: (id: string) => void;
   onTriggerShockwave: () => void;
 }
 
 export const ActHero: React.FC<ActHeroProps> = ({
   calmFx,
+  heroReveal = true,
+  bootSync = false,
   onNavigate,
   onTriggerShockwave,
 }) => {
   const [clock, setClock] = useState<string>(formatIknTime);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const topBarRef = useRef<HTMLDivElement | null>(null);
+  const editorialRef = useRef<HTMLDivElement | null>(null);
+  const totemWrapRef = useRef<HTMLDivElement | null>(null);
+  const metricsRef = useRef<HTMLDivElement | null>(null);
+  const curtainVeilRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -38,8 +48,86 @@ export const ActHero: React.FC<ActHeroProps> = ({
     return () => window.clearInterval(id);
   }, []);
 
+  // Multi-depth scroll parallax & curtain recede as Act II sweeps over Hero
+  useEffect(() => {
+    const clearStyles = () => {
+      [topBarRef.current, editorialRef.current, totemWrapRef.current, metricsRef.current].forEach((node) => {
+        if (!node) return;
+        node.style.transform = '';
+        node.style.opacity = '';
+      });
+      if (curtainVeilRef.current) {
+        curtainVeilRef.current.style.opacity = '0';
+      }
+    };
+
+    const reduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (calmFx || reduced) {
+      clearStyles();
+      return;
+    }
+
+    let raf = 0;
+    let lastP = -1;
+
+    const update = () => {
+      raf = 0;
+      const el = sectionRef.current;
+      if (!el) return;
+
+      const h = Math.max(1, el.offsetHeight);
+      const y = Math.max(0, window.scrollY);
+      const p = Math.min(1, y / (h * 0.92));
+
+      if (p === 1 && lastP === 1) return;
+      lastP = p;
+
+      const clampedY = Math.min(y, h * 0.92);
+
+      if (topBarRef.current) {
+        topBarRef.current.style.transform = `translate3d(0, ${Math.round(clampedY * 0.24)}px, 0)`;
+        topBarRef.current.style.opacity = `${Math.max(0.12, 1 - p * 0.88).toFixed(3)}`;
+      }
+      if (editorialRef.current) {
+        const scale = 1 - p * 0.055;
+        editorialRef.current.style.transform = `translate3d(0, ${Math.round(clampedY * 0.42)}px, 0) scale(${scale.toFixed(4)})`;
+        editorialRef.current.style.opacity = `${Math.max(0.1, 1 - p * 0.85).toFixed(3)}`;
+      }
+      if (totemWrapRef.current) {
+        const totemScale = 1 - p * 0.04;
+        totemWrapRef.current.style.transform = `translate3d(0, ${Math.round(clampedY * 0.56)}px, 0) scale(${totemScale.toFixed(4)})`;
+      }
+      if (metricsRef.current) {
+        metricsRef.current.style.transform = `translate3d(0, ${Math.round(clampedY * 0.16)}px, 0)`;
+        metricsRef.current.style.opacity = `${Math.max(0, 1 - p * 1.25).toFixed(3)}`;
+      }
+      if (curtainVeilRef.current) {
+        curtainVeilRef.current.style.opacity = `${(p * 0.68).toFixed(3)}`;
+      }
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+      clearStyles();
+    };
+  }, [calmFx]);
+
   return (
     <section
+      ref={sectionRef}
       id="hero"
       aria-label="Introduction"
       onClick={(e) => {
@@ -62,11 +150,13 @@ export const ActHero: React.FC<ActHeroProps> = ({
         aria-hidden="true"
         className="pointer-events-none absolute top-1/2 -right-2 z-[5] h-[252px] w-[90px] -translate-y-1/2 opacity-40 sm:right-6 sm:h-[400px] sm:w-[144px] sm:opacity-85 lg:right-14 lg:h-[440px] lg:w-[158px]"
       >
-        <AnimatedSwordTotem className="h-full w-full" />
+        <div ref={totemWrapRef} className="h-full w-full will-change-transform">
+          <AnimatedSwordTotem className="h-full w-full" />
+        </div>
       </div>
 
       {/* Top Hero Coordinate Telemetry & Digital Clock */}
-      <div className="f-container relative z-10 flex items-center justify-between gap-2 pt-2">
+      <div ref={topBarRef} className="f-container relative z-10 flex items-center justify-between gap-2 pt-2 will-change-transform">
         <div className="flex items-center gap-2.5">
           <span className="inline-flex items-center gap-2 border border-[var(--line-dark-strong)] bg-[rgba(4,6,12,0.78)] px-2.5 py-1 font-mono-tech text-[9.5px] tracking-[0.14em] text-[var(--alabaster)] uppercase backdrop-blur-sm sm:px-3 sm:text-[10px] sm:tracking-[0.16em]">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--phosphor)] shadow-[0_0_7px_var(--phosphor)]" />
@@ -94,8 +184,8 @@ export const ActHero: React.FC<ActHeroProps> = ({
       </div>
 
       {/* Main Editorial Monolith Content */}
-      <div className="f-container relative z-10 my-auto py-5 sm:py-8">
-        <div className="max-w-5xl">
+      <div ref={editorialRef} className="f-container relative z-10 my-auto origin-top py-5 will-change-transform sm:py-8">
+        <div className={`max-w-5xl ${bootSync ? 'hero-boot-sync' : ''}`}>
           <div className="mb-4 flex items-center gap-3.5 sm:mb-5">
             <KleinSigilTile variant="eclipse" size={34} className="-rotate-6" />
             <FoundationCipherSVG text="FND-01" height={17} className="text-[var(--stark)]" />
@@ -109,6 +199,7 @@ export const ActHero: React.FC<ActHeroProps> = ({
               <CipherText
                 text="MARCELINO"
                 calmFx={calmFx}
+                ready={heroReveal}
                 onStep={() => foundationAudio.cipherStep()}
               />
             </span>
@@ -117,6 +208,7 @@ export const ActHero: React.FC<ActHeroProps> = ({
               <CipherText
                 text="TURANGAN"
                 calmFx={calmFx}
+                ready={heroReveal}
                 onStep={() => foundationAudio.cipherStep()}
               />
             </span>
@@ -164,8 +256,8 @@ export const ActHero: React.FC<ActHeroProps> = ({
       </div>
 
       {/* Bottom Production Telemetry Strip */}
-      <div className="f-container relative z-10 pb-16 sm:pb-14">
-        <div className="grid grid-cols-2 gap-4 border border-[var(--line-dark)] bg-[rgba(4,6,12,0.82)] p-4 backdrop-blur-md sm:grid-cols-4 sm:border-x-0 sm:border-y sm:bg-[rgba(4,6,12,0.68)] sm:px-0 sm:py-5">
+      <div ref={metricsRef} className="f-container relative z-10 pb-16 will-change-transform sm:pb-14">
+        <div className={`grid grid-cols-2 gap-4 border border-[var(--line-dark)] bg-[rgba(4,6,12,0.82)] p-4 backdrop-blur-md sm:grid-cols-4 sm:border-x-0 sm:border-y sm:bg-[rgba(4,6,12,0.68)] sm:px-0 sm:py-5 ${bootSync ? 'hero-boot-sync' : ''}`}>
           {HERO_METRICS.map((m) => (
             <div
               key={m.label}
@@ -181,6 +273,13 @@ export const ActHero: React.FC<ActHeroProps> = ({
           ))}
         </div>
       </div>
+
+      {/* Curtain darken veil as Hero recedes behind Act II */}
+      <div
+        ref={curtainVeilRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[15] bg-[var(--void)] opacity-0"
+      />
     </section>
   );
 };

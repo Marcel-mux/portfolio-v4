@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 const CIPHER_POOL = '0189#%ΔΩΨΞΛΣ/+';
 
@@ -8,6 +8,8 @@ interface CipherTextProps {
   calmFx?: boolean;
   onStep?: () => void;
   triggerOnHover?: boolean;
+  ready?: boolean;
+  replayKey?: number;
 }
 
 export const CipherText: React.FC<CipherTextProps> = ({
@@ -16,13 +18,20 @@ export const CipherText: React.FC<CipherTextProps> = ({
   calmFx = false,
   onStep,
   triggerOnHover = false,
+  ready = true,
+  replayKey = 0,
 }) => {
   const [display, setDisplay] = useState(text);
   const elRef = useRef<HTMLSpanElement | null>(null);
   const hasPlayedRef = useRef(false);
   const rafRef = useRef<number | null>(null);
+  const onStepRef = useRef(onStep);
 
-  const runDecode = () => {
+  useEffect(() => {
+    onStepRef.current = onStep;
+  }, [onStep]);
+
+  const runDecode = useCallback(() => {
     if (calmFx || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setDisplay(text);
       return;
@@ -37,9 +46,9 @@ export const CipherText: React.FC<CipherTextProps> = ({
       const progress = Math.min(1, (now - start) / duration);
       const lockedCount = Math.floor(progress * text.length);
 
-      if (onStep && lockedCount > lastSoundStep && lockedCount % 3 === 0) {
+      if (onStepRef.current && lockedCount > lastSoundStep && lockedCount % 3 === 0) {
         lastSoundStep = lockedCount;
-        onStep();
+        onStepRef.current();
       }
 
       let out = '';
@@ -61,12 +70,12 @@ export const CipherText: React.FC<CipherTextProps> = ({
     };
 
     rafRef.current = requestAnimationFrame(tick);
-  };
+  }, [text, calmFx]);
 
   useEffect(() => {
     setDisplay(text);
     const node = elRef.current;
-    if (!node || calmFx) return;
+    if (!node || calmFx || !ready) return;
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -84,7 +93,14 @@ export const CipherText: React.FC<CipherTextProps> = ({
       io.disconnect();
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
-  }, [text, calmFx]);
+  }, [text, calmFx, ready, runDecode]);
+
+  useEffect(() => {
+    if (replayKey > 0 && ready && !calmFx) {
+      hasPlayedRef.current = true;
+      runDecode();
+    }
+  }, [replayKey, ready, calmFx, runDecode]);
 
   return (
     <span
