@@ -256,8 +256,46 @@ html[data-scan="true"] .cad-grid-overlay {
 }
 
 .project-row:hover .klein-flash-layer,
-.project-row:focus-within .klein-flash-layer {
+.project-row:focus-within .klein-flash-layer,
+.stack-chip:hover .stack-chip-flash,
+.stack-chip:focus-visible .stack-chip-flash {
   animation: klein-knockout-flash 260ms var(--ease-cut) forwards;
+}
+
+/* Infinite Core & Tech Stack Marquee (Act IV) */
+@keyframes marquee-scroll-fwd {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-scroll-rev {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track {
+  will-change: transform;
+}
+
+.marquee-track-fwd {
+  animation: marquee-scroll-fwd 34s linear infinite;
+}
+
+.marquee-track-rev {
+  animation: marquee-scroll-rev 38s linear infinite;
+}
+
+.marquee-shell:hover .marquee-track,
+.marquee-shell:focus-within .marquee-track {
+  animation-play-state: paused;
 }
 
 /* Lunar Bas-Relief portrait shader treatment + Foundation sunglasses invert & redaction slices */
@@ -1443,6 +1481,8 @@ html[data-calm="true"] .boot-deck-enter,
 html[data-calm="true"] .work-breach-sync,
 html[data-calm="true"] .seam-breach-pulse,
 html[data-calm="true"] .portrait-pulse-invert,
+html[data-calm="true"] .marquee-track-fwd,
+html[data-calm="true"] .marquee-track-rev,
 html[data-calm="true"] .code-stream-anim,
 html[data-calm="true"] .media-cover-anim,
 html[data-calm="true"] .media-sweep-anim,

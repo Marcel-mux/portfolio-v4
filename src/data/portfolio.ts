@@ -66,6 +66,13 @@ export interface MeshNode {
   core?: boolean;
 }
 
+export interface StackItem {
+  id: string;
+  name: string;
+  domain: 'CORE' | 'WEB' | 'AI' | 'OPS';
+  detail: string;
+}
+
 export const ACT_SUBTITLES: Record<string, string> = {
   hero: 'We shall be the foundation so every system runs without sleep.',
   work: 'Six production constructs — built without fragile glue code, running continuously.',
@@ -687,4 +694,34 @@ export const BOOT_CODE_LINES = [
   'const SHADER_PIPELINE = compileWebGL2({ bayer4x4: true, fbmEclipse: true });',
   'const AUDIO_SCALE = [146.83, 155.56, 174.61, 196.0, 220.0, 233.08, 261.63]; // D Phrygian',
   'if (!usurper.verified) return false; // FOUNDATION PROTOCOL ACTIVE',
+];
+
+export const TECH_STACK_ROW_A: StackItem[] = [
+  { id: 'py', name: 'PYTHON 3', domain: 'CORE', detail: 'Async bridges, OAuth watchdogs, CLI tooling & automation daemons' },
+  { id: 'ts', name: 'TYPESCRIPT', domain: 'CORE', detail: 'Strict end-to-end typing across web apps, PWAs & Node proxies' },
+  { id: 'react', name: 'REACT 19', domain: 'WEB', detail: 'Concurrent UI architecture, custom hooks & ref-driven scroll stages' },
+  { id: 'next', name: 'NEXT.JS 16', domain: 'WEB', detail: 'App Router storefronts, SSR APIs, auth flows & production builds' },
+  { id: 'node', name: 'NODE.JS', domain: 'CORE', detail: 'Zero-dep Brotli edge proxies, WebSocket relays & anti-WAF bridges' },
+  { id: 'tw', name: 'TAILWIND V4', domain: 'WEB', detail: 'Token-driven brutalist design systems & fluid responsive grids' },
+  { id: 'expo', name: 'EXPO WEB / PWA', domain: 'WEB', detail: 'Installable mobile-first AI cockpits with offline manifest pipelines' },
+  { id: 'webgl', name: 'WEBGL2 SHADERS', domain: 'WEB', detail: 'Custom GLSL eclipse rayfields, Bayer 4x4 dither & scroll chroma' },
+  { id: 'gsap', name: 'GSAP + LENIS', domain: 'WEB', detail: '2.5D ScrollTrigger choreography & smooth inertial scroll physics' },
+  { id: 'motion', name: 'FRAMER MOTION', domain: 'WEB', detail: 'Pointer-reactive spotlights, shared layout transitions & micro-cuts' },
+  { id: 'ws', name: 'WEBSOCKETS', domain: 'CORE', detail: 'Real-time token streaming & persistent multi-bot session relays' },
+  { id: 'prisma', name: 'PRISMA + TURSO', domain: 'CORE', detail: 'Normalized libSQL schemas, edge persistence & financial ledgers' },
+];
+
+export const TECH_STACK_ROW_B: StackItem[] = [
+  { id: 'linux', name: 'LINUX (ARCH / UBUNTU)', domain: 'OPS', detail: '6+ years daily driver across CachyOS, EndeavourOS & Ubuntu LTS' },
+  { id: 'oci', name: 'ORACLE ARM64', domain: 'OPS', detail: 'Hardened 4 OCPU / 24 GB RAM cloud core hosting 10 live daemons' },
+  { id: 'tailscale', name: 'TAILSCALE MESH', domain: 'OPS', detail: '6-node zero-trust private network linking cloud, desktop & mobile' },
+  { id: 'systemd', name: 'SYSTEMD', domain: 'OPS', detail: 'Self-healing service units, timers & persistent background runtimes' },
+  { id: '9router', name: '9ROUTER GATEWAY', domain: 'AI', detail: '22 active LLM routes, fallback combos & multi-provider bus (:20128)' },
+  { id: 'hermes', name: 'HERMES AGENT', domain: 'AI', detail: 'Autonomous multi-platform agent runtime wired to Cockpit & Telegram' },
+  { id: 'fts5', name: 'SQLITE FTS5', domain: 'AI', detail: 'Fast full-text transcript indexing & zero-external-DB memory recall' },
+  { id: 'mcp', name: 'MCP MEMORY', domain: 'AI', detail: 'Cross-session persistent context & structured tool orchestration' },
+  { id: 'docker', name: 'DOCKER', domain: 'OPS', detail: 'Containerized isolated services, repeatable builds & sandboxed runs' },
+  { id: 'discordpy', name: 'DISCORD.PY', domain: 'AI', detail: 'Stateful CLI-to-Discord bridges with thread isolation & slash ops' },
+  { id: 'baileys', name: 'BAILEYS WS', domain: 'AI', detail: 'Multi-persona WhatsApp WebSocket engines with turn-taking control' },
+  { id: 'fail2ban', name: 'FAIL2BAN + UFW', domain: 'OPS', detail: 'SSH hardening, automated security audits & encrypted Sunday backups' },
 ];

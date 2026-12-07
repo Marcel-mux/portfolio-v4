@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { CipherText } from '../components/CipherText';
 import { MeshSchematic } from '../components/MeshSchematic';
+import { StackMarquee } from '../components/StackMarquee';
 import { FoundationCipherSVG, YReticles } from '../components/SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
 
@@ -219,8 +220,13 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({ calmFx, onTriggerPul
           </div>
         </div>
 
-        {/* Full-Width Interactive 6-Node Tailscale Constellation (balances desktop grid cleanly) */}
+        {/* Infinite Core & Tech Stack Telemetry Marquee */}
         <div className="mt-10 lg:mt-12">
+          <StackMarquee calmFx={calmFx} />
+        </div>
+
+        {/* Full-Width Interactive 6-Node Tailscale Constellation (balances desktop grid cleanly) */}
+        <div className="mt-6 lg:mt-8">
           <MeshSchematic />
         </div>
       </div>
