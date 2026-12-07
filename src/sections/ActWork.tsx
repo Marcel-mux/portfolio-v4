@@ -264,7 +264,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
       </span>
 
       {/* STATICALLY PINNED FULL-WIDTH STAGE */}
-      <div className="sticky top-[var(--bar-top)] flex h-[calc(100svh-var(--bar-top)-var(--bar-bot))] flex-col justify-center overflow-y-auto pt-3 pb-16 sm:pt-4 sm:pb-16 xl:overflow-hidden xl:pt-3 xl:pb-14">
+      <div className="sticky top-[var(--bar-top)] flex h-[calc(100svh-var(--bar-top)-var(--bar-bot))] flex-col justify-center overflow-y-auto py-3 sm:py-4 xl:overflow-hidden xl:py-4">
         <div className="f-container flex h-full min-h-0 flex-col justify-center gap-3 sm:gap-4">
           {/* Header + Discipline Filter Bar */}
           <header
