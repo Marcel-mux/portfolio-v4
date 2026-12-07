@@ -227,7 +227,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
       className="relative z-10 overflow-x-clip border-t border-[var(--line-dark)] bg-[rgba(4,6,12,0.92)]"
     >
       {/* STATICALLY PINNED FULL-WIDTH STAGE */}
-      <div className="sticky top-[var(--bar-top)] flex h-[calc(100svh-var(--bar-top)-var(--bar-bot))] flex-col justify-center overflow-y-auto py-3 sm:py-4 xl:overflow-hidden xl:py-5">
+      <div className="sticky top-[var(--bar-top)] flex h-[calc(100svh-var(--bar-top)-var(--bar-bot))] flex-col justify-center overflow-y-auto pt-3 pb-16 sm:pt-4 sm:pb-16 xl:overflow-hidden xl:pt-3 xl:pb-14">
         <div className="f-container flex h-full min-h-0 flex-col justify-center gap-3 sm:gap-4">
           {/* Header + Discipline Filter Bar */}
           <header className="flex shrink-0 flex-col justify-between gap-3 md:flex-row md:items-end">
@@ -518,7 +518,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
 
                 <div
                   onClick={() => onOpenProject(activeProject)}
-                  className="relative aspect-[16/10] max-h-[clamp(160px,31svh,295px)] w-full shrink-0 cursor-pointer overflow-hidden bg-[var(--void)]"
+                  className="relative aspect-[16/10] max-h-[clamp(150px,28svh,272px)] w-full shrink-0 cursor-pointer overflow-hidden bg-[var(--void)]"
                 >
                   <video
                     key={activeProject.previewVideo}

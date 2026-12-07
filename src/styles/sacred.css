@@ -744,6 +744,59 @@ html[data-scan="true"] .cad-grid-overlay {
   animation: boot-dust-rise 6s ease-in-out infinite;
 }
 
+/* Media Player Animated Cover ("Restored Justice") */
+@keyframes media-cover-drift {
+  0% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.075) translate3d(-1.4%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes media-light-sweep {
+  0% {
+    transform: translateX(-130%) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.42;
+  }
+  55% {
+    opacity: 0.16;
+  }
+  100% {
+    transform: translateX(180%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes media-portal-pulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.05);
+  }
+}
+
+.media-cover-anim {
+  animation: media-cover-drift 14s ease-in-out infinite;
+}
+
+.media-sweep-anim {
+  animation: media-light-sweep 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.media-portal-anim {
+  animation: media-portal-pulse 3s ease-in-out infinite;
+}
+
 /* Calm FX / Reduced Motion Safety */
 html[data-calm="true"] .crt-overlay,
 html[data-calm="true"] .klein-flash-layer,
@@ -771,7 +824,10 @@ html[data-calm="true"] .boot-circuit-pulse,
 html[data-calm="true"] .boot-tile-float,
 html[data-calm="true"] .boot-tile-float-alt,
 html[data-calm="true"] .boot-dust,
-html[data-calm="true"] .code-stream-anim {
+html[data-calm="true"] .code-stream-anim,
+html[data-calm="true"] .media-cover-anim,
+html[data-calm="true"] .media-sweep-anim,
+html[data-calm="true"] .media-portal-anim {
   animation: none !important;
   opacity: 0.02;
 }

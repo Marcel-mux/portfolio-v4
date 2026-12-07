@@ -15,11 +15,22 @@ class FoundationAudioEngine {
   private masterGain: GainNode | null = null;
   private sfxGain: GainNode | null = null;
   private droneDuckGain: GainNode | null = null;
+  private droneBusGain: GainNode | null = null;
   private droneFilter: BiquadFilterNode | null = null;
   private reverbNode: ConvolverNode | null = null;
   private analyser: AnalyserNode | null = null;
   private freqBins: Uint8Array<ArrayBuffer> | null = null;
   private waveShaperCurve: Float32Array<ArrayBuffer> | null = null;
+
+  private ostEl: HTMLAudioElement | null = null;
+  private ostSource: MediaElementAudioSourceNode | null = null;
+  private ostGain: GainNode | null = null;
+  private ostPlaying = false;
+  private ostUserPaused = false;
+  private ostVolume = 0.72;
+  private ostDuration = 187.9;
+  private ostTime = 0;
+  private ostSubscribers = new Set<() => void>();
 
   private enabled = false;
   private droneStarted = false;
@@ -40,6 +51,76 @@ class FoundationAudioEngine {
     return { ctx: this.ctx, sfxGain: this.sfxGain, reverb: this.reverbNode };
   }
 
+  private notifyOst(): void {
+    this.ostSubscribers.forEach((cb) => {
+      try {
+        cb();
+      } catch {
+        // ignore subscriber errors
+      }
+    });
+  }
+
+  private ensureOstElement(): HTMLAudioElement | null {
+    if (typeof window === 'undefined') return null;
+    if (this.ostEl) return this.ostEl;
+
+    const el = new Audio('/assets/audio/the-foundation-ost.mp3');
+    el.loop = true;
+    el.preload = 'metadata';
+
+    el.addEventListener('loadedmetadata', () => {
+      if (Number.isFinite(el.duration) && el.duration > 0) {
+        this.ostDuration = el.duration;
+        this.notifyOst();
+      }
+    });
+    el.addEventListener('timeupdate', () => {
+      this.ostTime = el.currentTime || 0;
+      this.notifyOst();
+    });
+    el.addEventListener('play', () => {
+      this.ostPlaying = true;
+      this.syncDroneBalance();
+      this.notifyOst();
+    });
+    el.addEventListener('pause', () => {
+      this.ostPlaying = false;
+      this.syncDroneBalance();
+      this.notifyOst();
+    });
+
+    this.ostEl = el;
+    return el;
+  }
+
+  private attachOstToContext(ctx: AudioContext): void {
+    if (!this.masterGain || this.ostSource) return;
+    const el = this.ensureOstElement();
+    if (!el) return;
+
+    const ostGain = ctx.createGain();
+    ostGain.gain.value = this.ostVolume;
+    ostGain.connect(this.masterGain);
+    this.ostGain = ostGain;
+
+    try {
+      const source = ctx.createMediaElementSource(el);
+      source.connect(ostGain);
+      this.ostSource = source;
+    } catch {
+      // Fallback: element already attached or unsupported
+    }
+  }
+
+  private syncDroneBalance(): void {
+    if (!this.ctx || !this.droneBusGain) return;
+    const now = this.ctx.currentTime;
+    const target = this.ostPlaying ? 0.02 : 0.14;
+    this.droneBusGain.gain.cancelScheduledValues(now);
+    this.droneBusGain.gain.setTargetAtTime(target, now, 0.25);
+  }
+
   private bindUnlockListeners(): void {
     if (typeof window === 'undefined' || this.unlockHandler) return;
     const onUnlock = () => {
@@ -47,17 +128,24 @@ class FoundationAudioEngine {
         this.unbindUnlockListeners();
         return;
       }
+      const tryStartOst = () => {
+        if (this.enabled && !this.ostUserPaused) {
+          void this.playOst(false);
+        }
+      };
       if (this.ctx.state === 'suspended') {
         void this.ctx
           .resume()
           .then(() => {
             if (this.ctx?.state === 'running') {
               this.unbindUnlockListeners();
+              tryStartOst();
             }
           })
           .catch(() => {});
       } else if (this.ctx.state === 'running') {
         this.unbindUnlockListeners();
+        tryStartOst();
       }
     };
     this.unlockHandler = onUnlock;
@@ -161,6 +249,7 @@ class FoundationAudioEngine {
     this.droneDuckGain = droneDuck;
     this.reverbNode = reverb;
     this.waveShaperCurve = this.createDistortionCurve(48);
+    this.attachOstToContext(ctx);
 
     if (!this.visibilityBound) {
       this.visibilityBound = true;
@@ -186,7 +275,8 @@ class FoundationAudioEngine {
     this.droneFilter = filter;
 
     const droneBus = ctx.createGain();
-    droneBus.gain.value = 0.14;
+    droneBus.gain.value = this.ostPlaying ? 0.02 : 0.14;
+    this.droneBusGain = droneBus;
     filter.connect(droneBus);
     droneBus.connect(this.droneDuckGain);
 
@@ -238,6 +328,7 @@ class FoundationAudioEngine {
           .then(() => {
             if (this.ctx?.state === 'running') {
               this.unbindUnlockListeners();
+              if (!this.ostUserPaused) void this.playOst(false);
             }
           })
           .catch(() => {}),
@@ -245,6 +336,7 @@ class FoundationAudioEngine {
       ]);
     } else {
       this.unbindUnlockListeners();
+      if (!this.ostUserPaused) void this.playOst(false);
     }
     return true;
   }
@@ -252,6 +344,9 @@ class FoundationAudioEngine {
   public disable(): void {
     this.enabled = false;
     this.unbindUnlockListeners();
+    if (this.ostEl && !this.ostEl.paused) {
+      this.ostEl.pause();
+    }
     if (!this.ctx || !this.masterGain) return;
     const now = this.ctx.currentTime;
     this.masterGain.gain.cancelScheduledValues(now);
@@ -646,6 +741,130 @@ class FoundationAudioEngine {
       osc.start(start);
       osc.stop(start + 0.58);
     });
+  }
+
+  public async playOst(manual = true): Promise<boolean> {
+    if (manual) {
+      this.ostUserPaused = false;
+    }
+    const ctx = this.ensureContext();
+    const el = this.ensureOstElement();
+    if (!el) return false;
+
+    if (manual && !this.enabled) {
+      this.enabled = true;
+      if (ctx) {
+        this.startCathedralDrone(ctx);
+        if (this.masterGain) {
+          const now = ctx.currentTime;
+          this.masterGain.gain.cancelScheduledValues(now);
+          this.masterGain.gain.setTargetAtTime(document.hidden ? 0.0001 : 0.78, now, 0.15);
+        }
+      }
+    }
+
+    if (ctx && ctx.state === 'suspended') {
+      try {
+        await ctx.resume();
+      } catch {
+        // Defer play until next user gesture
+      }
+    }
+
+    if (ctx && ctx.state !== 'running') {
+      this.bindUnlockListeners();
+      return false;
+    }
+
+    try {
+      if (el.paused) {
+        await el.play();
+      }
+      return true;
+    } catch {
+      this.bindUnlockListeners();
+      return false;
+    }
+  }
+
+  public pauseOst(byUser = true): void {
+    if (byUser) this.ostUserPaused = true;
+    if (this.ostEl && !this.ostEl.paused) {
+      this.ostEl.pause();
+    }
+    this.ostPlaying = false;
+    this.syncDroneBalance();
+    this.notifyOst();
+  }
+
+  public seekOst(seconds: number): void {
+    const el = this.ensureOstElement();
+    if (!el) return;
+    const dur = Number.isFinite(el.duration) && el.duration > 0 ? el.duration : this.ostDuration;
+    const clamped = Math.max(0, Math.min(dur, seconds));
+    el.currentTime = clamped;
+    this.ostTime = clamped;
+    this.notifyOst();
+  }
+
+  public skipOst(deltaSeconds: number): void {
+    const el = this.ensureOstElement();
+    const cur = el ? el.currentTime : this.ostTime;
+    this.seekOst(cur + deltaSeconds);
+  }
+
+  public setOstVolume(vol: number): void {
+    const clamped = Math.max(0, Math.min(1, vol));
+    this.ostVolume = clamped;
+    if (this.ctx && this.ostGain) {
+      this.ostGain.gain.setTargetAtTime(clamped, this.ctx.currentTime, 0.04);
+    } else if (this.ostEl) {
+      this.ostEl.volume = clamped;
+    }
+    this.notifyOst();
+  }
+
+  public getOstState(): {
+    playing: boolean;
+    currentTime: number;
+    duration: number;
+    volume: number;
+    userPaused: boolean;
+  } {
+    return {
+      playing: this.ostPlaying,
+      currentTime: this.ostEl ? this.ostEl.currentTime || this.ostTime : this.ostTime,
+      duration:
+        this.ostEl && Number.isFinite(this.ostEl.duration) && this.ostEl.duration > 0
+          ? this.ostEl.duration
+          : this.ostDuration,
+      volume: this.ostVolume,
+      userPaused: this.ostUserPaused,
+    };
+  }
+
+  public subscribeOst(cb: () => void): () => void {
+    this.ostSubscribers.add(cb);
+    return () => {
+      this.ostSubscribers.delete(cb);
+    };
+  }
+
+  /** Returns normalized FFT bar levels across music bins for visualizers */
+  public getSpectrumBars(count = 16): number[] {
+    const out: number[] = [];
+    if (!this.enabled || !this.analyser || !this.freqBins || this.ctx?.state !== 'running') {
+      for (let i = 0; i < count; i++) out.push(0.14);
+      return out;
+    }
+    this.analyser.getByteFrequencyData(this.freqBins);
+    const maxBin = Math.min(24, this.freqBins.length - 1);
+    for (let i = 0; i < count; i++) {
+      const binIdx = Math.min(maxBin, 1 + Math.floor((i / count) * maxBin));
+      const raw = this.freqBins[binIdx] ?? 0;
+      out.push(Math.max(0.12, Math.min(1, raw / 185)));
+    }
+    return out;
   }
 
   /** Returns 5 normalized FFT bar levels [0.15..1] for the Cinema Header visualizer */

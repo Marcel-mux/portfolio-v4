@@ -86,7 +86,7 @@ export const ActHero: React.FC<ActHeroProps> = ({
       </div>
 
       {/* Main Editorial Monolith Content */}
-      <div className="f-container relative z-10 my-auto py-8 sm:py-12">
+      <div className="f-container relative z-10 my-auto py-5 sm:py-8">
         <div className="max-w-5xl">
           <div className="mb-4 flex items-center gap-3.5 sm:mb-5">
             <KleinSigilTile variant="eclipse" size={34} className="-rotate-6" />
@@ -156,7 +156,7 @@ export const ActHero: React.FC<ActHeroProps> = ({
       </div>
 
       {/* Bottom Production Telemetry Strip */}
-      <div className="f-container relative z-10">
+      <div className="f-container relative z-10 pb-16 sm:pb-14">
         <div className="grid grid-cols-2 gap-4 border border-[var(--line-dark)] bg-[rgba(4,6,12,0.82)] p-4 backdrop-blur-md sm:grid-cols-4 sm:border-x-0 sm:border-y sm:bg-[rgba(4,6,12,0.68)] sm:px-0 sm:py-5">
           {HERO_METRICS.map((m) => (
             <div
