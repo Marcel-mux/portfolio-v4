@@ -266,15 +266,18 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
         </div>
       )}
 
-      {/* RIGHT VERTICAL ASTROLABE SCROLL PROGRESS RAIL (Desktop lg+, compact inside 44px gutter) */}
+      {/* RIGHT VERTICAL ASTROLABE SCROLL PROGRESS RAIL + SCROLL-DOWN CUE (Desktop lg+, inside 44px gutter) */}
       <aside
-        aria-hidden="true"
+        aria-label="Section scroll progress"
         className="pointer-events-none fixed top-1/2 right-2 z-40 hidden w-[22px] -translate-y-1/2 flex-col items-center gap-2 lg:flex"
       >
-        <span className="font-mono-tech border border-[var(--line-dark)] bg-[rgba(4,6,12,0.88)] px-0.5 py-1.5 text-[8px] tracking-[0.18em] text-[var(--azure)] [writing-mode:vertical-rl] rotate-180">
+        <span
+          aria-hidden="true"
+          className="font-mono-tech border border-[var(--line-dark)] bg-[rgba(4,6,12,0.88)] px-0.5 py-1.5 text-[8px] tracking-[0.18em] text-[var(--azure)] [writing-mode:vertical-rl] rotate-180"
+        >
           SEC·0{currentIdx}
         </span>
-        <div className="relative h-36 w-[1.5px] bg-[var(--line-dark)]">
+        <div aria-hidden="true" className="relative h-32 w-[1.5px] bg-[var(--line-dark)]">
           <div
             ref={railFillRef}
             className="absolute top-0 left-0 w-full bg-gradient-to-b from-[var(--cobalt)] to-[var(--azure)] shadow-[0_0_8px_var(--cobalt)]"
@@ -286,9 +289,45 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
             style={{ top: '0%' }}
           />
         </div>
-        <span className="font-mono-tech text-[8.5px] tracking-[0.14em] text-[var(--ash)]">
+        <span
+          aria-hidden="true"
+          className="font-mono-tech text-[8.5px] tracking-[0.14em] text-[var(--ash)]"
+        >
           05
         </span>
+
+        {/* Foundation Vertical Scroll-Down Cue below rail */}
+        {currentIdx < NAV_ACTS.length && (
+          <button
+            type="button"
+            onClick={() => {
+              const nextAct = NAV_ACTS[currentIdx];
+              if (nextAct) onNavigate(nextAct.id);
+            }}
+            onMouseEnter={() => foundationAudio.hoverTick()}
+            aria-label={`Scroll down to ${NAV_ACTS[currentIdx]?.label ?? 'next section'}`}
+            className="pointer-events-auto group mt-1 flex w-full cursor-pointer flex-col items-center gap-1.5 border border-[var(--line-dark-strong)] bg-[rgba(4,6,12,0.88)] px-0.5 py-2 transition-colors hover:border-[var(--azure)] hover:bg-[rgba(27,66,255,0.22)]"
+          >
+            <span
+              className="h-1.5 w-1.5 rotate-45 border border-[var(--azure)] bg-[var(--cobalt)] shadow-[0_0_6px_var(--cobalt)]"
+              aria-hidden="true"
+            />
+            <span className="font-mono-tech text-[7.5px] tracking-[0.2em] text-[var(--silver)] uppercase transition-colors group-hover:text-[var(--stark)] [writing-mode:vertical-rl] rotate-180">
+              SCROLL
+            </span>
+            <svg
+              viewBox="0 0 14 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              className="h-3 w-2.5 text-[var(--azure)]"
+              aria-hidden="true"
+            >
+              <path d="M2.5 3.5 L7 8 L11.5 3.5" className="hero-scroll-chevron-1" strokeLinecap="square" />
+              <path d="M2.5 8.5 L7 13 L11.5 8.5" className="hero-scroll-chevron-2" strokeLinecap="square" />
+            </svg>
+          </button>
+        )}
       </aside>
     </>
   );

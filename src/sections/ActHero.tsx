@@ -487,8 +487,8 @@ export const ActHero: React.FC<ActHeroProps> = ({
         </div>
       </div>
 
-      {/* Bottom Production Telemetry Strip + Foundation Scroll-Down Cue */}
-      <div ref={metricsRef} className="f-container relative z-10 pb-4 will-change-transform sm:pb-5">
+      {/* Bottom Production Telemetry Strip + Mobile Scroll-Down Cue */}
+      <div ref={metricsRef} className="f-container relative z-10 pb-4 will-change-transform sm:pb-6 lg:pb-12">
         <div ref={mouseMetricsRef} className="will-change-transform">
           <div className="hud-grid-dark relative grid grid-cols-2 gap-4 border border-[var(--line-dark)] bg-[rgba(4,6,12,0.84)] p-4 backdrop-blur-md sm:grid-cols-4 sm:px-6 sm:py-5">
           <TacticalBrackets ready={booted} color="var(--azure)" size={8} />
@@ -512,8 +512,8 @@ export const ActHero: React.FC<ActHeroProps> = ({
           ))}
           </div>
 
-          {/* Foundation Tactical Scroll-Down Cue */}
-          <div className="mt-4 flex items-center gap-3 sm:mt-5">
+          {/* Foundation Tactical Scroll-Down Cue (Mobile/Tablet only; Desktop cue sits under right rail) */}
+          <div className="mt-4 flex items-center gap-3 sm:mt-5 lg:hidden">
             <span
               aria-hidden="true"
               className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[var(--line-dark)] to-[var(--azure)]/45"
