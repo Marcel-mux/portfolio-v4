@@ -80,7 +80,13 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({ calmFx, onTriggerPul
                     alt="Portrait of Marcelino M. Turangan"
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover object-top"
+                    className="lunar-relief h-full w-full object-cover object-top"
+                  />
+
+                  {/* Subtle cobalt moonlight rim gradient */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[rgba(27,66,255,0.22)] via-transparent to-[rgba(56,182,255,0.12)] mix-blend-screen transition-opacity duration-300 group-hover:opacity-20"
                   />
 
                   {/* Periodic Foundation Negative-Invert & Redaction Slices across the sunglasses */}

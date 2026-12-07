@@ -260,7 +260,7 @@ html[data-scan="true"] .cad-grid-overlay {
   animation: klein-knockout-flash 260ms var(--ease-cut) forwards;
 }
 
-/* FIG.01 Portrait — Clean monochrome base + Foundation negative-invert & redaction slices on sunglasses */
+/* FIG.01 Portrait — Lunar Bas-Relief cobalt treatment + Foundation sunglasses invert & redaction slices */
 .portrait-base {
   transition: transform 480ms var(--ease-cut);
 }
@@ -268,6 +268,16 @@ html[data-scan="true"] .cad-grid-overlay {
 .portrait-frame:hover .portrait-base,
 .portrait-frame:focus-within .portrait-base {
   transform: scale(1.024);
+}
+
+.lunar-relief {
+  filter: grayscale(100%) contrast(124%) brightness(0.92) sepia(24%) hue-rotate(192deg) saturate(165%);
+  transition: filter 420ms var(--ease-cut);
+}
+
+.portrait-frame:hover .lunar-relief,
+.portrait-frame:focus-within .lunar-relief {
+  filter: grayscale(10%) contrast(106%) brightness(1.02) saturate(108%);
 }
 
 .visor-neg-band,
