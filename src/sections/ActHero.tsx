@@ -46,7 +46,7 @@ export const ActHero: React.FC<ActHeroProps> = ({
         if ((e.target as HTMLElement).closest('a, button')) return;
         onTriggerShockwave();
       }}
-      className="relative z-10 flex min-h-[calc(100svh-var(--bar-top)-var(--bar-bot))] cursor-crosshair flex-col justify-between overflow-hidden py-10 sm:py-14"
+      className="relative z-10 flex min-h-[calc(100svh-var(--bar-top)-var(--bar-bot))] cursor-crosshair flex-col justify-between overflow-hidden py-6 sm:py-14"
     >
       {/* 4-Corner Viewfinder Reticles (Frames 125340, 125344, 125521) */}
       <YReticles color="rgba(255,255,255,0.72)" />
@@ -60,7 +60,7 @@ export const ActHero: React.FC<ActHeroProps> = ({
       {/* Animated Heraldic Sword-Pillar & Sunburst Totem (Frames 125340 -> 125344) — visible on mobile & desktop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 -right-2 z-[5] h-[290px] w-[104px] -translate-y-1/2 opacity-45 sm:right-6 sm:h-[400px] sm:w-[144px] sm:opacity-85 lg:right-14 lg:h-[440px] lg:w-[158px]"
+        className="pointer-events-none absolute top-1/2 -right-2 z-[5] h-[252px] w-[90px] -translate-y-1/2 opacity-40 sm:right-6 sm:h-[400px] sm:w-[144px] sm:opacity-85 lg:right-14 lg:h-[440px] lg:w-[158px]"
       >
         <AnimatedSwordTotem className="h-full w-full" />
       </div>

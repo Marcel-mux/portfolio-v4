@@ -17,6 +17,13 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+@media (max-width: 639px) {
+  html {
+    /* 10% scale-out on mobile across rem-based typography, cards, buttons & gutters */
+    font-size: 14.4px;
+  }
+}
+
 body {
   margin: 0;
   min-height: 100svh;
