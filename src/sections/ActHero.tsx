@@ -1,7 +1,6 @@
 import React from 'react';
 import { HERO_METRICS } from '../data/portfolio';
 import { CipherText } from '../components/CipherText';
-import type { MontageScene } from '../components/GlitchBackdrop';
 import {
   AnimatedSwordTotem,
   FoundationCipherSVG,
@@ -12,22 +11,12 @@ import { foundationAudio } from '../audio/FoundationAudio';
 
 interface ActHeroProps {
   calmFx: boolean;
-  scene: MontageScene;
   onNavigate: (id: string) => void;
   onTriggerShockwave: () => void;
 }
 
-const SCENE_LABELS: Record<MontageScene, string> = {
-  eclipse: 'PHASE // ECLIPSE',
-  entropy: 'PHASE // ENTROPY.COLLAGE',
-  invert: 'PHASE // NEGATIVE.INVERT',
-  klein: 'PHASE // KLEIN.KNOCKOUT',
-  dither: 'PHASE // BAYER.DITHER',
-};
-
 export const ActHero: React.FC<ActHeroProps> = ({
   calmFx,
-  scene,
   onNavigate,
   onTriggerShockwave,
 }) => {
@@ -58,23 +47,12 @@ export const ActHero: React.FC<ActHeroProps> = ({
         <AnimatedSwordTotem className="h-full w-full" />
       </div>
 
-      {/* Top Hero Coordinate Telemetry + Live Montage Phase Stamp */}
+      {/* Top Hero Coordinate Telemetry */}
       <div className="f-container relative z-10 flex flex-wrap items-center justify-between gap-3 pt-2">
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="inline-flex items-center gap-2 border border-[var(--line-dark-strong)] bg-[rgba(4,6,12,0.78)] px-3 py-1 font-mono-tech text-[10px] tracking-[0.16em] text-[var(--alabaster)] uppercase backdrop-blur-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--phosphor)] shadow-[0_0_7px_var(--phosphor)]" />
             AVAILABLE REMOTE · IKN
-          </span>
-          <span
-            className={`font-mono-tech border px-2.5 py-1 text-[9.5px] tracking-[0.16em] uppercase backdrop-blur-sm transition-colors ${
-              scene === 'invert'
-                ? 'border-[var(--stark)] bg-[var(--stark)] text-[var(--void)]'
-                : scene === 'klein' || scene === 'dither'
-                  ? 'border-[var(--azure)] bg-[var(--cobalt)] text-[var(--stark)]'
-                  : 'border-[var(--line-dark)] bg-[rgba(4,6,12,0.72)] text-[var(--azure)]'
-            }`}
-          >
-            {SCENE_LABELS[scene]}
           </span>
         </div>
 

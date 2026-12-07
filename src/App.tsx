@@ -408,7 +408,6 @@ export const App: React.FC = () => {
       <main id="main" className="relative z-10">
         <ActHero
           calmFx={calmFx}
-          scene={montageScene}
           onNavigate={handleNavigate}
           onTriggerShockwave={triggerManualInvertBurst}
         />
