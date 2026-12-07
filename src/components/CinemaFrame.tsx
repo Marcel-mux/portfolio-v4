@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { foundationAudio } from '../audio/FoundationAudio';
-import { KleinSigilTile } from './SacredVectors';
+import { KleinSigilTile, TacticalBrackets } from './SacredVectors';
 
 export type ExperienceMode = 'maximal' | 'minimal';
 
@@ -79,6 +79,18 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [audioEnabled, calmFx, scrollProgressRef]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        foundationAudio.clickLock();
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
 
   const currentIdx = Math.max(
     1,
@@ -211,13 +223,35 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
               type="button"
               onClick={() => {
                 foundationAudio.clickLock();
+                if (!calmFx) foundationAudio.glitchFlicker();
                 setMenuOpen((o) => !o);
               }}
               aria-expanded={menuOpen}
               aria-label="Toggle chapter navigation"
-              className="font-mono-tech hud-chamfer-sm cursor-pointer whitespace-nowrap border border-[var(--line-dark-strong)] bg-[rgba(8,12,23,0.85)] px-2 py-1 text-[9.5px] tracking-[0.12em] text-[var(--stark)] uppercase transition-colors hover:border-[var(--azure)] lg:hidden"
+              className={`font-mono-tech hud-chamfer-sm flex cursor-pointer items-center gap-1.5 whitespace-nowrap border px-2.5 py-1 text-[9.5px] tracking-[0.12em] uppercase transition-all duration-200 active:scale-95 lg:hidden ${
+                menuOpen
+                  ? 'border-[var(--azure)] bg-[var(--cobalt)] text-[var(--stark)] shadow-[0_0_12px_rgba(27,66,255,0.5)]'
+                  : 'border-[var(--line-dark-strong)] bg-[rgba(8,12,23,0.85)] text-[var(--stark)] hover:border-[var(--azure)]'
+              }`}
             >
-              {menuOpen ? 'CLOSE' : 'ACT'}
+              <span className="relative flex h-2.5 w-3 flex-col items-center justify-center" aria-hidden="true">
+                <span
+                  className={`absolute h-[1.5px] w-3 bg-current transition-all duration-300 ease-[var(--ease-cut)] ${
+                    menuOpen ? 'translate-y-0 rotate-45' : '-translate-y-[3.5px] rotate-0'
+                  }`}
+                />
+                <span
+                  className={`h-[1.5px] bg-[var(--azure)] transition-all duration-200 ${
+                    menuOpen ? 'w-0 opacity-0' : 'w-2 opacity-100'
+                  }`}
+                />
+                <span
+                  className={`absolute h-[1.5px] w-3 bg-current transition-all duration-300 ease-[var(--ease-cut)] ${
+                    menuOpen ? 'translate-y-0 -rotate-45' : 'translate-y-[3.5px] rotate-0'
+                  }`}
+                />
+              </span>
+              <span>{menuOpen ? 'CLOSE' : 'ACT'}</span>
             </button>
           </div>
         </div>
@@ -234,44 +268,74 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
         </div>
       </header>
 
-      {/* Mobile Chapter Drawer */}
-      {menuOpen && (
-        <div className="hud-grid-dark fixed inset-x-0 top-[var(--bar-top)] z-40 border-b border-[var(--line-dark-strong)] bg-[rgba(4,6,12,0.97)] p-5 backdrop-blur-lg lg:hidden">
-          <nav aria-label="Mobile sections" className="flex flex-col gap-2">
-            {NAV_ACTS.map((act) => (
-              <button
-                key={act.id}
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  onNavigate(act.id);
-                }}
-                className={`font-mono-tech hud-chamfer-sm flex items-center justify-between border px-3.5 py-2.5 text-left text-xs tracking-[0.15em] uppercase transition-colors ${
-                  activeAct === act.id
-                    ? 'border-[var(--cobalt)] bg-[var(--cobalt)] text-[var(--stark)]'
-                    : 'border-[var(--line-dark)] bg-[rgba(8,12,23,0.65)] text-[var(--alabaster)] hover:border-[var(--azure)]'
-                }`}
-              >
-                <span>
-                  ACT {act.roman} // {act.label}
-                </span>
-                <span>→</span>
-              </button>
-            ))}
+      {/* Mobile Chapter Drawer Backdrop */}
+      <div
+        aria-hidden="true"
+        onClick={() => {
+          foundationAudio.clickLock();
+          setMenuOpen(false);
+        }}
+        className={`fixed inset-0 top-[var(--bar-top)] z-[38] bg-[rgba(4,6,12,0.55)] backdrop-blur-[2px] transition-opacity duration-250 lg:hidden ${
+          menuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+      />
+
+      {/* Mobile Chapter Drawer (Animated Unfold + Staggered ACT Cascade) */}
+      <div
+        aria-hidden={!menuOpen}
+        className={`hud-grid-dark fixed inset-x-0 top-[var(--bar-top)] z-40 border-b border-[var(--line-dark-strong)] bg-[rgba(4,6,12,0.97)] p-5 backdrop-blur-lg transition-[opacity,transform,clip-path,visibility] duration-300 ease-[var(--ease-cut)] lg:hidden ${
+          menuOpen
+            ? 'visible pointer-events-auto translate-y-0 opacity-100 [clip-path:inset(0_0_0_0)]'
+            : 'invisible pointer-events-none -translate-y-2 opacity-0 [clip-path:inset(0_0_100%_0)]'
+        }`}
+      >
+        <TacticalBrackets key={menuOpen ? 'open' : 'closed'} ready={menuOpen} color="var(--azure)" size={8} />
+        <nav aria-label="Mobile sections" className="relative z-10 flex flex-col gap-2">
+          {NAV_ACTS.map((act, idx) => (
             <button
+              key={act.id}
               type="button"
-              onClick={() => onSelectMode(isMinimal ? 'maximal' : 'minimal')}
-              className={`font-mono-tech hud-chamfer-sm mt-2 border px-3.5 py-2 text-left text-[11px] tracking-[0.15em] uppercase ${
-                isMinimal
-                  ? 'border-[var(--ember)] bg-[rgba(212,180,131,0.08)] text-[var(--ember)]'
-                  : 'border-[var(--cobalt)] bg-[rgba(27,66,255,0.18)] text-[var(--stark)]'
+              tabIndex={menuOpen ? 0 : -1}
+              onClick={() => {
+                setMenuOpen(false);
+                onNavigate(act.id);
+              }}
+              style={{
+                transitionDelay: !calmFx && menuOpen ? `${idx * 40}ms` : '0ms',
+              }}
+              className={`font-mono-tech hud-chamfer-sm flex cursor-pointer items-center justify-between border px-3.5 py-2.5 text-left text-xs tracking-[0.15em] uppercase transition-all duration-300 ease-[var(--ease-cut)] active:scale-[0.98] ${
+                menuOpen ? 'translate-x-0 opacity-100' : '-translate-x-3 opacity-0'
+              } ${
+                activeAct === act.id
+                  ? 'border-[var(--cobalt)] bg-[var(--cobalt)] text-[var(--stark)] shadow-[0_0_18px_rgba(27,66,255,0.4)]'
+                  : 'border-[var(--line-dark)] bg-[rgba(8,12,23,0.65)] text-[var(--alabaster)] hover:border-[var(--azure)]'
               }`}
             >
-              MODE: {isMinimal ? 'MINIMAL (SILENCE · CALM)' : 'MAXIMAL (SOUND ON · FX FULL)'}
+              <span>
+                ACT {act.roman} // {act.label}
+              </span>
+              <span className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
             </button>
-          </nav>
-        </div>
-      )}
+          ))}
+          <button
+            type="button"
+            tabIndex={menuOpen ? 0 : -1}
+            onClick={() => onSelectMode(isMinimal ? 'maximal' : 'minimal')}
+            style={{
+              transitionDelay: !calmFx && menuOpen ? `${NAV_ACTS.length * 40}ms` : '0ms',
+            }}
+            className={`font-mono-tech hud-chamfer-sm mt-2 cursor-pointer border px-3.5 py-2 text-left text-[11px] tracking-[0.15em] uppercase transition-all duration-300 ease-[var(--ease-cut)] ${
+              menuOpen ? 'translate-x-0 opacity-100' : '-translate-x-3 opacity-0'
+            } ${
+              isMinimal
+                ? 'border-[var(--ember)] bg-[rgba(212,180,131,0.08)] text-[var(--ember)]'
+                : 'border-[var(--cobalt)] bg-[rgba(27,66,255,0.18)] text-[var(--stark)]'
+            }`}
+          >
+            MODE: {isMinimal ? 'MINIMAL (SILENCE · CALM)' : 'MAXIMAL (SOUND ON · FX FULL)'}
+          </button>
+        </nav>
+      </div>
 
       {/* RIGHT VERTICAL ASTROLABE SCROLL PROGRESS RAIL + SCROLL-DOWN CUE (Desktop lg+, inside 44px gutter) */}
       <aside
