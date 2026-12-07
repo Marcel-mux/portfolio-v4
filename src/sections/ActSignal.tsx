@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { CipherText } from '../components/CipherText';
-import { FoundationCipherSVG, KleinSigilTile, TacticalBrackets } from '../components/SacredVectors';
+import { FoundationCipherSVG, KleinSigilTile, TacticalBrackets, YReticles } from '../components/SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
 
 interface ActSignalProps {
@@ -308,26 +308,52 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onScrollTop }) => 
         </div>
       </div>
 
-      {/* Monumental Watermark Footer */}
-      <footer className="border-t border-[var(--line-dark)] bg-[var(--void)] pt-12 pb-12 sm:pb-12">
-        <div className="f-container">
+      {/* Endfield Tactical HUD Footer */}
+      <footer className="hud-grid-dark relative overflow-hidden border-t border-[var(--line-dark)] bg-[var(--void)] pt-12 pb-10 sm:pt-14 sm:pb-12">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--azure)]/45 to-transparent"
+        />
+        <YReticles color="rgba(56,182,255,0.28)" />
+
+        <div className="f-container relative z-10">
+          {/* Endfield Emblem Framing Row */}
+          <div className="mb-5 flex items-center justify-center gap-3">
+            <span aria-hidden="true" className="h-[1px] w-10 bg-gradient-to-r from-transparent to-[var(--line-dark-strong)] sm:w-20" />
+            <KleinSigilTile variant="eclipse" size={24} />
+            <FoundationCipherSVG text="FND-05" height={12} className="text-[var(--azure)]" />
+            <span aria-hidden="true" className="h-[1px] w-10 bg-gradient-to-l from-transparent to-[var(--line-dark-strong)] sm:w-20" />
+          </div>
+
+          {/* Monumental Endfield Display Watermark */}
           <div
             aria-hidden="true"
-            className="font-display overflow-hidden text-center text-[clamp(2.4rem,8.4vw,8.4rem)] leading-[0.88] font-bold tracking-[-0.04em] text-white/[0.06] uppercase select-none"
+            className="font-endfield overflow-hidden text-center text-[clamp(2.1rem,7.6vw,7.4rem)] leading-[0.9] font-bold tracking-[0.02em] text-white/[0.06] uppercase select-none"
           >
             THE FOUNDATION
           </div>
 
-          <div className="font-mono-tech mt-8 flex flex-col items-center justify-between gap-4 border-t border-[var(--line-dark)] pt-6 text-[10.5px] tracking-[0.14em] text-[var(--ash)] uppercase sm:flex-row">
-            <span>© 2026 MARCELINO M. TURANGAN // IKN {clock} WITA</span>
-            <span>RAW WEBGL2 GLSL · D-PHRYGIAN AUDIO + OST</span>
+          {/* Tactical HUD Telemetry Bar */}
+          <div className="hud-grid-dark relative mt-8 flex flex-col items-center justify-between gap-4 border border-[var(--line-dark)] bg-[rgba(8,12,23,0.78)] p-4 sm:flex-row sm:px-5 sm:py-3.5">
+            <TacticalBrackets color="var(--azure)" size={7} />
+            <div className="font-mono-tech flex flex-wrap items-center justify-center gap-2 text-[10px] tracking-[0.14em] text-[var(--silver)] uppercase sm:justify-start">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--phosphor)] shadow-[0_0_6px_var(--phosphor)]" aria-hidden="true" />
+              <span>© 2026 MARCELINO M. TURANGAN</span>
+              <span className="text-[var(--ash)]">// IKN {clock} WITA</span>
+            </div>
+
+            <span className="font-mono-tech hidden text-[9.5px] tracking-[0.15em] text-[var(--ash)] uppercase lg:inline">
+              RAW WEBGL2 GLSL · D-PHRYGIAN AUDIO + OST
+            </span>
+
             <button
               type="button"
               onClick={onScrollTop}
               onMouseEnter={() => foundationAudio.hoverTick()}
-              className="cursor-pointer text-[var(--alabaster)] transition-colors hover:text-[var(--azure)]"
+              className="btn-foundation !py-2 !px-4 !text-[10px]"
             >
-              RETURN TO APEX ↑
+              <span>RETURN TO APEX</span>
+              <span aria-hidden="true">↑</span>
             </button>
           </div>
         </div>

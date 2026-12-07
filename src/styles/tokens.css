@@ -43,7 +43,7 @@
   --text-micro: clamp(0.66rem, 0.62rem + 0.12vw, 0.75rem);
 
   /* Layout & Cinema Frame */
-  --bar-top: 40px;
+  --bar-top: 42px;
   --bar-bot: 0px;
   --container-max: 1320px;
   --gutter: clamp(18px, 4.5vw, 44px);
@@ -59,7 +59,7 @@
 
 @media (max-width: 639px) {
   :root {
-    --bar-top: 40px;
+    --bar-top: 42px;
     --bar-bot: 0px;
   }
 }
