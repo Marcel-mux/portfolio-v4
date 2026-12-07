@@ -74,41 +74,42 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({ calmFx, onTriggerPul
                   pulsing && !calmFx ? 'portrait-pulse-invert' : ''
                 }`}
               >
-                <div className="portrait-base relative h-full w-full">
-                  <img
-                    src="/assets/projects/profile.jpg"
-                    alt="Portrait of Marcelino M. Turangan"
-                    loading="lazy"
-                    decoding="async"
-                    className="lunar-relief h-full w-full object-cover object-top"
-                  />
+                <img
+                  src="/assets/projects/profile.jpg"
+                  alt="Portrait of Marcelino M. Turangan"
+                  loading="lazy"
+                  decoding="async"
+                  className="lunar-relief h-full w-full object-cover object-top"
+                />
 
-                  {/* Subtle cobalt moonlight rim gradient */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[rgba(27,66,255,0.22)] via-transparent to-[rgba(56,182,255,0.12)] mix-blend-screen transition-opacity duration-300 group-hover:opacity-20"
-                  />
+                {/* Dual-layer Cyan / Magenta RGB Glitch Slice Ghosts */}
+                {!calmFx && (
+                  <>
+                    <img
+                      src="/assets/projects/profile.jpg"
+                      alt=""
+                      aria-hidden="true"
+                      className="portrait-glitch-c"
+                    />
+                    <img
+                      src="/assets/projects/profile.jpg"
+                      alt=""
+                      aria-hidden="true"
+                      className="portrait-glitch-m"
+                    />
+                  </>
+                )}
 
-                  {/* Periodic Foundation Negative-Invert & Redaction Slices across the sunglasses */}
-                  {!calmFx && (
-                    <>
-                      <img
-                        src="/assets/projects/profile.jpg"
-                        alt=""
-                        aria-hidden="true"
-                        className="visor-neg-band"
-                      />
-                      <img
-                        src="/assets/projects/profile.jpg"
-                        alt=""
-                        aria-hidden="true"
-                        className="visor-tear-shift"
-                      />
-                      <div aria-hidden="true" className="visor-redact-cobalt" />
-                      <div aria-hidden="true" className="visor-redact-stark" />
-                    </>
-                  )}
-                </div>
+                {/* Bayer / Halftone dot matrix & Cobalt moonlight rim */}
+                <div aria-hidden="true" className="portrait-halftone pointer-events-none absolute inset-0" />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[rgba(27,66,255,0.26)] via-transparent to-[rgba(56,182,255,0.14)] mix-blend-screen transition-opacity duration-300 group-hover:opacity-45"
+                />
+
+                {/* Biometric Scan Sweep + Klein-Blue Knockout Burst */}
+                {!calmFx && <div aria-hidden="true" className="portrait-scan-beam" />}
+                <div aria-hidden="true" className="klein-flash-layer" />
 
                 {/* Top Biometric Telemetry HUD (clears 4-corner YReticles) */}
                 <div
@@ -120,7 +121,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({ calmFx, onTriggerPul
                     MUX-01
                   </span>
                   <span className="font-mono-tech border border-[var(--line-dark)] bg-[rgba(4,6,12,0.74)] px-1.5 py-0.5 text-[8.5px] tracking-[0.14em] text-[var(--azure)] uppercase backdrop-blur-[2px] transition-colors group-hover:border-[var(--cobalt)] group-hover:text-[var(--stark)]">
-                    {pulsing ? 'INVERT // BURST' : 'VISOR // SYNC'}
+                    {pulsing ? 'INVERT // BURST' : 'ECLIPSE SYNC'}
                   </span>
                 </div>
 
