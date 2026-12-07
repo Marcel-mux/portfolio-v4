@@ -5,12 +5,28 @@ import { foundationAudio } from '../audio/FoundationAudio';
 
 interface ActSignalProps {
   calmFx: boolean;
+  onNavigate?: (id: string) => void;
   onScrollTop: () => void;
 }
 
 const SCOPES = ['Autonomous AI & Bots', 'Web & PWA Interface', 'Linux & Self-Hosted Ops', 'Full System Architecture'];
 
-export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onScrollTop }) => {
+const FOOTER_SECTORS = [
+  { id: 'hero', code: '01', label: 'Monolith' },
+  { id: 'work', code: '02', label: 'Constructs' },
+  { id: 'doctrine', code: '03', label: 'Doctrine' },
+  { id: 'architect', code: '04', label: 'Architect' },
+  { id: 'signal', code: '05', label: 'Signal' },
+];
+
+const FOOTER_UPLINKS = [
+  { label: 'GitHub', href: 'https://github.com/Marcel-mux' },
+  { label: 'Threads', href: 'https://www.threads.net/@marcelt_0' },
+  { label: 'WhatsApp', href: 'https://wa.me/628979360724' },
+  { label: 'ATS CV (PDF)', href: '/assets/CV_Marcelino_M_Turangan.pdf' },
+];
+
+export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScrollTop }) => {
   const [copied, setCopied] = useState(false);
   const [selectedScope, setSelectedScope] = useState(SCOPES[0]);
   const [name, setName] = useState('');
@@ -308,53 +324,131 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onScrollTop }) => 
         </div>
       </div>
 
-      {/* Endfield Tactical HUD Footer */}
-      <footer className="hud-grid-dark relative overflow-hidden border-t border-[var(--line-dark)] bg-[var(--void)] pt-12 pb-10 sm:pt-14 sm:pb-12">
+      {/* Endfield Editorial Multi-Column Footer + Bleed Wordmark */}
+      <footer className="hud-grid-dark relative overflow-hidden border-t border-[var(--line-dark)] bg-[var(--void)] pt-14 sm:pt-16">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--azure)]/45 to-transparent"
         />
-        <YReticles color="rgba(56,182,255,0.28)" />
+        <YReticles color="rgba(56,182,255,0.22)" />
 
         <div className="f-container relative z-10">
-          {/* Endfield Emblem Framing Row */}
-          <div className="mb-5 flex items-center justify-center gap-3">
-            <span aria-hidden="true" className="h-[1px] w-10 bg-gradient-to-r from-transparent to-[var(--line-dark-strong)] sm:w-20" />
-            <KleinSigilTile variant="eclipse" size={24} />
-            <FoundationCipherSVG text="FND-05" height={12} className="text-[var(--azure)]" />
-            <span aria-hidden="true" className="h-[1px] w-10 bg-gradient-to-l from-transparent to-[var(--line-dark-strong)] sm:w-20" />
-          </div>
-
-          {/* Monumental Endfield Display Watermark */}
-          <div
-            aria-hidden="true"
-            className="font-endfield overflow-hidden text-center text-[clamp(2.1rem,7.6vw,7.4rem)] leading-[0.9] font-bold tracking-[0.02em] text-white/[0.06] uppercase select-none"
-          >
-            THE FOUNDATION
-          </div>
-
-          {/* Tactical HUD Telemetry Bar */}
-          <div className="hud-grid-dark relative mt-8 flex flex-col items-center justify-between gap-4 border border-[var(--line-dark)] bg-[rgba(8,12,23,0.78)] p-4 sm:flex-row sm:px-5 sm:py-3.5">
-            <TacticalBrackets color="var(--azure)" size={7} />
-            <div className="font-mono-tech flex flex-wrap items-center justify-center gap-2 text-[10px] tracking-[0.14em] text-[var(--silver)] uppercase sm:justify-start">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--phosphor)] shadow-[0_0_6px_var(--phosphor)]" aria-hidden="true" />
-              <span>© 2026 MARCELINO M. TURANGAN</span>
-              <span className="text-[var(--ash)]">// IKN {clock} WITA</span>
+          {/* 4-Column Editorial & Telemetry Grid */}
+          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.85fr_0.95fr]">
+            {/* Col 1: Identity & Availability */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-2.5">
+                <KleinSigilTile variant="eclipse" size={20} />
+                <FoundationCipherSVG text="FND-05" height={11} className="text-[var(--azure)]" />
+              </div>
+              <p className="max-w-xs text-[15px] leading-[1.6] text-[var(--alabaster)]">
+                AI Systems Integrator &amp; Web Developer. Nusantara (IKN), working remote.
+              </p>
+              <div className="font-mono-tech flex items-center gap-2 text-[10px] tracking-[0.16em] text-[var(--silver)] uppercase">
+                <span
+                  className="h-2 w-2 rounded-full bg-[var(--phosphor)] shadow-[0_0_8px_var(--phosphor)]"
+                  aria-hidden="true"
+                />
+                <span>OPEN FOR REMOTE WORK</span>
+              </div>
             </div>
 
-            <span className="font-mono-tech hidden text-[9.5px] tracking-[0.15em] text-[var(--ash)] uppercase lg:inline">
-              RAW WEBGL2 GLSL · D-PHRYGIAN AUDIO + OST
-            </span>
+            {/* Col 2: Sectors (Internal Navigation) */}
+            <div>
+              <p className="font-mono-tech text-[10px] tracking-[0.18em] text-[var(--ash)] uppercase">
+                SECTORS
+              </p>
+              <ul className="mt-4 space-y-2.5">
+                {FOOTER_SECTORS.map((sec) => (
+                  <li key={sec.id}>
+                    <a
+                      href={`#${sec.id}`}
+                      onClick={(e) => {
+                        if (onNavigate) {
+                          e.preventDefault();
+                          onNavigate(sec.id);
+                        }
+                      }}
+                      onMouseEnter={() => foundationAudio.hoverTick()}
+                      className="group inline-flex items-center gap-2 text-sm text-[var(--alabaster)] transition-colors hover:text-[var(--azure)]"
+                    >
+                      <span className="font-mono-tech text-[10px] text-[var(--ash)] transition-colors group-hover:text-[var(--azure)]">
+                        {sec.code}
+                      </span>
+                      <span>{sec.label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
+            {/* Col 3: Elsewhere (External Uplinks) */}
+            <div>
+              <p className="font-mono-tech text-[10px] tracking-[0.18em] text-[var(--ash)] uppercase">
+                ELSEWHERE
+              </p>
+              <ul className="mt-4 space-y-2.5">
+                {FOOTER_UPLINKS.map((item) => (
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onMouseEnter={() => foundationAudio.hoverTick()}
+                      className="group inline-flex items-center gap-1.5 text-sm text-[var(--alabaster)] transition-colors hover:text-[var(--azure)]"
+                    >
+                      <span>{item.label}</span>
+                      <span
+                        aria-hidden="true"
+                        className="font-mono-tech text-[10px] text-[var(--ash)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--azure)]"
+                      >
+                        ↗
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Col 4: Local Time & Coordinates */}
+            <div>
+              <p className="font-mono-tech text-[10px] tracking-[0.18em] text-[var(--ash)] uppercase">
+                LOCAL TIME
+              </p>
+              <p className="font-mono-tech mt-4 text-base tracking-[0.06em] text-[var(--stark)] tabular-nums">
+                {clock} <span className="text-[var(--azure)]">IKN</span>
+              </p>
+              <p className="font-mono-tech mt-1.5 text-xs leading-relaxed text-[var(--silver)]">
+                0.9714° S, 116.7056° E
+              </p>
+              <p className="font-mono-tech mt-1 text-[10px] tracking-[0.14em] text-[var(--ash)] uppercase">
+                WITA · UTC+8
+              </p>
+            </div>
+          </div>
+
+          {/* Middle Copyright & Telemetry Meta Row */}
+          <div className="font-mono-tech mt-12 flex flex-col items-start justify-between gap-3 border-t border-[var(--line-dark)] pt-5 pb-6 text-[10px] tracking-[0.15em] text-[var(--ash)] uppercase sm:flex-row sm:items-center">
+            <span>© 2026 MARCELINO M. TURANGAN</span>
+            <span>RAW WEBGL2 GLSL · D-PHRYGIAN AUDIO + OST</span>
             <button
               type="button"
               onClick={onScrollTop}
               onMouseEnter={() => foundationAudio.hoverTick()}
-              className="btn-foundation !py-2 !px-4 !text-[10px]"
+              className="hud-chamfer-sm cursor-pointer border border-[var(--line-dark)] bg-[rgba(8,12,23,0.75)] px-3 py-1.5 text-[10px] text-[var(--alabaster)] transition-colors hover:border-[var(--azure)] hover:bg-[var(--cobalt)] hover:text-[var(--stark)]"
             >
-              <span>RETURN TO APEX</span>
-              <span aria-hidden="true">↑</span>
+              RETURN TO APEX ↑
             </button>
+          </div>
+        </div>
+
+        {/* Monumental Bleed Endfield Display Wordmark */}
+        <div className="f-container relative z-10 overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="font-endfield -mb-[0.14em] bg-gradient-to-b from-[var(--stark)]/55 via-[var(--silver)]/22 to-transparent bg-clip-text text-center text-[clamp(2.1rem,8.3vw,7.75rem)] leading-[0.84] font-bold tracking-[-0.01em] whitespace-nowrap text-transparent uppercase select-none"
+          >
+            MARCELINO M.T
           </div>
         </div>
       </footer>

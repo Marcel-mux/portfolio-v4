@@ -572,6 +572,7 @@ export const App: React.FC = () => {
 
         <ActSignal
           calmFx={calmFx}
+          onNavigate={handleNavigate}
           onScrollTop={() => handleNavigate('hero')}
         />
       </main>
