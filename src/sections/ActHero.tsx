@@ -58,8 +58,6 @@ export const ActHero: React.FC<ActHeroProps> = ({
 
         <div className="font-mono-tech hidden items-center gap-4 text-[10px] tracking-[0.16em] text-[var(--silver)] uppercase sm:flex">
           <span>0.9714° S · 116.7056° E</span>
-          <span className="text-[var(--ash)]">|</span>
-          <span className="text-[var(--azure)]">TAP FIELD TO INVERT / GLITCH</span>
         </div>
       </div>
 
