@@ -1598,6 +1598,26 @@ html[data-scan="true"] .cad-grid-overlay {
   animation: media-portal-pulse 3s ease-in-out infinite;
 }
 
+/* Hero Foundation Scroll-Down Cue */
+@keyframes foundation-scroll-chevron {
+  0%, 100% {
+    opacity: 0.28;
+    transform: translateY(-2px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(3px);
+  }
+}
+
+.hero-scroll-chevron-1 {
+  animation: foundation-scroll-chevron 1.8s var(--ease-out) infinite;
+}
+
+.hero-scroll-chevron-2 {
+  animation: foundation-scroll-chevron 1.8s var(--ease-out) 0.24s infinite;
+}
+
 /* Calm FX / Reduced Motion Safety */
 html[data-calm="true"] .crt-overlay,
 html[data-calm="true"] .klein-flash-layer,
@@ -1641,7 +1661,9 @@ html[data-calm="true"] .marquee-track-rev,
 html[data-calm="true"] .code-stream-anim,
 html[data-calm="true"] .media-cover-anim,
 html[data-calm="true"] .media-sweep-anim,
-html[data-calm="true"] .media-portal-anim {
+html[data-calm="true"] .media-portal-anim,
+html[data-calm="true"] .hero-scroll-chevron-1,
+html[data-calm="true"] .hero-scroll-chevron-2 {
   animation: none !important;
   opacity: 0.02;
 }

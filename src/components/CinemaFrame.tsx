@@ -266,27 +266,27 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
         </div>
       )}
 
-      {/* RIGHT VERTICAL ASTROLABE SCROLL PROGRESS RAIL (only on wide 1480px+ screens with clear outer margin) */}
+      {/* RIGHT VERTICAL ASTROLABE SCROLL PROGRESS RAIL (Desktop lg+, compact inside 44px gutter) */}
       <aside
         aria-hidden="true"
-        className="pointer-events-none fixed top-1/2 right-3 z-40 hidden -translate-y-1/2 flex-col items-center gap-2.5 min-[1480px]:flex"
+        className="pointer-events-none fixed top-1/2 right-2 z-40 hidden w-[22px] -translate-y-1/2 flex-col items-center gap-2 lg:flex"
       >
-        <span className="font-mono-tech border border-[var(--line-dark)] bg-[rgba(4,6,12,0.82)] px-1.5 py-0.5 text-[8.5px] tracking-[0.18em] text-[var(--azure)]">
+        <span className="font-mono-tech border border-[var(--line-dark)] bg-[rgba(4,6,12,0.88)] px-0.5 py-1.5 text-[8px] tracking-[0.18em] text-[var(--azure)] [writing-mode:vertical-rl] rotate-180">
           SEC·0{currentIdx}
         </span>
-        <div className="relative h-36 w-[1px] bg-[var(--line-dark)]">
+        <div className="relative h-36 w-[1.5px] bg-[var(--line-dark)]">
           <div
             ref={railFillRef}
-            className="absolute top-0 left-0 w-full bg-[var(--cobalt)]"
+            className="absolute top-0 left-0 w-full bg-gradient-to-b from-[var(--cobalt)] to-[var(--azure)] shadow-[0_0_8px_var(--cobalt)]"
             style={{ height: '0%' }}
           />
           <span
             ref={railDotRef}
-            className="absolute left-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-[var(--stark)] bg-[var(--void)]"
+            className="absolute left-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-[var(--stark)] bg-[var(--void)] shadow-[0_0_6px_var(--azure)]"
             style={{ top: '0%' }}
           />
         </div>
-        <span className="font-mono-tech text-[8.5px] tracking-[0.18em] text-[var(--ash)]">
+        <span className="font-mono-tech text-[8.5px] tracking-[0.14em] text-[var(--ash)]">
           05
         </span>
       </aside>

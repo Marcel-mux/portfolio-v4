@@ -487,8 +487,8 @@ export const ActHero: React.FC<ActHeroProps> = ({
         </div>
       </div>
 
-      {/* Bottom Production Telemetry Strip */}
-      <div ref={metricsRef} className="f-container relative z-10 pb-10 will-change-transform sm:pb-12">
+      {/* Bottom Production Telemetry Strip + Foundation Scroll-Down Cue */}
+      <div ref={metricsRef} className="f-container relative z-10 pb-4 will-change-transform sm:pb-5">
         <div ref={mouseMetricsRef} className="will-change-transform">
           <div className="hud-grid-dark relative grid grid-cols-2 gap-4 border border-[var(--line-dark)] bg-[rgba(4,6,12,0.84)] p-4 backdrop-blur-md sm:grid-cols-4 sm:px-6 sm:py-5">
           <TacticalBrackets ready={booted} color="var(--azure)" size={8} />
@@ -510,6 +510,41 @@ export const ActHero: React.FC<ActHeroProps> = ({
               </p>
             </div>
           ))}
+          </div>
+
+          {/* Foundation Tactical Scroll-Down Cue */}
+          <div className="mt-4 flex items-center gap-3 sm:mt-5">
+            <span
+              aria-hidden="true"
+              className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[var(--line-dark)] to-[var(--azure)]/45"
+            />
+            <button
+              type="button"
+              onClick={() => onNavigate('work')}
+              onMouseEnter={() => foundationAudio.hoverTick()}
+              aria-label="Scroll down to Act II Constructs"
+              className="hud-chamfer-sm group inline-flex cursor-pointer items-center gap-2.5 border border-[var(--line-dark-strong)] bg-[rgba(4,6,12,0.82)] px-3.5 py-1.5 backdrop-blur-sm transition-colors hover:border-[var(--azure)] hover:bg-[rgba(27,66,255,0.18)]"
+            >
+              <span className="h-1.5 w-1.5 rotate-45 border border-[var(--azure)] bg-[var(--cobalt)] shadow-[0_0_6px_var(--cobalt)]" aria-hidden="true" />
+              <span className="font-mono-tech text-[9px] tracking-[0.18em] text-[var(--silver)] uppercase transition-colors group-hover:text-[var(--stark)] sm:text-[9.5px]">
+                SCROLL // DESCEND TO ACT II
+              </span>
+              <svg
+                viewBox="0 0 14 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                className="h-3.5 w-3 text-[var(--azure)]"
+                aria-hidden="true"
+              >
+                <path d="M2.5 3.5 L7 8 L11.5 3.5" className="hero-scroll-chevron-1" strokeLinecap="square" />
+                <path d="M2.5 8.5 L7 13 L11.5 8.5" className="hero-scroll-chevron-2" strokeLinecap="square" />
+              </svg>
+            </button>
+            <span
+              aria-hidden="true"
+              className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[var(--line-dark)] to-[var(--azure)]/45"
+            />
           </div>
         </div>
       </div>
