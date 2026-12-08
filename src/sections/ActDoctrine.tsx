@@ -170,6 +170,7 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                 <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[var(--cobalt)] uppercase">
                   <TerminalTypewriter
                     text="03 // CAPABILITIES"
+                    tone="light"
                     calmFx={calmFx}
                     delayMs={130}
                     onStep={() => foundationAudio.cipherStep()}

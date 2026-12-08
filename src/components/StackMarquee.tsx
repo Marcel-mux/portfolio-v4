@@ -10,7 +10,6 @@ import { foundationAudio } from '../audio/FoundationAudio';
 
 interface StackMarqueeProps {
   calmFx: boolean;
-  ready?: boolean;
 }
 
 interface BrandTypography {
@@ -184,7 +183,7 @@ const ALL_ITEMS = [...TECH_STACK_ROW_A, ...TECH_STACK_ROW_B];
  * - Counter-scrolling GPU-accelerated tracks with edge fade masks & pause-on-hover
  * - Falls back to a static wrapped grid in MINIMAL (calmFx) or reduced-motion mode
  */
-export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx, ready = true }) => {
+export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
   const [selected, setSelected] = useState<StackItem>(TECH_STACK_ROW_A[0]);
   const [selectNonce, setSelectNonce] = useState(0);
 
@@ -256,17 +255,7 @@ export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx, ready = true
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line-dark)] pb-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--azure)] uppercase">
-            <CipherText
-              text="CORE & TECH STACK"
-              calmFx={calmFx}
-              ready={ready}
-              durationMs={980}
-              delayMs={60}
-              rootMargin="0px 0px -14% 0px"
-              replayOnReenter
-              triggerOnHover
-              onStep={() => foundationAudio.cipherStep()}
-            />
+            CORE &amp; TECH STACK
           </span>
           <span className="font-mono-tech hud-chamfer-sm border border-[var(--line-dark)] bg-[rgba(4,6,12,0.8)] px-2.5 py-0.5 text-[9px] tracking-[0.14em] text-[var(--silver)] uppercase">
             {ALL_ITEMS.length} TOOLS

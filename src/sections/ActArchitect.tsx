@@ -234,17 +234,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
             <div className="relative border border-[var(--line-dark)] bg-[rgba(8,12,23,0.65)] p-4 sm:p-5">
               <div className="mb-3 flex items-center justify-between border-b border-[var(--line-dark)] pb-2">
                 <span className="font-mono-tech text-[9.5px] tracking-[0.16em] text-[var(--azure)] uppercase">
-                  <CipherText
-                    text="PROFILE"
-                    calmFx={calmFx}
-                    ready={ready}
-                    durationMs={920}
-                    delayMs={60}
-                    rootMargin="0px 0px -14% 0px"
-                    replayOnReenter
-                    triggerOnHover
-                    onStep={() => foundationAudio.cipherStep()}
-                  />
+                  PROFILE
                 </span>
                 <span className="font-mono-tech text-[9px] tracking-[0.14em] text-[var(--silver)] uppercase">
                   IKN · UTC+8
@@ -277,7 +267,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
 
         {/* Infinite Core & Tech Stack Telemetry Marquee */}
         <div className="mt-10 lg:mt-12">
-          <StackMarquee calmFx={calmFx} ready={ready} />
+          <StackMarquee calmFx={calmFx} />
         </div>
 
         {/* Full-Width Interactive 6-Node Tailscale Constellation (balances desktop grid cleanly) */}

@@ -3,6 +3,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 interface TerminalTypewriterProps {
   text: string;
   className?: string;
+  tone?: 'dark' | 'light';
   calmFx?: boolean;
   ready?: boolean;
   replayKey?: number;
@@ -16,11 +17,12 @@ interface TerminalTypewriterProps {
 
 /**
  * Clean typewriter for section kickers and telemetry readouts tuned to The Foundation cadence.
- * Reserves exact final text footprint via stacked inline-grid layers to prevent CLS.
+ * Uses a zero-width caret anchor so the block cursor disappears cleanly at completion with zero CLS or lingering shadow.
  */
 export const TerminalTypewriter: React.FC<TerminalTypewriterProps> = ({
   text,
   className = '',
+  tone = 'dark',
   calmFx = false,
   ready = true,
   replayKey = 0,
@@ -37,6 +39,7 @@ export const TerminalTypewriter: React.FC<TerminalTypewriterProps> = ({
   const isStatic = calmFx || reducedMotion;
 
   const [count, setCount] = useState<number>(isStatic ? text.length : 0);
+  const [phase, setPhase] = useState<'idle' | 'typing' | 'done'>(isStatic ? 'done' : 'idle');
 
   const rootRef = useRef<HTMLSpanElement | null>(null);
   const timerRef = useRef<number | null>(null);
@@ -64,10 +67,12 @@ export const TerminalTypewriter: React.FC<TerminalTypewriterProps> = ({
 
     if (prefersReduced) {
       setCount(text.length);
+      setPhase('done');
       return;
     }
 
     setCount(0);
+    setPhase('idle');
 
     let idx = 0;
 
@@ -80,6 +85,9 @@ export const TerminalTypewriter: React.FC<TerminalTypewriterProps> = ({
       }
 
       if (idx >= text.length) {
+        timerRef.current = window.setTimeout(() => {
+          setPhase('done');
+        }, 120);
         return;
       }
 
@@ -94,17 +102,22 @@ export const TerminalTypewriter: React.FC<TerminalTypewriterProps> = ({
       timerRef.current = window.setTimeout(scheduleNext, stepDelay);
     };
 
-    timerRef.current = window.setTimeout(scheduleNext, delayMs);
+    timerRef.current = window.setTimeout(() => {
+      setPhase('typing');
+      scheduleNext();
+    }, delayMs);
   }, [text, calmFx, delayMs, charMs, clearTimer]);
 
   useEffect(() => {
     if (isStatic) {
       clearTimer();
       setCount(text.length);
+      setPhase('done');
       return;
     }
 
     setCount(0);
+    setPhase('idle');
     const node = rootRef.current;
     if (!node || !ready) return;
 
@@ -145,6 +158,8 @@ export const TerminalTypewriter: React.FC<TerminalTypewriterProps> = ({
   }, [replayKey, ready, isStatic, runTypewriter]);
 
   const visibleText = isStatic ? text : text.slice(0, count);
+  const cursorColorClass =
+    tone === 'light' ? 'bg-[var(--cobalt)]' : 'bg-[var(--azure)]';
 
   return (
     <span
@@ -159,9 +174,18 @@ export const TerminalTypewriter: React.FC<TerminalTypewriterProps> = ({
         <span>{text}</span>
       </span>
 
-      {/* Active typewriter readout */}
+      {/* Active typewriter readout; cursor unmounts cleanly once finished */}
       <span className="col-start-1 row-start-1" aria-hidden="true">
         <span>{visibleText}</span>
+        {!isStatic && phase !== 'done' && (
+          <span className="relative inline-block w-0 align-baseline">
+            <span
+              className={`absolute bottom-[-0.1em] left-[3px] inline-block h-[1em] w-[0.52em] ${cursorColorClass} ${
+                phase === 'typing' ? 'opacity-100' : 'opacity-70'
+              }`}
+            />
+          </span>
+        )}
       </span>
     </span>
   );
