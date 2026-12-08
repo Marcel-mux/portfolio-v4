@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { DOCTRINE_PILLARS } from '../data/portfolio';
 import { CipherText } from '../components/CipherText';
-import { FoundationCipherSVG, KleinSigilTile, TacticalBrackets, YReticles } from '../components/SacredVectors';
+import { FoundationCipherSVG, KleinSigilTile } from '../components/SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
 
 interface ActDoctrineProps {
@@ -160,11 +160,11 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
               <div className="mb-2 flex items-center gap-3">
                 <FoundationCipherSVG text="DOCTRINE" height={14} className="text-[var(--void)]" />
                 <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[var(--cobalt)] uppercase">
-                  ACT III // CAPABILITIES
+                  03 // CAPABILITIES
                 </span>
                 {!calmFx && (
                   <span className="font-mono-tech border border-[var(--line-light-strong)] px-2 py-0.5 text-[9px] tracking-[0.14em] text-[var(--void)] uppercase">
-                    PINNED {unlockedCount}/3
+                    STAGE {unlockedCount}/3
                   </span>
                 )}
               </div>
@@ -225,7 +225,7 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                             : 'border-[var(--line-light)] bg-transparent text-[#7C879E]'
                       }`}
                     >
-                      {pillar.index} // {locked ? 'LOCKED' : 'WAIT'}
+                      {pillar.index} · {locked ? 'ACTIVE' : 'NEXT'}
                     </button>
                   );
                 })}
@@ -237,20 +237,18 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                 return (
                   <article
                     key={`mob-${pillar.index}-${isLocked}`}
-                    className={`hud-grid-light relative border bg-[rgba(255,255,255,0.92)] px-6 pt-7 pb-8 transition-all duration-300 ${
+                    className={`relative border bg-[rgba(255,255,255,0.92)] px-6 pt-7 pb-8 transition-all duration-300 ${
                       isLocked
                         ? 'border-[var(--cobalt)] opacity-100 shadow-[0_14px_34px_rgba(27,66,255,0.14)]'
                         : 'border-dashed border-[var(--line-light-strong)] opacity-55'
                     }`}
                   >
                     {isLocked && <span className="pillar-strike-flash" aria-hidden="true" />}
-                    {isLocked && <YReticles color="#1B42FF" className="opacity-65" />}
-                    {isLocked && <TacticalBrackets color="var(--void)" size={7} />}
 
                       <div className="flex items-start justify-between gap-3">
                       <div>
                         <p className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--cobalt)] uppercase">
-                          [{pillar.roman}] // {pillar.cipher}
+                          {pillar.roman}
                         </p>
                         <p className="font-mono-tech mt-0.5 text-[9.5px] tracking-[0.12em] text-[#5B667E] uppercase">
                           CADENCE: {pillar.cadence}
@@ -260,11 +258,7 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                     </div>
 
                     <h3 className="font-display mt-4 text-xl font-bold tracking-[-0.02em] text-[var(--void)] uppercase">
-                      {isLocked ? (
-                        <CipherText text={pillar.title} calmFx={calmFx} />
-                      ) : (
-                        'SCROLL TO DEPLOY PILLAR'
-                      )}
+                      {isLocked ? pillar.title : 'SCROLL TO CONTINUE'}
                     </h3>
 
                     <p className="mt-2 text-xs leading-relaxed text-[#2C354A]">{pillar.summary}</p>
@@ -309,30 +303,28 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                     opacity: locked ? 1 : 0.48,
                     transition: 'transform 420ms cubic-bezier(0.19, 1, 0.22, 1), opacity 340ms ease, border-color 220ms ease, box-shadow 260ms ease',
                   }}
-                  className={`hud-grid-light group relative flex flex-col justify-between overflow-hidden border p-5 xl:p-6 ${
+                  className={`group relative flex flex-col justify-between overflow-hidden border p-5 xl:p-6 ${
                     locked
                       ? 'border-[var(--line-light-strong)] bg-[rgba(255,255,255,0.94)] shadow-[0_18px_42px_rgba(27,66,255,0.09)] hover:-translate-y-1 hover:border-[var(--cobalt)]'
                       : 'border-dashed border-[var(--line-light-strong)] bg-[rgba(255,255,255,0.35)]'
                   }`}
                 >
-                  {/* Klein-Blue Slash Flash + Y-Reticle & Tactical Brackets on Entrance */}
+                  {/* Klein-Blue Slash Flash on Entrance */}
                   {locked && !calmFx && <span className="pillar-strike-flash" aria-hidden="true" />}
-                  {locked && <YReticles color="#1B42FF" className="opacity-75" />}
-                  {locked && <TacticalBrackets color="var(--void)" size={7} />}
 
                   <div className="relative z-10">
                     <div className="mb-3 flex items-center justify-between border-b border-[var(--line-light)] pb-2">
                       <span className="font-mono-tech text-[9.5px] tracking-[0.16em] text-[var(--cobalt)] uppercase">
-                        PILLAR // {pillar.index}
+                        {pillar.index}
                       </span>
                       <span className="font-mono-tech text-[9px] tracking-[0.14em] text-[var(--void)] uppercase">
-                        {locked ? '● DEPLOYED' : '○ STANDBY'}
+                        {locked ? 'ACTIVE' : 'NEXT'}
                       </span>
                     </div>
                     <div className="flex items-start justify-between gap-4">
                       <div>
                         <p className="font-mono-tech text-[10px] tracking-[0.18em] text-[var(--cobalt)] uppercase">
-                          [{pillar.roman}] // {pillar.cipher}
+                          {pillar.roman}
                         </p>
                         <p className="font-mono-tech mt-1 text-[10px] tracking-[0.14em] text-[#5B667E] uppercase">
                           CADENCE: {pillar.cadence}
@@ -346,15 +338,7 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                     </div>
 
                     <h3 className="font-display mt-5 text-2xl font-bold tracking-[-0.025em] text-[var(--void)] uppercase">
-                      {locked ? (
-                        <CipherText
-                          text={pillar.title}
-                          calmFx={calmFx}
-                          onStep={() => foundationAudio.cipherStep()}
-                        />
-                      ) : (
-                        pillar.title
-                      )}
+                      {pillar.title}
                     </h3>
 
                     <p className="mt-3 text-sm leading-relaxed text-[#2C354A]">{pillar.summary}</p>

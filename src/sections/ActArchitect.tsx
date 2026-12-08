@@ -131,10 +131,10 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
                 >
                   <span className="font-mono-tech inline-flex items-center gap-1.5 border border-[var(--line-dark)] bg-[rgba(4,6,12,0.74)] px-1.5 py-0.5 text-[8.5px] tracking-[0.14em] text-[var(--alabaster)] uppercase backdrop-blur-[2px]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[var(--phosphor)] shadow-[0_0_6px_var(--phosphor)]" />
-                    MUX-01
+                    IKN · UTC+8
                   </span>
                   <span className="font-mono-tech border border-[var(--line-dark)] bg-[rgba(4,6,12,0.74)] px-1.5 py-0.5 text-[8.5px] tracking-[0.14em] text-[var(--azure)] uppercase backdrop-blur-[2px] transition-colors group-hover:border-[var(--cobalt)] group-hover:text-[var(--stark)]">
-                    {pulsing ? 'INVERT // BURST' : 'ECLIPSE SYNC'}
+                    {pulsing ? 'PULSE ACTIVE' : 'PORTRAIT'}
                   </span>
                 </div>
 
@@ -151,7 +151,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
                   />
                 </span>
                 <span className="text-[var(--azure)] transition-colors group-hover:text-[var(--stark)]">
-                  {pulsing ? 'SIGNAL // LOCKED' : 'TAP: SIGNAL PULSE'}
+                  {pulsing ? 'PULSE ACTIVE' : 'CLICK TO PULSE'}
                 </span>
               </figcaption>
             </figure>
@@ -217,24 +217,23 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
             </div>
 
             {/* Structured Facts Grid */}
-            <div className="hud-grid-dark relative border border-[var(--line-dark)] bg-[rgba(8,12,23,0.65)] p-4 sm:p-5">
-              <TacticalBrackets color="var(--azure)" size={8} />
+            <div className="relative border border-[var(--line-dark)] bg-[rgba(8,12,23,0.65)] p-4 sm:p-5">
               <div className="mb-3 flex items-center justify-between border-b border-[var(--line-dark)] pb-2">
                 <span className="font-mono-tech text-[9.5px] tracking-[0.16em] text-[var(--azure)] uppercase">
-                  <CipherText text="OPERATOR PROFILE // SPEC" calmFx={calmFx} />
+                  PROFILE
                 </span>
-                <span className="font-mono-tech text-[9px] tracking-[0.14em] text-[var(--phosphor)] uppercase">
-                  ● VERIFIED
+                <span className="font-mono-tech text-[9px] tracking-[0.14em] text-[var(--silver)] uppercase">
+                  IKN · UTC+8
                 </span>
               </div>
               <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {FACTS.map((f, idx) => (
+                {FACTS.map((f) => (
                   <div key={f.label}>
                     <dt className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--ash)] uppercase">
-                      [0{idx + 1}] {f.label}
+                      {f.label}
                     </dt>
                     <dd className="mt-1 text-sm text-[var(--alabaster)]">
-                      <CipherText text={f.value} calmFx={calmFx} />
+                      {f.value}
                     </dd>
                   </div>
                 ))}

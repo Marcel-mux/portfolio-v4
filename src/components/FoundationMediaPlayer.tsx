@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { foundationAudio } from '../audio/FoundationAudio';
-import { CipherText } from './CipherText';
 import { TacticalBrackets, YReticles } from './SacredVectors';
 
 const IconPlay = ({ className = 'h-3.5 w-3.5' }: { className?: string }) => (
@@ -220,7 +219,7 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
       {/* Card Header Strip (matches MeshSchematic telemetry header) */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line-dark)] pb-2.5">
         <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--azure)] uppercase">
-          <CipherText text="AUDIO DECK // THE FOUNDATION OST" calmFx={calmFx} />
+          AUDIO DECK // THE FOUNDATION OST
         </span>
         <div className="font-mono-tech flex items-center gap-3 text-[10px] tracking-[0.14em] uppercase">
           <span className="border border-[var(--line-dark)] bg-[rgba(4,6,12,0.72)] px-1.5 py-0.5 text-[9px] text-[var(--silver)]">
@@ -234,7 +233,7 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
                   : 'bg-[var(--ash)]'
               }`}
             />
-            {playing ? 'LIVE STREAM' : 'STANDBY'}
+            {playing ? 'PLAYING' : 'PAUSED'}
           </span>
         </div>
       </div>
@@ -328,7 +327,7 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
 
           {/* Top-left Play Hint */}
           <span className="font-mono-tech pointer-events-none absolute top-2.5 left-7 z-20 border border-[var(--line-dark)] bg-[rgba(4,6,12,0.78)] px-2 py-0.5 text-[8.5px] tracking-[0.14em] text-[var(--alabaster)] uppercase">
-            {playing ? 'ACTIVE // CLICK TO PAUSE' : 'READY // CLICK ARTWORK'}
+            {playing ? 'PLAYING · CLICK TO PAUSE' : 'PAUSED · CLICK ARTWORK'}
           </span>
 
           {/* Live 16-Band Audio Spectrum Overlay */}
@@ -369,7 +368,7 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
                 <span>{TRACK_SUB}</span>
               </span>
               <span className="font-mono-tech text-[9px] tracking-[0.14em] text-[var(--ash)] uppercase">
-                CH::FND-01
+                TRACK 01
               </span>
             </div>
 
@@ -377,7 +376,7 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
               {TRACK_TITLE}
             </h3>
             <p className="mt-1 text-xs leading-relaxed text-[var(--silver)]">
-              Ambient cathedral synth &amp; D-Phrygian motif — continues streaming smoothly across all acts while you browse.
+              Continuous ambient synth &amp; D-Phrygian soundtrack — keeps playing as you scroll.
             </p>
           </div>
 

@@ -389,7 +389,7 @@ export const ActHero: React.FC<ActHeroProps> = ({
           <div className="flex items-center gap-2.5">
             <span className="hud-chamfer-sm inline-flex items-center gap-2 border border-[var(--line-dark-strong)] bg-[rgba(4,6,12,0.84)] px-3 py-1 font-mono-tech text-[9.5px] tracking-[0.14em] text-[var(--alabaster)] uppercase backdrop-blur-sm sm:px-3.5 sm:text-[10px] sm:tracking-[0.16em]">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--phosphor)] shadow-[0_0_7px_var(--phosphor)]" />
-              SYS::ONLINE · IKN
+              IKN · AVAILABLE
             </span>
           </div>
 
@@ -450,7 +450,7 @@ export const ActHero: React.FC<ActHeroProps> = ({
 
           <p className="mt-5 max-w-xl text-[length:var(--text-body)] leading-[1.68] text-[var(--alabaster)]/90 drop-shadow-[0_2px_12px_rgba(4,6,12,0.95)] sm:mt-6">
             Autonomous AI agent gateways, sharp Web/PWA interfaces, and 24/7 self-hosted Linux
-            infrastructure. Built solo with production discipline — zero fragile glue code.
+            infrastructure. Engineered end-to-end as one direct system.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3.5">
@@ -499,14 +499,14 @@ export const ActHero: React.FC<ActHeroProps> = ({
             >
               <div className="flex items-baseline justify-between gap-2">
                 <p className="font-display text-2xl leading-none font-bold tracking-[-0.02em] text-[var(--stark)] tabular-nums sm:text-3xl">
-                  <CipherText text={m.value} calmFx={calmFx} ready={booted} />
+                  {m.value}
                 </p>
                 <span className="font-mono-tech hidden text-[8.5px] tracking-[0.16em] text-[var(--azure)]/75 sm:inline">
                   [0{idx + 1}]
                 </span>
               </div>
               <p className="font-mono-tech mt-2 text-[10px] leading-none tracking-[0.16em] text-[var(--ash)] uppercase">
-                <CipherText text={m.label} calmFx={calmFx} ready={booted} />
+                {m.label}
               </p>
             </div>
           ))}

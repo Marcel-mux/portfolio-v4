@@ -3,7 +3,7 @@
 > **Owner:** Marcelino M. Turangan (`@Marcel-mux`) — AI Systems Integrator, Web/PWA Engineer & Linux Infrastructure Architect (Nusantara / IKN, Indonesia)  
 > **Primary Reference:** *Arknights: Endfield* — Special PV **"The Foundation" (Cornerstone / 礎石)** ([YouTube `E_ldw7QWOXs`](https://youtu.be/E_ldw7QWOXs)) + 19 forensic keyframe captures  
 > **Aesthetic Thesis:** **Brutalist Neo-Classical Authority × Hyper-Tactical System Telemetry**  
-> **Status:** Finalized v1.1 — Locked to Option 1 (**Raw WebGL2 GLSL + Kinetic SVG/CSS**, Zero Three.js · Vite + React 19 + TypeScript + Tailwind v4 · D-Phrygian Procedural Web Audio)
+> **Status:** Live Production Spec v2.0 — Synced with Codebase (**Raw WebGL2 GLSL + 2D Glitch Canvas** · Vite 6 + React 19 + TypeScript 5 + Tailwind v4 + `simple-icons` · Hybrid D-Phrygian Web Audio + Native OST Pipeline)
 
 ---
 
@@ -13,297 +13,302 @@
 In *The Foundation* PV, power is communicated through **monumental restraint**: vast obsidian voids broken by razor-sharp blinding white geometry, sudden electric **International Klein Blue** energy/silhouettes, classical serif subtitles delivering solemn statements, clinical CAD telemetry grids, and physical industrial-cathedral sound design.
 
 That metaphor maps **1:1** to Marcelino's real engineering identity without feeling forced or theatrical:
-- He builds **foundational autonomous systems** — AI agent gateways, self-healing OAuth watchdogs, mobile PWAs, and a 6-node zero-trust Linux cloud fleet running 24/7.
-- Instead of anime fan-art or Hypergryph IP assets, this portfolio distills the **pure visual grammar, shader craft, sacred-geometric HUD language, dual-polarity lighting, cinema typography, and procedural sound design** into an original, Awwwards/FWA-caliber engineering showcase.
+- He builds **foundational autonomous systems** — AI agent gateways, self-healing OAuth watchdogs, mobile PWAs, editorial web storefronts, and a 6-node zero-trust Linux cloud fleet running 24/7.
+- Instead of anime fan-art or Hypergryph IP character assets, this portfolio distills the **pure visual grammar, shader craft, sacred-geometric HUD language, dual-polarity lighting, Endfield-inspired typography, and hybrid cathedral sound design** into an original engineering showcase.
 
 ### 1.2 Hard Guardrails (What We Explicitly Reject)
 | Reject | Build Instead |
 | --- | --- |
-| Borrowed anime characters / copyrighted game art | Original 3D procedural **Orbital Eclipse Monolith**, sacred-geometry SVGs, duotone photography, and real project build frames |
+| Borrowed anime characters / copyrighted character sprites | Original 3D procedural **Orbital Eclipse Monolith**, sacred-geometry SVGs, duotone photography, and real project build frames & video showcases |
 | Generic neon-purple/pink "cyberpunk" glow | Surgical triadic contrast: **Abyssal Obsidian `#04060C`** + **Blinding Alabaster `#F2F4F8`** + **Foundation Klein Blue `#1B42FF`** |
-| Constant dizzying CRT/glitch loops over body copy | **Razor-crisp stillness at rest**; glitches, dither, and RGB split fire *strictly* on transitions, velocity spikes, and intentional `[SCAN MODE]` |
-| Autoplay audio blasting without consent | Opt-in cinematic **Audio Initialization Gate** + persistent `[SND: ON/OFF]` header toggle + `M` hotkey + auto-fade on tab blur |
-| Fake metrics or lorem ipsum | 100% real data, live GitHub repos, real screenshots, and authentic metrics from `@Marcel-mux` |
+| Constant dizzying CRT/glitch loops over body copy | **Razor-crisp stillness over reading sections** (`Act IV–V` & `MINIMAL` mode); Director's Cut montage pulses (`entropy`, `invert`, `klein`, `dither`) scope strictly to `Act I` and discrete scroll breaches/transitions |
+| Uncontrolled autoplay stutter or un-mutable sound | Site enters in **`MAXIMAL`** mode (audio armed cleanly on first user gesture when browser autoplay policies suspend `AudioContext`), paired with a persistent `[MINIMAL | MAXIMAL]` header toggle, `M` hotkey, dedicated OST deck controls, and automatic tab-blur gain fade |
+| Fake metrics or lorem ipsum | 100% real data, live GitHub repos, real screenshots/videos, and authentic infrastructure specs from `@Marcel-mux` |
 
 ---
 
 ## 2. Forensic Reference Mapping (19 Frames → Web Architecture)
 
-Every visual technique extracted from the 19 screenshots maps directly to a concrete web component or shader pass:
+Every visual technique extracted from the 19 screenshots maps directly to a concrete web component, CSS choreography, or shader pass:
 
 | Reference Frames | Observed Visual Mechanic | Portfolio Component / Implementation |
 | --- | --- | --- |
-| **F01** (`124903`) | Phosphor-cyan terminal source code filling a dark silhouette + horizontal CRT scanlines + magenta bit-corruption blocks | **Act 00 Bootloader Preloader**: Real source code snippets from Marcel's repos cascade through a masked Monolith Crest before locking in |
-| **F02** (`124909`) | Sudden off-white luminance inversion + concentric RGB chromatic aberration bubbles + fine scanlines | **Scroll/Velocity Chromatic Shader** + 100ms high-key exposure transition flash |
-| **F03, F07** (`124918`, `124948`) | Daylight monochrome skyline + flat hyper-saturated **Klein Blue `#1B42FF` knockout silhouette** + white geometric origami shards + cascading blue numeric cipher | **Project Row Hover Knockout**: Preview image flashes solid Klein Blue silhouette for `90ms` then resolves; floating 3D geometric shards drift across hero; numeric cipher trails cursor on interactive targets |
-| **F04, F06** (`124923`, `124914`) | Pitch-black collage with ASCII-dithered diagrams, concentric target reticles, micro-label `ENTROPY`, glowing white redaction boxes | **System Telemetry Overlay & Mesh Topology Visualizer** in Act IV (`About / Fleet`), using live ASCII-dither nodes & geometric crosshairs |
-| **F05, F11** (`124944`, `125319`) | Pure blinding white impact frame (`#FFFFFF`) sliced by an aggressive horizontal black audio-waveform slash & sumi-e ink-wash inversion | **Route / Case-Study Curtain Cut**: Opening any case study triggers a crisp 3-beat `220ms` impact cut (`Obsidian -> Blinding White + Black Waveform Slash -> Target Dossier`) |
-| **F08, F12, F13, F18** (`125019`, `125340`, `125344`, `125521`) | Massive vertical pure-white distressed monolith strips overlaid with `mix-blend-mode: difference` **Vesica Piscis**, **Black Eclipse Sunburst**, stipple ink splatter, wireframe sword axis, and 4 symmetrical **`Y`-viewfinder reticles** | **Sticky Architectural Margin Totems** flanking major sections + 4-corner `Y`-reticle viewfinders framing hero & case-study screenshots |
-| **F09** (`125040`) | Entire frame converted into **2-bit ordered-dithered Cobalt Blue + Pitch Black wavy interference**, pure-white sliced silhouettes, and a 1px white CAD coordinate grid | **Custom GLSL Bayer 4×4 Cobalt Dither Pass** — triggered briefly during filter switches and holdable/toggleable via a live **`[SCAN MODE]`** button in the HUD |
-| **F10, F14, F15** (`125312`, `125356`, `125400`) | Massive custom **Constructivist Geometric Glyph Script**, vertical incandescent azure/cobalt plasma blade piercing a thick pure-white **Eclipse Circle** with orbiting white satellite moon and diagonal projection rays | **Act I WebGL Centerpiece ("THE ORBITAL ECLIPSE MONOLITH")** + **Foundation Cipher-to-Latin Scramble Headings** |
-| **F16, F19** (`125409`, `125531`) | Sharp **32° diagonal pure-white & stippled-noise graphic planes**, floating **Klein-Blue square sigil tiles** linked by dotted orbital arcs, stark 50/50 Dark Abyss vs White Blueprint split | **Act III ("The Doctrine" Capabilities)** stark architectural light-mode break + diagonal `clip-path` case-study headers + floating blue sigil badges |
-| **F17** (`125413`) | Moonlit Greco-Roman marble bas-relief monochrome lighting (deep indigo shadows `#0B101B` + lunar silver highlights `#B8C2D8`) | **Act IV Portrait Shader**: Marcel's portrait rendered in high-contrast Lunar Bas-Relief duotone with cobalt rim highlight; hover/focus sweeps smoothly to natural color |
+| **F01** (`124903`) | Stark abyssal boot lock-in + horizontal RGB scan-tear strips & fragmented curtain breach | **`BootPreloader.tsx`**: Minimalist circular SVG progress ring + vertical blade mark + `Endfield Display` title (`750ms` normal / `400ms` calm), fracturing into Act I via 5-band staggered horizontal glitch slices (`CURTAIN_SLICES`) and RGB tear bars (`GLITCH_TEAR_BARS`). *(Legacy `BOOT_CODE_LINES` remain archived in `portfolio.ts`.)* |
+| **F02** (`124909`) | Sudden off-white luminance inversion + RGB chromatic aberration + micro-scanlines | **`FoundationCanvas.tsx`** analytical `dFdx` RGB chromatic aberration driven by scroll velocity & click impulses + full-viewport `.viewport-invert-pulse` cut + **`ImpactCurtain.tsx`** (`240ms` white cut) |
+| **F03, F07** (`124918`, `124948`) | Flat hyper-saturated **Klein Blue `#1B42FF` knockout silhouette** + white/blue geometric origami shards + cascading cipher stream | **`GlitchBackdrop.tsx`** (~24fps Canvas 2D cascading cipher columns, drifting origami shards, redaction bars) + Klein-Blue knockout flashes on Act II spotlight switches & `StackMarquee` chip hover/focus |
+| **F04, F06** (`124923`, `124914`) | Pitch-black collage with concentric target reticles, `ENTROPY` label, glowing redaction boxes, and topology diagrams | **`GlitchBackdrop.tsx`** concentric `ENTROPY // 0.042` RGB-split reticles + **`MeshSchematic.tsx`** interactive animated 6-node Tailscale constellation (radar sweep, packet pulses, live RTT ticker, auto-scan) |
+| **F05, F11** (`124944`, `125319`) | Pure blinding white impact frame (`#FFFFFF`) sliced by a horizontal black audio-waveform slash & ink-wash inversion | **`ImpactCurtain.tsx`** (`240ms` white curtain + `WaveformSlashSVG`) fired on opening any case study (`105ms` reveal stagger) and manual Act I field bursts |
+| **F08, F12, F13, F18** (`125019`, `125340`, `125344`, `125521`) | Distressed stark-white vertical monolith edge, `Y`-viewfinder reticles, and tactical frame brackets | **`YReticles`** 4-corner tripod markers across Hero, Act II spotlights, Doctrine cards, `FIG.01` portrait, OST deck cover, Case Study frames, and Footer; **`TacticalBrackets`** stepped corner glitch-reveal brackets on HUD panels; vertical stark-white edge stripe on `FIG.01` |
+| **F09** (`125040`) | Frame quantized into **2-bit ordered-dithered Cobalt Blue + Pitch Black wavy interference** & CAD grid | **Custom GLSL Bayer 4×4 Cobalt Dither Pass (`uDither`)** in `FoundationCanvas.tsx` — fires automatically on Act II category filter switches, Act I `dither` montage beats, and Act II breach cuts (`.cad-grid-overlay` & `scanMode` remain wired in shader/CSS) |
+| **F10, F14, F15** (`125312`, `125356`, `125400`) | Constructivist geometric glyph script, vertical azure/cobalt plasma blade piercing a pure-white **Eclipse Circle** with orbiting satellite moon & projection rays | **`FoundationCanvas.tsx`** WebGL2 **"Orbital Eclipse Monolith"** + **`EndfieldDisplay`** geometric typography + **`FoundationCipherSVG`** (`A–Z`, `0–9`, `-`, `/`) + **`CipherText.tsx`** scramble-decode |
+| **F16, F19** (`125409`, `125531`) | Sharp diagonal pure-white & stippled-noise planes, **Klein-Blue square sigil tiles**, stark Dark Abyss vs White Blueprint split | **`ActDoctrine.tsx`** scroll-pinned `245svh` Stark Alabaster `#F2F4F8` polarity inversion with diagonal `clip-path`, stippled plane, scroll-scrubbed orbital rings, and `KleinSigilTile` badges + **`ActSignal.tsx`** 50/50 split |
+| **F17** (`125413`) | Moonlit Greco-Roman marble bas-relief monochrome lighting (`#0B101B` shadows + `#B8C2D8` lunar highlights) | **`ActArchitect.tsx`** `FIG.01` portrait in high-contrast `.lunar-relief` duotone + `.portrait-halftone` matrix + cobalt moonlight rim + periodic negative-invert & Klein-Blue/stark visor glitch slices across the sunglasses |
 
 ---
 
 ## 3. Color System & Dual-Polarity Architecture
 
-All colors are declared strictly on `:root` as semantic tokens. Components never hardcode raw hex values.
+All colors are declared on `:root` in [`src/styles/tokens.css`](src/styles/tokens.css) as semantic CSS custom properties.
 
-### 3.1 Master Token Table (`tokens.css`)
-| Role | Token | Hex | Contrast / Usage Budget |
+### 3.1 Master Token Table (`src/styles/tokens.css`)
+| Role | Token | Value | Contrast / Usage Budget |
 | --- | --- | --- | --- |
 | **Abyssal Void (Canvas)** | `--void` | `#04060C` | Primary page canvas (~60% viewport area) |
-| **Obsidian Surface** | `--abyss` | `#080C17` | Elevated panels, case-study drawers, modal backing |
-| **Monolith Slate** | `--slate` | `#101729` | Cards, table hover fills, telemetry boxes |
-| **Hairline Structure** | `--line-dark` | `rgba(242, 244, 248, 0.14)` | 1px CAD grids, orbital arcs, dividers on dark |
-| **Stark White (Polarity Flip)** | `--stark` | `#FFFFFF` | Impact flash cuts, sacred geometry crests, Act III light break |
-| **Alabaster Ink (Primary Text)** | `--alabaster` | `#F2F4F8` | Primary headlines & body on dark (`18.4:1` contrast vs `--void`) |
-| **Lunar Silver (Secondary Text)** | `--silver` | `#B8C2D8` | Subcopy, technical specs (`11.2:1` contrast vs `--void`) |
-| **Ash Muted (Metadata)** | `--ash` | `#74819E` | Timestamps, coordinates, secondary captions (`5.1:1` WCAG AA) |
-| **Foundation Cobalt (Signature)** | `--cobalt` | `#1B42FF` | Knockout silhouettes, floating sigil tiles, active indicators, halo core |
-| **Deep Ultramarine (Dither Bed)** | `--cobalt-deep` | `#0D208A` | Ordered-dither interference field, deep shadow glows |
-| **Azure Plasma (Energy Rim)** | `--azure` | `#38B6FF` | Thin 3D blade rim highlights, focal specular sparks |
-| **Phosphor Cyan (Boot Only)** | `--phosphor` | `#2CF2C4` | Strictly reserved for Act 00 terminal code silhouette & live daemon pulse |
-| **RGB Split Channels (Glitch Only)** | `--rgb-c` / `--rgb-m` | `#00E5FF` / `#E838F5` | Strictly transient (`< 140ms`) chromatic aberration offsets |
-| **Celestial Dust (Micro-Accent)** | `--ember` | `#D4B483` | Ultra-rare (`< 1%`) orbital crosshair star spark inspired by Frame 18 |
+| **Obsidian Surface** | `--abyss` | `#080C17` | Elevated panels, roster/spotlight cards, modal backing |
+| **Monolith Slate** | `--slate` | `#101729` | Stack pills, secondary cards |
+| **Stark White (Polarity Flip)** | `--stark` | `#FFFFFF` | Impact flash cuts, primary headlines, `MINIMAL` contrast accents |
+| **Alabaster Ink / Light Canvas** | `--alabaster` | `#F2F4F8` | Primary headlines/body on dark (`18.4:1` vs `--void`) + Act III/V light canvas |
+| **Lunar Silver (Secondary Text)** | `--silver` | `#B8C2D8` | Subcopy, technical specs (`11.2:1` vs `--void`) |
+| **Ash Muted (Metadata)** | `--ash` | `#74819E` | Timestamps, coordinates, secondary captions |
+| **Foundation Cobalt (Signature)** | `--cobalt` | `#1B42FF` | Knockout flashes, sigil tiles, active indicators, halo core |
+| **Deep Ultramarine** | `--cobalt-deep` | `#0D208A` | Ordered-dither interference bed, deep shadow glows |
+| **Cobalt Flare** | `--cobalt-flare` | `#3D6BFF` | Bracket accents, `[STEP]` & `[OPS]` domain telemetry |
+| **Azure Plasma (Energy Rim)** | `--azure` | `#38B6FF` | Thin 3D blade rim highlights, section kickers, active brackets |
+| **Phosphor Cyan (Live Telemetry)** | `--phosphor` | `#2CF2C4` | `SYS::ONLINE`, `● ACTIVE`, `BUS LIVE`, `TAILSCALE LIVE`, `NOMINAL` pulses |
+| **RGB Split Channels** | `--rgb-c` / `--rgb-m` | `#00E5FF` / `#E838F5` | Transient (`< 220ms`) chromatic aberration & tear bars |
+| **Celestial Dust / Minimal Accent** | `--ember` | `#D4B483` | Rare shader star spark + active `MINIMAL` mode badge |
+| **Hairline Structure (Dark / Light)** | `--line-dark` / `--line-dark-strong` / `--line-light` / `--line-light-strong` | `rgba(242,244,248, 0.14 / 0.28)` · `rgba(4,6,12, 0.14 / 0.34)` | 1px CAD grids, card borders, orbital dividers |
+| **Cobalt Alpha Surfaces** | `--cobalt-soft` / `--cobalt-glow` | `rgba(27,66,255, 0.18 / 0.55)` | Active pill tint & sigil box-shadow glow |
 
 ### 3.2 Polarity Rhythm (The "Visual Breath")
-Rather than flat dark-mode fatigue, the scroll journey alternates contrast intentionally like the PV's editing rhythm:
-- **Act 00 (Boot):** Void `#04060C` + Phosphor `#2CF2C4` → 100ms Stark White Slash `#FFFFFF` → Klein Blue `#1B42FF` beat
-- **Act I (Hero — The Monolith):** Deep Obsidian `#04060C` + Glowing Cobalt/White Orbital Eclipse
-- **Act II (Constructs — Selected Work):** Obsidian `#04060C` with Stark White `mix-blend-mode: difference` sticky totem + Klein-Blue hover knockouts
-- **Act III (The Doctrine — Capabilities):** **FULL POLARITY INVERSION** — Stark Alabaster `#F2F4F8` architectural canvas, pitch-black `#04060C` ink typography, 32° diagonal stippled planes, and `#1B42FF` Klein-Blue floating sigil tiles (directly echoing Frames 16 & 19!)
-- **Act IV (The Architect — About & Fleet):** Returns to Abyssal Obsidian `#04060C` via diagonal slice, featuring Lunar Bas-Relief duotone photography & wireframe 6-node mesh telemetry
-- **Act V (Ordain Signal — Contact & Footer):** 50/50 Architectural Split (Obsidian Altar Left × Stark White Blueprint Grid Right on desktop) collapsing cleanly into dark monolithic terminal on mobile
+1. **Act 00 (Boot Preloader):** Solid Void `#04060C` + Azure/Cobalt orbital ring → 5-slice glitch curtain fracture + RGB tear bars into Act I.
+2. **Act I (Hero — The Monolith):** Abyssal Void `#04060C` + live WebGL Orbital Eclipse & `GlitchBackdrop` montage cycles + responsive dark contrast scrim.
+3. **Act II (Constructs — Selected Work):** Sweeps over Hero via a **45° chamfered seam cut (`act-work-chamfer`)** with glowing Cobalt-to-Azure top seam rail (`SEAM-02 // CONSTRUCTS BREACH`).
+4. **Act III (The Doctrine — Capabilities):** **FULL POLARITY INVERSION** (`act-doctrine-clip` diagonal cut) — Stark Alabaster `#F2F4F8` canvas, `#04060C` ink typography, stippled graphic plane, scroll-rotated orbital arcs, and Klein-Blue strike flashes.
+5. **Act IV (The Architect — Bio, Arsenal, Mesh & OST Deck):** Returns cleanly to Abyssal Obsidian (`rgba(4,6,12,0.93)`) with Lunar Bas-Relief `FIG.01` portrait, 24-module dual-track `StackMarquee`, 6-node `MeshSchematic`, and `FoundationMediaPlayer`.
+6. **Act V (Ordain Signal — Contact & Footer):** 50/50 Architectural Split (Obsidian Altar Left × Stark White Blueprint Grid Right on desktop), closing with a full-width dark tactical 2×2 / 4-column footer and monumental hollow-outlined `THE FOUNDATION` wordmark.
 
 ---
 
-## 4. Typography System & Custom "Foundation Cipher"
+## 4. Typography System & Tactical Cinema HUD
 
-The PV derives massive authority from combining **3 legible editorial/technical typefaces** with **1 custom runic geometric script**.
-
-### 4.1 The 4-Tier Type Stack
-| Tier | Font Family | Role & Exact Feel | Reference Anchor |
+### 4.1 Multi-Tier Font Stack (`index.html`, `tokens.css`, `sacred.css`)
+| Tier | Font Family | Source | Role & Feel |
 | --- | --- | --- | --- |
-| **1. Foundation Cipher** | Custom Inline SVG Vector Glyph Set (`A–Z`, `0–9`) | Angular constructivist monoline runes with squared terminals, inner crossbars & diagonal cuts. Used as architectural watermarks, section crest stamps, and scramble-decode source characters | Frames 08, 10, 14, 15, 18 |
-| **2. Monumental Display** | **`Space Grotesk`** (600/700, uppercase / tight tracking `-0.03em`) — *Alt option: `Syne` or `Cinzel` if user prefers sharper neo-classical* | Section monolith headers, massive project titles, numeric indices (`01`–`06`), KPI figures | Hypergryph tactical UI headers |
-| **3. Cinema Editorial Serif** | **`Cormorant Garamond`** or **`EB Garamond`** (500 Italic) | **Pinned Widescreen Cinema Subtitles** at bottom of viewport + dramatic italic emphasis words inside headlines (*"Systems forged in silence."*) | Frames 01, 02, 04, 06, 07, 10, 12, 15, 16, 17, 18, 19 (identical serif italic subtitles!) |
-| **4. Tactical Telemetry** | **`JetBrains Mono`** (400/500, `tabular-nums`) | Coordinates (`0.9714°S 116.7056°E`), `ENTROPY`, live WITA clock, code silhouette lines, audio telemetry, stack badges | Frames 01, 04, 09 |
-| **Body Copy** | **`Inter`** (400/500, `15px–17px`, `line-height: 1.65`) | Case-study narratives, service briefs, accessible long-form reading | Clean utilitarian legibility |
+| **1. Foundation Cipher** | `FoundationCipherSVG` (`A–Z`, `0–9`, `-`, `/`) | Inline SVG paths (`SacredVectors.tsx`) | Constructivist monoline section stamps (`FND-01`, `ARCHIVE`, `DOCTRINE`, `ARCHITECT`, `SIGNAL`, `FND-05`, project `cipherCode`) |
+| **2. Endfield Display** | **`Endfield Display`** (`--font-endfield`) | Local `/assets/fonts/EndfieldDisplay.woff2` (preloaded in `index.html`, derived from Archivo SIL OFL) | Wide geometric display face for Hero `<h1>` name, `BootPreloader` name, Header `FOUNDATION` / `FND` brand, OST deck title, and footer wordmark |
+| **3. Monumental Display** | **`Space Grotesk`** (`--font-display`) | Google Fonts (500/600/700) | Section `<h2>` headers, project titles, numeric KPI values, dossier titles |
+| **4. Cinema Editorial Serif** | **`Cormorant Garamond`** (`--font-serif`) | Google Fonts (500/600 Italic & Regular) | Hero italic subtitle (*"Foundations that run themselves."*), case-study `cinemaQuote`, Act V quote |
+| **5. Tactical Telemetry** | **`JetBrains Mono`** (`--font-mono`, `tabular-nums`) | Google Fonts (400/500/600/700) | HUD badges, coordinates, live WITA clock, filter pills, `CipherText`, stack domain tags |
+| **6. Body Copy** | **`Inter`** (`--font-body`) | Google Fonts (400/500/600/700) | Case-study narratives, bios, deliverable lists, form inputs |
+| **Brand Marquee Faces** | `Outfit`, `Plus Jakarta Sans`, `Geist`, `Barlow Condensed`, `Ubuntu` | Google Fonts (`index.html`) | Authentic brand-matched chip typography inside `StackMarquee.tsx` |
 
-### 4.2 Fluid Type Scale (`375px` → `1440px`)
+### 4.2 Fluid Type Scale & Layout Tokens (`src/styles/tokens.css` & `sacred.css`)
 ```css
---text-hero:     clamp(2.5rem, 6.2vw, 5.75rem);   /* line-height: 0.96, tracking: -0.035em */
---text-h2:       clamp(1.85rem, 3.8vw, 3.5rem);   /* line-height: 1.04, tracking: -0.025em */
---text-h3:       clamp(1.25rem, 1.8vw, 1.75rem);  /* line-height: 1.20 */
---text-subtitle: clamp(0.95rem, 1.15vw, 1.2rem);  /* EB Garamond Italic, cinema rail */
---text-body:     clamp(0.95rem, 1vw, 1.0625rem);  /* Inter, max-width: 62ch */
---text-micro:    clamp(0.6875rem, 0.78vw, 0.75rem); /* JetBrains Mono, tracking: 0.14em */
+--text-hero:     clamp(26px, 12.6px + 3.986vw, 70px);    /* Endfield Display */
+--text-hero-sub: clamp(16px, 9.8px + 1.68vw, 34px);      /* Cormorant Garamond Italic */
+--text-h2:       clamp(1.9rem, 1.1rem + 3.2vw, 3.75rem);
+--text-h3:       clamp(1.2rem, 0.95rem + 0.9vw, 1.75rem);
+--text-subtitle: clamp(0.92rem, 0.84rem + 0.3vw, 1.18rem);
+--text-body:     clamp(0.95rem, 0.92rem + 0.14vw, 1.0625rem);
+--text-micro:    clamp(0.66rem, 0.62rem + 0.12vw, 0.75rem);
+
+--bar-top:       42px;
+--bar-bot:       0px;   /* Bottom pinned subtitle bar removed */
+--container-max: 1320px;
+--gutter:        clamp(18px, 4.5vw, 44px);
+--sec-pad:       clamp(64px, 9vw, 152px);
 ```
+- Below `640px` (`max-width: 639px`), root `html` scales down ~10% (`font-size: 14.4px`) for clean mobile density across `rem`-based spacing and typography.
 
-### 4.3 Widescreen Cinema Letterbox & Dynamic Narrative Subtitle Rail
-One of the most unforgettable immersion touches from the 19 screenshots is the **2.35:1 cinema framing with italic serif subtitles**.
-- **Top Cinema Bar (`28px` desktop / `44px` mobile compact):** Houses minimal system telemetry left (`FOUNDATION // MARCEL-MUX`), chapter indicator center (`ACT I — THE MONOLITH`), and controls right (`[SCAN]` · `[FX]` · `[SND: ON/OFF]` · `MENU`).
-- **Bottom Cinema Bar (`32px` desktop, translucent obsidian gradient fade on mobile):** Displays a single, crisp **`EB Garamond` Italic** narrative subtitle line that **crossfades dynamically as you scroll between acts or hover a project**:
-  - Act I (Hero): *"Let us examine the foundations that hold the system upright."*
-  - Act II (Work): *"Six production constructs — built without glue code, running without sleep."*
-  - Hovering Hermes Cockpit: *"Control autonomous intelligence from the palm of a single hand."*
-  - Hovering Antigravity Guard: *"Watchdogs that heal silently before a single signal drops."*
-  - Act III (Doctrine): *"Clarity of architecture outlasts every passing trend."*
-  - Act IV (Architect): *"Six years in Linux. One engineer. Zero layers between problem and fix."*
-  - Act V (Contact): *"Establish a direct signal. Every system begins with one transmission."*
-
----
-
-## 5. Sacred Geometry & Graphic Overlay System
-
-Every SVG ornament is modular, crisp at any DPR, and derived straight from the reference screenshots:
-
-1. **Vesica Piscis & Astrolabe Crest (`VesicaCrest.svg`)** — Inspired by Frames 08 & 09. Layered concentric circles, vertical pointed almond (`vesica piscis`), radial 12-spoke lines, and horizontal needle crosshair rendered with `mix-blend-mode: difference` over a distressed white monolith bar.
-2. **Eclipse Sunburst Sword-Pillar (`MonolithTotem.svg`)** — Inspired by Frames 12 & 13. Sticky right/left vertical architectural strip with checkerboard black/white `difference` intersections, central black solar-eclipse sunburst, SVG fractal ink-splatter (`feTurbulence` threshold mask), and a thin wireframe horizontal blade crosshair that shifts gently with scroll progress.
-3. **`Y`-Viewfinder Registration Reticles** — Inspired by Frames 12, 13, 18. Four symmetrical tiny pure-white Y-shaped tripod markers pinning the four corners of every hero/case-study frame.
-4. **Orbital Eclipse Ring + Satellite Dot** — Inspired by Frames 14 & 15. Bold 4px white ring + dashed outer orbit + hairline diagonal projection rays + orbiting solid white moon dot whose angle (`0°–360°`) is scrubbed smoothly by page scroll!
-5. **Klein-Blue Floating Sigil Tiles (`#1B42FF`)** — Inspired by Frame 19. Sharp `44×44px` tilted cobalt squares containing custom minimalist white sacred-tech glyphs (linked by curved dotted SVG trajectories) representing Marcel's 6 projects and 3 disciplines.
-6. **1px Architectural CAD Blueprint Grid** — Inspired by Frame 09. Subtle graduated ruler ticks along viewport margins and interactive `[SCAN MODE]` overlay showing live pointer coordinates (`X / Y`) and frame delta.
+### 4.3 Top Cinema Header HUD & Right Scroll Rail (`CinemaFrame.tsx`)
+The original `32px` pinned bottom subtitle bar was retired (`--bar-bot: 0px`, `ACT_SUBTITLES` deprecated in `portfolio.ts`) to maximize vertical viewport clearance on mobile and pinned stages.
+- **Top Fixed Header (`42px`):**
+  - Left: `KleinSigilTile` + `FND` (mobile) / `FOUNDATION // MARCEL-MUX` (desktop).
+  - Center (`lg+`): Single-line chapter nav (`I Monolith` – `V Signal`) with active `hud-chamfer-sm` Cobalt highlight.
+  - Right: `ACT·0x` live status pill (`xl+`), unified **`[MINIMAL | MAXIMAL]`** switch (5-bar audio spectrum meter inside `MAXIMAL`, `M` keyboard shortcut), and animated mobile **`ACT` / `CLOSE`** drawer toggle (`< lg`).
+  - Bottom edge: Hairline `1.5px` horizontal scroll-progress bar driven directly via DOM ref (`scaleX`).
+- **Mobile Chapter Drawer (`< lg`):** Unfolds with `clip-path` animation, `TacticalBrackets`, staggered 40ms ACT buttons, `[MINIMAL | MAXIMAL]` toggle, clickable backdrop, and `Escape` close.
+- **Right Vertical Astrolabe Scroll Rail (`lg+`):** Fixed inside the right gutter showing `SEC·0x`, vertical scroll-progress diamond indicator, `05` cap, and a pure vector animated **Scroll-Down Cue** button jumping to the next Act.
 
 ---
 
-## 6. Raw WebGL2 & Custom GLSL Shader Engine (Zero Three.js)
+## 5. Sacred Geometry & Graphic Overlay System (`SacredVectors.tsx`)
 
-Built with **pure WebGL2 (`WebGL2RenderingContext`, ~0 KB 3D library overhead)** inside a single dedicated controller class (`src/webgl/FoundationCanvas.ts`), running a strict single `requestAnimationFrame` loop with automatic pause when offscreen or tab-hidden and graceful Canvas 2D fallback if WebGL2 is unavailable.
-
-### 6.1 Full-Screen Fragment Shader — "THE ORBITAL ECLIPSE MONOLITH"
-Directly synthesizes Frames 10, 12, 14, 15, and 19 into a razor-sharp 60–120fps GPU visual layered seamlessly behind crisp retina SVG astrolabe & blade vectors:
-- **Luminous Eclipse Plasma Halo:** Real-time turbulent FBM (Fractional Brownian Motion) **Cobalt `#1B42FF` → Azure `#38B6FF`** corona flames erupting around a razor-crisp pure-white inner eclipse ring (`smoothstep` ring core + directional plasma tendrils).
-- **Vertical Energy Rift / Blade Glow:** Incandescent vertical energy axis piercing the eclipse core with subtle pointer-reactive perspective tilt (`lerp 0.06`) and click-triggered radial shockwave rings.
-- **Bayer 4×4 Ordered Cobalt Dither Pass (`uDither`: `0.0 → 1.0`):** Inspired directly by Frame 09. Quantizes the scene through a hardware-fast 4×4 Bayer threshold matrix into `#04060C` void, wavy horizontal scanline `#1636E8` cobalt interference, and stark `#FFFFFF` silhouette highlights. Spikes briefly on filter/view switches and locks active on-demand when **`[SCAN MODE]`** is enabled.
-- **Velocity-Driven RGB Chromatic Aberration (`uChroma`) & Micro-Scanlines (`uScanline`):** Zero distortion when resting; scales cleanly with scroll velocity and click impulses, layered with delicate CRT scanlines.
-- **Kinetic 2.5D Vector Layer (SVG + CSS Parallax):** High-DPI razor-sharp orbital tracks, orbiting white satellite moon scrubbed by scroll, 4-corner `Y`-reticles, floating Klein-Blue sigil tiles, and low-poly origami shards reacting smoothly to cursor coordinates.
+1. **`FoundationCipherSVG`** — Custom angular monoline glyph renderer (`A–Z`, `0–9`, `-`, `/`) stamped beside every Act header, `CaseStudyDrawer` badge, and footer identity block.
+2. **`TacticalBrackets`** — 4-corner Endfield L-brackets (`[ ]`) with an automatic `IntersectionObserver`-triggered `720ms` stepped glitch-reveal sequence (`.hud-box-glitch-reveal`, `.hud-bracket-snap`, `.hud-glitch-scan-layer`), disabled in `MINIMAL` / reduced-motion mode.
+3. **`YReticles`** — Symmetrical 4-corner `12×12` pure-white (or `#1B42FF` in Act III) viewfinder registration markers framing Hero, Act II video previews, Doctrine locked cards, `FIG.01` portrait, OST cover, Case Study screenshots, and Footer.
+4. **`KleinSigilTile`** — Sharp `#1B42FF` square tiles housing 6 sacred-tech SVG marks (`orbital`, `vesica`, `eclipse`, `shield`, `matrix`, `lattice`) paired to constructs, pillars, header, and footer.
+5. **`WaveformSlashSVG`** — Full-width horizontal black waveform silhouette rendered inside `ImpactCurtain.tsx`.
+6. **Channeled Breach Seam & Orbital Rings** — CSS `.act-work-seam-rail` 45° chamfered seam border at the top of Act II + scroll-scrubbed orbital rings in Act III + animated radar rings in `MeshSchematic.tsx`.  
+*(Note: `AnimatedSwordTotem` remains exported in `SacredVectors.tsx` as a legacy asset after Act I/II moved to clean full-width framing.)*
 
 ---
 
-## 7. Motion Choreography & Micro-Interactions
+## 6. Raw WebGL2 Shader & 2D Glitch Engine
 
-Strict **GPU-only animation discipline** (`transform`, `opacity`, `clip-path`, WebGL uniforms — never animating `width`, `height`, `top`, `left`, or `margin`).
+### 6.1 `FoundationCanvas.tsx` (Zero 3D Library Overhead)
+Full-screen `#version 300 es` WebGL2 fragment shader driven by 11 uniforms (`uResolution`, `uTime`, `uPointer`, `uScroll`, `uChroma`, `uDither`, `uInvert`, `uKlein`, `uGlitch`, `uShockTime`, `uCalm`):
+- **Orbital Eclipse Monolith:** Iridescent FBM canyon striations + turbulent FBM Cobalt-to-Azure plasma corona around a sharp white eclipse ring (`mobileScale = 1.38` on portrait screens; desktop shift right).
+- **Piercing Vertical Blade & Satellite Moon:** Tapering incandescent plasma blade piercing the ring + dashed outer orbital track with a white satellite moon scrubbed by `uScroll` and `uTime`.
+- **Single-Pass Analytical RGB Chromatic Aberration:** Uses GPU `dFdx(col.r)` / `-dFdx(col.b)` scaled by scroll velocity and shockwave decay (3× faster than multi-pass sampling).
+- **PV Director's Cut Shader Passes:**
+  - `uDither`: Frame 09 Bayer 4×4 ordered Cobalt Blue broadcast dither + wavy interference.
+  - `uKlein`: Frame 03/07 solid Klein-Blue knockout over halftone matrix.
+  - `uInvert`: Frame 11 negative ink-wash invert with diagonal speedlines.
+  - `uGlitch`: Periodic horizontal UV band tears and white/cobalt redaction blocks.
+- **Lifecycle & Caps:** DPR capped at `1.2` (`< 768px`) / `1.5` (desktop); automatically pauses `rAF` when `!stageLive`, when `CaseStudyDrawer` is open, when `activeAct === 'doctrine'` (hidden behind opaque Act III light break), or when `document.hidden`.
 
-| Interaction | Duration & Easing | Visual Signature | Reference |
-| --- | --- | --- | --- |
-| **Bootloader Preloader** | `1.6s` total (skippable immediately; `sessionStorage` once/session) | Phosphor-cyan real code silhouette (`0.65s`) → White waveform flash (`0.12s`) → Klein Blue knockout (`0.18s`) → Eclipse ignites (`0.65s`) | Frames 01 → 02 → 05 → 07 |
-| **Route / Case Study Open** | `240ms` (`cubic-bezier(0.19, 1, 0.22, 1)`) | Crisp 3-beat Impact Cut: `Obsidian` → `80ms` Stark White curtain with horizontal black audio-waveform SVG slash → Target dossier snaps in | Frames 05, 11 |
-| **Cipher-Decode Headlines** | `380ms` (fires once at 15% viewport intersection) | Text locks left-to-right from Foundation Cipher / numeric matrix (`0189#%ΔΩ`) into crisp Space Grotesk + italic serif | Frames 01, 06, 10 |
-| **Project Row Hover** | `160ms` enter / `120ms` exit | `90ms` Klein-Blue `#1B42FF` knockout flash on preview → settles into Lunar Duotone w/ Y-reticles; floating cobalt sigil tile rotates `45° -> 0°`; bottom cinema subtitle updates | Frames 03, 07, 19 |
-| **Button Hover & Press** | `180ms` `ease-out` | Architectural diagonal sweep fill (`clip-path`) + subtle corner crosshair lock-on | Frames 16, 19 |
-| **Scroll Smoothness** | Optional lightweight **Lenis** smooth scroll (disabled on touch/reduced-motion) | Feeds exact scroll velocity directly into `uChroma` shader + orbital eclipse rotation + vertical Astrolabe Progress Rail | Whole PV cadence |
-
-### Photosensitivity & Reduced-Motion Safety (Non-Negotiable!)
-Because the PV uses sharp white impact flashes, we build **two automatic safety layers**:
-1. Respects `@media (prefers-reduced-motion: reduce)` automatically — replaces ALL white impact flashes, CRT flicker, dither sweeps, and 3D continuous loops with clean, calm `opacity` fades and a crisp high-res static sacred-geometry composition.
-2. Exposes an always-accessible **`[FX: FULL / CALM]`** toggle right beside `[SND]` in the top cinema bar so any user can tone down flashes/glitches instantly with one click.
+### 6.2 `GlitchBackdrop.tsx` & Act I Director's Cut Montage
+- Lightweight ~24fps Canvas 2D overlay (`dpr <= 1.5`) drawing cascading cipher columns with RGB head ghosts, `GLITCH_TOKENS` redaction phrases, drifting white/cobalt origami shards, `ENTROPY // 0.042` concentric target reticles, and scan-slice bars.
+- In `MAXIMAL` mode (while `activeAct === 'hero'` and no drawer is open), `App.tsx` cycles `montageScene` across `'eclipse'`, `'entropy'`, `'invert'`, `'klein'`, and `'dither'` beats every `4.4s`, automatically returning to calm `'eclipse'` in Acts II–V so reading and form input stay distraction-free.
 
 ---
 
-## 8. Procedural Sound Architecture (`src/audio/FoundationAudio.ts`)
+## 7. Motion Choreography & Safety Layers
 
-Inspired directly by Hypergryph / Monster Siren Records & 344 Audio's sound design in *The Foundation* PV: **solemn cathedral sub-scale, surgical military-HUD clicks, bit-crushed data shears, and acoustic breathing (sidechain ducking).**
+Strict GPU-composited animations (`transform`, `opacity`, `clip-path`, WebGL uniforms):
 
-Implemented as a **100% procedural, zero-external-MP3 Web Audio API engine** (~6 KB gzipped, zero audio download latency, zero licensing risk!), optionally extensible with real `.ogg`/`.webm` impulse responses if desired later.
+| Interaction / Stage | Timing & Mechanics | Visual Signature |
+| --- | --- | --- |
+| **Boot Sequence** | `750ms` load (`400ms` calm) + `420ms` exit (`140ms` calm) | Auto-advancing ring → 5 staggered horizontal curtain slices + RGB tear bars + 4-beat WebGL/Glitch wake into Act I |
+| **Impact Curtain** | `240ms` (`cubic-bezier(0.19, 1, 0.22, 1)`) | Blinding `#FFFFFF` flash + horizontal black `WaveformSlashSVG` sweep; delays `CaseStudyDrawer` mount by `105ms` |
+| **Hero 3D Parallax & Scroll** | Continuous `rAF` ref-driven transforms | Desktop mouse 3D perspective tilt; mobile touch drag + ambient 3D breathing + scroll pitch + optional HTTPS `DeviceOrientationEvent` gyroscope; scroll-recede curtain into Act II |
+| **CipherText Decode** | `576ms–1104ms` (at 15% intersection or `replayKey`) | Left-to-right scramble from `0189#%ΔΩΨΞΛΣ/+` with throttled `cipherStep()` D-Phrygian ticks |
+| **Act II Pinned Stage** | `minHeight: max(195, visibleProjects.length * 56)svh` | Ref-driven horizontal CAD sync rail + scroll-scrubbed construct stepping + `constructShift(idx)` SFX + `.mp4` preview Klein-Blue knockout flash |
+| **Act III Pinned Doctrine** | `min-h-[245svh]` runway (`THRESHOLDS: [0.0, 0.34, 0.66]`) | Sequential Pillar I → II → III unlock with Klein-Blue slash flash, scroll-rotated orbital rings, and `pillarStrike(idx)` SFX |
+| **StackMarquee** | Dual counter-scrolling CSS tracks (`marquee-track-fwd` / `rev`) | Smooth edge masks, pauses on hover/focus, collapses into static wrapped grid in `MINIMAL` mode |
 
-### 8.1 Signal Routing Graph
-```
-[Cathedral Sub-Drone] ──▶ [Scroll-Linked LPF (180–560Hz)] ──▶ [Sidechain Duck Gain] ──┐
-                                                                                       ├──▶ [Dark Algorithmic Reverb (IR 3.2s)] ──┐
-[Tactical Micro-SFX]  ────────────────────────────────────────▶ [SFX Bus (-6dB)] ──────┤                                           ├──▶ [Master Limiter/Compressor] ──▶ [AnalyserNode (HUD FFT)] ──▶ Output
-[Glitch / Impact Bus] ──▶ [WaveShaper Bit-Shear + Sub Drop] ──▶ [Triggers Duck -6dB] ──┘───────────────────────────────────────────┘
-```
+### Photosensitivity & Reduced-Motion Safety (Non-Negotiable)
+1. **`@media (prefers-reduced-motion: reduce)`:** Automatically zeroes animation/transition durations, disables smooth scroll, and hides `.crt-overlay`.
+2. **Global `[MINIMAL | MAXIMAL]` Switch (`html[data-calm="true"]` + `M` hotkey):** One-click switch to `MINIMAL` mode disables audio, cancels all impact flashes, invert/klein pulses, visor glitch slices, glitch pseudo-elements, and continuous loops, switching Act II and Act III to clean static grids.
 
-### 8.2 Complete Interactive Sound Palette (All Tuned to **D Phrygian** `D–Eb–F–G–A–Bb–C`)
-Quantizing every melodic/tonal UI cue to **D Phrygian** ensures that even rapid user interaction sounds like a composed Hypergryph score — dark, ancient, architectural, never "beepy" or video-gamey!
+---
 
-| Event | Function | Synthesis Recipe | Duration & Gain |
-| --- | --- | --- | --- |
-| **Ambient Atmosphere** | `audio.startDrone()` | Dual detuned sub-sines (`D1 36.7Hz`, `D2 73.4Hz` ±3¢) + cold fifth saw pad (`A2 110Hz`, `E3 164.8Hz`) through a 24dB/oct LPF modulated by 0.07Hz LFO + scroll-depth cutoff sweep + procedural 3.2s dark hall convolution reverb | Continuous bed (`-24dB`, swells subtly with scroll) |
-| **Nav / Project Row Hover** | `audio.hoverTick()` | Ultra-crisp sine chirp (`1760Hz → 2640Hz`) + `7ms` 6kHz highpass relay click. Throttled to `45ms` cooldown so fast pointer sweeps stay silky | `24ms`, `-20dB` |
-| **Cipher Decode Steps** | `audio.cipherStep()` | Tiny filtered triangle blip stepping softly across upper D-Phrygian notes (`D5, Eb5, F5, A5`) synchronized with headline decode ticks | `14ms`, `-26dB` |
-| **Primary Click / Filter Lock** | `audio.clickLock()` | Mechanical latch: `12ms` metallic FM click (`3400Hz`) layered over tight damped low thud (`145Hz → 52Hz`) | `85ms`, `-12dB` |
-| **Impact Flash / Case-Study Cut** | `audio.impactSlash()` | `60ms` highpass noise sweep riser → `190ms` cinematic sub-drop (`115Hz → 32Hz`) + `95ms` WaveShaper metallic data-tear (`4.2kHz → 650Hz`). **Sidechain-ducks ambient drone `-6dB` for `220ms`** (true acoustic breathing!) | `280ms`, `-7dB` |
-| **`[SCAN MODE]` Dither Toggle** | `audio.ditherScan()` | Granular FM data-burst (`8` micro-pulses over `150ms`) mimicking CRT horizontal sync interference | `160ms`, `-14dB` |
-| **Case Study Open / Portrait Reveal** | `audio.monolithBell()` | Cold FM cathedral chime (`carrier D4 293.66Hz`, `mod ratio 2.41`, decaying mod index) drenched in 3.2s dark reverb | `1.9s` tail, `-13dB` |
-| **Copy Email / Form Transmitted** | `audio.signalOrdained()` | Clean ascending crystalline D-Phrygian triad (`D5 → A5 → D6`, `65ms` stagger) with airy harmonic shimmer | `900ms`, `-12dB` |
+## 8. Hybrid Audio Architecture (`src/audio/FoundationAudio.ts`)
 
-### 8.3 Audio UX & Browser Compliance
-- **Zero unsolicited sound:** `AudioContext` initializes *only* on explicit user click (`[ INITIALIZE WITH AUDIO ]` on Boot Gate, or clicking `[SND: OFF]` in the top cinema bar).
-- **Live Micro-Visualizer:** The header `[SND]` pill renders 5 crisp `2px` cobalt/white FFT bars fed live from `AnalyserNode`.
-- **Smart Lifecycle:** Pressing `M` toggles mute instantly; preference persists in `localStorage`; switching browser tabs (`visibilitychange`) smoothly ramps master gain to `0` over `280ms` and resumes cleanly on return.
+Combines a **procedural D-Phrygian Web Audio synthesizer** with a **native OS media OST pipeline** so soundtrack playback stays glitch-free during heavy mobile scrolling:
+
+### 8.1 Signal Graph & Native OST Balance
+- **Procedural Bus:** `D1 (36.71Hz)` sine + `D2 (73.42Hz)` triangle + `A2 (110Hz)` / `E3 (164.81Hz)` fifth saw pad → scroll-linked 24dB LPF (`190Hz–500Hz`, modulated by `0.07Hz` LFO) → `droneBusGain` → `droneDuckGain` → `masterGain` (`3.1s` algorithmic dark hall `ConvolverNode` wet mix `0.32`) → `DynamicsCompressorNode` → `AnalyserNode (fftSize: 64)` → output.
+- **Native OST Pipeline:** `HTMLAudioElement` streaming `/assets/audio/the-foundation-ost.mp3` (*"The Foundation Theme — Arknights: Endfield OST · Inst."*, looped, default volume `0.72`). When OST is playing, `syncDroneBalance()` smoothly attenuates `droneBusGain` to `0.0001` so the cathedral synth sub-drone never clashes with the soundtrack.
+- **Spectrum Metering:** `getVisualizerBars()` (5 bars for Header `MAXIMAL` switch) and `getSpectrumBars(16)` (16-band overlay + 4 mini-bars for `FoundationMediaPlayer`) combine `AnalyserNode` frequency bins with OST-synchronized harmonic fallback oscillation when playing natively.
+
+### 8.2 Complete D-Phrygian SFX Palette
+| Method | Synthesis Recipe | Trigger |
+| --- | --- | --- |
+| `hoverTick()` | Sine chirp `1760Hz → 2640Hz` (`45ms` cooldown) | Nav links, roster rows, stack chips, buttons, mesh nodes |
+| `cipherStep()` | Triangle blip stepping `D_PHRYGIAN_UPPER` (`34ms` cooldown) | `CipherText` headline/title decode |
+| `clickLock()` | Square metallic transient (`3100Hz → 920Hz`) + low sine thud (`148Hz → 48Hz`) | Mode switch, drawer close, form scope/error, media controls |
+| `impactSlash()` | Sub-drop (`118Hz → 32Hz`) + bandpass noise through `WaveShaperNode` + ducks drone (`0.36`) | Case Study open, boot breach, Hero field burst, portrait pulse |
+| `glitchFlicker()` | Bandpass-filtered bit-chopped noise burst (`2.4–3.8kHz`, `45ms`) | Act I montage beats, Act breach cuts, mobile menu toggle |
+| `ditherScan()` | 6-step sawtooth D-Phrygian interference burst | Act II category filter switch |
+| `constructShift(idx)` | Square relay click + low chassis thud + D-Phrygian triangle glint into reverb | Act II scroll stepping / jump |
+| `pillarStrike(idx)` | Architectural sub-impact + ascending FM blade chime (`D4 → F4 → A4`) + drone duck | Act III Doctrine pillar unlock (`0, 1, 2`) |
+| `monolithBell()` | Inharmonic FM cathedral bell (`D4 293.66Hz`, ratio `2.41`, `1.9s` tail into reverb) | Case Study dossier reveal |
+| `signalOrdained()` | Ascending crystalline triad (`D5 → A5 → D6`) | Email clipboard copy & brief form submission |
 
 ---
 
 ## 9. Information Architecture & 5-Act Content Blueprint
 
-Grounded 100% in Marcelino M. Turangan's real systems, screenshots, and credentials:
+### ACT 00 // BOOT SEQUENCE (`BootPreloader.tsx`)
+- Minimalist centered loader with circular progress ring, blade icon, `THE FOUNDATION`, `MARCELINO TURANGAN` (`Endfield Display`), progress hairline, and `000%–100%` counter.
+- Automatically breaches into Act I upon completion (`750ms`) or immediately on click / `Esc` / `Enter` / `Space`.
 
-### ACT 00 // BOOT SEQUENCE (Preloader Gate)
-- **Visual:** Frame 01 phosphor-cyan real code silhouette inside the Monolith Crest + scanlines + progress counter (`SYNCING FOUNDATION // 00% → 100%`).
-- **Action:** Two razor-sharp buttons appear immediately (never trapping the user):
-  - `[ INITIALIZE WITH AUDIO ]` (Solid Stark White / Cobalt hover — unlocks Web Audio + fires Impact Slash into Act I)
-  - `[ ENTER SILENT ]` (Hairline ghost — enters silently)
-- **Skip / Repeat:** Auto-skips on repeat visits in the same session; always allows instant `Enter` / `Esc` entry.
+### ACT I // THE MONOLITH (`ActHero.tsx`)
+- **Top Telemetry Bar:** `SYS::ONLINE · IKN` with glowing phosphor indicator, `[ 0.9714° S · 116.7056° E ]`, and live `Asia/Makassar` `<time>` (`HH:MM:SS WITA`).
+- **Editorial Core:** `KleinSigilTile` + `FoundationCipherSVG("FND-01")` + `ACT I // THE MONOLITH` → `<h1>` **MARCELINO TURANGAN** + italic serif *Foundations that run themselves.* → Lead copy → CTAs (`Explore Constructs →`, `Establish Signal`, `ATS CV (PDF) ↗`).
+- **Bottom Metrics Strip & Mobile Cue:** 4-column KPI block (`06+ Years Linux`, `10 Live Daemons`, `22 LLM Routes`, `06 Mesh Nodes`) + mobile/tablet SVG downward chevron cue (`< lg`). Clicking empty canvas fires manual invert/shockwave burst.
 
-### ACT I // THE MONOLITH (Hero)
-- **Canvas:** Full-bleed WebGL Orbital Eclipse Monolith (interactive drag-to-orbit + subtle cursor parallax).
-- **Framing:** 4-corner `Y`-reticles + left vertical telemetry (`IKN · 0.9714°S 116.7056°E · LIVE WITA`) + right orbital scroll rail.
-- **Copy:**
-  - Kicker (Mono + live phosphor pulse): `FOUNDATION // AI SYSTEMS · WEB/PWA · LINUX OPS — AVAILABLE REMOTE`
-  - H1 (Display + Italic Serif contrast): **MARCELINO TURANGAN** / *Foundations that run themselves.*
-  - Lead: *Autonomous AI agent gateways, sharp Web/PWA interfaces, and 24/7 self-hosted Linux infrastructure. One engineer, zero fragile glue code.*
-  - CTAs: `EXPLORE CONSTRUCTS →` (Stark White) · `ESTABLISH SIGNAL` (Hairline Ghost)
-- **Bottom Telemetry Strip:** `06+ YEARS LINUX` · `10 LIVE DAEMONS` · `22 LLM ROUTES` · `06 MESH NODES`
+### ACT II // CONSTRUCTS (`ActWork.tsx` & `CaseStudyDrawer.tsx`)
+- **Pinned Stage (`MAXIMAL`) / Grid (`MINIMAL`):** Category filters (`ALL [8]`, `AI & AGENTS [3]`, `WEB & PWA [4]`, `LINUX & CLOUD [1]`), horizontal CAD sync rail (`000%` + clickable `01–08` diamond ticks), left `CONSTRUCT ROSTER` index (`xl+`), and right spotlight featuring looping `.mp4` showcase + `.webp` poster, metrics, and `Inspect Full Dossier →`.
+- **8 Real Shipped Systems (`src/data/portfolio.ts`):**
+  1. `01 // HERMES COCKPIT` (`WEB & PWA`) — Mobile PWA · Zero-Dep Node.js Brotli Proxy (`127.0.0.1:8088` → `:9119`) · WebSocket Token Streaming (`Marcel-mux/hermes-cockpit`)
+  2. `02 // ANTIGRAVITY GATEWAY` (`AI & AGENTS`) — Python CLI-to-Discord Bridge · `discord.py` · SQLite FTS5 · MCP Memory (`Marcel-mux/agy-discord-gateway`)
+  3. `03 // FINPULSE` (`WEB & PWA`) — Next.js 14 Financial Analytics · Prisma + Turso · Recharts · Gemini + Fonnte WhatsApp AI (`f-in-pulse-project.vercel.app`)
+  4. `04 // ANTIGRAVITY GUARD` (`AI & AGENTS`) — Python OAuth Auto-Heal Watchdog (`5m` probe) + Local Anti-WAF Bridge Proxy `:8318` (`Marcel-mux/antigravity-guard-9router`)
+  5. `05 // WA & TG MULTI-AGENT` (`AI & AGENTS`) — Baileys WebSocket & Hermes Gateway Multi-Persona Engine (`Sipuki & Cobra`)
+  6. `06 // TAILSCALE CLOUD FLEET` (`LINUX & CLOUD`) — Oracle Cloud ARM64 (`24 vCPU / 72 GB` Combined Fleet) · 6-Node Zero-Trust Mesh · 18 Automated Cronjobs
+  7. `07 // NUSCO COFFEE` (`WEB & PWA`) — Next.js 16 Editorial Storefront at Kawasan Legislatif IKN · Framer Motion + Lenis + `BeamsCanvas` + Live WITA Hours (`nusco.my.id`)
+  8. `08 // SOTO SEDAAP IKN` (`WEB & PWA`) — React 19 2.5D Culinary Storefront at Sepaku · GSAP ScrollTrigger + `SteamCanvas` + WhatsApp OrderDock (`ssbikn.my.id`)
+- **Deep-Linked Case Study Drawer (`#/[slug]`):** Centered `max-w-4xl` modal with `TacticalBrackets`, sticky dossier header (`CLOSE [ESC]`), diagonal stippled split header, 3-metric strip, architectural brief, role/stack/repo/live links, 2 verified build captures framed in `YReticles`, 3-step execution protocol, production status, and `Next: [Project] →`.
 
-### ACT II // CONSTRUCTS (Selected Work — Interactive Archive)
-- **Layout:** Left sticky distressed white **Vesica Piscis Monolith Spine** (`mix-blend-mode: difference`) + right structured editorial index with category filter pills (`ALL [06]` · `AI & AGENTS [03]` · `WEB & PWA [02]` · `LINUX & CLOUD [01]`).
-- **6 Real Shipped Systems:**
-  1. `01 // HERMES COCKPIT` — Mobile PWA · Zero-Dep Node.js Brotli Proxy · WebSocket Token Streaming (`Marcel-mux/hermes-cockpit`)
-  2. `02 // ANTIGRAVITY GATEWAY` — Python CLI-to-Discord Bridge · SQLite FTS5 · MCP Memory (`Marcel-mux/agy-discord-gateway`)
-  3. `03 // FINPULSE` — Next.js 14 Financial Analytics · Prisma + Turso · Gemini WhatsApp AI Bot (`f-in-pulse-project.vercel.app`)
-  4. `04 // ANTIGRAVITY GUARD` — OAuth Auto-Heal Watchdog Daemon · Local Anti-WAF Proxy (`Marcel-mux/antigravity-guard-9router`)
-  5. `05 // WA & TG MULTI-AGENT` — Baileys WebSocket & Hermes Gateway Multi-Persona Engine (`Sipuki & Cobra`)
-  6. `06 // TAILSCALE CLOUD FLEET` — Oracle Cloud ARM64 (`24 vCPU / 72 GB` Combined Fleet) · 6-Node Zero-Trust Mesh · 18 Watchdogs
-- **Case Study Dossier (`/work/[slug]` or Deep-Linked Fullscreen Modal Drawer):**
-  - Opens via 3-beat **White Waveform Slash Cut** + `monolithBell()` SFX.
-  - Displays 32° diagonal header split, real build screenshots (`portfolio-v2/assets/projects/*`) framed in `Y`-reticles, architectural execution steps, live KPI strip, stack chips, and direct **GitHub** / **Live Demo** links.
+### ACT III // THE DOCTRINE (`ActDoctrine.tsx`)
+- **Scroll-Pinned Stark Alabaster Inversion (`245svh`):** Unlocks `PILLAR I // AUTONOMOUS AI & AGENTS` (`AGT-SYS`, `2–4 WEEKS`), `PILLAR II // WEB & PWA ENGINEERING` (`WEB-PWA`, `2–6 WEEKS`), and `PILLAR III // LINUX & SELF-HOSTED OPS` (`OPS-NET`, `WEEKLY / SPRINT`). Includes mobile pillar tab selector (`01–03 // LOCKED | WAIT`) and direct `INITIATE →` jump to Act V.
 
-### ACT III // THE DOCTRINE (Capabilities — Stark White Polarity Inversion)
-- **Visual Break:** Abrupt, museum-grade transition from Abyssal Obsidian into **Stark Alabaster `#F2F4F8`** with pitch-black `#04060C` ink typography, 32° diagonal stippled-noise graphic planes, hairline black blueprint grids, and floating **Klein-Blue `#1B42FF` square sigil tiles** (Frames 16 & 19).
-- **3 Engineering Pillars:**
-  1. `PILLAR I // AUTONOMOUS AI & AGENTS` (`2–4 WEEKS` · Project-Based) — Multi-platform WhatsApp/Discord/Telegram agents, 9Router LLM fallback gateways, persistent memory & watchdogs.
-  2. `PILLAR II // WEB & PWA SYSTEMS` (`2–6 WEEKS` · Project-Based) — High-craft Next.js / Expo Web / PWA applications, real-time WebSocket streaming, Brotli edge proxies, interactive WebGL.
-  3. `PILLAR III // LINUX & ZERO-TRUST OPS` (`WEEKLY / SPRINT` · Retainer) — Hardened Oracle ARM64 / Ubuntu / CachyOS servers, Tailscale mesh networks, `systemd` daemons, Fail2ban & encrypted backups.
+### ACT IV // THE ARCHITECT (`ActArchitect.tsx`, `StackMarquee.tsx`, `MeshSchematic.tsx`, `FoundationMediaPlayer.tsx`)
+1. **Architect Split (Portrait + Bio):**
+   - Left: Interactive `FIG.01 // MARCELINO M.T` (`profile.jpg`) in Lunar Bas-Relief duotone with halftone matrix, sunglasses negative-invert & Klein/stark redaction slices, `MUX-01 / ECLIPSE SYNC` HUD, click/tap signal pulse, plus `Download ATS CV` & `@Marcel-mux ↗`.
+   - Right: Editorial bio + `OPERATOR PROFILE // SPEC` 4-field telemetry grid (Nusantara IKN, WITA UTC+8, Politeknik Negeri Manado, Core Stack).
+2. **Core & Tech Stack Marquee (`StackMarquee.tsx`):** Full-width `24 MODULES` dual-track counter-scrolling marquee (`TECH_STACK_ROW_A` + `TECH_STACK_ROW_B` spanning `CORE`, `WEB`, `AI`, `OPS`), brand-authentic SVG marks (`StackBrandLogo.tsx`), and live clicked module telemetry readout.
+3. **6-Node Tailscale Constellation (`MeshSchematic.tsx`):** Full-width split pairing animated SVG orbital constellation (`MUXORACLE` core + `THINKPAD-X13`, `ENDEAVOUR-WS`, `GT30-TERMUX`, `9ROUTER-GW`, `CLOUD-SANDBOX`, travelling packets, auto-scan, live RTT ticker) with interactive node directory & specs.
+4. **Foundation Media Player (`FoundationMediaPlayer.tsx`):** Full-width audio deck playing *"The Foundation Theme"* with animated cover artwork (`foundation-cover.webp`), rotating orbital ring, 16-band spectrum overlay, interactive seek slider, `±10s` skip, play/pause, and volume/mute.
 
-### ACT IV // THE ARCHITECT (About, Portrait & Live Mesh Topology)
-- **Visual:** Returns to Abyssal Obsidian via sharp diagonal cut.
-- **Left Column:** Marcel's portrait (`profile.jpg`) inside a **Lunar Bas-Relief Duotone + Y-Reticle + Vertical Botanical/Geometric Totem** frame (Frame 17 & 18 aesthetic); hovering sweeps cleanly to natural color with subtle cobalt specular rim + `monolithBell()`.
-- **Right Column:**
-  - Direct, dry, confident bio (6+ years Linux daily driver, Politeknik Negeri Manado, Nusantara IKN, solo end-to-end execution).
-  - **Interactive 6-Node Tailscale Mesh Schematic (SVG + live telemetry hover):** Interactive sacred-geometry constellation showing `muxoracle (OCI ARM64)` at the core linked to `ThinkPad X13 (CachyOS)`, `EndeavourOS Workstation`, `Infinix GT 30 Pro (Termux)`, `9Router Gateway`, and `Cloud Sandboxes` — hovering each node triggers a tactile `hoverTick()` and reveals real specs!
-  - Actions: `DOWNLOAD ATS CV (PDF)` + `GITHUB @MARCEL-MUX`.
-
-### ACT V // ORDAIN SIGNAL (Contact Terminal & Footer)
-- **Visual:** Architectural 50/50 Split (Frame 19): Left Obsidian Altar featuring massive clickable email (`marcelturangan2@gmail.com`) with one-click copy + glyph confirmation + `signalOrdained()` chime; Right crisp architectural Transmission Form (Name, Email, Scope selector pills, Brief, accessible validation + `aria-live` status + direct WhatsApp fallback `wa.me/628979360724`).
-- **Footer:** Monumental full-width faint Foundation watermark (`MARCELINO M. TURANGAN`), live WITA clock + IKN coordinates, direct social/CV links, and an orbital `↑ RETURN TO APEX` button.
+### ACT V // ORDAIN SIGNAL & FOOTER (`ActSignal.tsx`)
+- **50/50 Split:** Left Obsidian Altar (`marcelturangan2@gmail.com` click-to-copy + `aria-live` status + GitHub/WhatsApp/Threads/ATS CV links); Right Stark White Blueprint Transmission Form (4 engagement scope pills, Name, Email, Brief validation, `mailto:` dispatch preview).
+- **Tactical Footer:** 2×2 mobile / 4-column desktop grid (`Identity`, `SECTORS`, `ELSEWHERE`, `STATUS` with `MUXORACLE · ORACLE ARM64` and live `IKN WITA` clock), centered hollow-outlined **`THE FOUNDATION`** wordmark, and bottom bar (`© 2026 MARCELINO M. TURANGAN`, `RAW WEBGL2 GLSL · D-PHRYGIAN OST`, `RETURN TO APEX ↑`).
 
 ---
 
-## 10. Locked Tech Stack & Project Structure
+## 10. Locked Tech Stack & Directory Architecture
 
-- **Framework:** Vite 6 + React 19 + TypeScript 5
-- **Styling:** Tailwind CSS v4 + Semantic `:root` Design Tokens (`tokens.css`, `sacred.css`)
-- **Graphics Engine:** Raw WebGL2 GLSL Fragment Shader (`0 KB` 3D library overhead) + Kinetic Retina SVG Overlays
-- **Audio Engine:** 100% Procedural Web Audio API Synthesizer (D Phrygian + Algorithmic Dark Reverb IR + Sidechain Auto-Ducking)
-- **Deploy:** Static Vercel-ready build (`vercel.json` included)
+- **Core:** Vite `6.3.5` + React `19.1.0` + TypeScript `5.8.3`
+- **Styling & Icons:** Tailwind CSS `v4.1.4` (`@tailwindcss/vite`) + Semantic `:root` Tokens + `simple-icons` `^16.40.0`
+- **Graphics:** Raw WebGL2 GLSL (`FoundationCanvas.tsx`) + Canvas 2D (`GlitchBackdrop.tsx`) + Kinetic Retina SVGs (`SacredVectors.tsx`)
+- **Audio:** Procedural Web Audio API (`D Phrygian` + `3.1s` Dark Reverb IR + Sidechain Ducking) + Native `HTMLAudioElement` OST Pipeline
+- **Deploy:** Static Vercel SPA build (`vercel.json` with immutable `/assets/` cache headers & SPA rewrite)
 
 ### Directory Architecture
 ```text
-portofoliov4/                  # /root/projects/portofoliov4
-├── DESIGN.md                  # Finalized design specification
-├── vercel.json                # Static SPA rewrites & security headers
+portofoliov4/                     # /root/projects/portofoliov4
+├── DESIGN.md                     # Living design & architecture specification (v2.0)
+├── README.md                     # Project overview & build commands
+├── index.html                    # SEO/OG meta, font preloads, Google Fonts stack
+├── package.json                  # React 19, Vite 6, Tailwind v4, simple-icons
+├── tsconfig.json
+├── vercel.json                   # Static SPA rewrites & immutable asset cache headers
 ├── public/
+│   ├── favicon.ico / favicon.svg / favicon-32x32.png
+│   ├── apple-touch-icon.png / icon-192.png / icon-512.png
+│   ├── site.webmanifest          # PWA manifest (standalone, #04060C)
 │   └── assets/
 │       ├── CV_Marcelino_M_Turangan.pdf
-│       ├── logos/             # Existing custom SVG logos
-│       └── projects/          # Real build screenshots & portrait
-├── src/
-│   ├── styles/
-│   │   ├── tokens.css         # :root color polarity, fluid typography, spacing
-│   │   └── sacred.css         # Difference blend totems, diagonal splits, reticles, scanlines
-│   ├── audio/
-│   │   └── FoundationAudio.ts # Procedural Web Audio synthesizer, dark IR reverb, ducking
-│   ├── webgl/
-│   │   └── FoundationCanvas.tsx # Raw WebGL2 FBM Cobalt Eclipse + Bayer 4x4 Dither + Chroma
-│   ├── components/
-│   │   ├── CinemaFrame.tsx    # Top/bottom 2.35:1 letterbox, HUD telemetry, dynamic italic subtitle
-│   │   ├── BootPreloader.tsx  # Frame 01 phosphor-code silhouette + Audio Init gate
-│   │   ├── ImpactCurtain.tsx  # Frame 05/11 blinding white + black waveform slash cut
-│   │   ├── SacredVectors.tsx  # Vesica Piscis, Eclipse Totem, Y-Reticles, Foundation Cipher SVG glyphs
-│   │   ├── CipherText.tsx     # Foundation Glyph -> Latin scramble-decode component
-│   │   ├── MeshSchematic.tsx  # Interactive 6-node Tailscale sacred-geometry constellation
-│   │   └── CaseStudyDrawer.tsx
-│   ├── sections/
-│   │   ├── ActHero.tsx        # Act I: The Monolith
-│   │   ├── ActWork.tsx        # Act II: Constructs (6 live systems + filter + knockout hover)
-│   │   ├── ActDoctrine.tsx    # Act III: Stark White Polarity Inversion (3 pillars)
-│   │   ├── ActArchitect.tsx   # Act IV: Lunar Bas-Relief portrait + Bio + 6-Node Mesh
-│   │   └── ActSignal.tsx      # Act V: 50/50 Contact Terminal & Footer
-│   └── data/
-│       └── portfolio.ts       # Real projects, real metrics, dynamic cinema subtitles
+│       ├── hero-mesh-og.png
+│       ├── audio/                # the-foundation-ost.mp3
+│       ├── fonts/                # EndfieldDisplay.woff2
+│       ├── logos/                # 8 construct SVG marks
+│       ├── media/                # foundation-cover.webp
+│       ├── projects/             # Build screenshots & profile.jpg
+│       └── video/                # work-01..08.mp4 & work-01..08-poster.webp
+└── src/
+    ├── main.tsx
+    ├── App.tsx                   # Mode state, montage scheduler, act detection, deep-link routing
+    ├── styles/
+    │   ├── tokens.css            # :root polarity palette, fluid type scale, cinema offsets
+    │   └── sacred.css            # Difference/glitch keyframes, chamfers, visor slices, calm overrides
+    ├── audio/
+    │   └── FoundationAudio.ts    # D-Phrygian Web Audio synth + native OST playback & FFT metering
+    ├── webgl/
+    │   └── FoundationCanvas.tsx  # Raw WebGL2 Orbital Eclipse + Bayer 4x4 Dither + Analytical Chroma
+    ├── components/
+    │   ├── BootPreloader.tsx     # Minimalist orbital loader & 5-slice glitch curtain exit
+    │   ├── CaseStudyDrawer.tsx   # Deep-linked fullscreen project dossier modal
+    │   ├── CipherText.tsx        # Scramble-decode typography component
+    │   ├── CinemaFrame.tsx       # Top HUD bar, MINIMAL/MAXIMAL switch, mobile drawer, right rail
+    │   ├── FoundationMediaPlayer.tsx # Interactive OST player with 16-band spectrum overlay
+    │   ├── GlitchBackdrop.tsx    # 24fps 2D Canvas cipher columns, origami shards & ENTROPY reticles
+    │   ├── ImpactCurtain.tsx     # 240ms blinding white + black waveform slash cut
+    │   ├── MeshSchematic.tsx     # Animated 6-node Tailscale radar constellation & directory
+    │   ├── SacredVectors.tsx     # FoundationCipherSVG, YReticles, TacticalBrackets, KleinSigilTile, WaveformSlashSVG
+    │   ├── StackBrandLogo.tsx    # Simple Icons + custom vector marks for 24 tech modules
+    │   └── StackMarquee.tsx      # Dual counter-scrolling Core & Tech Stack marquee + inspector
+    ├── sections/
+    │   ├── ActHero.tsx           # Act I: The Monolith (3D parallax, live WITA clock, KPIs, cue)
+    │   ├── ActWork.tsx           # Act II: Constructs (8 projects, pinned split stage, video previews)
+    │   ├── ActDoctrine.tsx       # Act III: Stark White Polarity Inversion (245svh pinned 3 pillars)
+    │   ├── ActArchitect.tsx      # Act IV: Lunar Bas-Relief FIG.01, Bio, StackMarquee, Mesh & OST Deck
+    │   └── ActSignal.tsx         # Act V: 50/50 Contact Terminal & Tactical 2x2/4-Col Footer
+    └── data/
+        └── portfolio.ts          # 8 projects, 3 pillars, 6 mesh nodes, 24 stack items, legacy constants
 ```
 
 ---
 
 ## 11. Performance, Accessibility & Verification Gates
 
-Every phase will be verified against these hard gates before shipping:
-- **Framerate:** Solid `60fps` desktop & smooth mobile (`dpr` capped at `Math.min(window.devicePixelRatio, 1.75)`, particle count scaled by viewport, single `rAF`, paused offscreen via `IntersectionObserver` & on tab hide via `visibilitychange`).
-- **Zero Horizontal Overflow:** Verified at `375px`, `768px`, `1024px`, `1280px`, and `1440px`.
-- **Contrast & Semantics:** Single `<h1>`, semantic landmarks (`header`, `nav`, `main`, `section`, `footer`), visible cobalt keyboard focus rings, WCAG AA contrast (`>= 4.5:1` body), `aria-live="polite"` for copy/form/audio status.
-- **Photosensitivity & Motion Safety:** Automatic `prefers-reduced-motion: reduce` compliance + manual `[FX: FULL / CALM]` toggle eliminating all flash/glitch spikes on demand.
-- **Build Integrity:** `tsc --noEmit` + production build passing with zero errors and zero broken asset links.
+- **Framerate & GPU Discipline:** WebGL2 `dpr` capped at `1.2` (mobile `< 768px`) / `1.5` (desktop) and `GlitchBackdrop` at `1.5` (~24fps); scroll progress & parallax transforms update via refs without per-pixel React re-renders; canvases pause automatically on `document.hidden`, when `CaseStudyDrawer` opens, or when offscreen/behind `ActDoctrine`.
+- **Zero Horizontal Overflow:** Root `html` and `body` enforce `overflow-x: clip`, with responsive grids verified across mobile (`375px`) through desktop (`1440px+`).
+- **Accessibility & Semantics:** Single `<h1>`, semantic landmarks (`header`, `nav`, `main`, `section`, `footer`), skip-to-content link, `aria-live="polite"` clipboard/form/status regions, keyboard navigation (`M` mode switch, `Esc` drawer/menu close, slider arrow keys).
+- **Motion Safety:** Automatic `prefers-reduced-motion: reduce` compliance + one-click `MINIMAL` mode (`html[data-calm="true"]`).
+- **Build Integrity:** `npm run build` (`tsc --noEmit && vite build`) passes cleanly with zero TypeScript errors and valid asset references.

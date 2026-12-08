@@ -6,7 +6,6 @@ import {
 } from '../data/portfolio';
 import { CipherText } from './CipherText';
 import { StackBrandLogo } from './StackBrandLogo';
-import { TacticalBrackets } from './SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
 
 interface StackMarqueeProps {
@@ -24,37 +23,37 @@ interface BrandTypography {
 const BRAND_TYPOGRAPHY: Record<string, BrandTypography> = {
   py: {
     label: 'Python 3',
-    fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif",
+    fontFamily: "'Space Grotesk', 'Inter', sans-serif",
     fontWeight: 600,
     letterSpacing: '-0.01em',
   },
   ts: {
     label: 'TypeScript',
-    fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+    fontFamily: "'Inter', sans-serif",
     fontWeight: 700,
     letterSpacing: '-0.025em',
   },
   react: {
     label: 'React 19',
-    fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+    fontFamily: "'Inter', sans-serif",
     fontWeight: 600,
     letterSpacing: '-0.015em',
   },
   next: {
     label: 'Next.js 16',
-    fontFamily: "'Geist', 'Inter', sans-serif",
+    fontFamily: "'Space Grotesk', 'Inter', sans-serif",
     fontWeight: 600,
     letterSpacing: '-0.03em',
   },
   node: {
     label: 'Node.js',
-    fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+    fontFamily: "'Inter', sans-serif",
     fontWeight: 700,
     letterSpacing: '-0.015em',
   },
   tw: {
     label: 'tailwindcss v4',
-    fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+    fontFamily: "'Space Grotesk', 'Inter', sans-serif",
     fontWeight: 700,
     letterSpacing: '-0.025em',
   },
@@ -66,7 +65,7 @@ const BRAND_TYPOGRAPHY: Record<string, BrandTypography> = {
   },
   webgl: {
     label: 'WebGL2',
-    fontFamily: "'Barlow Condensed', 'Space Grotesk', sans-serif",
+    fontFamily: "'Space Grotesk', sans-serif",
     fontWeight: 700,
     letterSpacing: '0.03em',
   },
@@ -79,7 +78,7 @@ const BRAND_TYPOGRAPHY: Record<string, BrandTypography> = {
   },
   motion: {
     label: 'Framer Motion',
-    fontFamily: "'Geist', 'Inter', sans-serif",
+    fontFamily: "'Space Grotesk', 'Inter', sans-serif",
     fontWeight: 600,
     letterSpacing: '-0.025em',
   },
@@ -91,19 +90,19 @@ const BRAND_TYPOGRAPHY: Record<string, BrandTypography> = {
   },
   prisma: {
     label: 'Prisma + Turso',
-    fontFamily: "'Plus Jakarta Sans', sans-serif",
+    fontFamily: "'Inter', sans-serif",
     fontWeight: 700,
     letterSpacing: '-0.02em',
   },
   linux: {
     label: 'Linux (Arch / Ubuntu)',
-    fontFamily: "'Ubuntu', 'Inter', sans-serif",
+    fontFamily: "'Space Grotesk', 'Inter', sans-serif",
     fontWeight: 700,
     letterSpacing: '-0.01em',
   },
   oci: {
     label: 'ORACLE ARM64',
-    fontFamily: "'Barlow Condensed', sans-serif",
+    fontFamily: "'Space Grotesk', sans-serif",
     fontWeight: 700,
     letterSpacing: '0.08em',
   },
@@ -133,31 +132,31 @@ const BRAND_TYPOGRAPHY: Record<string, BrandTypography> = {
   },
   fts5: {
     label: 'SQLite FTS5',
-    fontFamily: "'Geist', 'Inter', sans-serif",
+    fontFamily: "'JetBrains Mono', monospace",
     fontWeight: 600,
     letterSpacing: '-0.015em',
   },
   mcp: {
     label: 'MCP Memory',
-    fontFamily: "'Geist', 'Inter', sans-serif",
+    fontFamily: "'JetBrains Mono', monospace",
     fontWeight: 600,
     letterSpacing: '-0.01em',
   },
   docker: {
     label: 'docker',
-    fontFamily: "'Outfit', sans-serif",
+    fontFamily: "'Space Grotesk', 'Inter', sans-serif",
     fontWeight: 700,
     letterSpacing: '-0.01em',
   },
   discordpy: {
     label: 'discord.py',
-    fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif",
-    fontWeight: 800,
+    fontFamily: "'Space Grotesk', 'Inter', sans-serif",
+    fontWeight: 700,
     letterSpacing: '-0.02em',
   },
   baileys: {
     label: 'Baileys WS',
-    fontFamily: "'Plus Jakarta Sans', sans-serif",
+    fontFamily: "'Inter', sans-serif",
     fontWeight: 700,
     letterSpacing: '-0.015em',
   },
@@ -251,27 +250,25 @@ export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
   };
 
   return (
-    <div className="hud-grid-dark relative border border-[var(--line-dark)] bg-[rgba(8,12,23,0.86)] p-5 sm:p-6">
-      <TacticalBrackets color="var(--azure)" size={9} />
-
+    <div className="relative border border-[var(--line-dark)] bg-[rgba(8,12,23,0.86)] p-5 sm:p-6">
       {/* Header Bar */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line-dark)] pb-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--azure)] uppercase">
-            ARSENAL // CORE &amp; TECH STACK
+            CORE &amp; TECH STACK
           </span>
           <span className="font-mono-tech hud-chamfer-sm border border-[var(--line-dark)] bg-[rgba(4,6,12,0.8)] px-2.5 py-0.5 text-[9px] tracking-[0.14em] text-[var(--silver)] uppercase">
-            {ALL_ITEMS.length} MODULES
+            {ALL_ITEMS.length} TOOLS
           </span>
         </div>
 
         <div className="font-mono-tech flex items-center gap-3 text-[10px] tracking-[0.14em] uppercase">
           <span className="hidden text-[var(--ash)] sm:inline">
-            {calmFx ? 'STATIC MATRIX' : 'HOVER: PAUSE · TAP: INSPECT'}
+            {calmFx ? 'STATIC GRID' : 'HOVER TO PAUSE · CLICK FOR DETAILS'}
           </span>
           <span className="flex items-center gap-1.5 text-[var(--phosphor)]">
             <span className="mesh-blink inline-block h-1.5 w-1.5 rounded-full bg-[var(--phosphor)] shadow-[0_0_6px_var(--phosphor)]" />
-            BUS LIVE
+            LIVE
           </span>
         </div>
       </div>
@@ -328,7 +325,7 @@ export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
         </div>
 
         <span className="font-mono-tech shrink-0 text-[9.5px] tracking-[0.14em] text-[var(--azure)] uppercase">
-          DOMAIN // {selected.domain}
+          {selected.domain}
         </span>
       </div>
     </div>

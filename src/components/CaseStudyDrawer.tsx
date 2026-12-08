@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import type { ProjectItem } from '../data/portfolio';
 import { CipherText } from './CipherText';
-import { FoundationCipherSVG, KleinSigilTile, TacticalBrackets, YReticles } from './SacredVectors';
+import { FoundationCipherSVG, KleinSigilTile, YReticles } from './SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
 
 interface CaseStudyDrawerProps {
@@ -59,16 +59,15 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
         ref={scrollContainerRef}
         className="relative h-full w-full max-w-4xl overflow-y-auto border border-[var(--line-dark-strong)] bg-[var(--void)] text-[var(--alabaster)] shadow-[0_24px_96px_rgba(0,0,0,0.85)] sm:h-auto sm:max-h-[90vh]"
       >
-        <TacticalBrackets key={project.slug} color="var(--azure)" size={11} />
-        {/* Sticky Top Dossier Bar */}
+        {/* Sticky Top Case Study Bar */}
         <div className="sticky top-0 z-30 flex items-center justify-between border-b border-[var(--line-dark)] bg-[rgba(4,6,12,0.95)] px-6 py-4 backdrop-blur-md sm:px-10">
           <div className="flex items-center gap-3">
             <KleinSigilTile variant={project.sigilVariant} size={28} />
             <span className="font-mono-tech text-[11px] tracking-[0.16em] text-[var(--silver)] uppercase">
-              DOSSIER [{project.index}] // {project.cipherCode}
+              CASE STUDY [{project.index}]
             </span>
             <span className="font-mono-tech hidden border border-[var(--line-dark)] bg-[rgba(8,12,23,0.85)] px-2 py-0.5 text-[9px] tracking-[0.14em] text-[var(--phosphor)] uppercase sm:inline-block">
-              ● SYS::VERIFIED
+              {project.year}
             </span>
           </div>
           <button
@@ -133,7 +132,7 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             <div className="space-y-4 md:col-span-2">
               <h3 className="font-mono-tech text-[11px] tracking-[0.16em] text-[var(--azure)] uppercase">
-                [01] // ARCHITECTURAL BRIEF
+                01 // OVERVIEW
               </h3>
               {project.brief.map((para, i) => (
                 <p key={i} className="text-[length:var(--text-body)] leading-[1.7] text-[var(--silver)]">
@@ -194,7 +193,7 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
           {/* Real Build Screenshots framed in Y-Reticles */}
           <div>
             <h3 className="font-mono-tech mb-4 text-[11px] tracking-[0.16em] text-[var(--azure)] uppercase">
-              [02] // VERIFIED BUILD CAPTURES
+              02 // SCREENSHOTS
             </h3>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               {project.frames.map((frame) => (
@@ -202,7 +201,6 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
                   key={frame.src}
                   className="group relative overflow-hidden border border-[var(--line-dark)] bg-[var(--abyss)]"
                 >
-                  <TacticalBrackets color="var(--azure)" size={7} />
                   <div className="relative aspect-[16/10] overflow-hidden bg-[var(--void)]">
                     <img
                       src={frame.src}
@@ -224,17 +222,16 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
           {/* Engineering Execution Steps */}
           <div>
             <h3 className="font-mono-tech mb-4 text-[11px] tracking-[0.16em] text-[var(--azure)] uppercase">
-              [03] // EXECUTION PROTOCOL
+              03 // ARCHITECTURE &amp; EXECUTION
             </h3>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               {project.steps.map((s, idx) => (
                 <div
                   key={s.title}
-                  className="hud-grid-dark relative border border-[var(--line-dark)] bg-[var(--abyss)] p-4"
+                  className="relative border border-[var(--line-dark)] bg-[var(--abyss)] p-4"
                 >
-                  <TacticalBrackets color="var(--cobalt-flare)" size={7} />
                   <p className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--cobalt-flare)]">
-                    [STEP 0{idx + 1}]
+                    0{idx + 1}
                   </p>
                   <h4 className="font-display mt-1.5 text-base font-semibold text-[var(--stark)]">
                     {s.title}

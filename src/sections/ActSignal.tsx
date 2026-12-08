@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { CipherText } from '../components/CipherText';
-import { FoundationCipherSVG, KleinSigilTile, TacticalBrackets, YReticles } from '../components/SacredVectors';
+import { FoundationCipherSVG, KleinSigilTile } from '../components/SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
 
 interface ActSignalProps {
@@ -29,11 +29,13 @@ const FOOTER_UPLINKS = [
 export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScrollTop }) => {
   const [copied, setCopied] = useState(false);
   const [selectedScope, setSelectedScope] = useState(SCOPES[0]);
+  const [channel, setChannel] = useState<'email' | 'whatsapp'>('email');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [brief, setBrief] = useState('');
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [briefCopied, setBriefCopied] = useState(false);
   const [clock, setClock] = useState('--:--:--');
 
   useEffect(() => {
@@ -61,9 +63,40 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
     window.setTimeout(() => setCopied(false), 2600);
   };
 
+  const formattedBrief = [
+    `Scope: ${selectedScope}`,
+    `Name: ${name.trim()}`,
+    `Email: ${email.trim()}`,
+    '',
+    brief.trim(),
+  ].join('\n');
+
+  const mailtoHref = `mailto:marcelturangan2@gmail.com?subject=${encodeURIComponent(
+    `[Project Brief] ${selectedScope} — ${name.trim()}`
+  )}&body=${encodeURIComponent(formattedBrief)}`;
+
+  const whatsappHref = `https://wa.me/628979360724?text=${encodeURIComponent(
+    `Hi Marcel, I'd like to discuss a project.\n\n${formattedBrief}`
+  )}`;
+
+  const handleCopyBrief = async () => {
+    try {
+      await navigator.clipboard.writeText(formattedBrief);
+    } catch {
+      // Clipboard fallback ignored cleanly
+    }
+    setBriefCopied(true);
+    foundationAudio.signalOrdained();
+    window.setTimeout(() => setBriefCopied(false), 2600);
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.includes('@') || brief.trim().length < 10) {
+    if (
+      !name.trim() ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
+      brief.trim().length < 10
+    ) {
       setError('Provide your name, a valid email address, and at least a short brief (10+ chars).');
       foundationAudio.clickLock();
       return;
@@ -71,6 +104,11 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
     setError('');
     setSubmitted(true);
     foundationAudio.signalOrdained();
+    if (channel === 'whatsapp') {
+      window.open(whatsappHref, '_blank', 'noopener,noreferrer');
+    } else {
+      window.location.href = mailtoHref;
+    }
   };
 
   return (
@@ -94,7 +132,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
               <KleinSigilTile variant="orbital" size={32} />
               <FoundationCipherSVG text="SIGNAL" height={15} className="text-[var(--stark)]" />
               <span className="font-mono-tech text-[10.5px] tracking-[0.18em] text-[var(--azure)] uppercase">
-                ACT V // ORDAIN SIGNAL
+                05 // CONTACT
               </span>
             </div>
 
@@ -114,14 +152,13 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
             </p>
 
             {/* Click-to-Copy Email Terminal */}
-            <div className="hud-grid-dark relative mt-10 border border-[var(--line-dark-strong)] bg-[var(--abyss)] p-5">
-              <TacticalBrackets color="var(--azure)" size={8} />
+            <div className="relative mt-10 border border-[var(--line-dark-strong)] bg-[var(--abyss)] p-5">
               <div className="flex items-center justify-between gap-2">
                 <p className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--ash)] uppercase">
-                  <CipherText text="DIRECT TRANSMISSION ADDRESS" calmFx={calmFx} />
+                  DIRECT EMAIL
                 </p>
                 <span className="font-mono-tech text-[9px] tracking-[0.14em] text-[var(--azure)] uppercase">
-                  <CipherText text="[NODE::IKN]" calmFx={calmFx} />
+                  IKN · WITA
                 </span>
               </div>
               <button
@@ -139,7 +176,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
                   copied ? 'text-[var(--phosphor)]' : 'text-[var(--ash)]'
                 }`}
               >
-                {copied ? '● SIGNAL COPIED TO CLIPBOARD' : 'CLICK ADDRESS TO COPY'}
+                {copied ? '● COPIED TO CLIPBOARD' : 'CLICK ADDRESS TO COPY'}
               </p>
             </div>
 
@@ -179,14 +216,14 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
           <div className="relative z-10">
             <div className="flex items-center justify-between gap-2 border-b border-[var(--line-light)] pb-2.5">
               <p className="font-mono-tech text-[10.5px] tracking-[0.18em] text-[var(--cobalt)] uppercase">
-                [PROTOCOL 05] // TRANSMISSION BRIEF
+                PROJECT BRIEF
               </p>
               <span className="font-mono-tech text-[9px] tracking-[0.14em] text-[#4C5770] uppercase">
-                SYS::READY
+                REPLY &lt; 24H
               </span>
             </div>
             <h3 className="font-display mt-3 text-2xl font-bold tracking-[-0.02em] text-[var(--void)] uppercase">
-              Send Project Specifications
+              Send a Project Brief
             </h3>
 
             {submitted ? (
@@ -196,36 +233,49 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
                 className="mt-8 border-2 border-[var(--cobalt)] bg-[var(--stark)] p-6"
               >
                 <p className="font-mono-tech text-[11px] tracking-[0.16em] text-[var(--cobalt)] uppercase">
-                  ● TRANSMISSION LOGGED // {selectedScope}
+                  ● READY TO SEND // {selectedScope}
                 </p>
                 <p className="font-display mt-2 text-xl font-bold text-[var(--void)]">
-                  Signal received, {name}.
+                  Brief prepared for {name.trim()}.
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-[#2C354A]">
-                  Your brief is validated locally. Open your mail client or WhatsApp directly to
-                  dispatch immediately with prefilled details:
+                  Your selected channel ({channel === 'whatsapp' ? 'WhatsApp' : 'Email'}) was
+                  launched with your prefilled specifications. If your browser blocked the handoff,
+                  use any direct option below:
                 </p>
                 <div className="mt-5 flex flex-wrap gap-3">
                   <a
-                    href={`mailto:marcelturangan2@gmail.com?subject=${encodeURIComponent(
-                      `[Project Brief] ${selectedScope} — ${name}`
-                    )}&body=${encodeURIComponent(`From: ${name} (${email})\nScope: ${selectedScope}\n\n${brief}`)}`}
+                    href={mailtoHref}
                     className="btn-foundation btn-foundation-dark"
                   >
-                    <span>Dispatch via Email</span>
+                    <span>Open Email Draft</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-foundation"
+                  >
+                    <span>Send via WhatsApp</span>
                     <span aria-hidden="true">↗</span>
                   </a>
                   <button
                     type="button"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setName('');
-                      setEmail('');
-                      setBrief('');
-                    }}
+                    onClick={handleCopyBrief}
                     className="font-mono-tech cursor-pointer border border-[var(--line-light-strong)] px-4 py-2.5 text-[10.5px] tracking-[0.15em] text-[var(--void)] uppercase hover:border-[var(--cobalt)]"
                   >
-                    New Brief
+                    {briefCopied ? '● Copied Brief' : 'Copy Brief'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setBriefCopied(false);
+                    }}
+                    className="font-mono-tech cursor-pointer border border-[var(--line-light)] px-4 py-2.5 text-[10.5px] tracking-[0.15em] text-[#4C5770] uppercase hover:border-[var(--cobalt)] hover:text-[var(--void)]"
+                  >
+                    Edit Brief
                   </button>
                 </div>
               </div>
@@ -292,7 +342,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
 
                 <label className="block">
                   <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#4C5770] uppercase">
-                    SYSTEM BRIEF *
+                    PROJECT BRIEF *
                   </span>
                   <textarea
                     rows={4}
@@ -303,6 +353,37 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
                     className="mt-1.5 w-full resize-y border border-[var(--line-light-strong)] bg-[var(--stark)] px-3.5 py-2.5 text-sm text-[var(--void)] placeholder:text-[#7E89A1] focus:border-[var(--cobalt)] focus:outline-none"
                   />
                 </label>
+
+                <div>
+                  <span className="font-mono-tech block text-[10px] tracking-[0.16em] text-[#4C5770] uppercase">
+                    SEND VIA
+                  </span>
+                  <div className="mt-2 grid grid-cols-2 gap-2.5">
+                    {[
+                      { id: 'email' as const, label: 'Email Client' },
+                      { id: 'whatsapp' as const, label: 'WhatsApp' },
+                    ].map((opt) => {
+                      const active = channel === opt.id;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => {
+                            setChannel(opt.id);
+                            foundationAudio.clickLock();
+                          }}
+                          className={`font-mono-tech hud-chamfer-sm cursor-pointer border px-3 py-2 text-[10px] tracking-[0.14em] uppercase transition-colors ${
+                            active
+                              ? 'border-[var(--void)] bg-[var(--void)] text-[var(--stark)]'
+                              : 'border-[var(--line-light-strong)] bg-[var(--stark)] text-[var(--void)] hover:border-[var(--cobalt)]'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
 
                 {error && (
                   <p role="alert" className="font-mono-tech text-[11px] text-[#B91C1C]">
@@ -315,7 +396,9 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
                   onMouseEnter={() => foundationAudio.hoverTick()}
                   className="btn-foundation btn-foundation-dark w-full justify-between"
                 >
-                  <span>Transmit Specifications</span>
+                  <span>
+                    {channel === 'whatsapp' ? 'Send Brief via WhatsApp' : 'Send Brief via Email'}
+                  </span>
                   <span aria-hidden="true">→</span>
                 </button>
               </form>
@@ -325,12 +408,11 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
       </div>
 
       {/* Endfield Tactical 2x2 Mobile / 4-Col Desktop Footer + Outlined Wordmark */}
-      <footer className="hud-grid-dark relative overflow-hidden border-t border-[var(--line-dark)] bg-[var(--void)] pt-12 pb-8 sm:pt-16 sm:pb-7">
+      <footer className="relative overflow-hidden border-t border-[var(--line-dark)] bg-[var(--void)] pt-12 pb-8 sm:pt-16 sm:pb-7">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--azure)]/45 to-transparent"
         />
-        <YReticles color="rgba(56,182,255,0.22)" />
 
         <div className="f-container relative z-10">
           {/* 2x2 Grid on Mobile -> 4-Column Row on Desktop */}

@@ -73,7 +73,7 @@ export const MeshSchematic: React.FC<MeshSchematicProps> = ({ calmFx = false }) 
       <TacticalBrackets color="var(--azure)" size={9} />
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line-dark)] pb-2.5">
         <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--azure)] uppercase">
-          <CipherText text="TELEMETRY // 6-NODE ZERO-TRUST MESH" calmFx={calmFx} />
+          INFRASTRUCTURE // 6-NODE TAILSCALE MESH
         </span>
         <div className="font-mono-tech flex items-center gap-3 text-[10px] tracking-[0.14em]">
           <span className="text-[var(--silver)]">RTT {String(rttMs).padStart(2, '0')}ms</span>
@@ -86,7 +86,6 @@ export const MeshSchematic: React.FC<MeshSchematicProps> = ({ calmFx = false }) 
 
       <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8">
         <div className="relative flex items-center justify-center border border-[var(--line-dark)] bg-[rgba(4,6,12,0.55)] p-3 sm:p-4">
-          <TacticalBrackets color="var(--cobalt-flare)" size={7} />
           <svg
             viewBox="0 0 400 250"
             className="h-auto max-h-[300px] w-full select-none"
@@ -241,7 +240,6 @@ export const MeshSchematic: React.FC<MeshSchematicProps> = ({ calmFx = false }) 
         {/* Right Telemetry Console: Active Node Readout + Interactive 6-Node Directory */}
         <div className="flex flex-col gap-4">
           <div className="relative border border-[var(--line-dark-strong)] bg-[rgba(4,6,12,0.72)] p-4">
-            <TacticalBrackets color="var(--azure)" size={7} />
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono-tech text-[10px] tracking-[0.14em] text-[var(--ash)] uppercase">
                 <CipherText text={selected.role} calmFx={calmFx} replayKey={nodeSwitchNonce} />

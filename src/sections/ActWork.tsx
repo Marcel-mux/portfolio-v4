@@ -213,15 +213,14 @@ export const ActWork: React.FC<ActWorkProps> = ({
               <article
                 key={project.slug}
                 onClick={() => onOpenProject(project)}
-                className="hud-grid-dark relative cursor-pointer border border-[var(--line-dark)] bg-[var(--abyss)] p-5 transition-colors hover:border-[var(--cobalt)]"
+                className="relative cursor-pointer border border-[var(--line-dark)] bg-[var(--abyss)] p-5 transition-colors hover:border-[var(--cobalt)]"
               >
-                <TacticalBrackets color="var(--azure)" size={8} />
                 <div className="mb-3 flex items-center justify-between border-b border-[var(--line-dark)] pb-2">
                   <span className="font-mono-tech text-[9.5px] tracking-[0.14em] text-[var(--azure)] uppercase">
-                    [{project.index}] // {project.category}
+                    [{project.index}] {project.category}
                   </span>
                   <span className="font-mono-tech text-[9px] tracking-[0.14em] text-[var(--phosphor)] uppercase">
-                    ● DEPLOYED
+                    {project.year}
                   </span>
                 </div>
                 <img
@@ -255,13 +254,6 @@ export const ActWork: React.FC<ActWorkProps> = ({
         aria-hidden="true"
         className={`act-work-seam-rail ${breaching ? 'seam-breach-pulse' : ''}`}
       />
-      <span
-        aria-hidden="true"
-        className="font-mono-tech pointer-events-none absolute top-[10px] right-[var(--gutter)] z-30 hidden items-center gap-2 text-[9px] tracking-[0.18em] text-[var(--azure)]/90 uppercase sm:inline-flex"
-      >
-        <span className="h-1.5 w-1.5 bg-[var(--cobalt)] shadow-[0_0_6px_var(--azure)]" />
-        SEAM-02 // CONSTRUCTS BREACH
-      </span>
 
       {/* STATICALLY PINNED FULL-WIDTH STAGE */}
       <div className="sticky top-[var(--bar-top)] flex h-[calc(100svh-var(--bar-top)-var(--bar-bot))] flex-col justify-center overflow-y-auto py-4 sm:py-5 xl:overflow-hidden xl:py-4">
@@ -403,10 +395,10 @@ export const ActWork: React.FC<ActWorkProps> = ({
                 <TacticalBrackets color="var(--azure)" size={9} />
                 <div className="flex items-center justify-between border-b border-[var(--line-dark)] bg-[rgba(4,6,12,0.88)] px-4 py-1.5">
                   <span className="font-mono-tech text-[9.5px] tracking-[0.15em] text-[var(--azure)] uppercase">
-                    [{activeProject.index}] // {activeProject.cipherCode}
+                    [{activeProject.index}] {activeProject.category}
                   </span>
                   <span className="font-mono-tech text-[9px] tracking-[0.14em] text-[var(--phosphor)] uppercase">
-                    ● ACTIVE
+                    ACTIVE
                   </span>
                 </div>
                 <div
@@ -442,7 +434,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
                       <KleinSigilTile variant={activeProject.sigilVariant} size={32} />
                       <div className="min-w-0">
                         <h3 className="font-display truncate text-lg font-bold tracking-[-0.02em] text-[var(--stark)] uppercase sm:text-xl">
-                          <CipherText text={activeProject.title} calmFx={calmFx} />
+                          {activeProject.title}
                         </h3>
                         <p className="font-mono-tech truncate text-[9.5px] tracking-[0.12em] text-[var(--silver)] uppercase">
                           {activeProject.kind}
@@ -462,7 +454,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
                     {activeProject.stats.map((st) => (
                       <div key={st.label}>
                         <p className="font-display text-sm font-bold text-[var(--stark)] tabular-nums sm:text-base">
-                          <CipherText text={st.value} calmFx={calmFx} />
+                          {st.value}
                         </p>
                         <p className="font-mono-tech truncate text-[8.5px] tracking-[0.1em] text-[var(--ash)] uppercase">
                           {st.label}
@@ -487,13 +479,12 @@ export const ActWork: React.FC<ActWorkProps> = ({
           {/* DESKTOP (xl+): Full-Width Split Construct Index + Active Spotlight */}
           <div className="hidden min-h-0 flex-1 grid-cols-[1.08fr_0.92fr] items-center gap-7 xl:grid xl:gap-8">
             <div className="relative flex max-h-full min-h-0 flex-col border border-[var(--line-dark)] bg-[rgba(8,12,23,0.72)]">
-              <TacticalBrackets color="var(--azure)" size={8} />
               <div className="flex shrink-0 items-center justify-between border-b border-[var(--line-dark)] bg-[rgba(4,6,12,0.9)] px-3.5 py-2">
                 <span className="font-mono-tech text-[9.5px] tracking-[0.16em] text-[var(--silver)] uppercase">
-                  CONSTRUCT ROSTER // INDEX [01–0{visibleProjects.length}]
+                  PROJECT INDEX [01–0{visibleProjects.length}]
                 </span>
                 <span className="font-mono-tech text-[9px] tracking-[0.16em] text-[var(--azure)] uppercase">
-                  SYS::DEPLOYED
+                  {visibleProjects.length} BUILDS
                 </span>
               </div>
               <ul className="max-h-full divide-y divide-[var(--line-dark)] overflow-y-auto">
@@ -572,10 +563,10 @@ export const ActWork: React.FC<ActWorkProps> = ({
                 <TacticalBrackets color="var(--azure)" size={10} />
                 <div className="flex shrink-0 items-center justify-between border-b border-[var(--line-dark)] bg-[rgba(4,6,12,0.88)] px-4 py-2">
                   <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--azure)] uppercase">
-                    LOCKED // [{activeProject.index}] {activeProject.cipherCode} · {activeProject.category}
+                    [{activeProject.index}] {activeProject.category}
                   </span>
                   <span className="font-mono-tech text-[10px] tracking-[0.14em] text-[var(--phosphor)]">
-                    ● REC ACTIVE
+                    LIVE
                   </span>
                 </div>
 
@@ -606,7 +597,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
                 <div className="space-y-3 p-4 xl:p-5">
                   <div>
                     <h3 className="font-display truncate text-xl font-bold tracking-[-0.02em] text-[var(--stark)] uppercase xl:text-2xl">
-                      <CipherText text={activeProject.title} calmFx={calmFx} />
+                      {activeProject.title}
                     </h3>
                     <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--silver)] xl:text-sm">
                       {activeProject.summary}
@@ -617,7 +608,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
                     {activeProject.stats.map((st) => (
                       <div key={st.label}>
                         <p className="font-display text-lg font-bold text-[var(--stark)] tabular-nums">
-                          <CipherText text={st.value} calmFx={calmFx} />
+                          {st.value}
                         </p>
                         <p className="font-mono-tech text-[9px] tracking-[0.12em] text-[var(--ash)] uppercase">
                           {st.label}
