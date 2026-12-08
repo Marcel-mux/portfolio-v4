@@ -232,20 +232,31 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
             <div className="relative border border-[var(--line-dark)] bg-[rgba(8,12,23,0.65)] p-4 sm:p-5">
               <div className="mb-3 flex items-center justify-between border-b border-[var(--line-dark)] pb-2">
                 <span className="font-mono-tech text-[9.5px] tracking-[0.16em] text-[var(--azure)] uppercase">
-                  PROFILE
+                  <CipherText
+                    text="PROFILE"
+                    calmFx={calmFx}
+                    onStep={() => foundationAudio.cipherStep()}
+                  />
                 </span>
                 <span className="font-mono-tech text-[9px] tracking-[0.14em] text-[var(--silver)] uppercase">
                   IKN · UTC+8
                 </span>
               </div>
               <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {FACTS.map((f) => (
+                {FACTS.map((f, idx) => (
                   <div key={f.label}>
                     <dt className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--ash)] uppercase">
                       {f.label}
                     </dt>
                     <dd className="mt-1 text-sm text-[var(--alabaster)]">
-                      {f.value}
+                      <TerminalTypewriter
+                        text={f.value}
+                        prompt=""
+                        calmFx={calmFx}
+                        delayMs={110 + idx * 110}
+                        charMs={20}
+                        onStep={() => foundationAudio.cipherStep()}
+                      />
                     </dd>
                   </div>
                 ))}

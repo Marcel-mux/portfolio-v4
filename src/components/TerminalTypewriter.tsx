@@ -152,7 +152,7 @@ export const TerminalTypewriter: React.FC<TerminalTypewriterProps> = ({
     <span
       ref={rootRef}
       onMouseEnter={triggerOnHover ? runTypewriter : undefined}
-      className={`relative inline-grid align-baseline ${className}`}
+      className={`relative inline-grid max-w-full align-baseline ${className}`}
     >
       <span className="sr-only">{text}</span>
 

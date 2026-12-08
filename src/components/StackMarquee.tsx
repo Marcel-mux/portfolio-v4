@@ -255,7 +255,11 @@ export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line-dark)] pb-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--azure)] uppercase">
-            CORE &amp; TECH STACK
+            <CipherText
+              text="CORE & TECH STACK"
+              calmFx={calmFx}
+              onStep={() => foundationAudio.cipherStep()}
+            />
           </span>
           <span className="font-mono-tech hud-chamfer-sm border border-[var(--line-dark)] bg-[rgba(4,6,12,0.8)] px-2.5 py-0.5 text-[9px] tracking-[0.14em] text-[var(--silver)] uppercase">
             {ALL_ITEMS.length} TOOLS
