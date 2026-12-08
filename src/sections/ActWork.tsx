@@ -297,14 +297,12 @@ export const ActWork: React.FC<ActWorkProps> = ({
                 id="work-heading"
                 className="font-display text-[clamp(1.5rem,3vw,3.1rem)] leading-[1.02] font-bold tracking-[-0.03em] text-[var(--stark)] uppercase"
               >
-                <span className="glitch-title" data-text="SELECTED CONSTRUCTS">
-                  <CipherText
-                    text="SELECTED CONSTRUCTS"
-                    calmFx={calmFx}
-                    replayKey={breachNonce}
-                    onStep={() => foundationAudio.cipherStep()}
-                  />
-                </span>
+                <CipherText
+                  text="SELECTED CONSTRUCTS"
+                  calmFx={calmFx}
+                  replayKey={breachNonce}
+                  onStep={() => foundationAudio.cipherStep()}
+                />
               </h2>
             </div>
 
