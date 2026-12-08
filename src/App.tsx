@@ -565,6 +565,7 @@ export const App: React.FC = () => {
 
         <ActArchitect
           calmFx={calmFx}
+          ready={booted}
           experienceMode={experienceMode}
           onEnsureMaximal={() => handleSelectMode('maximal')}
           onTriggerPulse={triggerPortraitPulse}

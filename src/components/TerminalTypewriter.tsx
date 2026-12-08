@@ -3,31 +3,31 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 interface TerminalTypewriterProps {
   text: string;
   className?: string;
-  prompt?: string;
-  tone?: 'dark' | 'light';
   calmFx?: boolean;
   ready?: boolean;
   replayKey?: number;
   delayMs?: number;
   charMs?: number;
+  rootMargin?: string;
+  replayOnReenter?: boolean;
   triggerOnHover?: boolean;
   onStep?: () => void;
 }
 
 /**
- * CLI-inspired typewriter for section kickers tuned to The Foundation cadence.
+ * Clean typewriter for section kickers and telemetry readouts tuned to The Foundation cadence.
  * Reserves exact final text footprint via stacked inline-grid layers to prevent CLS.
  */
 export const TerminalTypewriter: React.FC<TerminalTypewriterProps> = ({
   text,
   className = '',
-  prompt = '>_',
-  tone = 'dark',
   calmFx = false,
   ready = true,
   replayKey = 0,
   delayMs = 120,
   charMs = 30,
+  rootMargin = '0px',
+  replayOnReenter = false,
   triggerOnHover = false,
   onStep,
 }) => {
@@ -37,7 +37,6 @@ export const TerminalTypewriter: React.FC<TerminalTypewriterProps> = ({
   const isStatic = calmFx || reducedMotion;
 
   const [count, setCount] = useState<number>(isStatic ? text.length : 0);
-  const [phase, setPhase] = useState<'idle' | 'typing' | 'done'>(isStatic ? 'done' : 'idle');
 
   const rootRef = useRef<HTMLSpanElement | null>(null);
   const timerRef = useRef<number | null>(null);
@@ -65,12 +64,10 @@ export const TerminalTypewriter: React.FC<TerminalTypewriterProps> = ({
 
     if (prefersReduced) {
       setCount(text.length);
-      setPhase('done');
       return;
     }
 
     setCount(0);
-    setPhase('idle');
 
     let idx = 0;
 
@@ -83,13 +80,12 @@ export const TerminalTypewriter: React.FC<TerminalTypewriterProps> = ({
       }
 
       if (idx >= text.length) {
-        setPhase('done');
         return;
       }
 
       const prevCh = text[idx - 1];
       const nextCh = text[idx];
-      // Brief pause after terminal delimiters ('//' or '·') for authentic CLI output cadence
+      // Brief pause after delimiters ('//' or '·') for clean typographic rhythm
       const isSeparatorPause =
         (prevCh === '/' && nextCh !== '/') || prevCh === '·';
       const variance = ((idx * 17) % 14) - 5;
@@ -98,34 +94,40 @@ export const TerminalTypewriter: React.FC<TerminalTypewriterProps> = ({
       timerRef.current = window.setTimeout(scheduleNext, stepDelay);
     };
 
-    timerRef.current = window.setTimeout(() => {
-      setPhase('typing');
-      scheduleNext();
-    }, delayMs);
+    timerRef.current = window.setTimeout(scheduleNext, delayMs);
   }, [text, calmFx, delayMs, charMs, clearTimer]);
 
   useEffect(() => {
     if (isStatic) {
       clearTimer();
       setCount(text.length);
-      setPhase('done');
       return;
     }
 
     setCount(0);
-    setPhase('idle');
     const node = rootRef.current;
     if (!node || !ready) return;
 
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting && !hasPlayedRef.current) {
-          hasPlayedRef.current = true;
-          runTypewriter();
-          io.disconnect();
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          if (!hasPlayedRef.current) {
+            hasPlayedRef.current = true;
+            runTypewriter();
+            if (!replayOnReenter) io.disconnect();
+          }
+        } else if (
+          replayOnReenter &&
+          hasPlayedRef.current &&
+          (entry.boundingClientRect.top >= window.innerHeight ||
+            entry.boundingClientRect.bottom <= 0)
+        ) {
+          hasPlayedRef.current = false;
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.15, rootMargin }
     );
     io.observe(node);
 
@@ -133,7 +135,7 @@ export const TerminalTypewriter: React.FC<TerminalTypewriterProps> = ({
       io.disconnect();
       clearTimer();
     };
-  }, [text, isStatic, ready, runTypewriter, clearTimer]);
+  }, [text, isStatic, ready, rootMargin, replayOnReenter, runTypewriter, clearTimer]);
 
   useEffect(() => {
     if (replayKey > 0 && ready && !isStatic) {
@@ -143,10 +145,6 @@ export const TerminalTypewriter: React.FC<TerminalTypewriterProps> = ({
   }, [replayKey, ready, isStatic, runTypewriter]);
 
   const visibleText = isStatic ? text : text.slice(0, count);
-  const promptColorClass =
-    tone === 'light' ? 'text-[var(--void)]/60' : 'text-[var(--stark)]/65';
-  const cursorColorClass =
-    tone === 'light' ? 'bg-[var(--cobalt)]' : 'bg-[var(--azure)]';
 
   return (
     <span
@@ -158,30 +156,12 @@ export const TerminalTypewriter: React.FC<TerminalTypewriterProps> = ({
 
       {/* Ghost footprint prevents horizontal shift beside adjacent SVG stamps & badges */}
       <span className="invisible col-start-1 row-start-1 select-none" aria-hidden="true">
-        {prompt && <span className="mr-1.5 font-semibold">{prompt}</span>}
         <span>{text}</span>
-        {!isStatic && <span className="ml-[3px] inline-block w-[0.54em]" />}
       </span>
 
-      {/* Active terminal typewriter readout */}
+      {/* Active typewriter readout */}
       <span className="col-start-1 row-start-1" aria-hidden="true">
-        {prompt && (
-          <span className={`mr-1.5 font-semibold select-none ${promptColorClass}`}>
-            {prompt}
-          </span>
-        )}
         <span>{visibleText}</span>
-        {!isStatic && (
-          <span
-            className={`ml-[3px] inline-block h-[1em] w-[0.54em] align-[-0.14em] ${cursorColorClass} ${
-              phase === 'typing'
-                ? 'opacity-100'
-                : phase === 'done'
-                  ? 'terminal-cursor-done'
-                  : 'terminal-cursor-idle'
-            }`}
-          />
-        )}
       </span>
     </span>
   );

@@ -10,6 +10,10 @@ interface CipherTextProps {
   triggerOnHover?: boolean;
   ready?: boolean;
   replayKey?: number;
+  delayMs?: number;
+  durationMs?: number;
+  rootMargin?: string;
+  replayOnReenter?: boolean;
 }
 
 export const CipherText: React.FC<CipherTextProps> = ({
@@ -20,57 +24,88 @@ export const CipherText: React.FC<CipherTextProps> = ({
   triggerOnHover = false,
   ready = true,
   replayKey = 0,
+  delayMs = 0,
+  durationMs,
+  rootMargin = '0px',
+  replayOnReenter = false,
 }) => {
   const [display, setDisplay] = useState(text);
   const elRef = useRef<HTMLSpanElement | null>(null);
   const hasPlayedRef = useRef(false);
   const rafRef = useRef<number | null>(null);
+  const delayRef = useRef<number | null>(null);
   const onStepRef = useRef(onStep);
 
   useEffect(() => {
     onStepRef.current = onStep;
   }, [onStep]);
 
+  const stopAnim = useCallback(() => {
+    if (delayRef.current !== null) {
+      window.clearTimeout(delayRef.current);
+      delayRef.current = null;
+    }
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+  }, []);
+
   const runDecode = useCallback(() => {
+    stopAnim();
     if (calmFx || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setDisplay(text);
       return;
     }
-    if (rafRef.current) cancelAnimationFrame(rafRef.current);
 
-    const start = performance.now();
-    const duration = Math.min(1104, Math.max(576, text.length * 53));
-    let lastSoundStep = -1;
+    const begin = () => {
+      const start = performance.now();
+      const duration = durationMs ?? Math.min(1104, Math.max(620, text.length * 53));
+      let lastSoundStep = -1;
+      let lastSwap = 0;
 
-    const tick = (now: number) => {
-      const progress = Math.min(1, (now - start) / duration);
-      const lockedCount = Math.floor(progress * text.length);
-
-      if (onStepRef.current && lockedCount > lastSoundStep && lockedCount % 3 === 0) {
-        lastSoundStep = lockedCount;
-        onStepRef.current();
-      }
-
-      let out = '';
-      for (let i = 0; i < text.length; i++) {
-        const ch = text[i];
-        if (ch === ' ' || i < lockedCount) {
-          out += ch;
-        } else {
-          out += CIPHER_POOL[Math.floor(Math.random() * CIPHER_POOL.length)];
+      const tick = (now: number) => {
+        const progress = Math.min(1, (now - start) / duration);
+        if (progress < 1 && now - lastSwap < 36) {
+          rafRef.current = requestAnimationFrame(tick);
+          return;
         }
-      }
-      setDisplay(out);
+        lastSwap = now;
 
-      if (progress < 1) {
-        rafRef.current = requestAnimationFrame(tick);
-      } else {
-        setDisplay(text);
-      }
+        const lockedCount = Math.floor(progress * text.length);
+
+        if (onStepRef.current && lockedCount > lastSoundStep && lockedCount % 3 === 0) {
+          lastSoundStep = lockedCount;
+          onStepRef.current();
+        }
+
+        let out = '';
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          if (ch === ' ' || i < lockedCount) {
+            out += ch;
+          } else {
+            out += CIPHER_POOL[Math.floor(Math.random() * CIPHER_POOL.length)];
+          }
+        }
+        setDisplay(out);
+
+        if (progress < 1) {
+          rafRef.current = requestAnimationFrame(tick);
+        } else {
+          setDisplay(text);
+        }
+      };
+
+      rafRef.current = requestAnimationFrame(tick);
     };
 
-    rafRef.current = requestAnimationFrame(tick);
-  }, [text, calmFx]);
+    if (delayMs > 0) {
+      delayRef.current = window.setTimeout(begin, delayMs);
+    } else {
+      begin();
+    }
+  }, [text, calmFx, delayMs, durationMs, stopAnim]);
 
   useEffect(() => {
     setDisplay(text);
@@ -79,21 +114,32 @@ export const CipherText: React.FC<CipherTextProps> = ({
 
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting && !hasPlayedRef.current) {
-          hasPlayedRef.current = true;
-          runDecode();
-          io.disconnect();
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          if (!hasPlayedRef.current) {
+            hasPlayedRef.current = true;
+            runDecode();
+            if (!replayOnReenter) io.disconnect();
+          }
+        } else if (
+          replayOnReenter &&
+          hasPlayedRef.current &&
+          (entry.boundingClientRect.top >= window.innerHeight ||
+            entry.boundingClientRect.bottom <= 0)
+        ) {
+          hasPlayedRef.current = false;
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.15, rootMargin }
     );
     io.observe(node);
 
     return () => {
       io.disconnect();
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      stopAnim();
     };
-  }, [text, calmFx, ready, runDecode]);
+  }, [text, calmFx, ready, rootMargin, replayOnReenter, runDecode, stopAnim]);
 
   useEffect(() => {
     if (replayKey > 0 && ready && !calmFx) {
@@ -105,7 +151,7 @@ export const CipherText: React.FC<CipherTextProps> = ({
   return (
     <span
       ref={elRef}
-      className={className}
+      className={`inline-block max-w-full ${className}`}
       onMouseEnter={triggerOnHover ? runDecode : undefined}
     >
       {display}

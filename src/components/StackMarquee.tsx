@@ -10,6 +10,7 @@ import { foundationAudio } from '../audio/FoundationAudio';
 
 interface StackMarqueeProps {
   calmFx: boolean;
+  ready?: boolean;
 }
 
 interface BrandTypography {
@@ -183,7 +184,7 @@ const ALL_ITEMS = [...TECH_STACK_ROW_A, ...TECH_STACK_ROW_B];
  * - Counter-scrolling GPU-accelerated tracks with edge fade masks & pause-on-hover
  * - Falls back to a static wrapped grid in MINIMAL (calmFx) or reduced-motion mode
  */
-export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
+export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx, ready = true }) => {
   const [selected, setSelected] = useState<StackItem>(TECH_STACK_ROW_A[0]);
   const [selectNonce, setSelectNonce] = useState(0);
 
@@ -258,6 +259,12 @@ export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
             <CipherText
               text="CORE & TECH STACK"
               calmFx={calmFx}
+              ready={ready}
+              durationMs={980}
+              delayMs={60}
+              rootMargin="0px 0px -14% 0px"
+              replayOnReenter
+              triggerOnHover
               onStep={() => foundationAudio.cipherStep()}
             />
           </span>

@@ -1643,35 +1643,6 @@ html[data-scan="true"] .cad-grid-overlay {
   animation: foundation-scroll-beam 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
-@keyframes terminal-cursor-idle {
-  0%, 49% {
-    opacity: 0.78;
-  }
-  50%, 100% {
-    opacity: 0.14;
-  }
-}
-
-@keyframes terminal-cursor-done {
-  0%, 16%, 32%, 48% {
-    opacity: 1;
-  }
-  8%, 24%, 40% {
-    opacity: 0.14;
-  }
-  65%, 100% {
-    opacity: 0.34;
-  }
-}
-
-.terminal-cursor-idle {
-  animation: terminal-cursor-idle 0.9s steps(1, end) infinite;
-}
-
-.terminal-cursor-done {
-  animation: terminal-cursor-done 1.6s steps(1, end) forwards;
-}
-
 /* Calm FX / Reduced Motion Safety */
 html[data-calm="true"] .crt-overlay,
 html[data-calm="true"] .klein-flash-layer,
@@ -1740,9 +1711,7 @@ html[data-calm="true"] .visor-redact-cobalt,
 html[data-calm="true"] .visor-redact-stark,
 html[data-calm="true"] .glitch-title::before,
 html[data-calm="true"] .glitch-title::after,
-html[data-calm="true"] .hud-glitch-scan-layer,
-html[data-calm="true"] .terminal-cursor-idle,
-html[data-calm="true"] .terminal-cursor-done {
+html[data-calm="true"] .hud-glitch-scan-layer {
   display: none !important;
 }
 

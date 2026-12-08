@@ -10,6 +10,7 @@ import { foundationAudio } from '../audio/FoundationAudio';
 
 interface ActArchitectProps {
   calmFx: boolean;
+  ready?: boolean;
   experienceMode: ExperienceMode;
   onEnsureMaximal: () => void;
   onTriggerPulse?: () => void;
@@ -24,6 +25,7 @@ const FACTS = [
 
 export const ActArchitect: React.FC<ActArchitectProps> = ({
   calmFx,
+  ready = true,
   experienceMode,
   onEnsureMaximal,
   onTriggerPulse,
@@ -235,6 +237,12 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
                   <CipherText
                     text="PROFILE"
                     calmFx={calmFx}
+                    ready={ready}
+                    durationMs={920}
+                    delayMs={60}
+                    rootMargin="0px 0px -14% 0px"
+                    replayOnReenter
+                    triggerOnHover
                     onStep={() => foundationAudio.cipherStep()}
                   />
                 </span>
@@ -251,10 +259,12 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
                     <dd className="mt-1 text-sm text-[var(--alabaster)]">
                       <TerminalTypewriter
                         text={f.value}
-                        prompt=""
                         calmFx={calmFx}
-                        delayMs={110 + idx * 110}
+                        ready={ready}
+                        delayMs={150 + idx * 110}
                         charMs={20}
+                        rootMargin="0px 0px -14% 0px"
+                        replayOnReenter
                         onStep={() => foundationAudio.cipherStep()}
                       />
                     </dd>
@@ -267,7 +277,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
 
         {/* Infinite Core & Tech Stack Telemetry Marquee */}
         <div className="mt-10 lg:mt-12">
-          <StackMarquee calmFx={calmFx} />
+          <StackMarquee calmFx={calmFx} ready={ready} />
         </div>
 
         {/* Full-Width Interactive 6-Node Tailscale Constellation (balances desktop grid cleanly) */}
