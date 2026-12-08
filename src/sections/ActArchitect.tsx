@@ -198,7 +198,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
                   <TerminalTypewriter
                     text="ACT IV // THE ARCHITECT"
                     calmFx={calmFx}
-                    delayMs={130}
+                    delayMs={160}
                     onStep={() => foundationAudio.cipherStep()}
                   />
                 </span>
@@ -251,8 +251,8 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
                         text={f.value}
                         calmFx={calmFx}
                         ready={ready}
-                        delayMs={150 + idx * 110}
-                        charMs={20}
+                        delayMs={185 + idx * 135}
+                        charMs={25}
                         rootMargin="0px 0px -14% 0px"
                         replayOnReenter
                         onStep={() => foundationAudio.cipherStep()}

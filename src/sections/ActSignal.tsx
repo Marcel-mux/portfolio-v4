@@ -142,7 +142,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
                 <TerminalTypewriter
                   text="05 // CONTACT"
                   calmFx={calmFx}
-                  delayMs={130}
+                  delayMs={160}
                   onStep={() => foundationAudio.cipherStep()}
                 />
               </span>

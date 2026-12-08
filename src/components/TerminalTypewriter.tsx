@@ -26,8 +26,8 @@ export const TerminalTypewriter: React.FC<TerminalTypewriterProps> = ({
   calmFx = false,
   ready = true,
   replayKey = 0,
-  delayMs = 120,
-  charMs = 30,
+  delayMs = 150,
+  charMs = 38,
   rootMargin = '0px',
   replayOnReenter = false,
   triggerOnHover = false,
@@ -87,7 +87,7 @@ export const TerminalTypewriter: React.FC<TerminalTypewriterProps> = ({
       if (idx >= text.length) {
         timerRef.current = window.setTimeout(() => {
           setPhase('done');
-        }, 120);
+        }, 150);
         return;
       }
 
@@ -97,7 +97,7 @@ export const TerminalTypewriter: React.FC<TerminalTypewriterProps> = ({
       const isSeparatorPause =
         (prevCh === '/' && nextCh !== '/') || prevCh === '·';
       const variance = ((idx * 17) % 14) - 5;
-      const stepDelay = isSeparatorPause ? charMs + 78 : Math.max(18, charMs + variance);
+      const stepDelay = isSeparatorPause ? charMs + 98 : Math.max(22, charMs + variance);
 
       timerRef.current = window.setTimeout(scheduleNext, stepDelay);
     };

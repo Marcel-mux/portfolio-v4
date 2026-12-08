@@ -285,7 +285,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
                     text="ACT II // CONSTRUCTS"
                     calmFx={calmFx}
                     replayKey={breachNonce}
-                    delayMs={130}
+                    delayMs={160}
                     onStep={() => foundationAudio.cipherStep()}
                   />
                 </span>

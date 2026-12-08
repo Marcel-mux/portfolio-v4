@@ -98,7 +98,7 @@ export const FoundationCipherSVG: React.FC<{
     if (rafRef.current) cancelAnimationFrame(rafRef.current);
 
     const start = performance.now();
-    const duration = Math.min(820, Math.max(460, upperText.length * 76));
+    const duration = Math.min(1025, Math.max(575, upperText.length * 95));
     let lastSwap = 0;
     let lastSoundStep = -1;
 
@@ -106,7 +106,7 @@ export const FoundationCipherSVG: React.FC<{
       const progress = Math.min(1, (now - start) / duration);
       const nextLocked = Math.floor(progress * upperText.length);
 
-      if (progress < 1 && now - lastSwap < 38) {
+      if (progress < 1 && now - lastSwap < 48) {
         rafRef.current = requestAnimationFrame(tick);
         return;
       }

@@ -433,7 +433,7 @@ export const ActHero: React.FC<ActHeroProps> = ({
                 text="ACT I // THE MONOLITH"
                 calmFx={calmFx}
                 ready={heroReveal}
-                delayMs={150}
+                delayMs={185}
                 onStep={() => foundationAudio.cipherStep()}
               />
             </span>

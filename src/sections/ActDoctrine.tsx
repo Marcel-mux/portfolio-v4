@@ -172,7 +172,7 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                     text="03 // CAPABILITIES"
                     tone="light"
                     calmFx={calmFx}
-                    delayMs={130}
+                    delayMs={160}
                     onStep={() => foundationAudio.cipherStep()}
                   />
                 </span>

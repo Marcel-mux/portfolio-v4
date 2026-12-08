@@ -60,13 +60,13 @@ export const CipherText: React.FC<CipherTextProps> = ({
 
     const begin = () => {
       const start = performance.now();
-      const duration = durationMs ?? Math.min(1104, Math.max(620, text.length * 53));
+      const duration = durationMs ?? Math.min(1380, Math.max(775, Math.round(text.length * 66)));
       let lastSoundStep = -1;
       let lastSwap = 0;
 
       const tick = (now: number) => {
         const progress = Math.min(1, (now - start) / duration);
-        if (progress < 1 && now - lastSwap < 36) {
+        if (progress < 1 && now - lastSwap < 45) {
           rafRef.current = requestAnimationFrame(tick);
           return;
         }
