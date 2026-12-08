@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { CipherText } from '../components/CipherText';
+import { TerminalTypewriter } from '../components/TerminalTypewriter';
 import { FoundationCipherSVG, KleinSigilTile } from '../components/SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
 
@@ -130,9 +131,20 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
           <div className="relative z-10">
             <div className="mb-4 flex items-center gap-3">
               <KleinSigilTile variant="orbital" size={32} />
-              <FoundationCipherSVG text="SIGNAL" height={15} className="text-[var(--stark)]" />
+              <FoundationCipherSVG
+                text="SIGNAL"
+                height={15}
+                calmFx={calmFx}
+                onStep={() => foundationAudio.cipherStep()}
+                className="text-[var(--stark)]"
+              />
               <span className="font-mono-tech text-[10.5px] tracking-[0.18em] text-[var(--azure)] uppercase">
-                05 // CONTACT
+                <TerminalTypewriter
+                  text="05 // CONTACT"
+                  calmFx={calmFx}
+                  delayMs={130}
+                  onStep={() => foundationAudio.cipherStep()}
+                />
               </span>
             </div>
 
@@ -421,7 +433,12 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
             <div>
               <div className="mb-3 flex items-center gap-2">
                 <KleinSigilTile variant="eclipse" size={18} />
-                <FoundationCipherSVG text="FND-05" height={10} className="text-[var(--azure)]" />
+                <FoundationCipherSVG
+                  text="FND-05"
+                  height={10}
+                  calmFx={calmFx}
+                  className="text-[var(--azure)]"
+                />
               </div>
               <p className="font-endfield text-lg leading-[1.08] font-bold tracking-[-0.01em] text-[var(--stark)] uppercase sm:text-xl">
                 MARCELINO

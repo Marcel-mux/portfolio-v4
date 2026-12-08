@@ -91,7 +91,14 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
           />
           <div className="relative z-10">
             <div className="mb-4 flex flex-wrap items-center gap-3">
-              <FoundationCipherSVG text={project.cipherCode} height={15} className="text-[var(--azure)]" />
+              <FoundationCipherSVG
+                key={`stamp-${project.slug}`}
+                text={project.cipherCode}
+                height={15}
+                calmFx={calmFx}
+                onStep={() => foundationAudio.cipherStep()}
+                className="text-[var(--azure)]"
+              />
               <span className="font-mono-tech border border-[var(--cobalt)] bg-[var(--cobalt-soft)] px-2 py-0.5 text-[10px] tracking-[0.14em] text-[var(--stark)] uppercase">
                 {project.category}
               </span>

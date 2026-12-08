@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { CipherText } from '../components/CipherText';
+import { TerminalTypewriter } from '../components/TerminalTypewriter';
 import { MeshSchematic } from '../components/MeshSchematic';
 import { StackMarquee } from '../components/StackMarquee';
 import { FoundationMediaPlayer } from '../components/FoundationMediaPlayer';
@@ -184,9 +185,20 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
           <div className="space-y-7">
             <header>
               <div className="mb-3 flex items-center gap-3">
-                <FoundationCipherSVG text="ARCHITECT" height={15} className="text-[var(--stark)]" />
+                <FoundationCipherSVG
+                  text="ARCHITECT"
+                  height={15}
+                  calmFx={calmFx}
+                  onStep={() => foundationAudio.cipherStep()}
+                  className="text-[var(--stark)]"
+                />
                 <span className="font-mono-tech text-[10.5px] tracking-[0.18em] text-[var(--azure)] uppercase">
-                  ACT IV // THE ARCHITECT
+                  <TerminalTypewriter
+                    text="ACT IV // THE ARCHITECT"
+                    calmFx={calmFx}
+                    delayMs={130}
+                    onStep={() => foundationAudio.cipherStep()}
+                  />
                 </span>
               </div>
               <h2

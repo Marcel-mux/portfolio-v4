@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 /**
  * Custom Constructivist Foundation Glyph Alphabet (Frames 08, 10, 14, 15, 18)
@@ -45,33 +45,164 @@ const GLYPH_PATHS: Record<string, string> = {
   '/': 'M13 2 L3 18',
 };
 
+const SVG_CIPHER_POOL = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789-/';
+
 export const FoundationCipherSVG: React.FC<{
   text: string;
   height?: number;
   className?: string;
   strokeWidth?: number;
-}> = ({ text, height = 18, className = '', strokeWidth = 1.9 }) => {
-  const chars = text.toUpperCase().split('');
+  calmFx?: boolean;
+  ready?: boolean;
+  replayKey?: number;
+  triggerOnHover?: boolean;
+  accentColor?: string;
+  onStep?: () => void;
+}> = ({
+  text,
+  height = 18,
+  className = '',
+  strokeWidth = 1.9,
+  calmFx = false,
+  ready = true,
+  replayKey = 0,
+  triggerOnHover = false,
+  accentColor = 'var(--azure)',
+  onStep,
+}) => {
+  const upperText = text.toUpperCase();
+  const [displayText, setDisplayText] = useState(upperText);
+  const [lockedCount, setLockedCount] = useState(upperText.length);
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const rafRef = useRef<number | null>(null);
+  const hasPlayedRef = useRef(false);
+  const prevTextRef = useRef(upperText);
+  const onStepRef = useRef(onStep);
+
+  useEffect(() => {
+    onStepRef.current = onStep;
+  }, [onStep]);
+
+  const runDecode = useCallback(() => {
+    const reduced =
+      calmFx ||
+      (typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    if (reduced) {
+      setDisplayText(upperText);
+      setLockedCount(upperText.length);
+      return;
+    }
+
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+
+    const start = performance.now();
+    const duration = Math.min(820, Math.max(460, upperText.length * 76));
+    let lastSwap = 0;
+    let lastSoundStep = -1;
+
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const nextLocked = Math.floor(progress * upperText.length);
+
+      if (progress < 1 && now - lastSwap < 38) {
+        rafRef.current = requestAnimationFrame(tick);
+        return;
+      }
+      lastSwap = now;
+
+      if (onStepRef.current && nextLocked > lastSoundStep) {
+        lastSoundStep = nextLocked;
+        onStepRef.current();
+      }
+
+      let nextStr = '';
+      for (let i = 0; i < upperText.length; i++) {
+        const ch = upperText[i];
+        if (ch === ' ' || i < nextLocked) {
+          nextStr += ch;
+        } else {
+          nextStr += SVG_CIPHER_POOL[Math.floor(Math.random() * SVG_CIPHER_POOL.length)];
+        }
+      }
+
+      setDisplayText(nextStr);
+      setLockedCount(nextLocked);
+
+      if (progress < 1) {
+        rafRef.current = requestAnimationFrame(tick);
+      } else {
+        setDisplayText(upperText);
+        setLockedCount(upperText.length);
+      }
+    };
+
+    rafRef.current = requestAnimationFrame(tick);
+  }, [upperText, calmFx]);
+
+  useEffect(() => {
+    if (prevTextRef.current !== upperText) {
+      prevTextRef.current = upperText;
+      hasPlayedRef.current = false;
+    }
+    setDisplayText(upperText);
+    setLockedCount(upperText.length);
+
+    const node = svgRef.current;
+    if (!node || calmFx || !ready) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting && !hasPlayedRef.current) {
+          hasPlayedRef.current = true;
+          runDecode();
+          io.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    io.observe(node);
+
+    return () => {
+      io.disconnect();
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, [upperText, calmFx, ready, runDecode]);
+
+  useEffect(() => {
+    if (replayKey > 0 && ready && !calmFx) {
+      hasPlayedRef.current = true;
+      runDecode();
+    }
+  }, [replayKey, ready, calmFx, runDecode]);
+
+  const chars = displayText.split('');
   const step = 20;
-  const width = Math.max(20, chars.length * step);
+  const width = Math.max(20, upperText.length * step);
 
   return (
     <svg
+      ref={svgRef}
       height={height}
       viewBox={`0 0 ${width} 20`}
       fill="none"
-      className={className}
+      onMouseEnter={triggerOnHover ? runDecode : undefined}
+      className={`shrink-0 ${className}`}
       aria-hidden="true"
     >
       {chars.map((ch, idx) => {
         const d = GLYPH_PATHS[ch];
         if (!d) return null;
+        const isLocked = idx < lockedCount;
+        const isFrontier = idx === lockedCount && lockedCount < upperText.length;
         return (
           <path
-            key={`${ch}-${idx}`}
+            key={idx}
             d={d}
             transform={`translate(${idx * step + 2}, 0)`}
-            stroke="currentColor"
+            stroke={isFrontier ? accentColor : 'currentColor'}
+            strokeOpacity={isLocked ? 1 : isFrontier ? 0.95 : 0.65}
             strokeWidth={strokeWidth}
             strokeLinecap="square"
             strokeLinejoin="miter"

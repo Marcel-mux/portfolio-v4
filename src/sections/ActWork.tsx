@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { PROJECTS, type ProjectCategory, type ProjectItem } from '../data/portfolio';
 import { CipherText } from '../components/CipherText';
+import { TerminalTypewriter } from '../components/TerminalTypewriter';
 import {
   FoundationCipherSVG,
   KleinSigilTile,
@@ -176,9 +177,14 @@ export const ActWork: React.FC<ActWorkProps> = ({
           <header className="flex flex-col justify-between gap-6 border-b border-[var(--line-dark)] pb-8 md:flex-row md:items-end">
             <div>
               <div className="mb-3 flex items-center gap-3">
-                <FoundationCipherSVG text="ARCHIVE" height={15} className="text-[var(--stark)]" />
+                <FoundationCipherSVG
+                  text="ARCHIVE"
+                  height={15}
+                  calmFx={calmFx}
+                  className="text-[var(--stark)]"
+                />
                 <span className="font-mono-tech text-[10.5px] tracking-[0.18em] text-[var(--azure)] uppercase">
-                  ACT II // CONSTRUCTS
+                  <TerminalTypewriter text="ACT II // CONSTRUCTS" calmFx={calmFx} />
                 </span>
               </div>
               <h2
@@ -266,9 +272,22 @@ export const ActWork: React.FC<ActWorkProps> = ({
           >
             <div className="min-w-0">
               <div className="mb-1.5 flex flex-wrap items-center gap-2.5">
-                <FoundationCipherSVG text="ARCHIVE" height={13} className="text-[var(--stark)]" />
+                <FoundationCipherSVG
+                  text="ARCHIVE"
+                  height={13}
+                  calmFx={calmFx}
+                  replayKey={breachNonce}
+                  onStep={() => foundationAudio.cipherStep()}
+                  className="text-[var(--stark)]"
+                />
                 <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[var(--azure)] uppercase">
-                  ACT II // CONSTRUCTS
+                  <TerminalTypewriter
+                    text="ACT II // CONSTRUCTS"
+                    calmFx={calmFx}
+                    replayKey={breachNonce}
+                    delayMs={130}
+                    onStep={() => foundationAudio.cipherStep()}
+                  />
                 </span>
                 <span className="font-mono-tech border border-[var(--cobalt)] bg-[var(--cobalt-soft)] px-2 py-0.5 text-[9px] tracking-[0.14em] text-[var(--stark)] uppercase">
                   0{safeIdx + 1} / 0{visibleProjects.length}

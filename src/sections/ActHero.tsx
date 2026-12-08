@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { HERO_METRICS } from '../data/portfolio';
 import { CipherText } from '../components/CipherText';
+import { TerminalTypewriter } from '../components/TerminalTypewriter';
 import {
   FoundationCipherSVG,
   KleinSigilTile,
@@ -417,11 +418,24 @@ export const ActHero: React.FC<ActHeroProps> = ({
       <div ref={editorialRef} className="f-container relative z-10 my-auto origin-top py-5 will-change-transform sm:py-8">
         <div ref={mouseEditorialRef} className="will-change-transform">
           <div className={`max-w-5xl ${bootSync ? 'hero-boot-sync' : ''}`}>
-          <div className="mb-4 flex items-center gap-3.5 sm:mb-5">
+          <div className="mb-4 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 sm:mb-5">
             <KleinSigilTile variant="eclipse" size={34} className="-rotate-6" />
-            <FoundationCipherSVG text="FND-01" height={17} className="text-[var(--stark)]" />
+            <FoundationCipherSVG
+              text="FND-01"
+              height={17}
+              calmFx={calmFx}
+              ready={heroReveal}
+              onStep={() => foundationAudio.cipherStep()}
+              className="text-[var(--stark)]"
+            />
             <span className="font-mono-tech text-[10.5px] tracking-[0.18em] text-[var(--azure)] uppercase">
-              ACT I // THE MONOLITH
+              <TerminalTypewriter
+                text="ACT I // THE MONOLITH"
+                calmFx={calmFx}
+                ready={heroReveal}
+                delayMs={150}
+                onStep={() => foundationAudio.cipherStep()}
+              />
             </span>
           </div>
 

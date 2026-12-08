@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { DOCTRINE_PILLARS } from '../data/portfolio';
 import { CipherText } from '../components/CipherText';
+import { TerminalTypewriter } from '../components/TerminalTypewriter';
 import { FoundationCipherSVG, KleinSigilTile } from '../components/SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
 
@@ -157,10 +158,23 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
           {/* Header + Live Pinning Telemetry Progress Bar */}
           <header className="flex flex-col justify-between gap-4 border-b border-[var(--line-light)] pb-4 md:flex-row md:items-end xl:pb-5">
             <div>
-              <div className="mb-2 flex items-center gap-3">
-                <FoundationCipherSVG text="DOCTRINE" height={14} className="text-[var(--void)]" />
+              <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                <FoundationCipherSVG
+                  text="DOCTRINE"
+                  height={14}
+                  calmFx={calmFx}
+                  accentColor="var(--cobalt)"
+                  onStep={() => foundationAudio.cipherStep()}
+                  className="text-[var(--void)]"
+                />
                 <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[var(--cobalt)] uppercase">
-                  03 // CAPABILITIES
+                  <TerminalTypewriter
+                    text="03 // CAPABILITIES"
+                    tone="light"
+                    calmFx={calmFx}
+                    delayMs={130}
+                    onStep={() => foundationAudio.cipherStep()}
+                  />
                 </span>
                 {!calmFx && (
                   <span className="font-mono-tech border border-[var(--line-light-strong)] px-2 py-0.5 text-[9px] tracking-[0.14em] text-[var(--void)] uppercase">
