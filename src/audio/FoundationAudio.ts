@@ -8,7 +8,14 @@
  * - Live AnalyserNode driving the 5-bar Cinema Header FFT meter
  */
 
+export type AudioThemeVariant = 'foundation' | 'cybernetic';
+
 const D_PHRYGIAN_UPPER = [587.33, 622.25, 698.46, 783.99, 880.0, 932.33, 1046.5, 1174.66];
+
+const OST_SOURCE_BY_THEME: Record<AudioThemeVariant, { src: string; defaultDuration: number }> = {
+  foundation: { src: '/assets/audio/the-foundation-ost.mp3', defaultDuration: 187.9 },
+  cybernetic: { src: '/assets/audio/ensemble-signal-prelink.mp3', defaultDuration: 0 },
+};
 
 class FoundationAudioEngine {
   private ctx: AudioContext | null = null;
@@ -23,10 +30,11 @@ class FoundationAudioEngine {
   private waveShaperCurve: Float32Array<ArrayBuffer> | null = null;
 
   private ostEl: HTMLAudioElement | null = null;
+  private ostSrc = OST_SOURCE_BY_THEME.foundation.src;
   private ostPlaying = false;
   private ostUserPaused = false;
   private ostVolume = 0.72;
-  private ostDuration = 187.9;
+  private ostDuration = OST_SOURCE_BY_THEME.foundation.defaultDuration;
   private ostTime = 0;
   private ostLastSec = -1;
   private ostSubscribers = new Set<() => void>();
@@ -64,7 +72,7 @@ class FoundationAudioEngine {
     if (typeof window === 'undefined') return null;
     if (this.ostEl) return this.ostEl;
 
-    const el = new Audio('/assets/audio/the-foundation-ost.mp3');
+    const el = new Audio(this.ostSrc);
     el.loop = true;
     el.preload = 'auto';
     el.volume = this.ostVolume;
@@ -730,6 +738,33 @@ class FoundationAudioEngine {
       osc.start(start);
       osc.stop(start + 0.58);
     });
+  }
+
+  public setThemeTrack(theme: AudioThemeVariant): void {
+    const next = OST_SOURCE_BY_THEME[theme];
+    if (this.ostSrc === next.src) return;
+
+    const wasPlaying = this.ostPlaying || (this.enabled && !this.ostUserPaused);
+    this.ostSrc = next.src;
+    this.ostTime = 0;
+    this.ostLastSec = -1;
+    this.ostDuration = next.defaultDuration;
+
+    if (this.ostEl) {
+      this.ostEl.pause();
+      this.ostEl.src = next.src;
+      this.ostEl.currentTime = 0;
+      this.ostEl.load();
+
+      if (wasPlaying && this.enabled && !this.ostUserPaused) {
+        this.syncNativeOstVolume();
+        void this.ostEl.play().catch(() => {
+          this.bindUnlockListeners();
+        });
+      }
+    }
+
+    this.notifyOst();
   }
 
   public async playOst(manual = true): Promise<boolean> {

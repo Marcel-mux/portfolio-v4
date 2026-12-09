@@ -376,20 +376,20 @@ export const ActHero: React.FC<ActHeroProps> = ({
       className="relative z-10 flex min-h-[calc(100svh-var(--bar-top)-var(--bar-bot))] cursor-crosshair flex-col justify-between overflow-hidden py-6 sm:py-14"
     >
       {/* 4-Corner Viewfinder Reticles (Frames 125340, 125344, 125521) */}
-      <YReticles color="rgba(255,255,255,0.72)" />
+      <YReticles color="var(--reticle-hero)" />
 
       {/* Strong responsive contrast scrim so Hero typography punches out cleanly on mobile & desktop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[4] bg-[linear-gradient(180deg,rgba(4,6,12,0.72)_0%,rgba(4,6,12,0.58)_45%,rgba(4,6,12,0.84)_100%)] sm:bg-[linear-gradient(90deg,rgba(4,6,12,0.86)_0%,rgba(4,6,12,0.56)_54%,rgba(4,6,12,0.18)_100%)]"
+        className="hero-theme-scrim pointer-events-none absolute inset-0 z-[4]"
       />
 
       {/* Top Hero Coordinate Telemetry & Digital Clock */}
       <div ref={topBarRef} className="f-container relative z-10 pt-2 will-change-transform">
         <div ref={mouseTopRef} className="flex items-center justify-between gap-2 will-change-transform">
           <div className="flex items-center gap-2.5">
-            <span className="hud-chamfer-sm inline-flex items-center gap-2 border border-[var(--line-dark-strong)] bg-[rgba(4,6,12,0.84)] px-3 py-1 font-mono-tech text-[9.5px] tracking-[0.14em] text-[var(--alabaster)] uppercase backdrop-blur-sm sm:px-3.5 sm:text-[10px] sm:tracking-[0.16em]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--phosphor)] shadow-[0_0_7px_var(--phosphor)]" />
+            <span className="hud-chamfer-sm inline-flex items-center gap-2 border border-[var(--line-dark-strong)] bg-[var(--surf-void-84)] px-3 py-1 font-mono-tech text-[9.5px] tracking-[0.14em] text-[var(--alabaster)] uppercase backdrop-blur-sm sm:px-3.5 sm:text-[10px] sm:tracking-[0.16em]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--phosphor)] shadow-[0_0_7px_var(--ambient-ice)]" />
               IKN · AVAILABLE
             </span>
           </div>
@@ -404,9 +404,9 @@ export const ActHero: React.FC<ActHeroProps> = ({
             <time
               dateTime={clock}
               aria-label={`Local Nusantara time ${clock} WITA`}
-              className="hud-chamfer-sm inline-flex items-center gap-2 border border-[var(--line-dark-strong)] bg-[rgba(4,6,12,0.84)] px-3 py-1 font-mono-tech text-[9.5px] tracking-[0.14em] text-[var(--stark)] uppercase tabular-nums backdrop-blur-sm sm:px-3.5 sm:text-[10px] sm:tracking-[0.16em]"
+              className="hud-chamfer-sm inline-flex items-center gap-2 border border-[var(--line-dark-strong)] bg-[var(--surf-void-84)] px-3 py-1 font-mono-tech text-[9.5px] tracking-[0.14em] text-[var(--stark)] uppercase tabular-nums backdrop-blur-sm sm:px-3.5 sm:text-[10px] sm:tracking-[0.16em]"
             >
-              <span className="h-1.5 w-1.5 bg-[var(--cobalt)] shadow-[0_0_7px_var(--cobalt)]" />
+              <span className="h-1.5 w-1.5 bg-[var(--cobalt)] shadow-[0_0_7px_var(--cobalt-glow)]" />
               <span>{clock}</span>
               <span className="text-[var(--azure)]">WITA</span>
             </time>
@@ -439,7 +439,7 @@ export const ActHero: React.FC<ActHeroProps> = ({
             </span>
           </div>
 
-          <h1 className="font-endfield text-[length:var(--text-hero)] leading-[0.96] font-bold tracking-[-0.015em] text-[var(--stark)] uppercase drop-shadow-[0_6px_28px_rgba(4,6,12,0.95)]">
+          <h1 className="hero-text-shadow font-endfield text-[length:var(--text-hero)] leading-[0.96] font-bold tracking-[-0.015em] text-[var(--stark)] uppercase">
             <CipherText
               text="MARCELINO"
               calmFx={calmFx}
@@ -453,12 +453,12 @@ export const ActHero: React.FC<ActHeroProps> = ({
               ready={heroReveal}
               onStep={() => foundationAudio.cipherStep()}
             />
-            <span className="font-serif-cinema mt-3 block text-[length:var(--text-hero-sub)] leading-[1.08] font-medium tracking-[0.01em] text-[var(--alabaster)] normal-case italic drop-shadow-[0_2px_16px_rgba(4,6,12,0.95)]">
+            <span className="hero-sub-shadow font-serif-cinema mt-3 block text-[length:var(--text-hero-sub)] leading-[1.08] font-medium tracking-[0.01em] text-[var(--alabaster)] normal-case italic">
               Foundations that run themselves.
             </span>
           </h1>
 
-          <p className="mt-5 max-w-xl text-[length:var(--text-body)] leading-[1.68] text-[var(--alabaster)]/90 drop-shadow-[0_2px_12px_rgba(4,6,12,0.95)] sm:mt-6">
+          <p className="hero-sub-shadow mt-5 max-w-xl text-[length:var(--text-body)] leading-[1.68] text-[var(--alabaster)]/90 sm:mt-6">
             Autonomous AI agent gateways, sharp Web/PWA interfaces, and 24/7 self-hosted Linux
             infrastructure. Engineered end-to-end as one direct system.
           </p>
@@ -500,7 +500,7 @@ export const ActHero: React.FC<ActHeroProps> = ({
       {/* Bottom Production Telemetry Strip + Mobile Scroll-Down Cue */}
       <div ref={metricsRef} className="f-container relative z-10 pb-4 will-change-transform sm:pb-6 lg:pb-12">
         <div ref={mouseMetricsRef} className="will-change-transform">
-          <div className="hud-grid-dark relative grid grid-cols-2 gap-4 border border-[var(--line-dark)] bg-[rgba(4,6,12,0.84)] p-4 backdrop-blur-md sm:grid-cols-4 sm:px-6 sm:py-5">
+          <div className="hud-grid-dark relative grid grid-cols-2 gap-4 border border-[var(--line-dark)] bg-[var(--surf-void-84)] p-4 backdrop-blur-md sm:grid-cols-4 sm:px-6 sm:py-5">
           <TacticalBrackets ready={booted} color="var(--azure)" size={8} />
           {HERO_METRICS.map((m, idx) => (
             <div
@@ -538,19 +538,19 @@ export const ActHero: React.FC<ActHeroProps> = ({
               <svg
                 viewBox="0 0 16 44"
                 fill="none"
-                className="h-11 w-4 drop-shadow-[0_0_8px_rgba(27,66,255,0.45)]"
+                className="h-11 w-4 drop-shadow-[0_0_8px_var(--cobalt-glow)]"
                 aria-hidden="true"
               >
                 <polygon
                   points="8,1 11,4 8,7 5,4"
-                  stroke="#38B6FF"
+                  stroke="var(--cobalt-flare)"
                   strokeWidth="1.1"
-                  fill="#1B42FF"
+                  fill="var(--cobalt)"
                 />
-                <line x1="8" y1="8.5" x2="8" y2="25" stroke="rgba(184,194,216,0.42)" strokeWidth="1.2" />
-                <path d="M3 26 L8 31 L13 26" stroke="#38B6FF" strokeWidth="1.6" strokeLinecap="square" className="hero-scroll-chevron-1" />
-                <path d="M3 32.5 L8 37.5 L13 32.5" stroke="#38B6FF" strokeWidth="1.6" strokeLinecap="square" className="hero-scroll-chevron-2" />
-                <path d="M3 39 L8 44 L13 39" stroke="#FFFFFF" strokeOpacity="0.88" strokeWidth="1.6" strokeLinecap="square" className="hero-scroll-chevron-3" />
+                <line x1="8" y1="8.5" x2="8" y2="25" stroke="var(--line-dark-strong)" strokeWidth="1.2" />
+                <path d="M3 26 L8 31 L13 26" stroke="var(--cobalt-flare)" strokeWidth="1.6" strokeLinecap="square" className="hero-scroll-chevron-1" />
+                <path d="M3 32.5 L8 37.5 L13 32.5" stroke="var(--azure)" strokeWidth="1.6" strokeLinecap="square" className="hero-scroll-chevron-2" />
+                <path d="M3 39 L8 44 L13 39" stroke="var(--stark)" strokeOpacity="0.88" strokeWidth="1.6" strokeLinecap="square" className="hero-scroll-chevron-3" />
               </svg>
             </button>
             <span

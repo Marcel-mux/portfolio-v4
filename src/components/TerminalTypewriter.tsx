@@ -159,7 +159,7 @@ export const TerminalTypewriter: React.FC<TerminalTypewriterProps> = ({
 
   const visibleText = isStatic ? text : text.slice(0, count);
   const cursorColorClass =
-    tone === 'light' ? 'bg-[var(--cobalt)]' : 'bg-[var(--azure)]';
+    tone === 'light' ? 'bg-[var(--inv-accent)]' : 'bg-[var(--azure)]';
 
   return (
     <span

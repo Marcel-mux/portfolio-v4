@@ -259,7 +259,7 @@ export const KleinSigilTile: React.FC<{
 }> = ({ variant, size = 40, className = '' }) => {
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center bg-[var(--cobalt)] text-[var(--stark)] transition-transform duration-300 ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center bg-[var(--cobalt)] text-[var(--on-accent)] transition-transform duration-300 ${className}`}
       style={{ width: size, height: size }}
       aria-hidden="true"
     >

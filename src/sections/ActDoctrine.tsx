@@ -95,6 +95,7 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
     const targetCount = Math.min(3, Math.max(1, idx + 1));
     setUnlockedCount(targetCount);
     lastSoundIdxRef.current = idx;
+    foundationAudio.clickLock();
     foundationAudio.pillarStrike(idx);
 
     if (!calmFx && runwayRef.current) {
@@ -147,27 +148,27 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
               transform: 'rotate(0deg)',
             }}
           >
-            <circle cx="940" cy="240" r="240" stroke="#04060C" strokeWidth="1" />
-            <circle cx="940" cy="240" r="168" stroke="#1B42FF" strokeWidth="1.4" strokeDasharray="6 6" />
-            <circle cx="940" cy="72" r="7" fill="#1B42FF" />
+            <circle cx="940" cy="240" r="240" stroke="var(--inv-ink-strong)" strokeWidth="1" />
+            <circle cx="940" cy="240" r="168" stroke="var(--inv-accent)" strokeWidth="1.4" strokeDasharray="6 6" />
+            <circle cx="940" cy="72" r="7" fill="var(--inv-accent)" />
           </g>
-          <line x1="0" y1="410" x2="1200" y2="75" stroke="#04060C" strokeWidth="0.9" />
+          <line x1="0" y1="410" x2="1200" y2="75" stroke="var(--inv-ink-strong)" strokeWidth="0.9" />
         </svg>
 
         <div className="f-container relative z-10 my-auto">
           {/* Header + Live Pinning Telemetry Progress Bar */}
-          <header className="flex flex-col justify-between gap-4 border-b border-[var(--line-light)] pb-4 md:flex-row md:items-end xl:pb-5">
+          <header className="flex flex-col justify-between gap-4 border-b border-[var(--inv-line)] pb-4 md:flex-row md:items-end xl:pb-5">
             <div>
               <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
                 <FoundationCipherSVG
                   text="DOCTRINE"
                   height={14}
                   calmFx={calmFx}
-                  accentColor="var(--cobalt)"
+                  accentColor="var(--inv-accent)"
                   onStep={() => foundationAudio.cipherStep()}
-                  className="text-[var(--void)]"
+                  className="text-[var(--inv-ink-strong)]"
                 />
-                <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[var(--cobalt)] uppercase">
+                <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[var(--inv-accent)] uppercase">
                   <TerminalTypewriter
                     text="03 // CAPABILITIES"
                     tone="light"
@@ -177,14 +178,14 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                   />
                 </span>
                 {!calmFx && (
-                  <span className="font-mono-tech border border-[var(--line-light-strong)] px-2 py-0.5 text-[9px] tracking-[0.14em] text-[var(--void)] uppercase">
+                  <span className="font-mono-tech border border-[var(--inv-line-strong)] px-2 py-0.5 text-[9px] tracking-[0.14em] text-[var(--inv-ink-strong)] uppercase">
                     STAGE {unlockedCount}/3
                   </span>
                 )}
               </div>
               <h2
                 id="doctrine-heading"
-                className="font-display text-[clamp(1.6rem,3vw,3.2rem)] leading-[1.02] font-bold tracking-[-0.03em] text-[var(--void)] uppercase"
+                className="font-display text-[clamp(1.6rem,3vw,3.2rem)] leading-[1.02] font-bold tracking-[-0.03em] text-[var(--inv-ink-strong)] uppercase"
               >
                 <CipherText
                   text="THREE PILLARS OF EXECUTION"
@@ -195,21 +196,21 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
             </div>
 
             <div className="w-full max-w-xs space-y-2">
-              <p className="text-xs leading-relaxed text-[#2A3245] sm:text-sm">
+              <p className="text-xs leading-relaxed text-[var(--inv-ink-body)] sm:text-sm">
                 Direct engineering partnerships with zero agency layers. Scroll to deploy each pillar.
               </p>
               {!calmFx && (
                 <div className="flex items-center gap-2">
-                  <div className="h-[3px] flex-1 overflow-hidden bg-[rgba(4,6,12,0.12)]">
+                  <div className="h-[3px] flex-1 overflow-hidden bg-[var(--inv-progress-track)]">
                     <div
                       ref={barFillRef}
-                      className="h-full origin-left bg-[var(--cobalt)]"
+                      className="h-full origin-left bg-[var(--inv-accent)]"
                       style={{ transform: 'scaleX(0.01)' }}
                     />
                   </div>
                   <span
                     ref={pctRef}
-                    className="font-mono-tech text-[9.5px] tracking-[0.14em] text-[var(--void)]"
+                    className="font-mono-tech text-[9.5px] tracking-[0.14em] text-[var(--inv-ink-strong)]"
                   >
                     000%
                   </span>
@@ -231,12 +232,12 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                       key={pillar.index}
                       type="button"
                       onClick={() => jumpToPillar(idx)}
-                      className={`font-mono-tech border px-2 py-1.5 text-left text-[9.5px] tracking-[0.12em] uppercase transition-colors ${
+                      className={`font-mono-tech btn-tactile-inv relative cursor-pointer border px-2 py-1.5 text-left text-[9.5px] tracking-[0.12em] uppercase transition-colors ${
                         isCurrent
-                          ? 'border-[var(--cobalt)] bg-[var(--cobalt)] text-[var(--stark)]'
+                          ? 'border-[var(--inv-btn-bg)] bg-[var(--inv-btn-bg)] font-semibold text-[var(--on-accent)]'
                           : locked
-                            ? 'border-[var(--void)] bg-[var(--stark)] text-[var(--void)]'
-                            : 'border-[var(--line-light)] bg-transparent text-[#7C879E]'
+                            ? 'border-[var(--inv-line-strong)] bg-[var(--inv-surface)] text-[var(--inv-ink-strong)]'
+                            : 'border-[var(--inv-line)] bg-transparent text-[var(--inv-ink-muted)]'
                       }`}
                     >
                       {pillar.index} · {locked ? 'ACTIVE' : 'NEXT'}
@@ -251,49 +252,49 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                 return (
                   <article
                     key={`mob-${pillar.index}-${isLocked}`}
-                    className={`relative border bg-[rgba(255,255,255,0.92)] px-6 pt-7 pb-8 transition-all duration-300 ${
+                    className={`relative border bg-[var(--inv-surface)] px-6 pt-7 pb-8 transition-all duration-300 ${
                       isLocked
-                        ? 'border-[var(--cobalt)] opacity-100 shadow-[0_14px_34px_rgba(27,66,255,0.14)]'
-                        : 'border-dashed border-[var(--line-light-strong)] opacity-55'
+                        ? 'border-[var(--inv-accent)] opacity-100 shadow-[0_14px_34px_var(--inv-shadow)]'
+                        : 'border-dashed border-[var(--inv-line-strong)] opacity-55'
                     }`}
                   >
                     {isLocked && <span className="pillar-strike-flash" aria-hidden="true" />}
 
                       <div className="flex items-start justify-between gap-3">
                       <div>
-                        <p className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--cobalt)] uppercase">
+                        <p className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--inv-accent)] uppercase">
                           {pillar.roman}
                         </p>
-                        <p className="font-mono-tech mt-0.5 text-[9.5px] tracking-[0.12em] text-[#5B667E] uppercase">
+                        <p className="font-mono-tech mt-0.5 text-[9.5px] tracking-[0.12em] text-[var(--inv-ink-muted)] uppercase">
                           CADENCE: {pillar.cadence}
                         </p>
                       </div>
                       <KleinSigilTile variant={pillar.sigilVariant} size={34} />
                     </div>
 
-                    <h3 className="font-display mt-4 text-xl font-bold tracking-[-0.02em] text-[var(--void)] uppercase">
+                    <h3 className="font-display mt-4 text-xl font-bold tracking-[-0.02em] text-[var(--inv-ink-strong)] uppercase">
                       {isLocked ? pillar.title : 'SCROLL TO CONTINUE'}
                     </h3>
 
-                    <p className="mt-2 text-xs leading-relaxed text-[#2C354A]">{pillar.summary}</p>
+                    <p className="mt-2 text-xs leading-relaxed text-[var(--inv-ink-body)]">{pillar.summary}</p>
 
-                    <ul className="mt-4 space-y-2 border-t border-[var(--line-light)] pt-3">
+                    <ul className="mt-4 space-y-2 border-t border-[var(--inv-line)] pt-3">
                       {pillar.deliverables.map((item) => (
-                        <li key={item} className="flex items-start gap-2 text-xs text-[#141A29]">
-                          <span className="mt-1.5 inline-block h-1.5 w-1.5 shrink-0 bg-[var(--cobalt)]" />
+                        <li key={item} className="flex items-start gap-2 text-xs text-[var(--inv-ink-strong)]">
+                          <span className="mt-1.5 inline-block h-1.5 w-1.5 shrink-0 bg-[var(--inv-accent)]" />
                           <span>{item}</span>
                         </li>
                       ))}
                     </ul>
 
-                    <div className="mt-5 flex items-center justify-between border-t border-[var(--line-light)] pt-3">
-                      <span className="font-mono-tech text-[10px] font-medium tracking-[0.14em] text-[var(--void)] uppercase">
+                    <div className="mt-5 flex items-center justify-between border-t border-[var(--inv-line)] pt-3">
+                      <span className="font-mono-tech text-[10px] font-medium tracking-[0.14em] text-[var(--inv-ink-strong)] uppercase">
                         {pillar.engagement}
                       </span>
                       <button
                         type="button"
                         onClick={() => onNavigate('signal')}
-                        className="font-mono-tech text-[10px] font-medium tracking-[0.14em] text-[var(--cobalt)] uppercase"
+                        className="font-mono-tech text-[10px] font-medium tracking-[0.14em] text-[var(--inv-accent)] uppercase"
                       >
                         INITIATE →
                       </button>
@@ -319,28 +320,28 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                   }}
                   className={`group relative flex flex-col justify-between overflow-hidden border p-5 xl:p-6 ${
                     locked
-                      ? 'border-[var(--line-light-strong)] bg-[rgba(255,255,255,0.94)] shadow-[0_18px_42px_rgba(27,66,255,0.09)] hover:-translate-y-1 hover:border-[var(--cobalt)]'
-                      : 'border-dashed border-[var(--line-light-strong)] bg-[rgba(255,255,255,0.35)]'
+                      ? 'border-[var(--inv-line-strong)] bg-[var(--inv-surface)] shadow-[0_18px_42px_var(--inv-shadow)] hover:-translate-y-1 hover:border-[var(--inv-accent)]'
+                      : 'border-dashed border-[var(--inv-line-strong)] bg-[var(--inv-surface-dim)]'
                   }`}
                 >
                   {/* Klein-Blue Slash Flash on Entrance */}
                   {locked && !calmFx && <span className="pillar-strike-flash" aria-hidden="true" />}
 
                   <div className="relative z-10">
-                    <div className="mb-3 flex items-center justify-between border-b border-[var(--line-light)] pb-2">
-                      <span className="font-mono-tech text-[9.5px] tracking-[0.16em] text-[var(--cobalt)] uppercase">
+                    <div className="mb-3 flex items-center justify-between border-b border-[var(--inv-line)] pb-2">
+                      <span className="font-mono-tech text-[9.5px] tracking-[0.16em] text-[var(--inv-accent)] uppercase">
                         {pillar.index}
                       </span>
-                      <span className="font-mono-tech text-[9px] tracking-[0.14em] text-[var(--void)] uppercase">
+                      <span className="font-mono-tech text-[9px] tracking-[0.14em] text-[var(--inv-ink-strong)] uppercase">
                         {locked ? 'ACTIVE' : 'NEXT'}
                       </span>
                     </div>
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <p className="font-mono-tech text-[10px] tracking-[0.18em] text-[var(--cobalt)] uppercase">
+                        <p className="font-mono-tech text-[10px] tracking-[0.18em] text-[var(--inv-accent)] uppercase">
                           {pillar.roman}
                         </p>
-                        <p className="font-mono-tech mt-1 text-[10px] tracking-[0.14em] text-[#5B667E] uppercase">
+                        <p className="font-mono-tech mt-1 text-[10px] tracking-[0.14em] text-[var(--inv-ink-muted)] uppercase">
                           CADENCE: {pillar.cadence}
                         </p>
                       </div>
@@ -351,18 +352,18 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                       />
                     </div>
 
-                    <h3 className="font-display mt-5 text-2xl font-bold tracking-[-0.025em] text-[var(--void)] uppercase">
+                    <h3 className="font-display mt-5 text-2xl font-bold tracking-[-0.025em] text-[var(--inv-ink-strong)] uppercase">
                       {pillar.title}
                     </h3>
 
-                    <p className="mt-3 text-sm leading-relaxed text-[#2C354A]">{pillar.summary}</p>
+                    <p className="mt-3 text-sm leading-relaxed text-[var(--inv-ink-body)]">{pillar.summary}</p>
 
-                    <ul className="mt-5 space-y-2 border-t border-[var(--line-light)] pt-4">
+                    <ul className="mt-5 space-y-2 border-t border-[var(--inv-line)] pt-4">
                       {pillar.deliverables.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5 text-sm text-[#141A29]">
+                        <li key={item} className="flex items-start gap-2.5 text-sm text-[var(--inv-ink-strong)]">
                           <span
                             aria-hidden="true"
-                            className="mt-1.5 inline-block h-1.5 w-1.5 shrink-0 bg-[var(--cobalt)]"
+                            className="mt-1.5 inline-block h-1.5 w-1.5 shrink-0 bg-[var(--inv-accent)]"
                           />
                           <span>{item}</span>
                         </li>
@@ -370,14 +371,14 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                     </ul>
                   </div>
 
-                  <div className="relative z-10 mt-6 flex items-center justify-between border-t border-[var(--line-light)] pt-4">
-                    <span className="font-mono-tech text-[10.5px] font-medium tracking-[0.16em] text-[var(--void)] uppercase">
+                  <div className="relative z-10 mt-6 flex items-center justify-between border-t border-[var(--inv-line)] pt-4">
+                    <span className="font-mono-tech text-[10.5px] font-medium tracking-[0.16em] text-[var(--inv-ink-strong)] uppercase">
                       {pillar.engagement}
                     </span>
                     <button
                       type="button"
                       onClick={() => onNavigate('signal')}
-                      className="font-mono-tech cursor-pointer text-[10.5px] font-medium tracking-[0.16em] text-[var(--cobalt)] uppercase hover:underline"
+                      className="font-mono-tech cursor-pointer text-[10.5px] font-medium tracking-[0.16em] text-[var(--inv-accent)] uppercase hover:underline"
                     >
                       INITIATE →
                     </button>

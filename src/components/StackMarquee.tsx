@@ -208,8 +208,8 @@ export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
         onMouseEnter={() => foundationAudio.hoverTick()}
         className={`stack-chip hud-chamfer-sm invert-interactive group/chip relative flex shrink-0 cursor-pointer items-center gap-3.5 overflow-hidden border px-5 py-3 text-left transition-colors duration-200 sm:gap-4 sm:px-6 sm:py-3.5 ${
           active
-            ? 'border-[var(--cobalt)] bg-[rgba(27,66,255,0.2)] text-[var(--stark)]'
-            : 'border-[var(--line-dark)] bg-[rgba(4,6,12,0.9)] text-[var(--alabaster)] hover:border-[var(--cobalt)] hover:bg-[rgba(27,66,255,0.12)]'
+            ? 'border-[var(--cobalt)] bg-[var(--cobalt-soft)] text-[var(--stark)]'
+            : 'border-[var(--line-dark)] bg-[var(--surf-chip)] text-[var(--alabaster)] hover:border-[var(--cobalt)] hover:bg-[var(--cobalt-soft)]'
         }`}
       >
         {/* Klein-Blue knockout flash layer on hover/focus */}
@@ -250,14 +250,14 @@ export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
   };
 
   return (
-    <div className="relative border border-[var(--line-dark)] bg-[rgba(8,12,23,0.86)] p-5 sm:p-6">
+    <div className="relative border border-[var(--line-dark)] bg-[var(--surf-abyss-86)] p-5 sm:p-6">
       {/* Header Bar */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line-dark)] pb-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--azure)] uppercase">
             CORE &amp; TECH STACK
           </span>
-          <span className="font-mono-tech hud-chamfer-sm border border-[var(--line-dark)] bg-[rgba(4,6,12,0.8)] px-2.5 py-0.5 text-[9px] tracking-[0.14em] text-[var(--silver)] uppercase">
+          <span className="font-mono-tech hud-chamfer-sm border border-[var(--line-dark)] bg-[var(--surf-void-84)] px-2.5 py-0.5 text-[9px] tracking-[0.14em] text-[var(--silver)] uppercase">
             {ALL_ITEMS.length} TOOLS
           </span>
         </div>
@@ -267,7 +267,7 @@ export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
             {calmFx ? 'STATIC GRID' : 'HOVER TO PAUSE · CLICK FOR DETAILS'}
           </span>
           <span className="flex items-center gap-1.5 text-[var(--phosphor)]">
-            <span className="mesh-blink inline-block h-1.5 w-1.5 rounded-full bg-[var(--phosphor)] shadow-[0_0_6px_var(--phosphor)]" />
+            <span className="mesh-blink inline-block h-1.5 w-1.5 rounded-full bg-[var(--phosphor)] shadow-[0_0_6px_var(--ambient-ice)]" />
             LIVE
           </span>
         </div>
@@ -283,11 +283,11 @@ export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
           {/* Edge fade masks */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 z-20 w-8 bg-gradient-to-r from-[rgba(8,12,23,0.98)] to-transparent sm:w-16"
+            className="pointer-events-none absolute inset-y-0 left-0 z-20 w-8 bg-gradient-to-r from-[var(--surf-marquee-edge)] to-transparent sm:w-16"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 z-20 w-8 bg-gradient-to-l from-[rgba(8,12,23,0.98)] to-transparent sm:w-16"
+            className="pointer-events-none absolute inset-y-0 right-0 z-20 w-8 bg-gradient-to-l from-[var(--surf-marquee-edge)] to-transparent sm:w-16"
           />
 
           {/* Track A -> Left */}

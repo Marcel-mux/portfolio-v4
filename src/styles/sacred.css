@@ -15,6 +15,7 @@ html {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 240ms var(--ease-out), color 200ms var(--ease-out);
 }
 
 @media (max-width: 639px) {
@@ -32,11 +33,12 @@ body {
   overflow-x: clip;
   padding-top: var(--bar-top);
   padding-bottom: var(--bar-bot);
+  transition: background-color 240ms var(--ease-out), color 200ms var(--ease-out);
 }
 
 ::selection {
   background: var(--cobalt);
-  color: var(--stark);
+  color: var(--on-accent);
 }
 
 :focus-visible {
@@ -52,7 +54,7 @@ body {
   background: var(--void);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(184, 194, 216, 0.28);
+  background: var(--surf-scroll-thumb);
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--cobalt);
@@ -83,6 +85,52 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+.hero-theme-scrim {
+  background-image: var(--scrim-hero-mobile);
+}
+
+@media (min-width: 640px) {
+  .hero-theme-scrim {
+    background-image: var(--scrim-hero-desktop);
+  }
+}
+
+.hero-text-shadow {
+  filter: drop-shadow(0 6px 28px rgba(4, 6, 12, 0.95));
+}
+
+.hero-sub-shadow {
+  filter: drop-shadow(0 2px 14px rgba(4, 6, 12, 0.95));
+}
+
+html[data-theme="cybernetic"] .hero-text-shadow {
+  filter: drop-shadow(0 2px 14px rgba(230, 232, 237, 0.96)) drop-shadow(0 0 28px rgba(230, 232, 237, 0.84));
+}
+
+html[data-theme="cybernetic"] .hero-sub-shadow {
+  filter: drop-shadow(0 2px 12px rgba(230, 232, 237, 0.94));
+}
+
+.footer-outline-wordmark {
+  -webkit-text-stroke: 1px rgba(242, 244, 248, 0.16);
+}
+
+@media (min-width: 640px) {
+  .footer-outline-wordmark {
+    -webkit-text-stroke: 1.25px rgba(56, 182, 255, 0.22);
+  }
+}
+
+html[data-theme="cybernetic"] .footer-outline-wordmark {
+  -webkit-text-stroke: 1px rgba(11, 12, 16, 0.18);
+}
+
+@media (min-width: 640px) {
+  html[data-theme="cybernetic"] .footer-outline-wordmark {
+    -webkit-text-stroke: 1.25px rgba(26, 51, 214, 0.28);
+  }
+}
+
 /* Container */
 .f-container {
   width: 100%;
@@ -106,6 +154,17 @@ body {
     transparent 3px
   );
   transition: opacity 220ms var(--ease-out);
+}
+
+html[data-theme="cybernetic"] .crt-overlay {
+  opacity: 0.032;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(11, 12, 16, 0.45) 0px,
+    rgba(11, 12, 16, 0.45) 1px,
+    transparent 1px,
+    transparent 3px
+  );
 }
 
 html[data-scan="true"] .crt-overlay {
@@ -143,15 +202,15 @@ html[data-scan="true"] .cad-grid-overlay {
 /* Stippled noise background pattern for diagonal planes (Frame 16) */
 .stipple-plane {
   background-image:
-    radial-gradient(rgba(4, 6, 12, 0.24) 0.9px, transparent 0.9px),
-    radial-gradient(rgba(27, 66, 255, 0.18) 0.9px, transparent 0.9px);
+    radial-gradient(var(--inv-stipple-a) 0.9px, transparent 0.9px),
+    radial-gradient(var(--inv-stipple-b) 0.9px, transparent 0.9px);
   background-size: 8px 8px;
   background-position: 0 0, 4px 4px;
 }
 
 .stipple-dark {
   background-image:
-    radial-gradient(rgba(242, 244, 248, 0.12) 0.85px, transparent 0.85px);
+    radial-gradient(var(--line-dark) 0.85px, transparent 0.85px);
   background-size: 10px 10px;
 }
 
@@ -166,19 +225,19 @@ html[data-scan="true"] .cad-grid-overlay {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   padding: 13px 22px;
-  border: 1px solid var(--stark);
-  background: var(--stark);
-  color: var(--void);
+  border: 1px solid var(--btn-bg);
+  background: var(--btn-bg);
+  color: var(--btn-text);
   overflow: hidden;
   cursor: pointer;
-  transition: color 220ms var(--ease-cut), border-color 220ms var(--ease-cut), transform 180ms var(--ease-out);
+  transition: color 220ms var(--ease-cut), border-color 220ms var(--ease-cut), background-color 220ms var(--ease-cut), transform 180ms var(--ease-out);
 }
 
 .btn-foundation::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--cobalt);
+  background: var(--btn-hover-bg);
   transform: translateX(-104%) skewX(-18deg);
   transform-origin: left;
   transition: transform 280ms var(--ease-cut);
@@ -186,8 +245,8 @@ html[data-scan="true"] .cad-grid-overlay {
 }
 
 .btn-foundation:hover {
-  color: var(--stark);
-  border-color: var(--cobalt);
+  color: var(--btn-hover-text);
+  border-color: var(--btn-hover-bg);
 }
 
 .btn-foundation:hover::before {
@@ -201,33 +260,140 @@ html[data-scan="true"] .cad-grid-overlay {
 
 .btn-foundation-ghost {
   background: transparent;
-  color: var(--alabaster);
-  border-color: var(--line-dark-strong);
+  color: var(--btn-ghost-text);
+  border-color: var(--btn-ghost-border);
 }
 
 .btn-foundation-ghost::before {
-  background: var(--stark);
+  background: var(--btn-ghost-hover-bg);
 }
 
 .btn-foundation-ghost:hover {
-  color: var(--void);
-  border-color: var(--stark);
+  color: var(--btn-ghost-hover-text);
+  border-color: var(--btn-ghost-hover-bg);
 }
 
-/* Light-section inverted button (Act III) */
+/* Contrast-section inverted button (Act III & Act V Form) */
 .btn-foundation-dark {
-  background: var(--void);
-  color: var(--stark);
-  border-color: var(--void);
+  background: var(--inv-btn-bg);
+  color: var(--on-accent);
+  border-color: var(--inv-btn-bg);
 }
 
 .btn-foundation-dark::before {
-  background: var(--cobalt);
+  background: var(--inv-btn-hover-bg);
 }
 
 .btn-foundation-dark:hover {
+  color: var(--on-accent);
+  border-color: var(--inv-btn-hover-bg);
+}
+
+/* Synchronized The Foundation Glitch Button Press */
+@keyframes foundation-btn-glitch {
+  0% {
+    transform: translate3d(-2px, 0, 0) skewX(-5deg);
+    filter: drop-shadow(-3px 0 0 var(--rgb-c)) drop-shadow(3px 0 0 var(--rgb-m)) brightness(1.22);
+  }
+  26% {
+    transform: translate3d(2px, 1px, 0) skewX(4deg);
+    filter: invert(0.85) drop-shadow(2px 0 0 var(--cobalt)) drop-shadow(-2px 0 0 var(--azure)) contrast(1.25);
+  }
+  54% {
+    transform: translate3d(-1px, 0, 0) skewX(-2.5deg);
+    filter: drop-shadow(-2px 0 0 var(--rgb-m)) drop-shadow(2px 0 0 var(--rgb-c)) saturate(1.28);
+  }
+  80% {
+    transform: translate3d(1px, 0, 0);
+    filter: drop-shadow(1px 0 0 var(--cobalt-flare)) brightness(1.08);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    filter: none;
+  }
+}
+
+/* Synchronized tactile transition + Foundation glitch press across buttons, nav links, and tabs */
+.btn-tactile {
+  transition: border-color 170ms var(--ease-cut), background-color 170ms var(--ease-cut), box-shadow 170ms var(--ease-cut), color 170ms var(--ease-cut);
+}
+
+.nav-link-glitch {
+  transition: color 170ms var(--ease-cut), text-shadow 170ms var(--ease-cut);
+}
+
+.nav-link-active {
   color: var(--stark);
+  font-weight: 600;
+  text-shadow: 0 0 12px var(--cobalt-glow);
+}
+
+html[data-theme="cybernetic"] .nav-link-active {
+  color: #1A33D6;
+  text-shadow: none;
+}
+
+:is(.btn-foundation, .btn-tactile, .btn-tactile-inv, .nav-link-glitch):is(:active, [data-pressed="true"], [data-glitch-press="true"]) {
+  animation: foundation-btn-glitch 190ms steps(1, end) both;
+}
+
+.nav-link-glitch:is(:active, [data-pressed="true"], [data-glitch-press="true"]) {
+  color: var(--azure);
+}
+
+html[data-theme="cybernetic"] .nav-link-glitch:is(:active, [data-pressed="true"], [data-glitch-press="true"]) {
+  color: #6C74E8;
+}
+
+.btn-foundation:active,
+.btn-foundation[data-pressed="true"],
+.btn-foundation[data-glitch-press="true"],
+.btn-tactile:active,
+.btn-tactile[data-pressed="true"],
+.btn-tactile[data-glitch-press="true"] {
   border-color: var(--cobalt);
+}
+
+.btn-foundation-dark:active,
+.btn-foundation-dark[data-pressed="true"],
+.btn-foundation-dark[data-glitch-press="true"],
+.btn-tactile-inv:active,
+.btn-tactile-inv[data-pressed="true"],
+.btn-tactile-inv[data-glitch-press="true"] {
+  border-color: var(--inv-accent);
+}
+
+html[data-theme="cybernetic"] :is(.btn-foundation, .btn-tactile):is(:active, [data-pressed="true"], [data-glitch-press="true"]) {
+  border-color: #1A33D6;
+}
+
+/* Theme-matched active filter tab indicator */
+.nav-tab-indicator {
+  background: rgba(27, 66, 255, 0.16);
+  border: 1px solid rgba(56, 182, 255, 0.44);
+  box-shadow: 0 0 14px rgba(27, 66, 255, 0.22);
+}
+
+html[data-theme="cybernetic"] .nav-tab-indicator {
+  background: rgba(255, 255, 255, 0.90);
+  border: 1px solid rgba(26, 51, 214, 0.38);
+  box-shadow: 0 2px 10px rgba(26, 51, 214, 0.14);
+}
+
+/* Box-free sliding underline indicator for desktop navbar links 1-5 */
+.nav-slide-line {
+  background: linear-gradient(90deg, var(--cobalt), var(--azure), var(--cobalt));
+  box-shadow: 0 0 8px var(--azure);
+}
+
+html[data-theme="cybernetic"] .nav-slide-line {
+  background: linear-gradient(90deg, #1A33D6, #6C74E8, #1A33D6);
+  box-shadow: 0 0 6px rgba(108, 116, 232, 0.42);
+}
+
+html[data-calm="true"] :is(.btn-foundation, .btn-tactile, .btn-tactile-inv, .nav-link-glitch):is(:active, [data-pressed="true"], [data-glitch-press="true"]) {
+  animation: none !important;
+  opacity: 0.84;
 }
 
 /* Endfield Tactical Micro-UI Utilities (Option A: Sacred Telemetry × Tactical HUD) */
@@ -255,15 +421,15 @@ html[data-scan="true"] .cad-grid-overlay {
 
 .hud-grid-dark {
   background-image:
-    linear-gradient(to right, rgba(242, 244, 248, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(242, 244, 248, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-dark-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-dark-line) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
 .hud-grid-light {
   background-image:
-    linear-gradient(to right, rgba(4, 6, 12, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(4, 6, 12, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-light-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-light-line) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
@@ -534,7 +700,7 @@ html[data-scan="true"] .cad-grid-overlay {
   left: 43.5%;
   width: 9.5%;
   height: 0.55%;
-  background: var(--stark);
+  background: var(--on-accent);
   animation: visor-stark-cycle 4.6s steps(1, end) infinite;
 }
 
@@ -739,8 +905,8 @@ html[data-scan="true"] .cad-grid-overlay {
 .act-doctrine-clip {
   --doc-cut: 44px;
   position: relative;
-  background: var(--alabaster);
-  color: var(--void);
+  background: var(--inv-bg);
+  color: var(--inv-ink-strong);
   overflow-x: clip;
   padding-block: calc(var(--doc-cut) + 4px);
   clip-path: polygon(0 var(--doc-cut), 100% 0, 100% calc(100% - var(--doc-cut)), 0 100%);
@@ -787,12 +953,12 @@ html[data-scan="true"] .cad-grid-overlay {
   z-index: 30;
   background: linear-gradient(
     90deg,
-    rgba(56, 182, 255, 0.35) 0%,
+    var(--ambient-ice) 0%,
     var(--cobalt) 46%,
-    var(--azure) 64%,
+    var(--cobalt-flare) 64%,
     var(--stark) 74%,
     var(--cobalt) 88%,
-    rgba(56, 182, 255, 0.45) 100%
+    var(--ambient-ice) 100%
   );
   clip-path: polygon(
     0 var(--chamfer),
@@ -814,7 +980,7 @@ html[data-scan="true"] .cad-grid-overlay {
   height: calc(var(--chamfer) + 22px);
   pointer-events: none;
   z-index: 15;
-  background: linear-gradient(180deg, rgba(27, 66, 255, 0.24) 0%, rgba(56, 182, 255, 0.08) 48%, transparent 100%);
+  background: linear-gradient(180deg, var(--cobalt-soft) 0%, transparent 100%);
 }
 
 @keyframes work-breach-lock {
@@ -927,6 +1093,10 @@ html[data-scan="true"] .cad-grid-overlay {
 /* Subtle RGB split hover micro-accent */
 .rgb-hover:hover {
   text-shadow: -2px 0 0 rgba(0, 229, 255, 0.85), 2px 0 0 rgba(232, 56, 245, 0.85);
+}
+
+html[data-theme="cybernetic"] .rgb-hover:hover {
+  text-shadow: -1.5px 0 0 rgba(108, 116, 232, 0.72), 1.5px 0 0 rgba(26, 51, 214, 0.72);
 }
 
 /* =====================================================================

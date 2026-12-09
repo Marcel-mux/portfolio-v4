@@ -50,23 +50,23 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="case-study-title"
-      className="fixed inset-0 z-[75] flex items-center justify-center bg-[rgba(4,6,12,0.82)] p-0 backdrop-blur-md sm:p-6 md:p-8"
+      className="fixed inset-0 z-[75] flex items-center justify-center bg-[var(--surf-backdrop)] p-0 backdrop-blur-md sm:p-6 md:p-8"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div
         ref={scrollContainerRef}
-        className="relative h-full w-full max-w-4xl overflow-y-auto border border-[var(--line-dark-strong)] bg-[var(--void)] text-[var(--alabaster)] shadow-[0_24px_96px_rgba(0,0,0,0.85)] sm:h-auto sm:max-h-[90vh]"
+        className="relative h-full w-full max-w-4xl overflow-y-auto border border-[var(--line-dark-strong)] bg-[var(--void)] text-[var(--alabaster)] shadow-[0_24px_96px_rgba(0,0,0,0.45)] sm:h-auto sm:max-h-[90vh]"
       >
         {/* Sticky Top Case Study Bar */}
-        <div className="sticky top-0 z-30 flex items-center justify-between border-b border-[var(--line-dark)] bg-[rgba(4,6,12,0.95)] px-6 py-4 backdrop-blur-md sm:px-10">
+        <div className="sticky top-0 z-30 flex items-center justify-between border-b border-[var(--line-dark)] bg-[var(--surf-void-95)] px-6 py-4 backdrop-blur-md sm:px-10">
           <div className="flex items-center gap-3">
             <KleinSigilTile variant={project.sigilVariant} size={28} />
             <span className="font-mono-tech text-[11px] tracking-[0.16em] text-[var(--silver)] uppercase">
               CASE STUDY [{project.index}]
             </span>
-            <span className="font-mono-tech hidden border border-[var(--line-dark)] bg-[rgba(8,12,23,0.85)] px-2 py-0.5 text-[9px] tracking-[0.14em] text-[var(--phosphor)] uppercase sm:inline-block">
+            <span className="font-mono-tech hidden border border-[var(--line-dark)] bg-[var(--surf-abyss-86)] px-2 py-0.5 text-[9px] tracking-[0.14em] text-[var(--phosphor)] uppercase sm:inline-block">
               {project.year}
             </span>
           </div>
@@ -76,7 +76,7 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
               foundationAudio.clickLock();
               onClose();
             }}
-            className="font-mono-tech hud-chamfer-sm cursor-pointer border border-[var(--line-dark-strong)] px-3 py-1.5 text-[10.5px] tracking-[0.16em] text-[var(--stark)] uppercase transition-colors hover:border-[var(--cobalt)] hover:bg-[var(--cobalt)]"
+            className="font-mono-tech btn-tactile hud-chamfer-sm cursor-pointer border border-[var(--line-dark-strong)] px-3 py-1.5 text-[10.5px] tracking-[0.16em] text-[var(--stark)] uppercase hover:border-[var(--cobalt)] hover:bg-[var(--cobalt)] hover:text-[var(--on-accent)]"
           >
             CLOSE [ESC]
           </button>
@@ -208,7 +208,7 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
                   key={frame.src}
                   className="group relative overflow-hidden border border-[var(--line-dark)] bg-[var(--abyss)]"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden bg-[var(--void)]">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#0B0C10]">
                     <img
                       src={frame.src}
                       alt={frame.caption}

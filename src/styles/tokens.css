@@ -1,5 +1,5 @@
 :root {
-  /* Core Polarity Palette — extracted from Arknights: Endfield "The Foundation" PV */
+  /* Core Polarity Palette — Default Theme: The Foundation (Obsidian × Klein Blue) */
   --void: #04060C;
   --abyss: #080C17;
   --slate: #101729;
@@ -7,12 +7,14 @@
   --alabaster: #F2F4F8;
   --silver: #B8C2D8;
   --ash: #74819E;
+  --on-accent: #FFFFFF;
 
   /* Signature Energy & Diagnostic Accents */
   --cobalt: #1B42FF;
   --cobalt-deep: #0D208A;
   --cobalt-flare: #3D6BFF;
   --azure: #38B6FF;
+  --ambient-ice: #38B6FF;
   --phosphor: #2CF2C4;
   --rgb-c: #00E5FF;
   --rgb-m: #E838F5;
@@ -23,8 +25,60 @@
   --line-dark-strong: rgba(242, 244, 248, 0.28);
   --line-light: rgba(4, 6, 12, 0.14);
   --line-light-strong: rgba(4, 6, 12, 0.34);
+  --grid-dark-line: rgba(242, 244, 248, 0.035);
+  --grid-light-line: rgba(4, 6, 12, 0.045);
   --cobalt-soft: rgba(27, 66, 255, 0.18);
   --cobalt-glow: rgba(27, 66, 255, 0.55);
+
+  /* Semantic Layered Surface Tokens */
+  --surf-void-95: rgba(4, 6, 12, 0.95);
+  --surf-void-92: rgba(4, 6, 12, 0.92);
+  --surf-void-88: rgba(4, 6, 12, 0.88);
+  --surf-void-84: rgba(4, 6, 12, 0.84);
+  --surf-void-72: rgba(4, 6, 12, 0.72);
+  --surf-void-55: rgba(4, 6, 12, 0.55);
+  --surf-abyss-90: rgba(8, 12, 23, 0.90);
+  --surf-abyss-86: rgba(8, 12, 23, 0.86);
+  --surf-abyss-72: rgba(8, 12, 23, 0.72);
+  --surf-abyss-65: rgba(8, 12, 23, 0.65);
+  --surf-chip: rgba(4, 6, 12, 0.90);
+  --surf-marquee-edge: rgba(8, 12, 23, 0.98);
+  --surf-backdrop: rgba(4, 6, 12, 0.82);
+  --surf-scroll-thumb: rgba(184, 194, 216, 0.28);
+  --reticle-hero: rgba(255, 255, 255, 0.72);
+  --scrim-hero-mobile: linear-gradient(180deg, rgba(4, 6, 12, 0.72) 0%, rgba(4, 6, 12, 0.58) 45%, rgba(4, 6, 12, 0.84) 100%);
+  --scrim-hero-desktop: linear-gradient(90deg, rgba(4, 6, 12, 0.86) 0%, rgba(4, 6, 12, 0.56) 54%, rgba(4, 6, 12, 0.18) 100%);
+
+  /* Buttons */
+  --btn-bg: #FFFFFF;
+  --btn-text: #04060C;
+  --btn-hover-bg: #1B42FF;
+  --btn-hover-text: #FFFFFF;
+  --btn-ghost-text: #F2F4F8;
+  --btn-ghost-border: rgba(242, 244, 248, 0.28);
+  --btn-ghost-hover-bg: #FFFFFF;
+  --btn-ghost-hover-text: #04060C;
+
+  /* Inverse Polarity Contrast Band (Act III Doctrine & Act V Signal Form) */
+  --inv-bg: #F2F4F8;
+  --inv-surface: rgba(255, 255, 255, 0.94);
+  --inv-surface-dim: rgba(255, 255, 255, 0.35);
+  --inv-ink-strong: #04060C;
+  --inv-ink-body: #2C354A;
+  --inv-ink-muted: #4C5770;
+  --inv-line: rgba(4, 6, 12, 0.14);
+  --inv-line-strong: rgba(4, 6, 12, 0.34);
+  --inv-accent: #1B42FF;
+  --inv-btn-bg: #04060C;
+  --inv-btn-hover-bg: #1B42FF;
+  --inv-input-bg: #FFFFFF;
+  --inv-placeholder: #7E89A1;
+  --inv-error: #B91C1C;
+  --inv-grid: rgba(4, 6, 12, 0.05);
+  --inv-shadow: rgba(27, 66, 255, 0.12);
+  --inv-progress-track: rgba(4, 6, 12, 0.12);
+  --inv-stipple-a: rgba(4, 6, 12, 0.24);
+  --inv-stipple-b: rgba(27, 66, 255, 0.18);
 
   /* Typography Stacks */
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
@@ -55,6 +109,88 @@
   --dur-snap: 140ms;
   --dur-mid: 380ms;
   --dur-slow: 680ms;
+}
+
+/* =====================================================================
+ * Endfield Cybernetic Spectrum Theme (60% Off-White Canvas / 25% Cyber Accents / 15% Void & Graphite)
+ * Palette: #E6E8ED · #A2BDFF · #6C74E8 · #1A33D6 · #8E929B · #383B43 · #0B0C10
+ * ===================================================================== */
+html[data-theme="cybernetic"] {
+  --void: #E6E8ED;          /* 01 // OFF-WHITE CANVAS */
+  --abyss: #F4F5F8;         /* Crisp elevated panel */
+  --slate: #DCE0E9;         /* Subtle calibration inset */
+  --stark: #0B0C10;         /* 07 // VOID BLACK core typography */
+  --alabaster: #0B0C10;
+  --silver: #383B43;        /* 06 // GRAPHITE DARK secondary ink */
+  --ash: #5D616D;           /* Accessible Signal Grey ink */
+  --on-accent: #FFFFFF;
+
+  --cobalt: #1A33D6;        /* 04 // ENDFIELD COBALT primary focus */
+  --cobalt-deep: #112299;
+  --cobalt-flare: #6C74E8;  /* 03 // GLITCH PERIWINKLE secondary accent */
+  --azure: #1A33D6;         /* High-contrast cobalt telemetry ink on #E6E8ED */
+  --ambient-ice: #A2BDFF;   /* 02 // CYBER ICE BLUE ambient luminous glow */
+  --phosphor: #1A33D6;      /* Pure palette live signal */
+  --rgb-c: #6C74E8;
+  --rgb-m: #1A33D6;
+  --ember: #383B43;
+
+  --line-dark: rgba(142, 146, 155, 0.42);       /* 05 // SIGNAL GREY structural lines */
+  --line-dark-strong: rgba(56, 59, 67, 0.44);   /* 06 // GRAPHITE DARK frame lines */
+  --line-light: rgba(142, 146, 155, 0.24);
+  --line-light-strong: rgba(162, 189, 255, 0.36);
+  --grid-dark-line: rgba(142, 146, 155, 0.16);
+  --grid-light-line: rgba(162, 189, 255, 0.08);
+  --cobalt-soft: rgba(162, 189, 255, 0.34);     /* Cyber Ice Blue wash */
+  --cobalt-glow: rgba(108, 116, 232, 0.32);
+
+  --surf-void-95: rgba(230, 232, 237, 0.95);
+  --surf-void-92: rgba(230, 232, 237, 0.92);
+  --surf-void-88: rgba(247, 248, 250, 0.88);
+  --surf-void-84: rgba(255, 255, 255, 0.82);
+  --surf-void-72: rgba(238, 240, 245, 0.88);
+  --surf-void-55: rgba(220, 224, 233, 0.65);
+  --surf-abyss-90: rgba(248, 249, 252, 0.94);
+  --surf-abyss-86: rgba(246, 247, 250, 0.90);
+  --surf-abyss-72: rgba(239, 241, 246, 0.88);
+  --surf-abyss-65: rgba(245, 246, 249, 0.84);
+  --surf-chip: rgba(255, 255, 255, 0.90);
+  --surf-marquee-edge: rgba(246, 247, 250, 0.98);
+  --surf-backdrop: rgba(11, 12, 16, 0.58);
+  --surf-scroll-thumb: rgba(56, 59, 67, 0.36);
+  --reticle-hero: rgba(11, 12, 16, 0.62);
+  --scrim-hero-mobile: linear-gradient(180deg, rgba(230, 232, 237, 0.68) 0%, rgba(230, 232, 237, 0.24) 44%, rgba(230, 232, 237, 0.72) 100%);
+  --scrim-hero-desktop: linear-gradient(90deg, rgba(230, 232, 237, 0.82) 0%, rgba(230, 232, 237, 0.44) 38%, rgba(230, 232, 237, 0) 64%);
+
+  --btn-bg: #0B0C10;        /* 07 // VOID BLACK CTA */
+  --btn-text: #E6E8ED;      /* 01 // OFF-WHITE text */
+  --btn-hover-bg: #1A33D6;  /* 04 // ENDFIELD COBALT sweep */
+  --btn-hover-text: #FFFFFF;
+  --btn-ghost-text: #0B0C10;
+  --btn-ghost-border: rgba(56, 59, 67, 0.48);
+  --btn-ghost-hover-bg: #1A33D6;
+  --btn-ghost-hover-text: #FFFFFF;
+
+  /* Inverse Calibration Block — 07 // VOID BLACK on Light Canvas */
+  --inv-bg: #0B0C10;
+  --inv-surface: rgba(22, 24, 31, 0.96);
+  --inv-surface-dim: rgba(56, 59, 67, 0.28);
+  --inv-ink-strong: #E6E8ED;
+  --inv-ink-body: #C5CAD6;
+  --inv-ink-muted: #8E929B; /* 05 // SIGNAL GREY */
+  --inv-line: rgba(142, 146, 155, 0.24);
+  --inv-line-strong: rgba(162, 189, 255, 0.38);
+  --inv-accent: #A2BDFF;    /* 02 // CYBER ICE BLUE readable on Void Black */
+  --inv-btn-bg: #1A33D6;    /* 04 // ENDFIELD COBALT */
+  --inv-btn-hover-bg: #6C74E8; /* 03 // GLITCH PERIWINKLE */
+  --inv-input-bg: #14161D;
+  --inv-placeholder: #8E929B;
+  --inv-error: #FCA5A5;
+  --inv-grid: rgba(142, 146, 155, 0.10);
+  --inv-shadow: rgba(26, 51, 214, 0.22);
+  --inv-progress-track: rgba(142, 146, 155, 0.24);
+  --inv-stipple-a: rgba(142, 146, 155, 0.24);
+  --inv-stipple-b: rgba(162, 189, 255, 0.20);
 }
 
 @media (max-width: 639px) {

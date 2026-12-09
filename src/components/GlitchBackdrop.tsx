@@ -3,6 +3,7 @@ import React, { useEffect, useRef } from 'react';
 export type MontageScene = 'eclipse' | 'entropy' | 'invert' | 'klein' | 'dither';
 
 interface GlitchBackdropProps {
+  theme: 'foundation' | 'cybernetic';
   calmFx: boolean;
   paused?: boolean;
   scene: MontageScene;
@@ -56,15 +57,21 @@ interface Shard {
  * - Concentric ENTROPY target reticles & stark white redaction glitch blocks
  */
 export const GlitchBackdrop: React.FC<GlitchBackdropProps> = ({
+  theme,
   calmFx,
   paused = false,
   scene,
   scanMode,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const themeRef = useRef(theme);
   const sceneRef = useRef<MontageScene>(scene);
   const scanRef = useRef<boolean>(scanMode);
   const pausedRef = useRef<boolean>(paused);
+
+  useEffect(() => {
+    themeRef.current = theme;
+  }, [theme]);
 
   useEffect(() => {
     sceneRef.current = scene;
@@ -138,6 +145,7 @@ export const GlitchBackdrop: React.FC<GlitchBackdropProps> = ({
 
       const activeScene = scanRef.current ? 'dither' : sceneRef.current;
       const intense = activeScene !== 'eclipse';
+      const isCyber = themeRef.current === 'cybernetic';
 
       ctx.clearRect(0, 0, w, h);
 
@@ -169,7 +177,17 @@ export const GlitchBackdrop: React.FC<GlitchBackdropProps> = ({
           const ch = CIPHER_CHARS[charIdx];
 
           if (activeScene === 'invert') {
-            ctx.fillStyle = `rgba(4, 6, 12, ${(fade * 0.45).toFixed(2)})`;
+            ctx.fillStyle = isCyber
+              ? `rgba(230, 232, 237, ${(fade * 0.45).toFixed(2)})`
+              : `rgba(4, 6, 12, ${(fade * 0.45).toFixed(2)})`;
+          } else if (isCyber) {
+            if (col.hue === 'cobalt') {
+              ctx.fillStyle = `rgba(26, 51, 214, ${(fade * baseAlpha * 1.45).toFixed(2)})`;
+            } else if (col.hue === 'phosphor') {
+              ctx.fillStyle = `rgba(108, 116, 232, ${(fade * baseAlpha * 1.35).toFixed(2)})`;
+            } else {
+              ctx.fillStyle = `rgba(56, 59, 67, ${(fade * baseAlpha * 1.15).toFixed(2)})`;
+            }
           } else if (col.hue === 'cobalt') {
             ctx.fillStyle = `rgba(56, 182, 255, ${(fade * baseAlpha * 1.3).toFixed(2)})`;
           } else if (col.hue === 'phosphor') {
@@ -182,11 +200,11 @@ export const GlitchBackdrop: React.FC<GlitchBackdropProps> = ({
           const jitterX = Math.random() > (intense ? 0.82 : 0.96) ? (Math.random() - 0.5) * 18 : 0;
           ctx.fillText(ch, col.x + jitterX, cy);
 
-          // RGB Cyan/Magenta ghost split on head glyph
+          // RGB / Cyber Periwinkle-Cobalt ghost split on head glyph
           if (k === 0 && (intense || Math.random() > 0.72)) {
-            ctx.fillStyle = 'rgba(0, 229, 255, 0.35)';
+            ctx.fillStyle = isCyber ? 'rgba(108, 116, 232, 0.45)' : 'rgba(0, 229, 255, 0.35)';
             ctx.fillText(ch, col.x + jitterX - 3, cy);
-            ctx.fillStyle = 'rgba(232, 56, 245, 0.32)';
+            ctx.fillStyle = isCyber ? 'rgba(26, 51, 214, 0.38)' : 'rgba(232, 56, 245, 0.32)';
             ctx.fillText(ch, col.x + jitterX + 3, cy);
           }
         }
@@ -200,19 +218,29 @@ export const GlitchBackdrop: React.FC<GlitchBackdropProps> = ({
         const tx = ((Math.sin(i * 71.3 + Math.floor(frameTick / 6)) * 0.5 + 0.5) * 0.8 + 0.08) * w;
         const ty = ((Math.cos(i * 43.1 + Math.floor(frameTick / 5)) * 0.5 + 0.5) * 0.78 + 0.1) * h;
 
-        // Occasional stark white or Klein-Blue redaction bar behind text
+        // Occasional redaction bar behind text
         if (Math.random() > (intense ? 0.52 : 0.85)) {
-          ctx.fillStyle =
-            i % 2 === 0
-              ? activeScene === 'invert'
-                ? 'rgba(4,6,12,0.85)'
-                : 'rgba(255,255,255,0.82)'
-              : 'rgba(27,66,255,0.72)';
-          ctx.fillRect(tx - 4, ty - 2, tok.length * 7.2 + 10, 14);
-          ctx.fillStyle = i % 2 === 0 && activeScene !== 'invert' ? '#04060C' : '#FFFFFF';
+          if (isCyber) {
+            ctx.fillStyle =
+              i % 2 === 0 ? 'rgba(11, 12, 16, 0.86)' : 'rgba(26, 51, 214, 0.82)';
+            ctx.fillRect(tx - 4, ty - 2, tok.length * 7.2 + 10, 14);
+            ctx.fillStyle = '#E6E8ED';
+          } else {
+            ctx.fillStyle =
+              i % 2 === 0
+                ? activeScene === 'invert'
+                  ? 'rgba(4,6,12,0.85)'
+                  : 'rgba(255,255,255,0.82)'
+                : 'rgba(27,66,255,0.72)';
+            ctx.fillRect(tx - 4, ty - 2, tok.length * 7.2 + 10, 14);
+            ctx.fillStyle = i % 2 === 0 && activeScene !== 'invert' ? '#04060C' : '#FFFFFF';
+          }
         } else {
-          ctx.fillStyle =
-            activeScene === 'invert'
+          ctx.fillStyle = isCyber
+            ? activeScene === 'invert'
+              ? 'rgba(230,232,237,0.65)'
+              : 'rgba(56,59,67,0.42)'
+            : activeScene === 'invert'
               ? 'rgba(4,6,12,0.55)'
               : 'rgba(242,244,248,0.34)';
         }
@@ -239,7 +267,9 @@ export const GlitchBackdrop: React.FC<GlitchBackdropProps> = ({
         ctx.lineTo(-s.size * 0.15, s.size * 0.16);
         ctx.closePath();
         if (activeScene === 'invert') {
-          ctx.fillStyle = 'rgba(4, 6, 12, 0.35)';
+          ctx.fillStyle = isCyber ? 'rgba(230, 232, 237, 0.35)' : 'rgba(4, 6, 12, 0.35)';
+        } else if (isCyber) {
+          ctx.fillStyle = s.white ? 'rgba(108, 116, 232, 0.34)' : 'rgba(26, 51, 214, 0.42)';
         } else if (activeScene === 'klein') {
           ctx.fillStyle = s.white ? 'rgba(255,255,255,0.78)' : 'rgba(27,66,255,0.65)';
         } else {
@@ -257,27 +287,27 @@ export const GlitchBackdrop: React.FC<GlitchBackdropProps> = ({
 
         ctx.save();
         ctx.lineWidth = 1;
-        // Cyan offset ring
-        ctx.strokeStyle = 'rgba(0, 229, 255, 0.42)';
+        // Cyan / Periwinkle offset ring
+        ctx.strokeStyle = isCyber ? 'rgba(108, 116, 232, 0.48)' : 'rgba(0, 229, 255, 0.42)';
         ctx.beginPath();
         ctx.arc(cx - 2.5, cy, rBase, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Magenta/Red offset ring
-        ctx.strokeStyle = 'rgba(232, 56, 245, 0.38)';
+        // Magenta / Cobalt offset ring
+        ctx.strokeStyle = isCyber ? 'rgba(26, 51, 214, 0.44)' : 'rgba(232, 56, 245, 0.38)';
         ctx.beginPath();
         ctx.arc(cx + 2.5, cy, rBase, 0, Math.PI * 2);
         ctx.stroke();
 
         // Inner crosshair + ENTROPY micro-stamp
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+        ctx.strokeStyle = isCyber ? 'rgba(11, 12, 16, 0.42)' : 'rgba(255, 255, 255, 0.45)';
         ctx.beginPath();
         ctx.arc(cx, cy, rBase * 0.62, 0, Math.PI * 2);
         ctx.moveTo(cx - rBase * 1.35, cy);
         ctx.lineTo(cx + rBase * 1.35, cy);
         ctx.stroke();
 
-        ctx.fillStyle = '#FFFFFF';
+        ctx.fillStyle = isCyber ? '#0B0C10' : '#FFFFFF';
         ctx.fillText('ENTROPY // 0.042', cx + rBase * 0.18, cy - 14);
         ctx.restore();
       }
@@ -288,8 +318,11 @@ export const GlitchBackdrop: React.FC<GlitchBackdropProps> = ({
         for (let s = 0; s < sliceCount; s++) {
           const sy = Math.random() * h;
           const sh = 1 + Math.random() * 5;
-          ctx.fillStyle =
-            s % 2 === 0
+          ctx.fillStyle = isCyber
+            ? s % 2 === 0
+              ? 'rgba(26, 51, 214, 0.24)'
+              : 'rgba(162, 189, 255, 0.45)'
+            : s % 2 === 0
               ? 'rgba(27, 66, 255, 0.38)'
               : activeScene === 'invert'
                 ? 'rgba(4, 6, 12, 0.45)'

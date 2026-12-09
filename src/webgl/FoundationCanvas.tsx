@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 
 interface FoundationCanvasProps {
+  theme: 'foundation' | 'cybernetic';
   scanMode: boolean;
   calmFx: boolean;
   paused?: boolean;
@@ -45,6 +46,7 @@ uniform float uKlein;
 uniform float uGlitch;
 uniform float uShockTime;
 uniform float uCalm;
+uniform float uTheme;
 
 float hash21(vec2 p) {
   p = fract(p * vec2(123.34, 456.21));
@@ -169,12 +171,73 @@ vec3 renderScene(vec2 uv, float t) {
   // 7. Fine Starfield / Void Dust
   vec2 grid = floor(uv * vec2(115.0, 68.0));
   float starSeed = hash21(grid);
+  float star = 0.0;
+  float isEmber = step(0.998, starSeed);
   if (starSeed > 0.991) {
     vec2 cellUv = fract(uv * vec2(115.0, 68.0)) - 0.5;
     float twinkle = 0.55 + 0.45 * sin(t * 2.8 + starSeed * 90.0);
-    float star = smoothstep(0.26, 0.02, length(cellUv)) * twinkle;
-    vec3 starCol = starSeed > 0.998 ? vec3(0.83, 0.71, 0.51) : vec3(0.84, 0.92, 1.0);
+    star = smoothstep(0.26, 0.02, length(cellUv)) * twinkle;
+    vec3 starCol = isEmber > 0.5 ? vec3(0.83, 0.71, 0.51) : vec3(0.84, 0.92, 1.0);
     col += starCol * star * 0.75;
+  }
+
+  if (uTheme > 0.001) {
+    // Cybernetic Spectrum: 60% Off-White Canvas (#E6E8ED) + #A2BDFF / #6C74E8 / #1A33D6 + #383B43 / #0B0C10 Void Core
+    vec3 cyber = vec3(0.902, 0.910, 0.929);
+
+    // Crisp Endfield calibration CAD hairlines across light canvas
+    float gridX = smoothstep(0.0028, 0.0, abs(fract(p.x * 1.35 + 0.5) - 0.5));
+    float gridY = smoothstep(0.0028, 0.0, abs(fract(p.y * 1.35 + 0.5) - 0.5));
+    cyber = mix(cyber, vec3(0.557, 0.573, 0.608), max(gridX, gridY) * 0.28);
+
+    // Sculpted Ice-Blue & Periwinkle horizon strata
+    cyber = mix(cyber, vec3(0.635, 0.741, 1.0), strata * 0.44);
+    cyber = mix(cyber, vec3(0.424, 0.455, 0.910), pow(strata, 2.0) * 0.22);
+
+    // Eclipse interior containment well + subtle graphite-periwinkle inner rim
+    float cyberRimGlow = smoothstep(ringRadius - 0.06, ringRadius - 0.012, dist) * innerVoidMask;
+    cyber = mix(cyber, vec3(0.635, 0.741, 1.0), innerVoidMask * 0.34);
+    cyber = mix(cyber, vec3(0.220, 0.231, 0.263), cyberRimGlow * 0.20);
+    cyber = mix(cyber, vec3(0.424, 0.455, 0.910), cyberRimGlow * 0.24);
+
+    // High-contrast Cyber Ice Blue + Glitch Periwinkle corona & Endfield Cobalt eclipse ring
+    cyber = mix(cyber, vec3(0.635, 0.741, 1.0), clamp(outerCorona * 0.74, 0.0, 0.9));
+    cyber = mix(cyber, vec3(0.424, 0.455, 0.910), clamp(outerCorona * 0.44, 0.0, 0.7));
+    cyber = mix(cyber, vec3(0.102, 0.200, 0.839), clamp(intenseBlue * 0.94, 0.0, 0.96));
+    float cyberRingEdge = smoothstep(0.015, 0.0022, abs(dist - ringRadius));
+    cyber = mix(cyber, vec3(0.043, 0.047, 0.063), clamp(cyberRingEdge * 0.86, 0.0, 0.92));
+
+    // Towering vertical Monolith Blade piercing eclipse in Periwinkle halo -> Cobalt body -> Void Black spine
+    float cyberBladeCol = smoothstep(bladeTapering * 1.4, bladeTapering * 0.14, bladeX) * bladeVerticalMask;
+    float cyberBladeSpine = smoothstep(0.008, 0.0015, bladeX) * bladeVerticalMask;
+    cyber = mix(cyber, vec3(0.635, 0.741, 1.0), clamp(bladeAura * 0.72, 0.0, 0.88));
+    cyber = mix(cyber, vec3(0.424, 0.455, 0.910), clamp(bladeAura * 0.45, 0.0, 0.68));
+    cyber = mix(cyber, vec3(0.102, 0.200, 0.839), clamp(cyberBladeCol * 0.96, 0.0, 0.98));
+    cyber = mix(cyber, vec3(0.043, 0.047, 0.063), clamp(cyberBladeSpine * 0.95, 0.0, 1.0));
+
+    // Graphite Dark orbital track + Cobalt/Void satellite moon
+    cyber = mix(cyber, vec3(0.220, 0.231, 0.263), clamp(outerTrack * 0.92, 0.0, 0.86));
+    cyber = mix(cyber, vec3(0.424, 0.455, 0.910), clamp(satHalo * 0.72, 0.0, 0.8));
+    cyber = mix(cyber, vec3(0.102, 0.200, 0.839), satMoon);
+    cyber = mix(cyber, vec3(0.043, 0.047, 0.063), smoothstep(0.016, 0.011, satDist));
+
+    // Crisp Graphite calibration diagonals
+    cyber = mix(cyber, vec3(0.220, 0.231, 0.263), clamp((ray1 + ray2) * 0.65, 0.0, 0.62));
+
+    // Cobalt shockwave ring
+    if (uShockTime > 0.0 && uShockTime < 1.35) {
+      float shockR = uShockTime * 0.98;
+      float shockBand = exp(-abs(dist - shockR) * 38.0) * (1.0 - uShockTime / 1.35);
+      cyber = mix(cyber, vec3(0.102, 0.200, 0.839), clamp(shockBand * 0.95, 0.0, 1.0));
+    }
+
+    // Fine pixel flecks in Glitch Periwinkle & Void Black
+    if (star > 0.01) {
+      vec3 fleck = isEmber > 0.5 ? vec3(0.043, 0.047, 0.063) : vec3(0.424, 0.455, 0.910);
+      cyber = mix(cyber, fleck, clamp(star * 0.72, 0.0, 0.78));
+    }
+
+    col = mix(col, cyber, uTheme);
   }
 
   return col;
@@ -206,14 +269,16 @@ void main() {
     col = clamp(col + edge * shiftPx, 0.0, 1.35);
   }
 
-  // White rectangular redaction / bit-corruption glitch blocks (Frames 124914 & 124923)
+  // White / Void redaction & Cyber pixel-artifact glitch blocks (Frames 124914 & 124923)
   if (glitchPower > 0.14) {
     vec2 blockGrid = floor(uv * vec2(16.0, 26.0));
     float bHash = hash21(blockGrid + floor(t * 14.0));
+    vec3 blockA = mix(vec3(0.98, 0.99, 1.0), vec3(0.424, 0.455, 0.910), uTheme);
+    vec3 blockB = mix(vec3(0.106, 0.259, 1.0), vec3(0.102, 0.200, 0.839), uTheme);
     if (bHash > 0.992 - glitchPower * 0.024) {
-      col = mix(col, vec3(0.98, 0.99, 1.0), 0.9);
+      col = mix(col, blockA, 0.9);
     } else if (bHash > 0.984 - glitchPower * 0.02) {
-      col = mix(col, vec3(0.106, 0.259, 1.0), 0.85);
+      col = mix(col, blockB, 0.85);
     }
   }
 
@@ -224,15 +289,18 @@ void main() {
     float threshold = bayer4x4(floor(gl_FragCoord.xy * 0.5));
 
     float slice = step(0.9, hash21(vec2(floor(gl_FragCoord.y * 0.07), floor(uTime * 15.0))));
+    vec3 hiTone = mix(vec3(0.98, 0.99, 1.0), vec3(0.902, 0.910, 0.929), uTheme);
+    vec3 midTone = mix(vec3(0.085, 0.22, 0.96), vec3(0.635, 0.741, 1.0), uTheme);
+    vec3 lowTone = mix(vec3(0.012, 0.02, 0.07), vec3(0.102, 0.200, 0.839), uTheme);
     vec3 ditherCol;
     if (luma > 0.52 + threshold * 0.26) {
-      ditherCol = vec3(0.98, 0.99, 1.0); // Pure white sliced silhouette
+      ditherCol = hiTone;
     } else if (luma > 0.11 + threshold * 0.34) {
-      ditherCol = vec3(0.085, 0.22, 0.96); // Electric Cobalt broadcast field
+      ditherCol = midTone;
     } else {
-      ditherCol = vec3(0.012, 0.02, 0.07);
+      ditherCol = lowTone;
     }
-    ditherCol += vec3(0.2, 0.4, 1.0) * slice * 0.4;
+    ditherCol = mix(ditherCol, vec3(0.424, 0.455, 0.910), slice * (0.35 + uTheme * 0.25));
     col = mix(col, ditherCol, clamp(uDither, 0.0, 1.0));
   }
 
@@ -242,7 +310,7 @@ void main() {
     vec2 dotUv = fract(gl_FragCoord.xy / 6.0) - 0.5;
     float halftone = smoothstep(0.36, 0.2, length(dotUv));
     vec3 brightBg = mix(vec3(0.93, 0.95, 0.98), vec3(0.76, 0.81, 0.9), halftone * 0.42);
-    vec3 kleinSil = vec3(0.106, 0.259, 0.96);
+    vec3 kleinSil = mix(vec3(0.106, 0.259, 0.96), vec3(0.102, 0.200, 0.839), uTheme);
     vec3 knockout = luma > 0.24 ? kleinSil : brightBg;
     col = mix(col, knockout, clamp(uKlein, 0.0, 1.0));
   }
@@ -258,9 +326,10 @@ void main() {
     col = mix(col, negPaper, clamp(uInvert, 0.0, 1.0));
   }
 
-  // Delicate Vignette (reduced during bright invert/klein states)
+  // Delicate Vignette (balanced perimeter depth for light Cybernetic canvas)
   float vig = smoothstep(1.42, 0.38, length((uv - 0.5) * vec2(1.22, 1.0)));
-  float vigMix = mix(0.64, 1.0, vig);
+  float vigStrength = mix(0.64, 0.89, uTheme);
+  float vigMix = mix(vigStrength, 1.0, vig);
   col *= mix(vigMix, 1.0, max(uInvert, uKlein) * 0.85);
 
   outColor = vec4(col, 1.0);
@@ -280,6 +349,7 @@ function compileShader(gl: WebGL2RenderingContext, type: number, src: string): W
 }
 
 export const FoundationCanvas: React.FC<FoundationCanvasProps> = ({
+  theme,
   scanMode,
   calmFx,
   paused = false,
@@ -292,6 +362,7 @@ export const FoundationCanvas: React.FC<FoundationCanvasProps> = ({
   scrollVelocityRef,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const themeRef = useRef(theme);
   const scanModeRef = useRef(scanMode);
   const calmFxRef = useRef(calmFx);
   const pausedRef = useRef(paused);
@@ -301,6 +372,10 @@ export const FoundationCanvas: React.FC<FoundationCanvasProps> = ({
   const glitchBurstRef = useRef(0);
   const shockStartRef = useRef(-10);
   const pointerRef = useRef({ x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 });
+
+  useEffect(() => {
+    themeRef.current = theme;
+  }, [theme]);
 
   useEffect(() => {
     scanModeRef.current = scanMode;
@@ -379,6 +454,7 @@ export const FoundationCanvas: React.FC<FoundationCanvasProps> = ({
     const uGlitch = gl.getUniformLocation(program, 'uGlitch');
     const uShockTime = gl.getUniformLocation(program, 'uShockTime');
     const uCalm = gl.getUniformLocation(program, 'uCalm');
+    const uTheme = gl.getUniformLocation(program, 'uTheme');
 
     let width = 1;
     let height = 1;
@@ -408,6 +484,7 @@ export const FoundationCanvas: React.FC<FoundationCanvasProps> = ({
     let currentInvert = 0;
     let currentKlein = 0;
     let currentGlitch = 0;
+    let currentTheme = themeRef.current === 'cybernetic' ? 1 : 0;
     const startMs = performance.now();
 
     const render = (nowMs: number) => {
@@ -445,6 +522,8 @@ export const FoundationCanvas: React.FC<FoundationCanvasProps> = ({
       const shockChroma = shockElapsed >= 0 && shockElapsed < 0.38 ? (0.38 - shockElapsed) * 0.032 : 0;
       const targetChroma = vel * 0.014 + shockChroma;
       currentChroma += (targetChroma - currentChroma) * 0.22;
+      const targetTheme = themeRef.current === 'cybernetic' ? 1 : 0;
+      currentTheme += (targetTheme - currentTheme) * (calmFxRef.current ? 1.0 : 0.14);
 
       gl.uniform2f(uResolution, width, height);
       gl.uniform1f(uTime, elapsed);
@@ -457,6 +536,7 @@ export const FoundationCanvas: React.FC<FoundationCanvasProps> = ({
       gl.uniform1f(uGlitch, currentGlitch);
       gl.uniform1f(uShockTime, shockElapsed >= 0 && shockElapsed < 1.4 ? shockElapsed : -1.0);
       gl.uniform1f(uCalm, calmFxRef.current ? 1.0 : 0.0);
+      gl.uniform1f(uTheme, currentTheme);
 
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };

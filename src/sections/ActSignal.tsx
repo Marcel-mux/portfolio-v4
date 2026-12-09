@@ -206,7 +206,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
                   target="_blank"
                   rel="noopener noreferrer"
                   onMouseEnter={() => foundationAudio.hoverTick()}
-                  className="font-mono-tech hud-chamfer-sm flex items-center justify-between border border-[var(--line-dark)] px-3 py-2.5 text-[10.5px] tracking-[0.14em] text-[var(--silver)] uppercase transition-colors hover:border-[var(--cobalt)] hover:bg-[var(--cobalt)] hover:text-[var(--stark)]"
+                  className="font-mono-tech btn-tactile hud-chamfer-sm flex items-center justify-between border border-[var(--line-dark)] px-3 py-2.5 text-[10.5px] tracking-[0.14em] text-[var(--silver)] uppercase transition-colors hover:border-[var(--cobalt)] hover:bg-[var(--cobalt)] hover:text-[var(--on-accent)]"
                 >
                   <span>{link.label}</span>
                   <span aria-hidden="true">↗</span>
@@ -216,25 +216,25 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
           </div>
         </div>
 
-        {/* RIGHT HALF — STARK WHITE ARCHITECTURAL BLUEPRINT FORM */}
+        {/* RIGHT HALF — INVERSE CALIBRATION FORM */}
         <div
-          className="relative bg-[var(--alabaster)] px-[var(--gutter)] py-[var(--sec-pad)] text-[var(--void)] lg:pr-[max(var(--gutter),calc((100vw-var(--container-max))/2+var(--gutter)))] lg:pl-14"
+          className="relative bg-[var(--inv-bg)] px-[var(--gutter)] py-[var(--sec-pad)] text-[var(--inv-ink-strong)] lg:pr-[max(var(--gutter),calc((100vw-var(--container-max))/2+var(--gutter)))] lg:pl-14"
           style={{
             backgroundImage:
-              'linear-gradient(to right, rgba(4,6,12,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(4,6,12,0.05) 1px, transparent 1px)',
+              'linear-gradient(to right, var(--inv-grid) 1px, transparent 1px), linear-gradient(to bottom, var(--inv-grid) 1px, transparent 1px)',
             backgroundSize: '40px 40px',
           }}
         >
           <div className="relative z-10">
-            <div className="flex items-center justify-between gap-2 border-b border-[var(--line-light)] pb-2.5">
-              <p className="font-mono-tech text-[10.5px] tracking-[0.18em] text-[var(--cobalt)] uppercase">
+            <div className="flex items-center justify-between gap-2 border-b border-[var(--inv-line)] pb-2.5">
+              <p className="font-mono-tech text-[10.5px] tracking-[0.18em] text-[var(--inv-accent)] uppercase">
                 PROJECT BRIEF
               </p>
-              <span className="font-mono-tech text-[9px] tracking-[0.14em] text-[#4C5770] uppercase">
+              <span className="font-mono-tech text-[9px] tracking-[0.14em] text-[var(--inv-ink-muted)] uppercase">
                 REPLY &lt; 24H
               </span>
             </div>
-            <h3 className="font-display mt-3 text-2xl font-bold tracking-[-0.02em] text-[var(--void)] uppercase">
+            <h3 className="font-display mt-3 text-2xl font-bold tracking-[-0.02em] text-[var(--inv-ink-strong)] uppercase">
               Send a Project Brief
             </h3>
 
@@ -242,15 +242,15 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
               <div
                 role="status"
                 aria-live="polite"
-                className="mt-8 border-2 border-[var(--cobalt)] bg-[var(--stark)] p-6"
+                className="mt-8 border-2 border-[var(--inv-accent)] bg-[var(--inv-surface)] p-6"
               >
-                <p className="font-mono-tech text-[11px] tracking-[0.16em] text-[var(--cobalt)] uppercase">
+                <p className="font-mono-tech text-[11px] tracking-[0.16em] text-[var(--inv-accent)] uppercase">
                   ● READY TO SEND // {selectedScope}
                 </p>
-                <p className="font-display mt-2 text-xl font-bold text-[var(--void)]">
+                <p className="font-display mt-2 text-xl font-bold text-[var(--inv-ink-strong)]">
                   Brief prepared for {name.trim()}.
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-[#2C354A]">
+                <p className="mt-2 text-sm leading-relaxed text-[var(--inv-ink-body)]">
                   Your selected channel ({channel === 'whatsapp' ? 'WhatsApp' : 'Email'}) was
                   launched with your prefilled specifications. If your browser blocked the handoff,
                   use any direct option below:
@@ -267,7 +267,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-foundation"
+                    className="hud-chamfer-sm inline-flex items-center gap-2 border border-[var(--inv-line-strong)] bg-[var(--inv-input-bg)] px-5 py-3 font-mono-tech text-[length:var(--text-micro)] tracking-[0.16em] text-[var(--inv-ink-strong)] uppercase transition-colors hover:border-[var(--inv-accent)] hover:bg-[var(--inv-btn-bg)] hover:text-[var(--on-accent)]"
                   >
                     <span>Send via WhatsApp</span>
                     <span aria-hidden="true">↗</span>
@@ -275,7 +275,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
                   <button
                     type="button"
                     onClick={handleCopyBrief}
-                    className="font-mono-tech cursor-pointer border border-[var(--line-light-strong)] px-4 py-2.5 text-[10.5px] tracking-[0.15em] text-[var(--void)] uppercase hover:border-[var(--cobalt)]"
+                    className="font-mono-tech cursor-pointer border border-[var(--inv-line-strong)] px-4 py-2.5 text-[10.5px] tracking-[0.15em] text-[var(--inv-ink-strong)] uppercase hover:border-[var(--inv-accent)]"
                   >
                     {briefCopied ? '● Copied Brief' : 'Copy Brief'}
                   </button>
@@ -285,7 +285,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
                       setSubmitted(false);
                       setBriefCopied(false);
                     }}
-                    className="font-mono-tech cursor-pointer border border-[var(--line-light)] px-4 py-2.5 text-[10.5px] tracking-[0.15em] text-[#4C5770] uppercase hover:border-[var(--cobalt)] hover:text-[var(--void)]"
+                    className="font-mono-tech cursor-pointer border border-[var(--inv-line)] px-4 py-2.5 text-[10.5px] tracking-[0.15em] text-[var(--inv-ink-muted)] uppercase hover:border-[var(--inv-accent)] hover:text-[var(--inv-ink-strong)]"
                   >
                     Edit Brief
                   </button>
@@ -295,7 +295,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
               <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
                 {/* Scope Selector Pills */}
                 <div>
-                  <span className="font-mono-tech block text-[10px] tracking-[0.16em] text-[#4C5770] uppercase">
+                  <span className="font-mono-tech block text-[10px] tracking-[0.16em] text-[var(--inv-ink-muted)] uppercase">
                     ENGAGEMENT SCOPE
                   </span>
                   <div className="mt-2 flex flex-wrap gap-2">
@@ -309,10 +309,10 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
                             setSelectedScope(sc);
                             foundationAudio.clickLock();
                           }}
-                          className={`font-mono-tech hud-chamfer-sm cursor-pointer border px-3 py-1.5 text-[10px] tracking-[0.12em] uppercase transition-colors ${
+                          className={`font-mono-tech btn-tactile-inv hud-chamfer-sm cursor-pointer border px-3 py-1.5 text-[10px] tracking-[0.12em] uppercase transition-colors ${
                             active
-                              ? 'border-[var(--cobalt)] bg-[var(--cobalt)] text-[var(--stark)]'
-                              : 'border-[var(--line-light-strong)] bg-[var(--stark)] text-[var(--void)] hover:border-[var(--cobalt)]'
+                              ? 'border-[var(--inv-btn-bg)] bg-[var(--inv-btn-bg)] text-[var(--on-accent)]'
+                              : 'border-[var(--inv-line-strong)] bg-[var(--inv-input-bg)] text-[var(--inv-ink-strong)] hover:border-[var(--inv-accent)]'
                           }`}
                         >
                           {sc}
@@ -324,7 +324,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <label className="block">
-                    <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#4C5770] uppercase">
+                    <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--inv-ink-muted)] uppercase">
                       NAME *
                     </span>
                     <input
@@ -333,12 +333,12 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name or team"
-                      className="mt-1.5 w-full border border-[var(--line-light-strong)] bg-[var(--stark)] px-3.5 py-2.5 text-sm text-[var(--void)] placeholder:text-[#7E89A1] focus:border-[var(--cobalt)] focus:outline-none"
+                      className="mt-1.5 w-full border border-[var(--inv-line-strong)] bg-[var(--inv-input-bg)] px-3.5 py-2.5 text-sm text-[var(--inv-ink-strong)] placeholder:text-[var(--inv-placeholder)] focus:border-[var(--inv-accent)] focus:outline-none"
                     />
                   </label>
 
                   <label className="block">
-                    <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#4C5770] uppercase">
+                    <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--inv-ink-muted)] uppercase">
                       EMAIL *
                     </span>
                     <input
@@ -347,13 +347,13 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@domain.com"
-                      className="mt-1.5 w-full border border-[var(--line-light-strong)] bg-[var(--stark)] px-3.5 py-2.5 text-sm text-[var(--void)] placeholder:text-[#7E89A1] focus:border-[var(--cobalt)] focus:outline-none"
+                      className="mt-1.5 w-full border border-[var(--inv-line-strong)] bg-[var(--inv-input-bg)] px-3.5 py-2.5 text-sm text-[var(--inv-ink-strong)] placeholder:text-[var(--inv-placeholder)] focus:border-[var(--inv-accent)] focus:outline-none"
                     />
                   </label>
                 </div>
 
                 <label className="block">
-                  <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#4C5770] uppercase">
+                  <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--inv-ink-muted)] uppercase">
                     PROJECT BRIEF *
                   </span>
                   <textarea
@@ -362,12 +362,12 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
                     value={brief}
                     onChange={(e) => setBrief(e.target.value)}
                     placeholder="What are you building, timeline, and key technical constraints..."
-                    className="mt-1.5 w-full resize-y border border-[var(--line-light-strong)] bg-[var(--stark)] px-3.5 py-2.5 text-sm text-[var(--void)] placeholder:text-[#7E89A1] focus:border-[var(--cobalt)] focus:outline-none"
+                    className="mt-1.5 w-full resize-y border border-[var(--inv-line-strong)] bg-[var(--inv-input-bg)] px-3.5 py-2.5 text-sm text-[var(--inv-ink-strong)] placeholder:text-[var(--inv-placeholder)] focus:border-[var(--inv-accent)] focus:outline-none"
                   />
                 </label>
 
                 <div>
-                  <span className="font-mono-tech block text-[10px] tracking-[0.16em] text-[#4C5770] uppercase">
+                  <span className="font-mono-tech block text-[10px] tracking-[0.16em] text-[var(--inv-ink-muted)] uppercase">
                     SEND VIA
                   </span>
                   <div className="mt-2 grid grid-cols-2 gap-2.5">
@@ -384,10 +384,10 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
                             setChannel(opt.id);
                             foundationAudio.clickLock();
                           }}
-                          className={`font-mono-tech hud-chamfer-sm cursor-pointer border px-3 py-2 text-[10px] tracking-[0.14em] uppercase transition-colors ${
+                          className={`font-mono-tech btn-tactile-inv hud-chamfer-sm cursor-pointer border px-3 py-2 text-[10px] tracking-[0.14em] uppercase transition-colors ${
                             active
-                              ? 'border-[var(--void)] bg-[var(--void)] text-[var(--stark)]'
-                              : 'border-[var(--line-light-strong)] bg-[var(--stark)] text-[var(--void)] hover:border-[var(--cobalt)]'
+                              ? 'border-[var(--inv-btn-bg)] bg-[var(--inv-btn-bg)] text-[var(--on-accent)]'
+                              : 'border-[var(--inv-line-strong)] bg-[var(--inv-input-bg)] text-[var(--inv-ink-strong)] hover:border-[var(--inv-accent)]'
                           }`}
                         >
                           {opt.label}
@@ -398,7 +398,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
                 </div>
 
                 {error && (
-                  <p role="alert" className="font-mono-tech text-[11px] text-[#B91C1C]">
+                  <p role="alert" className="font-mono-tech text-[11px] text-[var(--inv-error)]">
                     ! {error}
                   </p>
                 )}
@@ -533,7 +533,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
           <div className="mt-10 overflow-hidden sm:mt-12">
             <div
               aria-hidden="true"
-              className="font-endfield text-center text-[clamp(1.7rem,7.2vw,6.9rem)] leading-[0.9] font-bold tracking-[0.02em] whitespace-nowrap text-transparent uppercase select-none [-webkit-text-stroke:1px_rgba(242,244,248,0.16)] sm:[-webkit-text-stroke:1.25px_rgba(56,182,255,0.22)]"
+              className="footer-outline-wordmark font-endfield text-center text-[clamp(1.7rem,7.2vw,6.9rem)] leading-[0.9] font-bold tracking-[0.02em] whitespace-nowrap text-transparent uppercase select-none"
             >
               THE FOUNDATION
             </div>
@@ -548,7 +548,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({ calmFx, onNavigate, onScro
                 type="button"
                 onClick={onScrollTop}
                 onMouseEnter={() => foundationAudio.hoverTick()}
-                className="hud-chamfer-sm cursor-pointer border border-[var(--line-dark)] bg-[rgba(8,12,23,0.75)] px-2.5 py-1 text-[9.5px] text-[var(--alabaster)] transition-colors hover:border-[var(--azure)] hover:bg-[var(--cobalt)] hover:text-[var(--stark)] sm:px-3 sm:py-1.5 sm:text-[10px]"
+                className="hud-chamfer-sm cursor-pointer border border-[var(--line-dark)] bg-[var(--surf-abyss-72)] px-2.5 py-1 text-[9.5px] text-[var(--alabaster)] transition-colors hover:border-[var(--azure)] hover:bg-[var(--cobalt)] hover:text-[var(--on-accent)] sm:px-3 sm:py-1.5 sm:text-[10px]"
               >
                 RETURN TO APEX ↑
               </button>

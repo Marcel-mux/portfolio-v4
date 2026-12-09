@@ -4,7 +4,7 @@ import { foundationAudio } from './audio/FoundationAudio';
 import { FoundationCanvas } from './webgl/FoundationCanvas';
 import { GlitchBackdrop, type MontageScene } from './components/GlitchBackdrop';
 import { BootPreloader } from './components/BootPreloader';
-import { CinemaFrame, type ExperienceMode } from './components/CinemaFrame';
+import { CinemaFrame, type ExperienceMode, type ThemeVariant } from './components/CinemaFrame';
 import { ImpactCurtain } from './components/ImpactCurtain';
 import { CaseStudyDrawer } from './components/CaseStudyDrawer';
 import { ActHero } from './sections/ActHero';
@@ -23,6 +23,16 @@ export const App: React.FC = () => {
 
   // Default experience mode: MAXIMAL (Sound ON + FX Full); switchable to MINIMAL (Silence + Calm)
   const [experienceMode, setExperienceMode] = useState<ExperienceMode>('maximal');
+  const [theme, setTheme] = useState<ThemeVariant>(() => {
+    if (typeof window === 'undefined') return 'foundation';
+    try {
+      return localStorage.getItem('foundation-theme') === 'cybernetic'
+        ? 'cybernetic'
+        : 'foundation';
+    } catch {
+      return 'foundation';
+    }
+  });
   const scanMode = false;
   const calmFx = experienceMode === 'minimal';
 
@@ -44,6 +54,9 @@ export const App: React.FC = () => {
   const scrollProgressRef = useRef(0);
   const scrollVelocityRef = useRef(0);
   const prevActRef = useRef<string>('hero');
+  const navLockRef = useRef<{ target: string; until: number } | null>(null);
+  const themeRef = useRef<ThemeVariant>(theme);
+  const experienceModeRef = useRef<ExperienceMode>(experienceMode);
   const bootTimersRef = useRef<number[]>([]);
 
   const clearBootTimers = useCallback(() => {
@@ -67,8 +80,75 @@ export const App: React.FC = () => {
   }, [scanMode]);
 
   useEffect(() => {
+    experienceModeRef.current = experienceMode;
     document.documentElement.dataset.calm = String(calmFx);
+  }, [calmFx, experienceMode]);
+
+  // Delegated Foundation glitch press pulse across all interactive buttons & tabs (0 re-renders)
+  useEffect(() => {
+    if (calmFx) return;
+    const activeTimers = new Map<HTMLElement, number>();
+    const selector = '.btn-foundation, .btn-tactile, .btn-tactile-inv, .nav-link-glitch';
+
+    const triggerGlitch = (target: HTMLElement | null) => {
+      if (!target || target.hasAttribute('disabled') || target.getAttribute('aria-disabled') === 'true') {
+        return;
+      }
+      const prev = activeTimers.get(target);
+      if (prev !== undefined) window.clearTimeout(prev);
+      delete target.dataset.glitchPress;
+      void target.offsetWidth;
+      target.dataset.glitchPress = 'true';
+      const id = window.setTimeout(() => {
+        delete target.dataset.glitchPress;
+        activeTimers.delete(target);
+      }, 210);
+      activeTimers.set(target, id);
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      const el = (e.target as Element | null)?.closest<HTMLElement>(selector) ?? null;
+      triggerGlitch(el);
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const el = (e.target as Element | null)?.closest<HTMLElement>(selector) ?? null;
+      triggerGlitch(el);
+    };
+
+    document.addEventListener('pointerdown', onPointerDown, true);
+    document.addEventListener('keydown', onKeyDown, true);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown, true);
+      document.removeEventListener('keydown', onKeyDown, true);
+      activeTimers.forEach((id, el) => {
+        window.clearTimeout(id);
+        delete el.dataset.glitchPress;
+      });
+      activeTimers.clear();
+    };
   }, [calmFx]);
+
+  useEffect(() => {
+    themeRef.current = theme;
+    if (theme === 'cybernetic') {
+      document.documentElement.dataset.theme = 'cybernetic';
+    } else {
+      delete document.documentElement.dataset.theme;
+    }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'cybernetic' ? '#E6E8ED' : '#04060C');
+    }
+    foundationAudio.setThemeTrack(theme);
+    try {
+      localStorage.setItem('foundation-theme', theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
 
   // Deep-link hash support (#/hermes-cockpit)
   useEffect(() => {
@@ -228,6 +308,14 @@ export const App: React.FC = () => {
         nextId = ACT_IDS[ACT_IDS.length - 1];
       }
 
+      const lock = navLockRef.current;
+      if (lock) {
+        if (performance.now() < lock.until && nextId !== lock.target) {
+          return;
+        }
+        navLockRef.current = null;
+      }
+
       if (nextId !== prevActRef.current) {
         prevActRef.current = nextId;
         setActiveAct(nextId);
@@ -250,13 +338,21 @@ export const App: React.FC = () => {
       if (!raf) raf = requestAnimationFrame(measureAct);
     };
 
+    const releaseNavLock = () => {
+      navLockRef.current = null;
+    };
+
     measureAct();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('wheel', releaseNavLock, { passive: true });
+    window.addEventListener('touchstart', releaseNavLock, { passive: true });
 
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
+      window.removeEventListener('wheel', releaseNavLock);
+      window.removeEventListener('touchstart', releaseNavLock);
       if (raf) cancelAnimationFrame(raf);
     };
   }, [calmFx, booted]);
@@ -276,22 +372,49 @@ export const App: React.FC = () => {
     applyModeAudio(experienceMode, false);
   }, []);
 
-  // Keyboard shortcut: M toggles MAXIMAL <-> MINIMAL
+  const handleSelectMode = useCallback(
+    (nextMode: ExperienceMode) => {
+      if (nextMode === experienceModeRef.current) return;
+      experienceModeRef.current = nextMode;
+      setExperienceMode(nextMode);
+      applyModeAudio(nextMode, true);
+      if (nextMode === 'minimal') {
+        foundationAudio.clickLock();
+      }
+    },
+    [applyModeAudio]
+  );
+
+  const handleSelectTheme = useCallback(
+    (nextTheme: ThemeVariant) => {
+      if (nextTheme === themeRef.current) return;
+      themeRef.current = nextTheme;
+      setTheme(nextTheme);
+      foundationAudio.clickLock();
+      if (!calmFx) {
+        foundationAudio.ditherScan();
+        setDitherPulse((n) => n + 1);
+        setGlitchPulse((n) => n + 1);
+      }
+    },
+    [calmFx]
+  );
+
+  // Keyboard shortcuts: M toggles MAXIMAL <-> MINIMAL, T toggles THE FOUNDATION <-> ENFIELD 2.0
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key.toLowerCase() === 'm') {
-        setExperienceMode((prev) => {
-          const next: ExperienceMode = prev === 'maximal' ? 'minimal' : 'maximal';
-          applyModeAudio(next, true);
-          return next;
-        });
+      const k = e.key.toLowerCase();
+      if (k === 'm') {
+        handleSelectMode(experienceModeRef.current === 'maximal' ? 'minimal' : 'maximal');
+      } else if (k === 't') {
+        handleSelectTheme(themeRef.current === 'foundation' ? 'cybernetic' : 'foundation');
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [applyModeAudio]);
+  }, [handleSelectMode, handleSelectTheme]);
 
   const triggerManualInvertBurst = useCallback(() => {
     if (calmFx) {
@@ -412,20 +535,19 @@ export const App: React.FC = () => {
     setBooted(true);
   }, [experienceMode]);
 
-  const handleSelectMode = useCallback(
-    (nextMode: ExperienceMode) => {
-      setExperienceMode(nextMode);
-      applyModeAudio(nextMode, true);
-    },
-    [applyModeAudio]
-  );
-
   const handleNavigate = useCallback(
     (id: string) => {
       foundationAudio.clickLock();
+      if (id !== prevActRef.current) {
+        prevActRef.current = id;
+        setActiveAct(id);
+      }
       if (!calmFx) {
+        navLockRef.current = { target: id, until: performance.now() + 950 };
         setViewportInvertNonce((n) => n + 1);
         setGlitchPulse((n) => n + 1);
+      } else {
+        navLockRef.current = null;
       }
       const target = document.getElementById(id);
       if (target) {
@@ -488,6 +610,7 @@ export const App: React.FC = () => {
 
       {/* Raw WebGL2 Orbital Eclipse Monolith + Invert + Klein Knockout + Bayer 4x4 Dither + Glitch Tears */}
       <FoundationCanvas
+        theme={theme}
         scanMode={scanMode}
         calmFx={calmFx}
         paused={!stageLive || Boolean(selectedProject) || (activeAct === 'doctrine' && !scanMode && !bootExiting)}
@@ -502,6 +625,7 @@ export const App: React.FC = () => {
 
       {/* Living Cycling Background Glitching Text, Origami Shards & ENTROPY Reticles */}
       <GlitchBackdrop
+        theme={theme}
         calmFx={calmFx}
         paused={!stageLive || Boolean(selectedProject) || (activeAct !== 'hero' && !scanMode && !bootExiting)}
         scene={montageScene}
@@ -536,9 +660,11 @@ export const App: React.FC = () => {
       <CinemaFrame
         activeAct={activeAct}
         experienceMode={experienceMode}
+        theme={theme}
         bootSync={bootSyncActive}
         scrollProgressRef={scrollProgressRef}
         onSelectMode={handleSelectMode}
+        onSelectTheme={handleSelectTheme}
         onNavigate={handleNavigate}
       />
 
@@ -566,6 +692,7 @@ export const App: React.FC = () => {
         <ActArchitect
           calmFx={calmFx}
           ready={booted}
+          theme={theme}
           experienceMode={experienceMode}
           onEnsureMaximal={() => handleSelectMode('maximal')}
           onTriggerPulse={triggerPortraitPulse}

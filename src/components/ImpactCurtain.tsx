@@ -16,7 +16,7 @@ export const ImpactCurtain: React.FC<ImpactCurtainProps> = ({ nonce, calmFx }) =
     <div
       key={nonce}
       aria-hidden="true"
-      className="impact-curtain-active pointer-events-none fixed inset-0 z-[85] flex items-center justify-center bg-[var(--stark)]"
+      className="impact-curtain-active pointer-events-none fixed inset-0 z-[85] flex items-center justify-center bg-[#FFFFFF]"
     >
       <WaveformSlashSVG className="impact-slash-active h-28 max-w-none" />
     </div>

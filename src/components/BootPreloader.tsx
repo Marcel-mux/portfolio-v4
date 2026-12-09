@@ -185,7 +185,7 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({
         className={`fixed inset-0 z-[80] flex items-center justify-center overflow-hidden px-6 text-[var(--alabaster)] ${
           glitchExiting
             ? 'pointer-events-none bg-transparent'
-            : `cursor-pointer bg-[#04060C] transition-opacity duration-150 ${
+            : `cursor-pointer bg-[var(--void)] transition-opacity duration-150 ${
                 exiting ? 'pointer-events-none opacity-0' : 'opacity-100'
               }`
         }`}
@@ -196,7 +196,7 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({
             {CURTAIN_SLICES.map((slice, idx) => (
               <div
                 key={idx}
-                className="boot-curtain-slice absolute inset-x-0 bg-[#04060C]"
+                className="boot-curtain-slice absolute inset-x-0 bg-[var(--void)]"
                 style={
                   {
                     top: slice.top,
@@ -220,13 +220,13 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({
           }`}
           style={{
             background:
-              'radial-gradient(circle at 50% 48%, rgba(27,66,255,0.12) 0%, rgba(4,6,12,0) 55%)',
+              'radial-gradient(circle at 50% 48%, var(--cobalt-soft) 0%, transparent 55%)',
           }}
         />
 
         {/* Subtle 4-corner Y-reticles while loading, hidden once slices tear open */}
         {!glitchExiting && (
-          <YReticles color="rgba(242,244,248,0.16)" />
+          <YReticles color="var(--line-dark)" />
         )}
 
         <div
@@ -241,19 +241,19 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({
             className={`h-14 w-14 ${glitchExiting ? 'scale-105' : ''}`}
             aria-hidden="true"
           >
-            <circle cx="32" cy="32" r={radius} stroke="rgba(255,255,255,0.12)" strokeWidth="1.5" />
+            <circle cx="32" cy="32" r={radius} stroke="var(--line-dark)" strokeWidth="1.5" />
             <circle
               cx="32"
               cy="32"
               r={radius}
-              stroke={glitchExiting ? '#00E5FF' : '#38B6FF'}
+              stroke={glitchExiting ? 'var(--rgb-c)' : 'var(--azure)'}
               strokeWidth="2"
               strokeLinecap="round"
               strokeDasharray={circumference}
               strokeDashoffset={dashOffset}
               transform="rotate(-90 32 32)"
             />
-            <path d="M32 15 L34.5 32 L32 49 L29.5 32 Z" fill="#FFFFFF" opacity="0.9" />
+            <path d="M32 15 L34.5 32 L32 49 L29.5 32 Z" fill="var(--stark)" opacity="0.9" />
           </svg>
 
           <span

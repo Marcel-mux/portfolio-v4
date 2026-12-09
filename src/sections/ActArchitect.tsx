@@ -4,13 +4,14 @@ import { TerminalTypewriter } from '../components/TerminalTypewriter';
 import { MeshSchematic } from '../components/MeshSchematic';
 import { StackMarquee } from '../components/StackMarquee';
 import { FoundationMediaPlayer } from '../components/FoundationMediaPlayer';
-import type { ExperienceMode } from '../components/CinemaFrame';
+import type { ExperienceMode, ThemeVariant } from '../components/CinemaFrame';
 import { FoundationCipherSVG, TacticalBrackets, YReticles } from '../components/SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
 
 interface ActArchitectProps {
   calmFx: boolean;
   ready?: boolean;
+  theme?: ThemeVariant;
   experienceMode: ExperienceMode;
   onEnsureMaximal: () => void;
   onTriggerPulse?: () => void;
@@ -26,6 +27,7 @@ const FACTS = [
 export const ActArchitect: React.FC<ActArchitectProps> = ({
   calmFx,
   ready = true,
+  theme = 'foundation',
   experienceMode,
   onEnsureMaximal,
   onTriggerPulse,
@@ -54,7 +56,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
     <section
       id="architect"
       aria-labelledby="architect-heading"
-      className="relative z-10 scroll-mt-[var(--bar-top)] bg-[rgba(4,6,12,0.93)] py-[var(--sec-pad)]"
+      className="relative z-10 scroll-mt-[var(--bar-top)] bg-[var(--surf-void-92)] py-[var(--sec-pad)]"
     >
       <div className="f-container">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-center lg:gap-12">
@@ -132,11 +134,11 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
                   aria-hidden="true"
                   className="pointer-events-none absolute top-[10px] right-8 left-8 z-20 flex items-center justify-between gap-2"
                 >
-                  <span className="font-mono-tech inline-flex items-center gap-1.5 border border-[var(--line-dark)] bg-[rgba(4,6,12,0.74)] px-1.5 py-0.5 text-[8.5px] tracking-[0.14em] text-[var(--alabaster)] uppercase backdrop-blur-[2px]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--phosphor)] shadow-[0_0_6px_var(--phosphor)]" />
+                  <span className="font-mono-tech inline-flex items-center gap-1.5 border border-[rgba(242,244,248,0.2)] bg-[rgba(4,6,12,0.74)] px-1.5 py-0.5 text-[8.5px] tracking-[0.14em] text-[#F2F4F8] uppercase backdrop-blur-[2px]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#2CF2C4] shadow-[0_0_6px_#2CF2C4]" />
                     IKN · UTC+8
                   </span>
-                  <span className="font-mono-tech border border-[var(--line-dark)] bg-[rgba(4,6,12,0.74)] px-1.5 py-0.5 text-[8.5px] tracking-[0.14em] text-[var(--azure)] uppercase backdrop-blur-[2px] transition-colors group-hover:border-[var(--cobalt)] group-hover:text-[var(--stark)]">
+                  <span className="font-mono-tech border border-[rgba(242,244,248,0.2)] bg-[rgba(4,6,12,0.74)] px-1.5 py-0.5 text-[8.5px] tracking-[0.14em] text-[#38B6FF] uppercase backdrop-blur-[2px] transition-colors group-hover:border-[var(--cobalt)] group-hover:text-white">
                     {pulsing ? 'PULSE ACTIVE' : 'PORTRAIT'}
                   </span>
                 </div>
@@ -231,7 +233,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
             </div>
 
             {/* Structured Facts Grid */}
-            <div className="relative border border-[var(--line-dark)] bg-[rgba(8,12,23,0.65)] p-4 sm:p-5">
+            <div className="relative border border-[var(--line-dark)] bg-[var(--surf-abyss-65)] p-4 sm:p-5">
               <div className="mb-3 flex items-center justify-between border-b border-[var(--line-dark)] pb-2">
                 <span className="font-mono-tech text-[9.5px] tracking-[0.16em] text-[var(--azure)] uppercase">
                   PROFILE
@@ -279,6 +281,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
         <div className="mt-6 lg:mt-8">
           <FoundationMediaPlayer
             calmFx={calmFx}
+            theme={theme}
             experienceMode={experienceMode}
             onEnsureMaximal={onEnsureMaximal}
           />
