@@ -75,7 +75,7 @@ const OST_TRACKS: Record<
     caption: 'Continuous ambient synth & D-Phrygian soundtrack — keeps playing as you scroll.',
   },
   cybernetic: {
-    cover: '/assets/media/enfield-2-cover.jpg',
+    cover: '/assets/media/enfield-2-cover.webp',
     coverAlt: 'Enfield 2.0 — Ensemble SIGNAL PRELINK artwork',
     coverPos: 'object-[50%_24%]',
     deckLabel: 'AUDIO DECK // ENFIELD 2.0 OST',

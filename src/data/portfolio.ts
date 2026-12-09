@@ -136,11 +136,11 @@ export const PROJECTS: ProjectItem[] = [
     ],
     frames: [
       {
-        src: '/assets/projects/hermes-cockpit-chat-dark.png',
+        src: '/assets/projects/hermes-cockpit-chat-dark.webp',
         caption: 'LIVE BUILD // MOBILE CHAT & STREAMING VIEW',
       },
       {
-        src: '/assets/projects/hermes-cockpit-settings-dark.png',
+        src: '/assets/projects/hermes-cockpit-settings-dark.webp',
         caption: 'LIVE BUILD // PROFILE & GATEWAY SETTINGS',
       },
     ],
@@ -195,11 +195,11 @@ export const PROJECTS: ProjectItem[] = [
     ],
     frames: [
       {
-        src: '/assets/projects/antigravity-gateway-arch.png',
+        src: '/assets/projects/antigravity-gateway-arch.webp',
         caption: 'LIVE BUILD // SYSTEM ARCHITECTURE DIAGRAM',
       },
       {
-        src: '/assets/projects/antigravity-gateway-cli.png',
+        src: '/assets/projects/antigravity-gateway-cli.webp',
         caption: 'LIVE BUILD // REMOTE CLI SESSION EXECUTION',
       },
     ],
@@ -255,11 +255,11 @@ export const PROJECTS: ProjectItem[] = [
     ],
     frames: [
       {
-        src: '/assets/projects/finpulse-charts.jpg',
+        src: '/assets/projects/finpulse-charts.webp',
         caption: 'LIVE BUILD // RECHARTS NET WORTH & ANALYTICS',
       },
       {
-        src: '/assets/projects/finpulse.jpg',
+        src: '/assets/projects/finpulse.webp',
         caption: 'LIVE BUILD // MULTI-ACCOUNT DASHBOARD',
       },
     ],
@@ -314,11 +314,11 @@ export const PROJECTS: ProjectItem[] = [
     ],
     frames: [
       {
-        src: '/assets/projects/system-architecture.png',
+        src: '/assets/projects/system-architecture.webp',
         caption: 'LIVE BUILD // 9ROUTER & GUARD ARCHITECTURE',
       },
       {
-        src: '/assets/projects/vps-infra-map.png',
+        src: '/assets/projects/vps-infra-map.webp',
         caption: 'LIVE BUILD // SERVICE & PROXY TOPOLOGY',
       },
     ],
@@ -373,11 +373,11 @@ export const PROJECTS: ProjectItem[] = [
     ],
     frames: [
       {
-        src: '/assets/projects/whatsapp-cobra.jpg',
+        src: '/assets/projects/whatsapp-cobra.webp',
         caption: 'LIVE BUILD // WHATSAPP MULTI-BOT ORCHESTRATION',
       },
       {
-        src: '/assets/projects/telegram-agents.jpg',
+        src: '/assets/projects/telegram-agents.webp',
         caption: 'LIVE BUILD // TELEGRAM FORUM AGENT TOPICS',
       },
     ],
@@ -432,11 +432,11 @@ export const PROJECTS: ProjectItem[] = [
     ],
     frames: [
       {
-        src: '/assets/projects/vps-infra-map.png',
+        src: '/assets/projects/vps-infra-map.webp',
         caption: 'LIVE BUILD // 6-NODE MESH & CLOUD TOPOLOGY',
       },
       {
-        src: '/assets/projects/endeavour-neofetch.jpg',
+        src: '/assets/projects/endeavour-neofetch.webp',
         caption: 'LIVE BUILD // LINUX WORKSTATION ENVIRONMENT',
       },
     ],
@@ -492,11 +492,11 @@ export const PROJECTS: ProjectItem[] = [
     ],
     frames: [
       {
-        src: '/assets/projects/nusco-hero.jpg',
+        src: '/assets/projects/nusco-hero.webp',
         caption: 'LIVE BUILD // DARK-ROAST HERO & BEAMS CANVAS',
       },
       {
-        src: '/assets/projects/nusco-menu.jpg',
+        src: '/assets/projects/nusco-menu.webp',
         caption: 'LIVE BUILD // SIGNATURES & INTERACTIVE MENU',
       },
     ],
@@ -552,11 +552,11 @@ export const PROJECTS: ProjectItem[] = [
     ],
     frames: [
       {
-        src: '/assets/projects/ssbikn-hero.jpg',
+        src: '/assets/projects/ssbikn-hero.webp',
         caption: 'LIVE BUILD // 2.5D HERO & STEAM CANVAS',
       },
       {
-        src: '/assets/projects/ssbikn-menu.jpg',
+        src: '/assets/projects/ssbikn-menu.webp',
         caption: 'LIVE BUILD // MENU SHOWCASE & WA ORDER DOCK',
       },
     ],

@@ -92,7 +92,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
               >
                 <div className="portrait-base relative h-full w-full">
                   <img
-                    src="/assets/projects/profile.jpg"
+                    src="/assets/projects/profile.webp"
                     alt="Portrait of Marcelino M. Turangan"
                     loading="lazy"
                     decoding="async"
@@ -103,13 +103,13 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
                   {!calmFx && (
                     <>
                       <img
-                        src="/assets/projects/profile.jpg"
+                        src="/assets/projects/profile.webp"
                         alt=""
                         aria-hidden="true"
                         className="visor-neg-band"
                       />
                       <img
-                        src="/assets/projects/profile.jpg"
+                        src="/assets/projects/profile.webp"
                         alt=""
                         aria-hidden="true"
                         className="visor-tear-shift"
