@@ -308,34 +308,6 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
             }`}
           />
 
-          {/* Orbital Eclipse Ring Overlay */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 120 120"
-            fill="none"
-            className={`pointer-events-none absolute top-[-18%] left-1/2 h-[68%] w-auto -translate-x-1/2 ${
-              isActiveAnim ? 'boot-spin-cw opacity-85' : 'opacity-40'
-            }`}
-          >
-            <circle
-              cx="60"
-              cy="60"
-              r="46"
-              stroke={isCyber ? '#1A33D6' : '#38B6FF'}
-              strokeWidth="1.2"
-              strokeDasharray="24 14 8 18"
-            />
-            <circle
-              cx="60"
-              cy="60"
-              r="38"
-              stroke={isCyber ? '#6C74E8' : '#FFFFFF'}
-              strokeOpacity="0.6"
-              strokeWidth="0.8"
-              strokeDasharray="6 10"
-            />
-          </svg>
-
           {/* Pulsing Corona Glow */}
           <div
             aria-hidden="true"
