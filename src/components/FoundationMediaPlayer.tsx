@@ -259,7 +259,7 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
     <div
       ref={cardRef}
       aria-label={`${isCyber ? 'Enfield 2.0' : 'The Foundation'} OST Media Player`}
-      className="hud-grid-dark relative border border-[var(--line-dark)] bg-[var(--surf-abyss-86)] p-4 sm:p-5"
+      className="relative border border-[var(--line-dark)] bg-[var(--surf-abyss-72)] p-4 shadow-[inset_0_1px_0_var(--line-dark)] backdrop-blur-md sm:p-5"
     >
       <TacticalBrackets color="var(--azure)" size={9} />
 

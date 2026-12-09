@@ -68,7 +68,7 @@ export const MeshSchematic: React.FC<MeshSchematicProps> = ({ calmFx = false }) 
 
   return (
     <div
-      className="hud-grid-dark relative border border-[var(--line-dark)] bg-[var(--surf-abyss-86)] p-4 sm:p-5"
+      className="relative border border-[var(--line-dark)] bg-[var(--surf-abyss-72)] p-4 shadow-[inset_0_1px_0_var(--line-dark)] backdrop-blur-md sm:p-5"
       onMouseEnter={() => setUserPinned(true)}
       onMouseLeave={() => setUserPinned(false)}
     >
@@ -265,7 +265,7 @@ export const MeshSchematic: React.FC<MeshSchematicProps> = ({ calmFx = false }) 
           <div ref={containerRef} className="relative grid grid-cols-1 gap-2 sm:grid-cols-2">
             <span
               aria-hidden="true"
-              className="nav-tab-indicator pointer-events-none absolute top-0 left-0 z-0 will-change-[transform,width]"
+              className="nav-tab-indicator hud-chamfer-sm pointer-events-none absolute top-0 left-0 z-0 will-change-[transform,width]"
               style={getSlidingIndicatorStyle(rect, calmFx)}
             />
             {MESH_NODES.map((node, idx) => {
@@ -277,7 +277,7 @@ export const MeshSchematic: React.FC<MeshSchematicProps> = ({ calmFx = false }) 
                   type="button"
                   onMouseEnter={() => selectNode(idx, false)}
                   onClick={() => selectNode(idx, true)}
-                  className={`btn-tactile relative z-10 flex cursor-pointer items-center justify-between gap-2 border px-3 py-2 text-left transition-colors ${
+                  className={`btn-tactile hud-chamfer-sm relative z-10 flex cursor-pointer items-center justify-between gap-2 border px-3 py-2 text-left transition-colors ${
                     active
                       ? 'border-transparent bg-transparent text-[var(--stark)]'
                       : 'border-[var(--line-dark)] bg-[var(--surf-void-55)] text-[var(--silver)] hover:border-[var(--line-dark-strong)] hover:text-[var(--stark)]'

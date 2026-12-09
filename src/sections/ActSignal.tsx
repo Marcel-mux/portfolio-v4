@@ -40,13 +40,13 @@ export const ActSignal: React.FC<ActSignalProps> = ({
   const [copied, setCopied] = useState(false);
   const [selectedScope, setSelectedScope] = useState(SCOPES[0]);
   const [channel, setChannel] = useState<'email' | 'whatsapp'>('email');
-  const scopeTabs = useSlidingIndicator<HTMLButtonElement>(selectedScope);
-  const channelTabs = useSlidingIndicator<HTMLButtonElement>(channel);
+  const [submitted, setSubmitted] = useState(false);
+  const scopeTabs = useSlidingIndicator<HTMLButtonElement>(selectedScope, submitted);
+  const channelTabs = useSlidingIndicator<HTMLButtonElement>(channel, submitted);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [brief, setBrief] = useState('');
   const [fieldErrors, setFieldErrors] = useState<{ name?: string; email?: string; brief?: string }>({});
-  const [submitted, setSubmitted] = useState(false);
   const [briefCopied, setBriefCopied] = useState(false);
   const [clock, setClock] = useState('--:--:--');
   const nameInputRef = useRef<HTMLInputElement | null>(null);
@@ -78,13 +78,19 @@ export const ActSignal: React.FC<ActSignalProps> = ({
     window.setTimeout(() => setCopied(false), 2600);
   };
 
+  const trimmedEmail = email.trim();
+  const emailRequired = channel === 'email';
+  const briefLen = brief.trim().length;
+
   const formattedBrief = [
     `Scope: ${selectedScope}`,
     `Name: ${name.trim()}`,
-    `Email: ${email.trim()}`,
+    trimmedEmail ? `Email: ${trimmedEmail}` : null,
     '',
     brief.trim(),
-  ].join('\n');
+  ]
+    .filter((line): line is string => line !== null)
+    .join('\n');
 
   const mailtoHref = `mailto:marcelturangan2@gmail.com?subject=${encodeURIComponent(
     `[Project Brief] ${selectedScope} — ${name.trim()}`
@@ -111,11 +117,14 @@ export const ActSignal: React.FC<ActSignalProps> = ({
     if (!name.trim()) {
       nextErrors.name = 'Enter your name or team.';
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail);
+    if (emailRequired && !emailValid) {
       nextErrors.email = 'Enter a valid email address.';
+    } else if (!emailRequired && trimmedEmail && !emailValid) {
+      nextErrors.email = 'Enter a valid email format or leave blank.';
     }
-    if (brief.trim().length < 10) {
-      nextErrors.brief = `Describe your project in at least 10 characters (${brief.trim().length}/10).`;
+    if (briefLen < 10) {
+      nextErrors.brief = `Describe your project in at least 10 characters (${briefLen}/10).`;
     }
     if (nextErrors.name || nextErrors.email || nextErrors.brief) {
       setFieldErrors(nextErrors);
@@ -139,16 +148,20 @@ export const ActSignal: React.FC<ActSignalProps> = ({
     <section
       id="signal"
       aria-labelledby="signal-heading"
-      className="relative z-10 scroll-mt-[var(--bar-top)] border-t border-[var(--line-dark)] bg-[var(--void)]"
+      className="relative z-10 scroll-mt-[var(--bar-top)] border-t border-[var(--line-dark)]"
     >
-      {/* Frame 19 Inspired 50/50 Dark Abyss vs Stark White Blueprint Split */}
+      {/* Frame 19 Inspired 50/50 Frosted Tactical Glass vs Solid Inverse Polarity Split */}
       <div className="grid grid-cols-1 lg:grid-cols-2">
-        {/* LEFT HALF — OBSIDIAN ALTAR */}
-        <div className="relative overflow-hidden border-b border-[var(--line-dark)] bg-[var(--void)] px-[var(--gutter)] py-[var(--sec-pad)] lg:border-r lg:border-b-0 lg:pr-14 lg:pl-[max(var(--gutter),calc((100vw-var(--container-max))/2+var(--gutter)))]">
-          {/* Cobalt starburst aura */}
+        {/* LEFT HALF — CONTINUOUS FROSTED GLASS SURFACE */}
+        <div className="relative overflow-hidden border-b border-[var(--line-dark)] px-[var(--gutter)] py-[var(--sec-pad)] shadow-[inset_0_1px_0_var(--line-dark)] lg:border-r lg:border-b-0 lg:pr-14 lg:pl-[max(var(--gutter),calc((100vw-var(--container-max))/2+var(--gutter)))]">
+          {/* Theme-calibrated atmospheric aura */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(27,66,255,0.38)_0%,transparent_70%)]"
+            className={`pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full ${
+              isCyber
+                ? 'bg-[radial-gradient(circle,rgba(162,189,255,0.42)_0%,transparent_70%)]'
+                : 'bg-[radial-gradient(circle,rgba(27,66,255,0.34)_0%,transparent_70%)]'
+            }`}
           />
 
           <div className="relative z-10">
@@ -186,8 +199,14 @@ export const ActSignal: React.FC<ActSignalProps> = ({
               “Tell me what you are building. Direct reply within 24 hours.”
             </p>
 
-            {/* Click-to-Copy Email Terminal */}
-            <div className="relative mt-10 border border-[var(--line-dark-strong)] bg-[var(--abyss)] p-5">
+            {/* Click-to-Copy Email Terminal (Sharp Frosted Acrylic Layer) */}
+            <div
+              className={`hud-chamfer-sm relative mt-10 border border-[var(--line-dark-strong)] bg-[var(--surf-abyss-72)] p-5 backdrop-blur-md ${
+                isCyber
+                  ? 'shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_14px_34px_rgba(26,51,214,0.08)]'
+                  : 'shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_14px_34px_rgba(4,6,12,0.35)]'
+              }`}
+            >
               <div className="flex items-center justify-between gap-2">
                 <p className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--ash)] uppercase">
                   DIRECT EMAIL
@@ -229,7 +248,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   onMouseEnter={() => foundationAudio.hoverTick()}
-                  className="font-mono-tech btn-tactile hud-chamfer-sm flex items-center justify-between border border-[var(--line-dark)] px-3 py-2.5 text-[10.5px] tracking-[0.14em] text-[var(--silver)] uppercase transition-colors hover:border-[var(--cobalt)] hover:bg-[var(--cobalt)] hover:text-[var(--on-accent)]"
+                  className="font-mono-tech btn-tactile hud-chamfer-sm flex items-center justify-between border border-[var(--line-dark)] bg-[var(--surf-void-55)] px-3 py-2.5 text-[10.5px] tracking-[0.14em] text-[var(--silver)] uppercase backdrop-blur-sm transition-colors hover:border-[var(--cobalt)] hover:bg-[var(--cobalt)] hover:text-[var(--on-accent)]"
                 >
                   <span>{link.label}</span>
                   <span aria-hidden="true">↗</span>
@@ -239,15 +258,20 @@ export const ActSignal: React.FC<ActSignalProps> = ({
           </div>
         </div>
 
-        {/* RIGHT HALF — INVERSE CALIBRATION FORM */}
+        {/* RIGHT HALF — SOLID POLARITY SPEC SHEET FORM */}
         <div
-          className="relative bg-[var(--inv-bg)] px-[var(--gutter)] py-[var(--sec-pad)] text-[var(--inv-ink-strong)] lg:pr-[max(var(--gutter),calc((100vw-var(--container-max))/2+var(--gutter)))] lg:pl-14"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, var(--inv-grid) 1px, transparent 1px), linear-gradient(to bottom, var(--inv-grid) 1px, transparent 1px)',
-            backgroundSize: '40px 40px',
-          }}
+          className="relative overflow-hidden bg-[var(--inv-bg)] px-[var(--gutter)] py-[var(--sec-pad)] text-[var(--inv-ink-strong)] lg:pr-[max(var(--gutter),calc((100vw-var(--container-max))/2+var(--gutter)))] lg:pl-14"
         >
+          {/* Subtle corner atmospheric glow (replaces removed box grid) */}
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full ${
+              isCyber
+                ? 'bg-[radial-gradient(circle,rgba(26,51,214,0.18)_0%,transparent_70%)]'
+                : 'bg-[radial-gradient(circle,rgba(27,66,255,0.10)_0%,transparent_70%)]'
+            }`}
+          />
+
           <div className="relative z-10">
             <div className="flex items-center justify-between gap-2 border-b border-[var(--inv-line)] pb-2.5">
               <p className="font-mono-tech text-[10.5px] tracking-[0.18em] text-[var(--inv-accent)] uppercase">
@@ -261,251 +285,272 @@ export const ActSignal: React.FC<ActSignalProps> = ({
               Send a Project Brief
             </h3>
 
-            {submitted ? (
-              <div
-                role="status"
-                aria-live="polite"
-                className="mt-8 border-2 border-[var(--inv-accent)] bg-[var(--inv-surface)] p-6"
-              >
-                <p className="font-mono-tech text-[11px] tracking-[0.16em] text-[var(--inv-accent)] uppercase">
-                  ● READY TO SEND // {selectedScope}
-                </p>
-                <p className="font-display mt-2 text-xl font-bold text-[var(--inv-ink-strong)]">
-                  Brief prepared for {name.trim()}.
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--inv-ink-body)]">
-                  Your selected channel ({channel === 'whatsapp' ? 'WhatsApp' : 'Email'}) was
-                  launched with your prefilled specifications. If your browser blocked the handoff,
-                  use any direct option below:
-                </p>
-                <div className="mt-5 flex flex-wrap gap-3">
-                  <a
-                    href={mailtoHref}
-                    className="btn-foundation btn-foundation-dark"
-                  >
-                    <span>Open Email Draft</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                  <a
-                    href={whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-tactile-inv hud-chamfer-sm inline-flex items-center gap-2 border border-[var(--inv-line-strong)] bg-[var(--inv-input-bg)] px-5 py-3 font-mono-tech text-[length:var(--text-micro)] tracking-[0.16em] text-[var(--inv-ink-strong)] uppercase transition-colors hover:border-[var(--inv-accent)] hover:bg-[var(--inv-btn-bg)] hover:text-[var(--on-accent)]"
-                  >
-                    <span>Send via WhatsApp</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={handleCopyBrief}
-                    className="font-mono-tech btn-tactile-inv cursor-pointer border border-[var(--inv-line-strong)] px-4 py-2.5 text-[10.5px] tracking-[0.15em] text-[var(--inv-ink-strong)] uppercase hover:border-[var(--inv-accent)]"
-                  >
-                    {briefCopied ? '● Copied Brief' : 'Copy Brief'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setBriefCopied(false);
-                    }}
-                    className="font-mono-tech btn-tactile-inv cursor-pointer border border-[var(--inv-line)] px-4 py-2.5 text-[10.5px] tracking-[0.15em] text-[var(--inv-ink-muted)] uppercase hover:border-[var(--inv-accent)] hover:text-[var(--inv-ink-strong)]"
-                  >
-                    Edit Brief
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
-                {/* Scope Selector Pills */}
-                <div>
-                  <span className="font-mono-tech block text-[10px] tracking-[0.16em] text-[var(--inv-ink-muted)] uppercase">
-                    ENGAGEMENT SCOPE
-                  </span>
-                  <div
-                    ref={scopeTabs.containerRef}
-                    role="radiogroup"
-                    aria-label="Engagement scope"
-                    className="relative mt-2 flex flex-wrap gap-2"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="nav-tab-indicator-inv hud-chamfer-sm pointer-events-none absolute top-0 left-0 z-0 will-change-[transform,width]"
-                      style={getSlidingIndicatorStyle(scopeTabs.rect, calmFx)}
-                    />
-                    {SCOPES.map((sc) => {
-                      const active = selectedScope === sc;
-                      return (
-                        <button
-                          key={sc}
-                          ref={(el) => scopeTabs.setItemRef(sc, el)}
-                          type="button"
-                          role="radio"
-                          aria-checked={active}
-                          onClick={() => {
-                            setSelectedScope(sc);
-                            foundationAudio.clickLock();
-                          }}
-                          className={`font-mono-tech btn-tactile-inv hud-chamfer-sm relative z-10 cursor-pointer border px-3 py-1.5 text-[10px] tracking-[0.12em] uppercase transition-colors ${
-                            active
-                              ? 'border-transparent bg-transparent text-[var(--on-accent)]'
-                              : 'border-[var(--inv-line-strong)] bg-[var(--inv-input-bg)] text-[var(--inv-ink-strong)] hover:border-[var(--inv-accent)]'
-                          }`}
-                        >
-                          {sc}
-                        </button>
-                      );
-                    })}
+            <div className="relative mt-6 border border-[var(--inv-line-strong)] bg-[var(--inv-surface)] p-5 shadow-[0_18px_45px_var(--inv-shadow)] sm:p-6">
+              {submitted ? (
+                <div role="status" aria-live="polite" className="space-y-4">
+                  <p className="font-mono-tech text-[11px] tracking-[0.16em] text-[var(--inv-accent)] uppercase">
+                    ● READY TO SEND // {selectedScope}
+                  </p>
+                  <p className="font-display text-xl font-bold text-[var(--inv-ink-strong)]">
+                    Brief prepared for {name.trim()}.
+                  </p>
+                  <p className="text-sm leading-relaxed text-[var(--inv-ink-body)]">
+                    Your selected channel ({channel === 'whatsapp' ? 'WhatsApp' : 'Email'}) was
+                    launched with your prefilled specifications. If your browser blocked the handoff,
+                    use any direct option below:
+                  </p>
+                  <pre className="font-mono-tech overflow-x-auto border border-[var(--inv-line)] bg-[var(--inv-bg)] p-3.5 text-[11px] leading-relaxed whitespace-pre-wrap text-[var(--inv-ink-body)]">
+                    {formattedBrief}
+                  </pre>
+                  <div className="flex flex-wrap gap-3 pt-1">
+                    <a
+                      href={mailtoHref}
+                      className="btn-foundation btn-foundation-dark"
+                    >
+                      <span>Open Email Draft</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-tactile-inv hud-chamfer-sm inline-flex items-center gap-2 border border-[var(--inv-line-strong)] bg-[var(--inv-input-bg)] px-5 py-3 font-mono-tech text-[length:var(--text-micro)] tracking-[0.16em] text-[var(--inv-ink-strong)] uppercase transition-colors hover:border-[var(--inv-accent)] hover:bg-[var(--inv-btn-bg)] hover:text-[var(--on-accent)]"
+                    >
+                      <span>Send via WhatsApp</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleCopyBrief}
+                      className="font-mono-tech btn-tactile-inv cursor-pointer border border-[var(--inv-line-strong)] px-4 py-2.5 text-[10.5px] tracking-[0.15em] text-[var(--inv-ink-strong)] uppercase hover:border-[var(--inv-accent)]"
+                    >
+                      {briefCopied ? '● Copied Brief' : 'Copy Brief'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSubmitted(false);
+                        setBriefCopied(false);
+                      }}
+                      className="font-mono-tech btn-tactile-inv cursor-pointer border border-[var(--inv-line)] px-4 py-2.5 text-[10.5px] tracking-[0.15em] text-[var(--inv-ink-muted)] uppercase hover:border-[var(--inv-accent)] hover:text-[var(--inv-ink-strong)]"
+                    >
+                      Edit Brief
+                    </button>
                   </div>
                 </div>
-
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <label className="block">
-                    <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--inv-ink-muted)] uppercase">
-                      NAME *
+              ) : (
+                <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                  {/* Symmetrical 2x2 Scope Selector Grid */}
+                  <div>
+                    <span className="font-mono-tech block text-[10px] tracking-[0.16em] text-[var(--inv-ink-muted)] uppercase">
+                      ENGAGEMENT SCOPE
                     </span>
-                    <input
-                      ref={nameInputRef}
-                      type="text"
+                    <div
+                      ref={scopeTabs.containerRef}
+                      role="radiogroup"
+                      aria-label="Engagement scope"
+                      className="relative mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="nav-tab-indicator-inv hud-chamfer-sm pointer-events-none absolute top-0 left-0 z-0 will-change-[transform,width]"
+                        style={getSlidingIndicatorStyle(scopeTabs.rect, calmFx)}
+                      />
+                      {SCOPES.map((sc, idx) => {
+                        const active = selectedScope === sc;
+                        return (
+                          <button
+                            key={sc}
+                            ref={(el) => scopeTabs.setItemRef(sc, el)}
+                            type="button"
+                            role="radio"
+                            aria-checked={active}
+                            onClick={() => {
+                              setSelectedScope(sc);
+                              foundationAudio.clickLock();
+                            }}
+                            className={`font-mono-tech btn-tactile-inv hud-chamfer-sm relative z-10 flex cursor-pointer items-center justify-between gap-2 border px-3 py-2 text-left text-[10px] tracking-[0.1em] uppercase transition-colors ${
+                              active
+                                ? 'border-transparent bg-transparent text-[var(--on-accent)]'
+                                : 'border-[var(--inv-line-strong)] bg-[var(--inv-input-bg)] text-[var(--inv-ink-strong)] hover:border-[var(--inv-accent)]'
+                            }`}
+                          >
+                            <span className="truncate">{sc}</span>
+                            <span
+                              aria-hidden="true"
+                              className={`shrink-0 text-[8.5px] ${
+                                active ? 'opacity-80' : 'text-[var(--inv-ink-muted)]'
+                              }`}
+                            >
+                              0{idx + 1}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <label className="block">
+                      <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--inv-ink-muted)] uppercase">
+                        NAME *
+                      </span>
+                      <input
+                        ref={nameInputRef}
+                        type="text"
+                        required
+                        aria-invalid={Boolean(fieldErrors.name)}
+                        value={name}
+                        onChange={(e) => {
+                          setName(e.target.value);
+                          if (fieldErrors.name) setFieldErrors((fe) => ({ ...fe, name: undefined }));
+                        }}
+                        placeholder="Your name or team"
+                        className={`mt-1.5 w-full border bg-[var(--inv-input-bg)] px-3.5 py-2.5 text-sm text-[var(--inv-ink-strong)] placeholder:text-[var(--inv-placeholder)] focus:outline-none ${
+                          fieldErrors.name
+                            ? 'border-[var(--inv-error)] focus:border-[var(--inv-error)]'
+                            : 'border-[var(--inv-line-strong)] focus:border-[var(--inv-accent)]'
+                        }`}
+                      />
+                      {fieldErrors.name && (
+                        <span role="alert" className="font-mono-tech mt-1 block text-[10px] text-[var(--inv-error)]">
+                          ! {fieldErrors.name}
+                        </span>
+                      )}
+                    </label>
+
+                    <label className="block">
+                      <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--inv-ink-muted)] uppercase">
+                        EMAIL {emailRequired ? '*' : '(OPTIONAL)'}
+                      </span>
+                      <input
+                        ref={emailInputRef}
+                        type="email"
+                        required={emailRequired}
+                        aria-invalid={Boolean(fieldErrors.email)}
+                        value={email}
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          if (fieldErrors.email) setFieldErrors((fe) => ({ ...fe, email: undefined }));
+                        }}
+                        placeholder={emailRequired ? 'you@domain.com' : 'Optional for WhatsApp'}
+                        className={`mt-1.5 w-full border bg-[var(--inv-input-bg)] px-3.5 py-2.5 text-sm text-[var(--inv-ink-strong)] placeholder:text-[var(--inv-placeholder)] focus:outline-none ${
+                          fieldErrors.email
+                            ? 'border-[var(--inv-error)] focus:border-[var(--inv-error)]'
+                            : 'border-[var(--inv-line-strong)] focus:border-[var(--inv-accent)]'
+                        }`}
+                      />
+                      {fieldErrors.email && (
+                        <span role="alert" className="font-mono-tech mt-1 block text-[10px] text-[var(--inv-error)]">
+                          ! {fieldErrors.email}
+                        </span>
+                      )}
+                    </label>
+                  </div>
+
+                  <label className="block">
+                    <span className="flex items-center justify-between gap-2 font-mono-tech text-[10px] tracking-[0.16em] text-[var(--inv-ink-muted)] uppercase">
+                      <span>PROJECT BRIEF *</span>
+                      <span
+                        className={`tabular-nums ${
+                          briefLen >= 10
+                            ? 'font-semibold text-[var(--inv-accent)]'
+                            : 'text-[var(--inv-ink-muted)]'
+                        }`}
+                      >
+                        {briefLen >= 10 ? `● READY · ${briefLen} CHARS` : `${briefLen}/10+ CHARS`}
+                      </span>
+                    </span>
+                    <textarea
+                      ref={briefInputRef}
+                      rows={4}
                       required
-                      aria-invalid={Boolean(fieldErrors.name)}
-                      value={name}
+                      aria-invalid={Boolean(fieldErrors.brief)}
+                      value={brief}
                       onChange={(e) => {
-                        setName(e.target.value);
-                        if (fieldErrors.name) setFieldErrors((fe) => ({ ...fe, name: undefined }));
+                        setBrief(e.target.value);
+                        if (fieldErrors.brief) setFieldErrors((fe) => ({ ...fe, brief: undefined }));
                       }}
-                      placeholder="Your name or team"
-                      className={`mt-1.5 w-full border bg-[var(--inv-input-bg)] px-3.5 py-2.5 text-sm text-[var(--inv-ink-strong)] placeholder:text-[var(--inv-placeholder)] focus:outline-none ${
-                        fieldErrors.name
+                      placeholder="What are you building, timeline, and key technical constraints..."
+                      className={`mt-1.5 w-full resize-y border bg-[var(--inv-input-bg)] px-3.5 py-2.5 text-sm text-[var(--inv-ink-strong)] placeholder:text-[var(--inv-placeholder)] focus:outline-none ${
+                        fieldErrors.brief
                           ? 'border-[var(--inv-error)] focus:border-[var(--inv-error)]'
                           : 'border-[var(--inv-line-strong)] focus:border-[var(--inv-accent)]'
                       }`}
                     />
-                    {fieldErrors.name && (
+                    {fieldErrors.brief && (
                       <span role="alert" className="font-mono-tech mt-1 block text-[10px] text-[var(--inv-error)]">
-                        ! {fieldErrors.name}
+                        ! {fieldErrors.brief}
                       </span>
                     )}
                   </label>
 
-                  <label className="block">
-                    <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--inv-ink-muted)] uppercase">
-                      EMAIL *
+                  <div>
+                    <span className="font-mono-tech block text-[10px] tracking-[0.16em] text-[var(--inv-ink-muted)] uppercase">
+                      SEND VIA
                     </span>
-                    <input
-                      ref={emailInputRef}
-                      type="email"
-                      required
-                      aria-invalid={Boolean(fieldErrors.email)}
-                      value={email}
-                      onChange={(e) => {
-                        setEmail(e.target.value);
-                        if (fieldErrors.email) setFieldErrors((fe) => ({ ...fe, email: undefined }));
-                      }}
-                      placeholder="you@domain.com"
-                      className={`mt-1.5 w-full border bg-[var(--inv-input-bg)] px-3.5 py-2.5 text-sm text-[var(--inv-ink-strong)] placeholder:text-[var(--inv-placeholder)] focus:outline-none ${
-                        fieldErrors.email
-                          ? 'border-[var(--inv-error)] focus:border-[var(--inv-error)]'
-                          : 'border-[var(--inv-line-strong)] focus:border-[var(--inv-accent)]'
-                      }`}
-                    />
-                    {fieldErrors.email && (
-                      <span role="alert" className="font-mono-tech mt-1 block text-[10px] text-[var(--inv-error)]">
-                        ! {fieldErrors.email}
-                      </span>
-                    )}
-                  </label>
-                </div>
-
-                <label className="block">
-                  <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--inv-ink-muted)] uppercase">
-                    PROJECT BRIEF *
-                  </span>
-                  <textarea
-                    ref={briefInputRef}
-                    rows={4}
-                    required
-                    aria-invalid={Boolean(fieldErrors.brief)}
-                    value={brief}
-                    onChange={(e) => {
-                      setBrief(e.target.value);
-                      if (fieldErrors.brief) setFieldErrors((fe) => ({ ...fe, brief: undefined }));
-                    }}
-                    placeholder="What are you building, timeline, and key technical constraints..."
-                    className={`mt-1.5 w-full resize-y border bg-[var(--inv-input-bg)] px-3.5 py-2.5 text-sm text-[var(--inv-ink-strong)] placeholder:text-[var(--inv-placeholder)] focus:outline-none ${
-                      fieldErrors.brief
-                        ? 'border-[var(--inv-error)] focus:border-[var(--inv-error)]'
-                        : 'border-[var(--inv-line-strong)] focus:border-[var(--inv-accent)]'
-                    }`}
-                  />
-                  {fieldErrors.brief && (
-                    <span role="alert" className="font-mono-tech mt-1 block text-[10px] text-[var(--inv-error)]">
-                      ! {fieldErrors.brief}
-                    </span>
-                  )}
-                </label>
-
-                <div>
-                  <span className="font-mono-tech block text-[10px] tracking-[0.16em] text-[var(--inv-ink-muted)] uppercase">
-                    SEND VIA
-                  </span>
-                  <div
-                    ref={channelTabs.containerRef}
-                    role="radiogroup"
-                    aria-label="Send via channel"
-                    className="relative mt-2 grid grid-cols-2 gap-2.5"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="nav-tab-indicator-inv hud-chamfer-sm pointer-events-none absolute top-0 left-0 z-0 will-change-[transform,width]"
-                      style={getSlidingIndicatorStyle(channelTabs.rect, calmFx)}
-                    />
-                    {[
-                      { id: 'email' as const, label: 'Email Client' },
-                      { id: 'whatsapp' as const, label: 'WhatsApp' },
-                    ].map((opt) => {
-                      const active = channel === opt.id;
-                      return (
-                        <button
-                          key={opt.id}
-                          ref={(el) => channelTabs.setItemRef(opt.id, el)}
-                          type="button"
-                          role="radio"
-                          aria-checked={active}
-                          onClick={() => {
-                            setChannel(opt.id);
-                            foundationAudio.clickLock();
-                          }}
-                          className={`font-mono-tech btn-tactile-inv hud-chamfer-sm relative z-10 cursor-pointer border px-3 py-2 text-[10px] tracking-[0.14em] uppercase transition-colors ${
-                            active
-                              ? 'border-transparent bg-transparent text-[var(--on-accent)]'
-                              : 'border-[var(--inv-line-strong)] bg-[var(--inv-input-bg)] text-[var(--inv-ink-strong)] hover:border-[var(--inv-accent)]'
-                          }`}
-                        >
-                          {opt.label}
-                        </button>
-                      );
-                    })}
+                    <div
+                      ref={channelTabs.containerRef}
+                      role="radiogroup"
+                      aria-label="Send via channel"
+                      className="relative mt-2 grid grid-cols-2 gap-2.5"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="nav-tab-indicator-inv hud-chamfer-sm pointer-events-none absolute top-0 left-0 z-0 will-change-[transform,width]"
+                        style={getSlidingIndicatorStyle(channelTabs.rect, calmFx)}
+                      />
+                      {[
+                        { id: 'email' as const, label: 'Email Client' },
+                        { id: 'whatsapp' as const, label: 'WhatsApp' },
+                      ].map((opt) => {
+                        const active = channel === opt.id;
+                        return (
+                          <button
+                            key={opt.id}
+                            ref={(el) => channelTabs.setItemRef(opt.id, el)}
+                            type="button"
+                            role="radio"
+                            aria-checked={active}
+                            onClick={() => {
+                              setChannel(opt.id);
+                              if (opt.id === 'whatsapp' && !email.trim()) {
+                                setFieldErrors((fe) => ({ ...fe, email: undefined }));
+                              }
+                              foundationAudio.clickLock();
+                            }}
+                            className={`font-mono-tech btn-tactile-inv hud-chamfer-sm relative z-10 cursor-pointer border px-3 py-2 text-[10px] tracking-[0.14em] uppercase transition-colors ${
+                              active
+                                ? 'border-transparent bg-transparent text-[var(--on-accent)]'
+                                : 'border-[var(--inv-line-strong)] bg-[var(--inv-input-bg)] text-[var(--inv-ink-strong)] hover:border-[var(--inv-accent)]'
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
 
-                <button
-                  type="submit"
-                  onMouseEnter={() => foundationAudio.hoverTick()}
-                  className="btn-foundation btn-foundation-dark w-full justify-between"
-                >
-                  <span>
-                    {channel === 'whatsapp' ? 'Send Brief via WhatsApp' : 'Send Brief via Email'}
-                  </span>
-                  <span aria-hidden="true">→</span>
-                </button>
-              </form>
-            )}
+                  <button
+                    type="submit"
+                    onMouseEnter={() => foundationAudio.hoverTick()}
+                    className="btn-foundation btn-foundation-dark w-full justify-between"
+                  >
+                    <span>
+                      {channel === 'whatsapp' ? 'Send Brief via WhatsApp' : 'Send Brief via Email'}
+                    </span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </form>
+              )}
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Endfield Tactical 2x2 Mobile / 4-Col Desktop Footer + Outlined Wordmark */}
-      <footer className="relative overflow-hidden border-t border-[var(--line-dark)] bg-[var(--void)] pt-12 pb-8 sm:pt-16 sm:pb-7">
+      {/* Endfield Tactical Frosted Glass Footer + Outlined Wordmark */}
+      <footer className="relative border-t border-[var(--line-dark-strong)] pt-12 pb-[max(2rem,env(safe-area-inset-bottom))] sm:pt-16 sm:pb-[max(1.75rem,env(safe-area-inset-bottom))]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--azure)]/45 to-transparent"
@@ -633,7 +678,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({
                 type="button"
                 onClick={onScrollTop}
                 onMouseEnter={() => foundationAudio.hoverTick()}
-                className="btn-tactile hud-chamfer-sm cursor-pointer border border-[var(--line-dark)] bg-[var(--surf-abyss-72)] px-2.5 py-1 text-[9.5px] text-[var(--alabaster)] transition-colors hover:border-[var(--azure)] hover:bg-[var(--cobalt)] hover:text-[var(--on-accent)] sm:px-3 sm:py-1.5 sm:text-[10px]"
+                className="btn-tactile hud-chamfer-sm cursor-pointer border border-[var(--line-dark)] bg-[var(--surf-abyss-72)] px-2.5 py-1 text-[9.5px] text-[var(--alabaster)] backdrop-blur-sm transition-colors hover:border-[var(--azure)] hover:bg-[var(--cobalt)] hover:text-[var(--on-accent)] sm:px-3 sm:py-1.5 sm:text-[10px]"
               >
                 RETURN TO APEX ↑
               </button>

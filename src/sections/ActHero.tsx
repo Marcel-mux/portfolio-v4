@@ -499,7 +499,7 @@ export const ActHero: React.FC<ActHeroProps> = ({
       {/* Bottom Production Telemetry Strip + Mobile Scroll-Down Cue */}
       <div ref={metricsRef} className="f-container relative z-10 pb-4 will-change-transform sm:pb-6 lg:pb-12">
         <div ref={mouseMetricsRef} className="will-change-transform">
-          <div className="hud-grid-dark relative grid grid-cols-2 gap-4 border border-[var(--line-dark)] bg-[var(--surf-void-84)] p-4 backdrop-blur-md sm:grid-cols-4 sm:px-6 sm:py-5">
+          <div className="relative grid grid-cols-2 gap-4 border border-[var(--line-dark)] bg-[var(--surf-void-84)] p-4 shadow-[inset_0_1px_0_var(--line-dark)] backdrop-blur-md sm:grid-cols-4 sm:px-6 sm:py-5">
           <TacticalBrackets ready={booted} color="var(--azure)" size={8} />
           {HERO_METRICS.map((m, idx) => (
             <div

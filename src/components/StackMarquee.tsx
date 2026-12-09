@@ -250,7 +250,7 @@ export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
   };
 
   return (
-    <div className="relative border border-[var(--line-dark)] bg-[var(--surf-abyss-86)] p-5 sm:p-6">
+    <div className="relative border border-[var(--line-dark)] bg-[var(--surf-abyss-72)] p-5 shadow-[inset_0_1px_0_var(--line-dark)] backdrop-blur-md sm:p-6">
       {/* Header Bar */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line-dark)] pb-3">
         <div className="flex flex-wrap items-center gap-2.5">

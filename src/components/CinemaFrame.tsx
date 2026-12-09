@@ -485,7 +485,7 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
           )}
 
           <div
-            className={`drawer-chamfer-panel hud-grid-dark relative overflow-hidden border p-4 backdrop-blur-xl ${
+            className={`drawer-chamfer-panel relative overflow-hidden border p-4 backdrop-blur-xl ${
               isCyber
                 ? 'border-[#383B43] bg-[#F4F5F8]/96 text-[#0B0C10] shadow-[0_20px_50px_rgba(11,12,16,0.22)]'
                 : 'border-[var(--line-dark-strong)] bg-[#070B14]/96 text-[#F2F4F8] shadow-[0_20px_50px_rgba(4,6,12,0.75)]'

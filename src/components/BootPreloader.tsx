@@ -1,8 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import type { ThemeVariant } from './CinemaFrame';
 import { YReticles } from './SacredVectors';
 
 interface BootPreloaderProps {
   calmFx: boolean;
+  theme?: ThemeVariant;
   onExitStart?: () => void;
   onEnter: () => void;
 }
@@ -95,6 +97,7 @@ const GLITCH_TEAR_BARS = [
  */
 export const BootPreloader: React.FC<BootPreloaderProps> = ({
   calmFx,
+  theme = 'foundation',
   onExitStart,
   onEnter,
 }) => {
@@ -261,7 +264,7 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({
               glitchExiting ? 'text-[var(--rgb-c)]' : 'text-[var(--azure)]'
             }`}
           >
-            {glitchExiting ? 'SIGNAL // BREACH' : 'THE FOUNDATION'}
+            {glitchExiting ? 'SIGNAL // BREACH' : theme === 'cybernetic' ? 'ENFIELD 2.0' : 'THE FOUNDATION'}
           </span>
 
           <p

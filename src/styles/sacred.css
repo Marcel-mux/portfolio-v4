@@ -592,20 +592,6 @@ html[data-theme="cybernetic"] .drawer-select-sweep {
   );
 }
 
-.hud-grid-dark {
-  background-image:
-    linear-gradient(to right, var(--grid-dark-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-dark-line) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-.hud-grid-light {
-  background-image:
-    linear-gradient(to right, var(--grid-light-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-light-line) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
 /* Endfield Tactical L-Bracket Box Glitch Reveal */
 @keyframes hud-box-glitch-slice {
   0% {

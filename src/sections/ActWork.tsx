@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { PROJECTS, type ProjectCategory, type ProjectItem } from '../data/portfolio';
+import type { ThemeVariant } from '../components/CinemaFrame';
 import { CipherText } from '../components/CipherText';
 import { TerminalTypewriter } from '../components/TerminalTypewriter';
 import {
@@ -13,6 +14,7 @@ import { getSlidingIndicatorStyle, useSlidingIndicator } from '../hooks/useSlidi
 
 interface ActWorkProps {
   calmFx: boolean;
+  theme?: ThemeVariant;
   breachNonce?: number;
   onOpenProject: (project: ProjectItem) => void;
   onHoverQuote: (quote: string | null) => void;
@@ -89,12 +91,14 @@ const WorkFilterTabs: React.FC<WorkFilterTabsProps> = ({
 
 export const ActWork: React.FC<ActWorkProps> = ({
   calmFx,
+  theme = 'foundation',
   breachNonce = 0,
   onOpenProject,
   onHoverQuote,
   onFilterSwitch,
   onConstructStep,
 }) => {
+  const isCyber = theme === 'cybernetic';
   const runwayRef = useRef<HTMLElement | null>(null);
   const railFillRef = useRef<HTMLDivElement | null>(null);
   const railDotRef = useRef<HTMLSpanElement | null>(null);
@@ -265,7 +269,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
       <section
         id="work"
         aria-labelledby="work-heading"
-        className="act-work-chamfer relative z-[16] bg-[var(--surf-void-92)] pb-[var(--sec-pad)]"
+        className="act-work-chamfer relative z-[16] bg-[var(--surf-void-84)] pb-[var(--sec-pad)] backdrop-blur-lg"
         style={{ paddingTop: 'calc(var(--sec-pad) + var(--chamfer))' }}
       >
         <div aria-hidden="true" className="act-work-seam-glow" />
@@ -312,7 +316,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
                     onOpenProject(project);
                   }
                 }}
-                className="btn-tactile relative cursor-pointer border border-[var(--line-dark)] bg-[var(--abyss)] p-5 transition-colors hover:border-[var(--cobalt)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--azure)]"
+                className="btn-tactile relative cursor-pointer border border-[var(--line-dark)] bg-[var(--surf-abyss-72)] p-5 shadow-[inset_0_1px_0_var(--line-dark)] backdrop-blur-md transition-colors hover:border-[var(--cobalt)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--azure)]"
               >
                 <div className="mb-3 flex items-center justify-between border-b border-[var(--line-dark)] pb-2">
                   <span className="font-mono-tech text-[9.5px] tracking-[0.14em] text-[var(--azure)] uppercase">
@@ -345,7 +349,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
       id="work"
       aria-labelledby="work-heading"
       style={{ minHeight: `${runwayHeightSvh}svh` }}
-      className="act-work-chamfer relative z-[16] scroll-mt-[var(--bar-top)] bg-[var(--surf-void-95)] pb-14"
+      className="act-work-chamfer relative z-[16] scroll-mt-[var(--bar-top)] bg-[var(--surf-void-84)] pb-14 backdrop-blur-lg"
     >
       {/* Architectural 45° Chamfer Signal Rail + Breach Glow */}
       <div aria-hidden="true" className="act-work-seam-glow" />
@@ -359,7 +363,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
         <div className="f-container flex h-full min-h-0 flex-col justify-center gap-3 sm:gap-4">
           {/* Header + Discipline Filter Bar */}
           <header
-            className={`flex shrink-0 flex-col justify-between gap-3 md:flex-row md:items-end ${
+            className={`flex shrink-0 flex-col justify-between gap-3 border-b border-[var(--line-dark)] pb-3 md:flex-row md:items-end ${
               breaching ? 'work-breach-sync' : ''
             }`}
           >
@@ -476,7 +480,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
             {activeProject && (
               <article
                 key={`mob-work-${activeProject.slug}`}
-                className="hud-grid-dark relative overflow-hidden border border-[var(--line-dark-strong)] bg-[var(--abyss)]"
+                className="relative overflow-hidden border border-[var(--line-dark-strong)] bg-[var(--surf-abyss-72)] shadow-[inset_0_1px_0_var(--line-dark)] backdrop-blur-md"
               >
                 <TacticalBrackets color="var(--azure)" size={9} />
                 <div className="flex items-center justify-between border-b border-[var(--line-dark)] bg-[var(--surf-void-88)] px-4 py-1.5">
@@ -511,7 +515,11 @@ export const ActWork: React.FC<ActWorkProps> = ({
                     style={{ animation: 'klein-knockout-flash 280ms var(--ease-cut) forwards' }}
                   />
                   <YReticles color="#FFFFFF" />
-                  <span className="font-mono-tech absolute bottom-2 left-2 z-20 bg-[rgba(4,6,12,0.86)] px-2 py-0.5 text-[9px] tracking-[0.14em] text-[#38B6FF] uppercase">
+                  <span
+                    className={`font-mono-tech absolute bottom-2 left-2 z-20 bg-[rgba(4,6,12,0.86)] px-2 py-0.5 text-[9px] tracking-[0.14em] uppercase ${
+                      isCyber ? 'text-[#A2BDFF]' : 'text-[#38B6FF]'
+                    }`}
+                  >
                     {activeProject.cipherCode} · {activeProject.year}
                   </span>
                 </button>
@@ -566,7 +574,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
 
           {/* DESKTOP (xl+): Full-Width Split Construct Index + Active Spotlight */}
           <div className="hidden min-h-0 flex-1 grid-cols-[1.08fr_0.92fr] items-center gap-7 xl:grid xl:gap-8">
-            <div className="relative flex max-h-full min-h-0 flex-col border border-[var(--line-dark)] bg-[var(--surf-abyss-72)]">
+            <div className="relative flex max-h-full min-h-0 flex-col border border-[var(--line-dark)] bg-[var(--surf-abyss-72)] shadow-[inset_0_1px_0_var(--line-dark)] backdrop-blur-md">
               <div className="flex shrink-0 items-center justify-between border-b border-[var(--line-dark)] bg-[var(--surf-void-92)] px-3.5 py-2">
                 <span className="font-mono-tech text-[9.5px] tracking-[0.16em] text-[var(--silver)] uppercase">
                   PROJECT INDEX [01–0{visibleProjects.length}]
@@ -646,7 +654,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
             {activeProject && (
               <div
                 key={`desk-work-${activeProject.slug}`}
-                className="hud-grid-dark relative flex max-h-full flex-col overflow-hidden border border-[var(--line-dark-strong)] bg-[var(--abyss)]"
+                className="relative flex max-h-full flex-col overflow-hidden border border-[var(--line-dark-strong)] bg-[var(--surf-abyss-72)] shadow-[inset_0_1px_0_var(--line-dark)] backdrop-blur-md"
               >
                 <TacticalBrackets color="var(--azure)" size={10} />
                 <div className="flex shrink-0 items-center justify-between border-b border-[var(--line-dark)] bg-[var(--surf-void-88)] px-4 py-2">

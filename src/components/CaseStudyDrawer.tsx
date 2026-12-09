@@ -87,7 +87,7 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
         </div>
 
         {/* Diagonal Split Editorial Header (Frame 16) */}
-        <div className="hud-grid-dark relative overflow-hidden border-b border-[var(--line-dark)] bg-[var(--abyss)] px-6 py-10 sm:px-10 sm:py-12">
+        <div className="relative overflow-hidden border-b border-[var(--line-dark)] bg-[var(--abyss)] px-6 py-10 sm:px-10 sm:py-12">
           <div
             aria-hidden="true"
             className="stipple-dark pointer-events-none absolute top-0 right-0 h-full w-2/5 opacity-60"

@@ -610,6 +610,7 @@ export const App: React.FC = () => {
       {!booted && (
         <BootPreloader
           calmFx={calmFx}
+          theme={theme}
           onExitStart={handleBootExitStart}
           onEnter={handleEnterBoot}
         />
@@ -641,6 +642,7 @@ export const App: React.FC = () => {
 
         <ActWork
           calmFx={calmFx}
+          theme={theme}
           breachNonce={workBreachNonce}
           onOpenProject={handleOpenProject}
           onHoverQuote={noopQuote}
@@ -650,21 +652,24 @@ export const App: React.FC = () => {
 
         <ActDoctrine calmFx={calmFx} onNavigate={handleNavigate} />
 
-        <ActArchitect
-          calmFx={calmFx}
-          ready={booted}
-          theme={theme}
-          soundEnabled={soundEnabled}
-          onEnableSound={() => handleSetSound(true)}
-          onTriggerPulse={triggerPortraitPulse}
-        />
+        {/* Unified frosted tactical glass surface across Act IV & Act V to prevent inter-section blur seams */}
+        <div className="relative z-10 bg-[var(--surf-void-84)] shadow-[0_4px_0_var(--void)] backdrop-blur-lg">
+          <ActArchitect
+            calmFx={calmFx}
+            ready={booted}
+            theme={theme}
+            soundEnabled={soundEnabled}
+            onEnableSound={() => handleSetSound(true)}
+            onTriggerPulse={triggerPortraitPulse}
+          />
 
-        <ActSignal
-          calmFx={calmFx}
-          theme={theme}
-          onNavigate={handleNavigate}
-          onScrollTop={() => handleNavigate('hero')}
-        />
+          <ActSignal
+            calmFx={calmFx}
+            theme={theme}
+            onNavigate={handleNavigate}
+            onScrollTop={() => handleNavigate('hero')}
+          />
+        </div>
       </main>
 
       {/* Fullscreen Case Study Dossier */}

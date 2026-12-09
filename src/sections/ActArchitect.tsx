@@ -5,7 +5,7 @@ import { MeshSchematic } from '../components/MeshSchematic';
 import { StackMarquee } from '../components/StackMarquee';
 import { FoundationMediaPlayer } from '../components/FoundationMediaPlayer';
 import type { ThemeVariant } from '../components/CinemaFrame';
-import { FoundationCipherSVG, TacticalBrackets, YReticles } from '../components/SacredVectors';
+import { FoundationCipherSVG, YReticles } from '../components/SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
 
 interface ActArchitectProps {
@@ -32,6 +32,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
   onEnableSound,
   onTriggerPulse,
 }) => {
+  const isCyber = theme === 'cybernetic';
   const [pulsing, setPulsing] = useState(false);
   const [pulseCount, setPulseCount] = useState(0);
   const pulseTimerRef = useRef<number | null>(null);
@@ -56,7 +57,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
     <section
       id="architect"
       aria-labelledby="architect-heading"
-      className="relative z-10 scroll-mt-[var(--bar-top)] bg-[var(--surf-void-92)] py-[var(--sec-pad)]"
+      className="relative z-10 scroll-mt-[var(--bar-top)] py-[var(--sec-pad)]"
     >
       <div className="f-container">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-center lg:gap-12">
@@ -138,13 +139,16 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
                     <span className="h-1.5 w-1.5 rounded-full bg-[#2CF2C4] shadow-[0_0_6px_#2CF2C4]" />
                     MUX-01 · ONLINE
                   </span>
-                  <span className="font-mono-tech border border-[rgba(242,244,248,0.2)] bg-[rgba(4,6,12,0.74)] px-1.5 py-0.5 text-[8.5px] tracking-[0.14em] text-[#38B6FF] uppercase backdrop-blur-[2px] transition-colors group-hover:border-[var(--cobalt)] group-hover:text-white">
+                  <span
+                    className={`font-mono-tech border border-[rgba(242,244,248,0.2)] bg-[rgba(4,6,12,0.74)] px-1.5 py-0.5 text-[8.5px] tracking-[0.14em] uppercase backdrop-blur-[2px] transition-colors group-hover:border-[var(--cobalt)] group-hover:text-white ${
+                      isCyber ? 'text-[#A2BDFF]' : 'text-[#38B6FF]'
+                    }`}
+                  >
                     {pulsing ? 'PULSE ACTIVE' : 'PORTRAIT'}
                   </span>
                 </div>
 
                 <YReticles color="#FFFFFF" />
-                <TacticalBrackets color="var(--azure)" size={8} />
               </div>
 
               <figcaption className="font-mono-tech flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line-dark)] bg-[var(--void)] px-4 py-3 text-[10px] tracking-[0.15em] text-[var(--silver)] uppercase">
@@ -187,7 +191,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
 
           {/* Right Column: Editorial Bio + Structured Facts */}
           <div className="space-y-7">
-            <header>
+            <header className="border-b border-[var(--line-dark)] pb-5">
               <div className="mb-3 flex items-center gap-3">
                 <FoundationCipherSVG
                   text="ARCHITECT"
@@ -232,8 +236,8 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
               </p>
             </div>
 
-            {/* Structured Facts Grid */}
-            <div className="relative border border-[var(--line-dark)] bg-[var(--surf-abyss-65)] p-4 sm:p-5">
+            {/* Structured Facts Grid (Frosted Tactical Card) */}
+            <div className="relative border border-[var(--line-dark)] bg-[var(--surf-abyss-72)] p-4 shadow-[inset_0_1px_0_var(--line-dark)] backdrop-blur-md sm:p-5">
               <div className="mb-3 flex items-center justify-between border-b border-[var(--line-dark)] pb-2">
                 <span className="font-mono-tech text-[9.5px] tracking-[0.16em] text-[var(--azure)] uppercase">
                   PROFILE

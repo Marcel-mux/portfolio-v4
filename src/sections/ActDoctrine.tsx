@@ -253,7 +253,7 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
               >
                 <span
                   aria-hidden="true"
-                  className="nav-tab-indicator-inv pointer-events-none absolute top-0 left-0 z-0 will-change-[transform,width]"
+                  className="nav-tab-indicator-inv hud-chamfer-sm pointer-events-none absolute top-0 left-0 z-0 will-change-[transform,width]"
                   style={{
                     ...getSlidingIndicatorStyle(pillarTabs.rect, calmFx),
                     opacity: unlockedCount > 0 && pillarTabs.rect.ready ? 1 : 0,
@@ -271,7 +271,7 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                       aria-selected={isCurrent}
                       onClick={() => jumpToPillar(idx)}
                       onMouseEnter={() => foundationAudio.hoverTick()}
-                      className={`font-mono-tech btn-tactile-inv relative z-10 cursor-pointer border px-2 py-1.5 text-left text-[9.5px] tracking-[0.12em] uppercase transition-colors ${
+                      className={`font-mono-tech btn-tactile-inv hud-chamfer-sm relative z-10 cursor-pointer border px-2 py-1.5 text-left text-[9.5px] tracking-[0.12em] uppercase transition-colors ${
                         isCurrent
                           ? 'border-transparent bg-transparent font-semibold text-[var(--on-accent)]'
                           : locked
