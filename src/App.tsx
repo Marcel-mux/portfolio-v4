@@ -21,8 +21,14 @@ export const App: React.FC = () => {
   const [bootExiting, setBootExiting] = useState<boolean>(false);
   const [heroReveal, setHeroReveal] = useState<boolean>(false);
 
-  // Default experience mode: MAXIMAL (Sound ON + FX Full); switchable to MINIMAL (Silence + Calm)
-  const [experienceMode, setExperienceMode] = useState<ExperienceMode>('maximal');
+  // Visual motion preset defaults to MAXIMAL (respects OS reduced-motion); audio starts opt-in
+  const [experienceMode, setExperienceMode] = useState<ExperienceMode>(() => {
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return 'minimal';
+    }
+    return 'maximal';
+  });
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(false);
   const [theme, setTheme] = useState<ThemeVariant>(() => {
     if (typeof window === 'undefined') return 'foundation';
     try {
@@ -57,6 +63,7 @@ export const App: React.FC = () => {
   const navLockRef = useRef<{ target: string; until: number } | null>(null);
   const themeRef = useRef<ThemeVariant>(theme);
   const experienceModeRef = useRef<ExperienceMode>(experienceMode);
+  const soundEnabledRef = useRef<boolean>(soundEnabled);
   const bootTimersRef = useRef<number[]>([]);
 
   const clearBootTimers = useCallback(() => {
@@ -164,7 +171,7 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('hashchange', syncHash);
   }, []);
 
-  // Automatic PV Director's Cut Background Cycling — scoped to Act I (Hero) so reading/typing in Acts IV–V stays uninterrupted
+  // Subtle background WebGL ambient scene cycle scoped to Act I (avoids intrusive full-screen strobe flashes)
   useEffect(() => {
     if (bootExiting) return;
     if (!booted || calmFx || selectedProject || activeAct !== 'hero') {
@@ -177,77 +184,32 @@ export const App: React.FC = () => {
 
     const runBeat = () => {
       if (document.hidden) return;
-      const mode = cycleIdx % 4;
+      const mode = cycleIdx % 3;
       cycleIdx++;
 
       if (mode === 0) {
-        // ENTROPY Collage + Glitch Text Burst -> Quick Invert Cut (Frames 124923 -> 125319)
         setMontageScene('entropy');
         setGlitchPulse((n) => n + 1);
-        foundationAudio.glitchFlicker();
-
-        timers.push(
-          window.setTimeout(() => {
-            setMontageScene('invert');
-            setInvertPulse((n) => n + 1);
-            setViewportInvertNonce((n) => n + 1);
-          }, 560)
-        );
         timers.push(
           window.setTimeout(() => {
             setMontageScene('eclipse');
-          }, 790)
+          }, 520)
         );
       } else if (mode === 1) {
-        // KLEIN BLUE Knockout Beat (Frame 124948)
-        setMontageScene('klein');
-        setKleinPulse((n) => n + 1);
-        setViewportKleinNonce((n) => n + 1);
-        setGlitchPulse((n) => n + 1);
-        foundationAudio.glitchFlicker();
-
-        timers.push(
-          window.setTimeout(() => {
-            setMontageScene('eclipse');
-          }, 340)
-        );
-      } else if (mode === 2) {
-        // BAYER 4x4 Cobalt Dither Interference (Frame 125040)
         setMontageScene('dither');
         setDitherPulse((n) => n + 1);
-        setGlitchPulse((n) => n + 1);
-        foundationAudio.glitchFlicker();
-
         timers.push(
           window.setTimeout(() => {
             setMontageScene('eclipse');
-          }, 480)
+          }, 420)
         );
       } else {
-        // Sharp White Negative Invert + Glitch Slice (Frames 124944 & 125319)
-        setMontageScene('invert');
-        setInvertPulse((n) => n + 1);
-        setViewportInvertNonce((n) => n + 1);
         setGlitchPulse((n) => n + 1);
-        foundationAudio.glitchFlicker();
-
-        timers.push(
-          window.setTimeout(() => {
-            setMontageScene('klein');
-            setKleinPulse((n) => n + 1);
-          }, 190)
-        );
-        timers.push(
-          window.setTimeout(() => {
-            setMontageScene('eclipse');
-          }, 410)
-        );
       }
     };
 
-    // First subtle PV cycle after entrance transition settles so Hero stays alive
-    const initialTimer = window.setTimeout(runBeat, 2400);
-    const interval = window.setInterval(runBeat, 4400);
+    const initialTimer = window.setTimeout(runBeat, 3200);
+    const interval = window.setInterval(runBeat, 6400);
 
     return () => {
       window.clearTimeout(initialTimer);
@@ -321,12 +283,9 @@ export const App: React.FC = () => {
         setActiveAct(nextId);
 
         if (!calmFx && booted) {
-          setViewportInvertNonce((n) => n + 1);
-          setInvertPulse((n) => n + 1);
           setGlitchPulse((n) => n + 1);
           if (nextId === 'work') {
             setDitherPulse((n) => n + 1);
-            setKleinPulse((n) => n + 1);
             setWorkBreachNonce((n) => n + 1);
           }
           foundationAudio.glitchFlicker();
@@ -357,33 +316,30 @@ export const App: React.FC = () => {
     };
   }, [calmFx, booted]);
 
-  const applyModeAudio = useCallback((mode: ExperienceMode, withClickSfx: boolean) => {
-    if (mode === 'maximal') {
+  const handleSelectMode = useCallback((nextMode: ExperienceMode) => {
+    if (nextMode === experienceModeRef.current) return;
+    experienceModeRef.current = nextMode;
+    setExperienceMode(nextMode);
+    foundationAudio.clickLock();
+  }, []);
+
+  const handleSetSound = useCallback((next: boolean) => {
+    if (next === soundEnabledRef.current) return;
+    soundEnabledRef.current = next;
+    setSoundEnabled(next);
+    if (next) {
       void foundationAudio.enable().then((ok) => {
-        if (ok && withClickSfx) foundationAudio.clickLock();
+        if (ok) foundationAudio.clickLock();
       });
     } else {
+      foundationAudio.clickLock();
       foundationAudio.disable();
     }
   }, []);
 
-  // Arm procedural audio in MAXIMAL mode on initial load (auto-unlocks on first gesture if browser suspends autoplay)
-  useEffect(() => {
-    applyModeAudio(experienceMode, false);
-  }, []);
-
-  const handleSelectMode = useCallback(
-    (nextMode: ExperienceMode) => {
-      if (nextMode === experienceModeRef.current) return;
-      experienceModeRef.current = nextMode;
-      setExperienceMode(nextMode);
-      applyModeAudio(nextMode, true);
-      if (nextMode === 'minimal') {
-        foundationAudio.clickLock();
-      }
-    },
-    [applyModeAudio]
-  );
+  const handleToggleSound = useCallback(() => {
+    handleSetSound(!soundEnabledRef.current);
+  }, [handleSetSound]);
 
   const handleSelectTheme = useCallback(
     (nextTheme: ThemeVariant) => {
@@ -400,7 +356,7 @@ export const App: React.FC = () => {
     [calmFx]
   );
 
-  // Keyboard shortcuts: M toggles MAXIMAL <-> MINIMAL, T toggles THE FOUNDATION <-> ENFIELD 2.0
+  // Keyboard shortcuts: M toggles FX (MAXIMAL <-> MINIMAL), S toggles Sound, T toggles Theme
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
@@ -408,13 +364,15 @@ export const App: React.FC = () => {
       const k = e.key.toLowerCase();
       if (k === 'm') {
         handleSelectMode(experienceModeRef.current === 'maximal' ? 'minimal' : 'maximal');
+      } else if (k === 's') {
+        handleSetSound(!soundEnabledRef.current);
       } else if (k === 't') {
         handleSelectTheme(themeRef.current === 'foundation' ? 'cybernetic' : 'foundation');
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [handleSelectMode, handleSelectTheme]);
+  }, [handleSelectMode, handleSelectTheme, handleSetSound]);
 
   const triggerManualInvertBurst = useCallback(() => {
     if (calmFx) {
@@ -460,7 +418,7 @@ export const App: React.FC = () => {
     clearBootTimers();
     setBootExiting(true);
 
-    if (experienceMode === 'maximal') {
+    if (soundEnabledRef.current) {
       void foundationAudio.enable();
     }
 
@@ -524,27 +482,28 @@ export const App: React.FC = () => {
         setMontageScene('eclipse');
       }, 450)
     );
-  }, [calmFx, clearBootTimers, experienceMode]);
+  }, [calmFx, clearBootTimers]);
 
   const handleEnterBoot = useCallback(() => {
-    if (experienceMode === 'maximal') {
+    if (soundEnabledRef.current) {
       void foundationAudio.enable();
     }
     setHeroReveal(true);
     setBootExiting(false);
     setBooted(true);
-  }, [experienceMode]);
+  }, []);
 
   const handleNavigate = useCallback(
-    (id: string) => {
-      foundationAudio.clickLock();
+    (id: string, opts?: { skipClickSfx?: boolean }) => {
+      if (!opts?.skipClickSfx) {
+        foundationAudio.clickLock();
+      }
       if (id !== prevActRef.current) {
         prevActRef.current = id;
         setActiveAct(id);
       }
       if (!calmFx) {
         navLockRef.current = { target: id, until: performance.now() + 950 };
-        setViewportInvertNonce((n) => n + 1);
         setGlitchPulse((n) => n + 1);
       } else {
         navLockRef.current = null;
@@ -660,10 +619,12 @@ export const App: React.FC = () => {
       <CinemaFrame
         activeAct={activeAct}
         experienceMode={experienceMode}
+        soundEnabled={soundEnabled}
         theme={theme}
         bootSync={bootSyncActive}
         scrollProgressRef={scrollProgressRef}
         onSelectMode={handleSelectMode}
+        onToggleSound={handleToggleSound}
         onSelectTheme={handleSelectTheme}
         onNavigate={handleNavigate}
       />
@@ -693,13 +654,14 @@ export const App: React.FC = () => {
           calmFx={calmFx}
           ready={booted}
           theme={theme}
-          experienceMode={experienceMode}
-          onEnsureMaximal={() => handleSelectMode('maximal')}
+          soundEnabled={soundEnabled}
+          onEnableSound={() => handleSetSound(true)}
           onTriggerPulse={triggerPortraitPulse}
         />
 
         <ActSignal
           calmFx={calmFx}
+          theme={theme}
           onNavigate={handleNavigate}
           onScrollTop={() => handleNavigate('hero')}
         />

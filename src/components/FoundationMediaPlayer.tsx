@@ -47,8 +47,8 @@ const IconVolume = ({ muted, className = 'h-3.5 w-3.5' }: { muted: boolean; clas
 interface FoundationMediaPlayerProps {
   calmFx: boolean;
   theme?: ThemeVariant;
-  experienceMode: 'maximal' | 'minimal';
-  onEnsureMaximal: () => void;
+  soundEnabled: boolean;
+  onEnableSound: () => void;
 }
 
 const OST_TRACKS: Record<
@@ -97,8 +97,8 @@ const formatTime = (sec: number): string => {
 export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
   calmFx,
   theme = 'foundation',
-  experienceMode,
-  onEnsureMaximal,
+  soundEnabled,
+  onEnableSound,
 }) => {
   const track = OST_TRACKS[theme];
   const isCyber = theme === 'cybernetic';
@@ -162,7 +162,7 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
       if (now - lastDraw < 44) return;
       lastDraw = now;
 
-      if (!playing || experienceMode === 'minimal') {
+      if (!playing || !soundEnabled) {
         for (let i = 0; i < 4; i++) {
           const el = miniBarRefs.current[i];
           if (el) el.style.height = '3px';
@@ -198,16 +198,16 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
 
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [playing, calmFx, experienceMode, inView]);
+  }, [playing, calmFx, soundEnabled, inView]);
 
   const handleTogglePlay = async () => {
-    if (playing) {
+    if (playing && soundEnabled) {
       foundationAudio.clickLock();
       foundationAudio.pauseOst(true);
       return;
     }
-    if (experienceMode === 'minimal') {
-      onEnsureMaximal();
+    if (!soundEnabled) {
+      onEnableSound();
     }
     const ok = await foundationAudio.playOst(true);
     if (ok) {
@@ -234,6 +234,7 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
     if (muted || volume <= 0.01) {
       const restore = prevVolumeRef.current > 0.05 ? prevVolumeRef.current : 0.72;
       setMuted(false);
+      if (!soundEnabled) onEnableSound();
       foundationAudio.setOstVolume(restore);
     } else {
       prevVolumeRef.current = volume;
@@ -245,17 +246,19 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
   const handleVolumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const v = parseFloat(e.target.value);
     setMuted(v <= 0.01);
+    if (v > 0.01 && !soundEnabled) onEnableSound();
     if (v > 0.05) prevVolumeRef.current = v;
     foundationAudio.setOstVolume(v);
   };
 
   const progressRatio = duration > 0 ? Math.min(1, Math.max(0, currentTime / duration)) : 0;
-  const isActiveAnim = playing && !calmFx;
+  const isPlaying = playing && soundEnabled;
+  const isActiveAnim = isPlaying && !calmFx;
 
   return (
     <div
       ref={cardRef}
-      aria-label="The Foundation OST Media Player"
+      aria-label={`${isCyber ? 'Enfield 2.0' : 'The Foundation'} OST Media Player`}
       className="hud-grid-dark relative border border-[var(--line-dark)] bg-[var(--surf-abyss-86)] p-4 sm:p-5"
     >
       <TacticalBrackets color="var(--azure)" size={9} />
@@ -269,15 +272,15 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
           <span className="border border-[var(--line-dark)] bg-[var(--surf-void-72)] px-1.5 py-0.5 text-[9px] text-[var(--silver)]">
             ∞ LOOP
           </span>
-          <span className={`flex items-center gap-1.5 ${playing ? 'text-[var(--phosphor)]' : 'text-[var(--ash)]'}`}>
+          <span className={`flex items-center gap-1.5 ${isPlaying ? 'text-[var(--phosphor)]' : 'text-[var(--ash)]'}`}>
             <span
               className={`inline-block h-1.5 w-1.5 rounded-full ${
-                playing
+                isPlaying
                   ? 'mesh-blink bg-[var(--phosphor)] shadow-[0_0_6px_var(--ambient-ice)]'
                   : 'bg-[var(--ash)]'
               }`}
             />
-            {playing ? 'PLAYING' : 'PAUSED'}
+            {isPlaying ? 'PLAYING' : soundEnabled ? 'PAUSED' : 'AUDIO OFF'}
           </span>
         </div>
       </div>
@@ -289,7 +292,7 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
           onClick={handleCoverTrigger}
           role="button"
           tabIndex={0}
-          aria-label={`${playing ? 'Pause' : 'Play'} ${track.title}`}
+          aria-label={`${isPlaying ? 'Pause' : 'Play'} ${track.title}`}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
@@ -349,7 +352,7 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
 
           {/* Top-left Play Hint */}
           <span className="font-mono-tech pointer-events-none absolute top-2.5 left-7 z-20 border border-white/20 bg-[rgba(4,6,12,0.78)] px-2 py-0.5 text-[8.5px] tracking-[0.14em] text-[#F2F4F8] uppercase">
-            {playing ? 'PLAYING · CLICK TO PAUSE' : 'PAUSED · CLICK TO PLAY'}
+            {isPlaying ? 'PLAYING · CLICK TO PAUSE' : soundEnabled ? 'PAUSED · CLICK TO PLAY' : 'SOUND OFF · CLICK TO PLAY'}
           </span>
 
           {/* Live 16-Band Audio Spectrum Overlay */}
@@ -453,10 +456,10 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
               <button
                 type="button"
                 onClick={() => void handleTogglePlay()}
-                aria-label={playing ? 'Pause soundtrack' : 'Play soundtrack'}
+                aria-label={isPlaying ? 'Pause soundtrack' : 'Play soundtrack'}
                 className="btn-tactile hud-chamfer-sm flex cursor-pointer items-center gap-1.5 border border-transparent bg-[var(--cobalt)] px-4 py-2 font-mono-tech text-[10px] font-semibold tracking-[0.14em] text-[var(--on-accent)] uppercase hover:bg-[var(--cobalt-flare)] hover:text-[var(--on-accent)]"
               >
-                {playing ? (
+                {isPlaying ? (
                   <>
                     <IconPause className="h-3.5 w-3.5" />
                     <span>PAUSE</span>
@@ -485,10 +488,10 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
               <button
                 type="button"
                 onClick={handleToggleMute}
-                aria-label={muted ? 'Unmute track' : 'Mute track'}
+                aria-label={!soundEnabled || muted || volume <= 0.01 ? 'Unmute track' : 'Mute track'}
                 className="btn-tactile cursor-pointer border border-transparent p-1 text-[var(--silver)] hover:text-[var(--stark)]"
               >
-                <IconVolume muted={muted || volume <= 0.01} className="h-3.5 w-3.5" />
+                <IconVolume muted={!soundEnabled || muted || volume <= 0.01} className="h-3.5 w-3.5" />
               </button>
               <input
                 type="range"

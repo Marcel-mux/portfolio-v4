@@ -9,6 +9,7 @@ import {
   YReticles,
 } from '../components/SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
+import { getSlidingIndicatorStyle, useSlidingIndicator } from '../hooks/useSlidingIndicator';
 
 interface ActWorkProps {
   calmFx: boolean;
@@ -23,54 +24,68 @@ const CATEGORIES: ProjectCategory[] = ['ALL', 'AI & AGENTS', 'WEB & PWA', 'LINUX
 
 interface WorkFilterTabsProps {
   category: ProjectCategory;
+  calmFx: boolean;
   showCounts?: boolean;
   onSelect: (cat: ProjectCategory) => void;
 }
 
 const WorkFilterTabs: React.FC<WorkFilterTabsProps> = ({
   category,
+  calmFx,
   showCounts = false,
   onSelect,
-}) => (
-  <div
-    role="tablist"
-    aria-label="Filter projects by discipline"
-    className="flex flex-nowrap gap-1.5 overflow-x-auto pb-0.5 md:flex-wrap md:overflow-visible"
-  >
-    {CATEGORIES.map((cat) => {
-      const count =
-        cat === 'ALL'
-          ? PROJECTS.length
-          : PROJECTS.filter((p) => p.category === cat).length;
-      const active = cat === category;
-      return (
-        <button
-          key={cat}
-          type="button"
-          role="tab"
-          aria-selected={active}
-          onClick={() => onSelect(cat)}
-          onMouseEnter={() => foundationAudio.hoverTick()}
-          className={`font-mono-tech btn-tactile hud-chamfer-sm relative shrink-0 cursor-pointer px-2.5 py-1.5 text-[9.5px] tracking-[0.12em] uppercase sm:text-[10px] ${
-            active
-              ? 'nav-tab-indicator font-semibold text-[var(--stark)]'
-              : 'border border-[var(--line-dark)] bg-[var(--abyss)] text-[var(--silver)] hover:border-[var(--stark)] hover:text-[var(--stark)]'
-          }`}
-        >
-          {cat}
-          {showCounts && (
-            <>
-              {' '}
-              <span className={active ? 'text-[var(--azure)]' : 'opacity-65'}>
-                [{count}]
-              </span>
-            </>
-          )}
-        </button>
-      );
-    })}
-  </div>
-);
+}) => {
+  const { containerRef, setItemRef, rect } = useSlidingIndicator<HTMLButtonElement>(category);
+
+  return (
+    <div
+      ref={containerRef}
+      role="tablist"
+      aria-label="Filter projects by discipline"
+      className="relative flex flex-nowrap gap-1.5 overflow-x-auto pb-0.5 md:flex-wrap md:overflow-visible"
+    >
+      <span
+        aria-hidden="true"
+        className="nav-tab-indicator hud-chamfer-sm pointer-events-none absolute top-0 left-0 z-0 will-change-[transform,width]"
+        style={getSlidingIndicatorStyle(rect, calmFx)}
+      />
+
+      {CATEGORIES.map((cat) => {
+        const count =
+          cat === 'ALL'
+            ? PROJECTS.length
+            : PROJECTS.filter((p) => p.category === cat).length;
+        const active = cat === category;
+        return (
+          <button
+            key={cat}
+            ref={(el) => setItemRef(cat, el)}
+            type="button"
+            role="tab"
+            aria-selected={active}
+            onClick={() => onSelect(cat)}
+            onMouseEnter={() => foundationAudio.hoverTick()}
+            className={`font-mono-tech btn-tactile hud-chamfer-sm relative z-10 shrink-0 cursor-pointer border px-2.5 py-1.5 text-[9.5px] tracking-[0.12em] uppercase sm:text-[10px] ${
+              active
+                ? 'border-transparent bg-transparent font-semibold text-[var(--stark)]'
+                : 'border-[var(--line-dark)] bg-[var(--abyss)] text-[var(--silver)] hover:border-[var(--stark)] hover:text-[var(--stark)]'
+            }`}
+          >
+            {cat}
+            {showCounts && (
+              <>
+                {' '}
+                <span className={active ? 'text-[var(--azure)]' : 'opacity-65'}>
+                  [{count}]
+                </span>
+              </>
+            )}
+          </button>
+        );
+      })}
+    </div>
+  );
+};
 
 export const ActWork: React.FC<ActWorkProps> = ({
   calmFx,
@@ -89,6 +104,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
   const [breaching, setBreaching] = useState(false);
   const lastIdxRef = useRef(0);
   const isPinnedActiveRef = useRef(false);
+  const jumpLockRef = useRef<{ targetIdx: number; until: number } | null>(null);
 
   useEffect(() => {
     if (calmFx || breachNonce <= 0) {
@@ -143,6 +159,14 @@ export const ActWork: React.FC<ActWorkProps> = ({
           ? 0
           : Math.min(count - 1, Math.max(0, Math.floor(p * count * 0.9999)));
 
+      const lock = jumpLockRef.current;
+      if (lock) {
+        if (performance.now() < lock.until && nextIdx !== lock.targetIdx) {
+          return;
+        }
+        jumpLockRef.current = null;
+      }
+
       if (inPinnedZone) {
         if (!isPinnedActiveRef.current) {
           isPinnedActiveRef.current = true;
@@ -167,19 +191,28 @@ export const ActWork: React.FC<ActWorkProps> = ({
       if (!raf) raf = requestAnimationFrame(measure);
     };
 
+    const releaseJumpLock = () => {
+      jumpLockRef.current = null;
+    };
+
     measure();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('wheel', releaseJumpLock, { passive: true });
+    window.addEventListener('touchstart', releaseJumpLock, { passive: true });
 
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
+      window.removeEventListener('wheel', releaseJumpLock);
+      window.removeEventListener('touchstart', releaseJumpLock);
       if (raf) cancelAnimationFrame(raf);
     };
   }, [calmFx, visibleProjects, onHoverQuote, onConstructStep]);
 
   const jumpToIndex = (idx: number) => {
     const clamped = Math.min(visibleProjects.length - 1, Math.max(0, idx));
+    jumpLockRef.current = calmFx ? null : { targetIdx: clamped, until: performance.now() + 850 };
     setActiveIdx(clamped);
     lastIdxRef.current = clamped;
     foundationAudio.constructShift(clamped);
@@ -205,16 +238,26 @@ export const ActWork: React.FC<ActWorkProps> = ({
   const handleCategory = (next: ProjectCategory) => {
     foundationAudio.clickLock();
     if (next === category) return;
+    jumpLockRef.current = calmFx ? null : { targetIdx: 0, until: performance.now() + 700 };
     setCategory(next);
     setActiveIdx(0);
     lastIdxRef.current = 0;
     if (!calmFx) {
       foundationAudio.ditherScan();
+      const el = runwayRef.current;
+      if (el) {
+        const rect = el.getBoundingClientRect();
+        // Reset runway scroll back to construct 01 when currently scrolled into the pinned runway
+        if (rect.top < 0) {
+          const topAbs = rect.top + window.scrollY;
+          window.scrollTo({ top: Math.max(0, Math.round(topAbs)), behavior: 'smooth' });
+        }
+      }
     }
     onFilterSwitch();
   };
 
-  const runwayHeightSvh = Math.max(195, visibleProjects.length * 56);
+  const runwayHeightSvh = Math.max(165, visibleProjects.length * 36);
 
   // Calm / Reduced-Motion static layout
   if (calmFx) {
@@ -250,6 +293,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
             </div>
             <WorkFilterTabs
               category={category}
+              calmFx={calmFx}
               onSelect={handleCategory}
             />
           </header>
@@ -258,8 +302,17 @@ export const ActWork: React.FC<ActWorkProps> = ({
             {visibleProjects.map((project) => (
               <article
                 key={project.slug}
+                role="button"
+                tabIndex={0}
+                aria-label={`Inspect ${project.title} dossier`}
                 onClick={() => onOpenProject(project)}
-                className="relative cursor-pointer border border-[var(--line-dark)] bg-[var(--abyss)] p-5 transition-colors hover:border-[var(--cobalt)]"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onOpenProject(project);
+                  }
+                }}
+                className="btn-tactile relative cursor-pointer border border-[var(--line-dark)] bg-[var(--abyss)] p-5 transition-colors hover:border-[var(--cobalt)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--azure)]"
               >
                 <div className="mb-3 flex items-center justify-between border-b border-[var(--line-dark)] pb-2">
                   <span className="font-mono-tech text-[9.5px] tracking-[0.14em] text-[var(--azure)] uppercase">
@@ -272,7 +325,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
                 <img
                   src={project.previewPoster}
                   alt={project.title}
-                  className="mb-4 aspect-[16/11] w-full bg-[#090807] object-contain"
+                  className="mb-4 aspect-[16/11] w-full bg-[var(--slate)] object-contain"
                 />
                 <h3 className="font-display mt-1 text-xl font-bold text-[var(--stark)] uppercase">
                   {project.title}
@@ -302,7 +355,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
       />
 
       {/* STATICALLY PINNED FULL-WIDTH STAGE */}
-      <div className="sticky top-[var(--bar-top)] flex h-[calc(100svh-var(--bar-top)-var(--bar-bot))] flex-col justify-center overflow-y-auto py-4 sm:py-5 xl:overflow-hidden xl:py-4">
+      <div className="sticky top-[var(--bar-top)] flex min-h-[calc(100svh-var(--bar-top)-var(--bar-bot))] flex-col justify-center py-4 sm:py-5 xl:h-[calc(100svh-var(--bar-top)-var(--bar-bot))] xl:overflow-hidden xl:py-4">
         <div className="f-container flex h-full min-h-0 flex-col justify-center gap-3 sm:gap-4">
           {/* Header + Discipline Filter Bar */}
           <header
@@ -330,7 +383,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
                   />
                 </span>
                 <span className="font-mono-tech border border-[var(--cobalt)] bg-[var(--cobalt-soft)] px-2 py-0.5 text-[9px] tracking-[0.14em] text-[var(--stark)] uppercase">
-                  0{safeIdx + 1} / 0{visibleProjects.length}
+                  {String(safeIdx + 1).padStart(2, '0')} / {String(visibleProjects.length).padStart(2, '0')}
                 </span>
               </div>
               <h2
@@ -346,9 +399,10 @@ export const ActWork: React.FC<ActWorkProps> = ({
               </h2>
             </div>
 
-            {/* Filter Tabs with synced theme-aware indicator */}
+            {/* Filter Tabs with synced gliding theme-aware indicator */}
             <WorkFilterTabs
               category={category}
+              calmFx={calmFx}
               showCounts
               onSelect={handleCategory}
             />
@@ -385,7 +439,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
                       type="button"
                       onClick={() => jumpToIndex(idx)}
                       onMouseEnter={() => foundationAudio.hoverTick()}
-                      className={`font-mono-tech flex cursor-pointer items-center gap-1.5 text-[9.5px] tracking-[0.14em] uppercase transition-colors ${
+                      className={`font-mono-tech btn-tactile flex cursor-pointer items-center gap-1.5 text-[9.5px] tracking-[0.14em] uppercase transition-colors ${
                         active
                           ? 'text-[var(--stark)]'
                           : passed
@@ -433,9 +487,11 @@ export const ActWork: React.FC<ActWorkProps> = ({
                     ACTIVE
                   </span>
                 </div>
-                <div
+                <button
+                  type="button"
                   onClick={() => onOpenProject(activeProject)}
-                  className="relative aspect-[16/11] max-h-[clamp(140px,25svh,235px)] w-full cursor-pointer overflow-hidden bg-[var(--void)] sm:max-h-[280px]"
+                  aria-label={`Inspect ${activeProject.title} animated preview`}
+                  className="relative block aspect-[16/11] max-h-[clamp(140px,25svh,235px)] w-full cursor-pointer overflow-hidden bg-[var(--slate)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--azure)] sm:max-h-[280px]"
                 >
                   <video
                     key={activeProject.previewVideo}
@@ -447,7 +503,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
                     playsInline
                     preload="metadata"
                     aria-label={`${activeProject.title} animated showcase`}
-                    className="h-full w-full bg-[#090807] object-contain"
+                    className="h-full w-full bg-[var(--slate)] object-contain"
                   />
                   <span
                     aria-hidden="true"
@@ -458,7 +514,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
                   <span className="font-mono-tech absolute bottom-2 left-2 z-20 bg-[rgba(4,6,12,0.86)] px-2 py-0.5 text-[9px] tracking-[0.14em] text-[#38B6FF] uppercase">
                     {activeProject.cipherCode} · {activeProject.year}
                   </span>
-                </div>
+                </button>
 
                 <div className="space-y-3 p-4 sm:p-5">
                   <div className="flex items-center justify-between gap-3">
@@ -534,7 +590,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
                           }
                         }}
                         onMouseEnter={() => foundationAudio.hoverTick()}
-                        className={`relative flex w-full cursor-pointer items-center justify-between gap-4 px-3.5 py-2 text-left transition-all duration-200 2xl:px-4 2xl:py-2.5 ${
+                        className={`btn-tactile relative flex w-full cursor-pointer items-center justify-between gap-4 px-3.5 py-2 text-left transition-all duration-200 2xl:px-4 2xl:py-2.5 ${
                           isActive
                             ? 'border-l-2 border-[var(--cobalt)] bg-[var(--cobalt-soft)]'
                             : 'border-l-2 border-transparent hover:bg-[var(--surf-void-55)]'
@@ -602,9 +658,11 @@ export const ActWork: React.FC<ActWorkProps> = ({
                   </span>
                 </div>
 
-                <div
+                <button
+                  type="button"
                   onClick={() => onOpenProject(activeProject)}
-                  className="relative aspect-[16/10] max-h-[clamp(150px,28svh,272px)] w-full shrink-0 cursor-pointer overflow-hidden bg-[var(--void)]"
+                  aria-label={`Inspect ${activeProject.title} animated preview`}
+                  className="relative block aspect-[16/10] max-h-[clamp(150px,28svh,272px)] w-full shrink-0 cursor-pointer overflow-hidden bg-[var(--slate)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--azure)]"
                 >
                   <video
                     key={activeProject.previewVideo}
@@ -616,7 +674,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
                     playsInline
                     preload="metadata"
                     aria-label={`${activeProject.title} animated showcase`}
-                    className="h-full w-full bg-[#090807] object-contain"
+                    className="h-full w-full bg-[var(--slate)] object-contain"
                   />
                   <span
                     aria-hidden="true"
@@ -624,7 +682,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
                     style={{ animation: 'klein-knockout-flash 280ms var(--ease-cut) forwards' }}
                   />
                   <YReticles color="#FFFFFF" />
-                </div>
+                </button>
 
                 <div className="space-y-3 p-4 xl:p-5">
                   <div>

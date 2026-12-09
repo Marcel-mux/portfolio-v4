@@ -4,7 +4,7 @@ import { TerminalTypewriter } from '../components/TerminalTypewriter';
 import { MeshSchematic } from '../components/MeshSchematic';
 import { StackMarquee } from '../components/StackMarquee';
 import { FoundationMediaPlayer } from '../components/FoundationMediaPlayer';
-import type { ExperienceMode, ThemeVariant } from '../components/CinemaFrame';
+import type { ThemeVariant } from '../components/CinemaFrame';
 import { FoundationCipherSVG, TacticalBrackets, YReticles } from '../components/SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
 
@@ -12,8 +12,8 @@ interface ActArchitectProps {
   calmFx: boolean;
   ready?: boolean;
   theme?: ThemeVariant;
-  experienceMode: ExperienceMode;
-  onEnsureMaximal: () => void;
+  soundEnabled: boolean;
+  onEnableSound: () => void;
   onTriggerPulse?: () => void;
 }
 
@@ -28,8 +28,8 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
   calmFx,
   ready = true,
   theme = 'foundation',
-  experienceMode,
-  onEnsureMaximal,
+  soundEnabled,
+  onEnableSound,
   onTriggerPulse,
 }) => {
   const [pulsing, setPulsing] = useState(false);
@@ -74,7 +74,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
                 }
               }}
               onMouseEnter={() => foundationAudio.hoverTick()}
-              className={`portrait-frame group relative cursor-crosshair overflow-hidden border border-[var(--line-dark-strong)] bg-[var(--abyss)] transition-colors duration-300 hover:border-[var(--cobalt)] focus:outline-none ${
+              className={`portrait-frame group relative cursor-crosshair overflow-hidden border border-[var(--line-dark-strong)] bg-[var(--abyss)] transition-colors duration-300 hover:border-[var(--cobalt)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--azure)] ${
                 pulsing ? 'portrait-pulsing border-[var(--azure)]' : ''
               }`}
             >
@@ -136,7 +136,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
                 >
                   <span className="font-mono-tech inline-flex items-center gap-1.5 border border-[rgba(242,244,248,0.2)] bg-[rgba(4,6,12,0.74)] px-1.5 py-0.5 text-[8.5px] tracking-[0.14em] text-[#F2F4F8] uppercase backdrop-blur-[2px]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#2CF2C4] shadow-[0_0_6px_#2CF2C4]" />
-                    IKN · UTC+8
+                    MUX-01 · ONLINE
                   </span>
                   <span className="font-mono-tech border border-[rgba(242,244,248,0.2)] bg-[rgba(4,6,12,0.74)] px-1.5 py-0.5 text-[8.5px] tracking-[0.14em] text-[#38B6FF] uppercase backdrop-blur-[2px] transition-colors group-hover:border-[var(--cobalt)] group-hover:text-white">
                     {pulsing ? 'PULSE ACTIVE' : 'PORTRAIT'}
@@ -239,7 +239,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
                   PROFILE
                 </span>
                 <span className="font-mono-tech text-[9px] tracking-[0.14em] text-[var(--silver)] uppercase">
-                  IKN · UTC+8
+                  SOLO ARCHITECT · 24/7 OPS
                 </span>
               </div>
               <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -282,8 +282,8 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
           <FoundationMediaPlayer
             calmFx={calmFx}
             theme={theme}
-            experienceMode={experienceMode}
-            onEnsureMaximal={onEnsureMaximal}
+            soundEnabled={soundEnabled}
+            onEnableSound={onEnableSound}
           />
         </div>
       </div>

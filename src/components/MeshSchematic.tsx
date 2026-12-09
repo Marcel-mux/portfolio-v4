@@ -3,6 +3,7 @@ import { MESH_NODES, type MeshNode } from '../data/portfolio';
 import { CipherText } from './CipherText';
 import { TacticalBrackets } from './SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
+import { getSlidingIndicatorStyle, useSlidingIndicator } from '../hooks/useSlidingIndicator';
 
 interface MeshSchematicProps {
   calmFx?: boolean;
@@ -25,6 +26,7 @@ export const MeshSchematic: React.FC<MeshSchematicProps> = ({ calmFx = false }) 
 
   const selected: MeshNode = MESH_NODES[selectedIdx] ?? MESH_NODES[0];
   const coreNode = MESH_NODES[0];
+  const { containerRef, setItemRef, rect } = useSlidingIndicator<HTMLButtonElement>(selected.id);
 
   useEffect(() => {
     if (!mountedRef.current) {
@@ -260,18 +262,24 @@ export const MeshSchematic: React.FC<MeshSchematicProps> = ({ calmFx = false }) 
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div ref={containerRef} className="relative grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <span
+              aria-hidden="true"
+              className="nav-tab-indicator pointer-events-none absolute top-0 left-0 z-0 will-change-[transform,width]"
+              style={getSlidingIndicatorStyle(rect, calmFx)}
+            />
             {MESH_NODES.map((node, idx) => {
               const active = selected.id === node.id;
               return (
                 <button
                   key={`dir-${node.id}`}
+                  ref={(el) => setItemRef(node.id, el)}
                   type="button"
                   onMouseEnter={() => selectNode(idx, false)}
                   onClick={() => selectNode(idx, true)}
-                  className={`flex cursor-pointer items-center justify-between gap-2 border px-3 py-2 text-left transition-colors ${
+                  className={`btn-tactile relative z-10 flex cursor-pointer items-center justify-between gap-2 border px-3 py-2 text-left transition-colors ${
                     active
-                      ? 'border-[var(--cobalt)] bg-[var(--cobalt-soft)] text-[var(--stark)]'
+                      ? 'border-transparent bg-transparent text-[var(--stark)]'
                       : 'border-[var(--line-dark)] bg-[var(--surf-void-55)] text-[var(--silver)] hover:border-[var(--line-dark-strong)] hover:text-[var(--stark)]'
                   }`}
                 >

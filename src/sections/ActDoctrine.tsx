@@ -4,6 +4,7 @@ import { CipherText } from '../components/CipherText';
 import { TerminalTypewriter } from '../components/TerminalTypewriter';
 import { FoundationCipherSVG, KleinSigilTile } from '../components/SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
+import { getSlidingIndicatorStyle, useSlidingIndicator } from '../hooks/useSlidingIndicator';
 
 interface ActDoctrineProps {
   calmFx: boolean;
@@ -24,9 +25,16 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
   const orbitRef = useRef<SVGGElement | null>(null);
   const [unlockedCount, setUnlockedCount] = useState<number>(calmFx ? 3 : 1);
   const lastSoundIdxRef = useRef<number>(-1);
+  const jumpLockRef = useRef<{ target: number; until: number } | null>(null);
+
+  // Active card index for compact mobile pinned deck (0, 1, or 2)
+  const mobileActiveIdx = Math.min(2, Math.max(0, unlockedCount - 1));
+  const activePillarKey = DOCTRINE_PILLARS[mobileActiveIdx]?.index ?? DOCTRINE_PILLARS[0].index;
+  const pillarTabs = useSlidingIndicator<HTMLButtonElement>(activePillarKey);
 
   useEffect(() => {
     if (calmFx) {
+      jumpLockRef.current = null;
       setUnlockedCount(3);
       return;
     }
@@ -57,6 +65,14 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
         if (p >= THRESHOLDS[i]) nextCount = i + 1;
       }
 
+      const lock = jumpLockRef.current;
+      if (lock) {
+        if (performance.now() < lock.until && nextCount !== lock.target) {
+          return;
+        }
+        jumpLockRef.current = null;
+      }
+
       setUnlockedCount((prev) => {
         if (nextCount > prev) {
           for (let k = prev; k < nextCount; k++) {
@@ -76,23 +92,29 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
       if (!raf) raf = requestAnimationFrame(measure);
     };
 
+    const releaseJumpLock = () => {
+      jumpLockRef.current = null;
+    };
+
     measure();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('wheel', releaseJumpLock, { passive: true });
+    window.addEventListener('touchstart', releaseJumpLock, { passive: true });
 
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
+      window.removeEventListener('wheel', releaseJumpLock);
+      window.removeEventListener('touchstart', releaseJumpLock);
       if (raf) cancelAnimationFrame(raf);
     };
   }, [calmFx]);
 
-  // Active card index for compact mobile pinned deck (0, 1, or 2)
-  const mobileActiveIdx = Math.min(2, Math.max(0, unlockedCount - 1));
-
   // Scroll runway cleanly to the chosen pillar so mobile tab click stays in sync with scroll
   const jumpToPillar = (idx: number) => {
     const targetCount = Math.min(3, Math.max(1, idx + 1));
+    jumpLockRef.current = calmFx ? null : { target: targetCount, until: performance.now() + 850 };
     setUnlockedCount(targetCount);
     lastSoundIdxRef.current = idx;
     foundationAudio.clickLock();
@@ -116,7 +138,7 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
       id="doctrine"
       aria-labelledby="doctrine-heading"
       className={`act-doctrine-clip relative z-20 scroll-mt-[var(--bar-top)] ${
-        calmFx ? 'py-[calc(var(--sec-pad)+28px)]' : 'min-h-[245svh]'
+        calmFx ? 'py-[calc(var(--sec-pad)+28px)]' : 'min-h-[195svh]'
       }`}
     >
       {/* Pinned Sticky Stage */}
@@ -124,7 +146,7 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
         className={
           calmFx
             ? 'relative'
-            : 'sticky top-[var(--bar-top)] flex h-[calc(100svh-var(--bar-top)-var(--bar-bot))] flex-col overflow-y-auto py-5 sm:py-6'
+            : 'sticky top-[var(--bar-top)] flex min-h-[calc(100svh-var(--bar-top)-var(--bar-bot))] flex-col py-5 sm:py-6 xl:h-[calc(100svh-var(--bar-top)-var(--bar-bot))] xl:overflow-hidden'
         }
       >
         {/* Diagonal Stippled Graphic Plane (Frame 16) */}
@@ -170,7 +192,7 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                 />
                 <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[var(--inv-accent)] uppercase">
                   <TerminalTypewriter
-                    text="03 // CAPABILITIES"
+                    text="ACT III // DOCTRINE"
                     tone="light"
                     calmFx={calmFx}
                     delayMs={160}
@@ -222,22 +244,39 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
           {/* MOBILE PINNED DECK (< lg): Shows locked pillar tabs + active slamming card cleanly in 100svh */}
           {!calmFx && (
             <div className="mt-5 lg:hidden">
-              {/* Pillar Progress Tabs */}
-              <div className="mb-3 grid grid-cols-3 gap-2">
+              {/* Pillar Progress Tabs with gliding inverse indicator */}
+              <div
+                ref={pillarTabs.containerRef}
+                role="tablist"
+                aria-label="Execution pillars"
+                className="relative mb-3 grid grid-cols-3 gap-2"
+              >
+                <span
+                  aria-hidden="true"
+                  className="nav-tab-indicator-inv pointer-events-none absolute top-0 left-0 z-0 will-change-[transform,width]"
+                  style={{
+                    ...getSlidingIndicatorStyle(pillarTabs.rect, calmFx),
+                    opacity: unlockedCount > 0 && pillarTabs.rect.ready ? 1 : 0,
+                  }}
+                />
                 {DOCTRINE_PILLARS.map((pillar, idx) => {
                   const locked = unlockedCount > idx;
                   const isCurrent = mobileActiveIdx === idx && unlockedCount > 0;
                   return (
                     <button
                       key={pillar.index}
+                      ref={(el) => pillarTabs.setItemRef(pillar.index, el)}
                       type="button"
+                      role="tab"
+                      aria-selected={isCurrent}
                       onClick={() => jumpToPillar(idx)}
-                      className={`font-mono-tech btn-tactile-inv relative cursor-pointer border px-2 py-1.5 text-left text-[9.5px] tracking-[0.12em] uppercase transition-colors ${
+                      onMouseEnter={() => foundationAudio.hoverTick()}
+                      className={`font-mono-tech btn-tactile-inv relative z-10 cursor-pointer border px-2 py-1.5 text-left text-[9.5px] tracking-[0.12em] uppercase transition-colors ${
                         isCurrent
-                          ? 'border-[var(--inv-btn-bg)] bg-[var(--inv-btn-bg)] font-semibold text-[var(--on-accent)]'
+                          ? 'border-transparent bg-transparent font-semibold text-[var(--on-accent)]'
                           : locked
-                            ? 'border-[var(--inv-line-strong)] bg-[var(--inv-surface)] text-[var(--inv-ink-strong)]'
-                            : 'border-[var(--inv-line)] bg-transparent text-[var(--inv-ink-muted)]'
+                            ? 'border-[var(--inv-line-strong)] bg-[var(--inv-surface)] text-[var(--inv-ink-strong)] hover:border-[var(--inv-accent)]'
+                            : 'border-[var(--inv-line)] bg-transparent text-[var(--inv-ink-muted)] hover:border-[var(--inv-line-strong)]'
                       }`}
                     >
                       {pillar.index} · {locked ? 'ACTIVE' : 'NEXT'}
@@ -294,7 +333,7 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                       <button
                         type="button"
                         onClick={() => onNavigate('signal')}
-                        className="font-mono-tech text-[10px] font-medium tracking-[0.14em] text-[var(--inv-accent)] uppercase"
+                        className="font-mono-tech btn-tactile-inv cursor-pointer px-1 py-0.5 text-[10px] font-medium tracking-[0.14em] text-[var(--inv-accent)] uppercase hover:underline"
                       >
                         INITIATE →
                       </button>
@@ -378,7 +417,7 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                     <button
                       type="button"
                       onClick={() => onNavigate('signal')}
-                      className="font-mono-tech cursor-pointer text-[10.5px] font-medium tracking-[0.16em] text-[var(--inv-accent)] uppercase hover:underline"
+                      className="font-mono-tech btn-tactile-inv cursor-pointer px-1 py-0.5 text-[10.5px] font-medium tracking-[0.16em] text-[var(--inv-accent)] uppercase hover:underline"
                     >
                       INITIATE →
                     </button>

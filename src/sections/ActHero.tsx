@@ -178,15 +178,14 @@ export const ActHero: React.FC<ActHeroProps> = ({
       }
     };
 
-    const tick = (now: number) => {
+    const tick = () => {
       raf = 0;
       if (document.hidden || !inView) return;
 
-      // Mobile ambient 3D breathing when user isn't touching & no gyro signal is active
+      // Hold rock-steady on mobile unless user is actively dragging, scrolling, or tilting with gyro
       if (!finePointer && !touching && !hasGyro) {
-        const t = now * 0.001;
-        targetX = Math.sin(t * 0.85) * 0.42;
-        targetY = Math.cos(t * 0.65) * 0.34 + scrollPitch;
+        targetX = 0;
+        targetY = scrollPitch;
       } else if (!finePointer && !touching) {
         targetY = Math.max(-1, Math.min(1, targetY + scrollPitch * 0.25));
       }
@@ -203,14 +202,14 @@ export const ActHero: React.FC<ActHeroProps> = ({
         curY = targetY;
       }
 
-      if (finePointer && Math.abs(curX) < 0.0008 && Math.abs(curY) < 0.0008 && settled) {
+      if (Math.abs(curX) < 0.0008 && Math.abs(curY) < 0.0008 && settled) {
         clearTilt();
         return;
       }
 
       applyTransforms(curX, curY);
 
-      if (!finePointer || !settled) {
+      if (!settled) {
         raf = requestAnimationFrame(tick);
       }
     };
@@ -488,7 +487,7 @@ export const ActHero: React.FC<ActHeroProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               onMouseEnter={() => foundationAudio.hoverTick()}
-              className="font-mono-tech rgb-hover ml-1 border-b border-[var(--line-dark-strong)] pb-1 text-[11px] tracking-[0.15em] text-[var(--silver)] uppercase transition-colors hover:border-[var(--stark)] hover:text-[var(--stark)]"
+              className="font-mono-tech nav-link-glitch rgb-hover ml-1 border-b border-[var(--line-dark-strong)] pb-1 text-[11px] tracking-[0.15em] text-[var(--silver)] uppercase transition-colors hover:border-[var(--stark)] hover:text-[var(--stark)]"
             >
               ATS CV (PDF) ↗
             </a>

@@ -514,6 +514,208 @@ class FoundationAudioEngine {
     noise.start(t);
   }
 
+  /** Shared filtered white-noise sweep helper for mechanical/digital slide transients */
+  private playNoiseSweep(
+    startFreq: number,
+    endFreq: number,
+    duration: number,
+    peakGain: number,
+    q = 2.6,
+    withShaper = false,
+    startOffset = 0
+  ): void {
+    const bus = this.getSfxBus();
+    if (!bus) return;
+    const { ctx, sfxGain } = bus;
+    const t = ctx.currentTime + startOffset;
+
+    const len = Math.max(64, Math.floor(ctx.sampleRate * duration));
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 1.15);
+    }
+
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(Math.max(40, startFreq), t);
+    bp.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), t + Math.max(0.02, duration * 0.92));
+    bp.Q.value = q;
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.linearRampToValueAtTime(peakGain, t + Math.min(0.008, duration * 0.12));
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+
+    src.connect(bp);
+    if (withShaper && this.waveShaperCurve) {
+      const shaper = ctx.createWaveShaper();
+      shaper.curve = this.waveShaperCurve;
+      bp.connect(shaper);
+      shaper.connect(gain);
+    } else {
+      bp.connect(gain);
+    }
+    gain.connect(sfxGain);
+    src.start(t);
+  }
+
+  /** Mobile drawer glitch-unfold + 5-row staggered data cascade SFX tuned to active theme */
+  public drawerOpen(theme: AudioThemeVariant = 'foundation'): void {
+    const bus = this.getSfxBus();
+    if (!bus) return;
+    const { ctx, sfxGain } = bus;
+    const t = ctx.currentTime;
+    const cyber = theme === 'cybernetic';
+
+    // 1. High optic trigger chirp (matches button glitch spark)
+    const spark = ctx.createOscillator();
+    const sparkG = ctx.createGain();
+    spark.type = 'triangle';
+    spark.frequency.setValueAtTime(cyber ? 5800 : 5000, t);
+    spark.frequency.exponentialRampToValueAtTime(cyber ? 1650 : 1280, t + 0.022);
+    sparkG.gain.setValueAtTime(0.075, t);
+    sparkG.gain.exponentialRampToValueAtTime(0.0001, t + 0.026);
+    spark.connect(sparkG);
+    sparkG.connect(sfxGain);
+    spark.start(t);
+    spark.stop(t + 0.03);
+
+    // 2. Tight mechanical chassis latch
+    const sub = ctx.createOscillator();
+    const subG = ctx.createGain();
+    sub.type = 'sine';
+    sub.frequency.setValueAtTime(cyber ? 172 : 148, t);
+    sub.frequency.exponentialRampToValueAtTime(cyber ? 62 : 50, t + 0.085);
+    subG.gain.setValueAtTime(0.18, t);
+    subG.gain.exponentialRampToValueAtTime(0.0001, t + 0.095);
+    sub.connect(subG);
+    subG.connect(sfxGain);
+    sub.start(t);
+    sub.stop(t + 0.1);
+
+    // 3. Digital horizontal slice slide-in sweep
+    this.playNoiseSweep(cyber ? 5200 : 4600, cyber ? 1250 : 980, 0.17, 0.13, cyber ? 3.0 : 2.4, true, 0.01);
+
+    // 4. Rapid 5-row cascade relay ticks (Foundation D-Phrygian darkness vs Enfield cybernetic telemetry shimmer)
+    const rowFreqs = cyber
+      ? [1318.51, 1479.98, 1760.0, 1975.53, 2349.32]
+      : [1174.66, 1244.51, 1396.91, 1567.98, 1760.0];
+    rowFreqs.forEach((freq, i) => {
+      const start = t + 0.042 * (i + 1);
+      const tick = ctx.createOscillator();
+      const tickG = ctx.createGain();
+      tick.type = 'triangle';
+      tick.frequency.setValueAtTime(freq, start);
+      tick.frequency.exponentialRampToValueAtTime(freq * 1.18, start + 0.014);
+      tickG.gain.setValueAtTime(0.0001, start);
+      tickG.gain.linearRampToValueAtTime(0.036, start + 0.002);
+      tickG.gain.exponentialRampToValueAtTime(0.0001, start + 0.018);
+      tick.connect(tickG);
+      tickG.connect(sfxGain);
+      tick.start(start);
+      tick.stop(start + 0.022);
+    });
+  }
+
+  /** Mobile drawer row selection tactile double-latch + cobalt confirm sweep SFX */
+  public drawerRowSelect(index: number, theme: AudioThemeVariant = 'foundation'): void {
+    const bus = this.getSfxBus();
+    if (!bus) return;
+    const { ctx, sfxGain, reverb } = bus;
+    const t = ctx.currentTime;
+    const cyber = theme === 'cybernetic';
+
+    // 1. Tactile micro switch click + low latch
+    const click = ctx.createOscillator();
+    const clickG = ctx.createGain();
+    click.type = 'square';
+    click.frequency.setValueAtTime(cyber ? 3800 : 3200, t);
+    click.frequency.exponentialRampToValueAtTime(cyber ? 1320 : 1100, t + 0.018);
+    clickG.gain.setValueAtTime(0.055, t);
+    clickG.gain.exponentialRampToValueAtTime(0.0001, t + 0.022);
+    click.connect(clickG);
+    clickG.connect(sfxGain);
+    click.start(t);
+    click.stop(t + 0.025);
+
+    const thud = ctx.createOscillator();
+    const thudG = ctx.createGain();
+    thud.type = 'sine';
+    thud.frequency.setValueAtTime(cyber ? 178 : 158, t);
+    thud.frequency.exponentialRampToValueAtTime(cyber ? 64 : 54, t + 0.07);
+    thudG.gain.setValueAtTime(0.18, t);
+    thudG.gain.exponentialRampToValueAtTime(0.0001, t + 0.075);
+    thud.connect(thudG);
+    thudG.connect(sfxGain);
+    thud.start(t);
+    thud.stop(t + 0.08);
+
+    // 2. Upward bright harmonic confirm chirp matching highlight sweep
+    const baseStart = cyber ? 587.33 : 440;
+    const baseEnd = cyber ? 1174.66 : 880;
+    const startFreq = baseStart + index * 36;
+    const endFreq = baseEnd + index * 48;
+    const sweep = ctx.createOscillator();
+    const sweepG = ctx.createGain();
+    sweep.type = 'sine';
+    sweep.frequency.setValueAtTime(startFreq, t + 0.014);
+    sweep.frequency.exponentialRampToValueAtTime(endFreq, t + 0.11);
+    sweepG.gain.setValueAtTime(0.0001, t + 0.014);
+    sweepG.gain.linearRampToValueAtTime(0.095, t + 0.028);
+    sweepG.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+    sweep.connect(sweepG);
+    sweepG.connect(sfxGain);
+    if (reverb) sweepG.connect(reverb);
+    sweep.start(t + 0.014);
+    sweep.stop(t + 0.15);
+  }
+
+  /** Mobile drawer reverse slide-out + glitch dissolve close SFX tuned to active theme */
+  public drawerClose(theme: AudioThemeVariant = 'foundation'): void {
+    const bus = this.getSfxBus();
+    if (!bus) return;
+    const { ctx, sfxGain } = bus;
+    const t = ctx.currentTime;
+    const cyber = theme === 'cybernetic';
+
+    // 1. Crisp close trigger snap
+    const snap = ctx.createOscillator();
+    const snapG = ctx.createGain();
+    snap.type = 'square';
+    snap.frequency.setValueAtTime(cyber ? 5100 : 4400, t);
+    snap.frequency.exponentialRampToValueAtTime(cyber ? 1280 : 1040, t + 0.018);
+    snapG.gain.setValueAtTime(0.055, t);
+    snapG.gain.exponentialRampToValueAtTime(0.0001, t + 0.022);
+    snap.connect(snapG);
+    snapG.connect(sfxGain);
+    snap.start(t);
+    snap.stop(t + 0.025);
+
+    // 2. Reverse slide-out filtered sweep
+    this.playNoiseSweep(cyber ? 2200 : 1850, cyber ? 420 : 340, 0.23, 0.15, cyber ? 2.8 : 2.3, true, 0.015);
+
+    // 3. Descending micro-glitch strip dissolves
+    const stepFreqs = cyber ? [1760, 1080, 660] : [1480, 880, 510];
+    stepFreqs.forEach((freq, i) => {
+      const start = t + 0.036 + i * 0.052;
+      const gOsc = ctx.createOscillator();
+      const gGain = ctx.createGain();
+      gOsc.type = 'sawtooth';
+      gOsc.frequency.setValueAtTime(freq, start);
+      gOsc.frequency.exponentialRampToValueAtTime(freq * 0.58, start + 0.034);
+      gGain.gain.setValueAtTime(0.038, start);
+      gGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.038);
+      gOsc.connect(gGain);
+      gGain.connect(sfxGain);
+      gOsc.start(start);
+      gOsc.stop(start + 0.042);
+    });
+  }
+
   /** Subtle granular glitch flutter synced to periodic PV background cuts */
   public glitchFlicker(): void {
     const bus = this.getSfxBus();

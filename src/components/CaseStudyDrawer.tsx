@@ -3,6 +3,7 @@ import type { ProjectItem } from '../data/portfolio';
 import { CipherText } from './CipherText';
 import { FoundationCipherSVG, KleinSigilTile, YReticles } from './SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 
 interface CaseStudyDrawerProps {
   project: ProjectItem | null;
@@ -20,6 +21,8 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
   allProjects,
 }) => {
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+
+  useFocusTrap(scrollContainerRef, Boolean(project));
 
   useEffect(() => {
     if (!project) return;
@@ -57,7 +60,8 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
     >
       <div
         ref={scrollContainerRef}
-        className="relative h-full w-full max-w-4xl overflow-y-auto border border-[var(--line-dark-strong)] bg-[var(--void)] text-[var(--alabaster)] shadow-[0_24px_96px_rgba(0,0,0,0.45)] sm:h-auto sm:max-h-[90vh]"
+        tabIndex={-1}
+        className="relative h-full w-full max-w-4xl overflow-y-auto border border-[var(--line-dark-strong)] bg-[var(--void)] text-[var(--alabaster)] shadow-[0_24px_96px_rgba(0,0,0,0.45)] focus:outline-none sm:h-auto sm:max-h-[90vh]"
       >
         {/* Sticky Top Case Study Bar */}
         <div className="sticky top-0 z-30 flex items-center justify-between border-b border-[var(--line-dark)] bg-[var(--surf-void-95)] px-6 py-4 backdrop-blur-md sm:px-10">
@@ -208,7 +212,7 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
                   key={frame.src}
                   className="group relative overflow-hidden border border-[var(--line-dark)] bg-[var(--abyss)]"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden bg-[#0B0C10]">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[var(--slate)]">
                     <img
                       src={frame.src}
                       alt={frame.caption}
