@@ -322,6 +322,15 @@ html[data-scan="true"] .cad-grid-overlay {
   border-color: var(--inv-btn-hover-bg);
 }
 
+html[data-theme="cybernetic"] .btn-foundation-dark::before {
+  background: #E6E8ED;
+}
+
+html[data-theme="cybernetic"] .btn-foundation-dark:hover {
+  color: #0B0C10;
+  border-color: #E6E8ED;
+}
+
 /* Synchronized The Foundation Glitch Button Press */
 @keyframes foundation-btn-glitch {
   0% {
@@ -405,8 +414,9 @@ html[data-theme="cybernetic"] :is(.btn-foundation, .btn-tactile):is(:active, [da
 }
 
 html[data-theme="cybernetic"] .nav-tab-indicator {
-  background: rgba(255, 255, 255, 0.90);
-  border: 1px solid rgba(26, 51, 214, 0.38);
+  background: rgba(162, 189, 255, 0.38);
+  border: 1px solid rgba(26, 51, 214, 0.72);
+  box-shadow: 0 0 14px rgba(108, 116, 232, 0.28), inset 0 0 8px rgba(162, 189, 255, 0.26);
 }
 
 /* Inverse contrast sliding tab indicator (Act V Project Brief) */
@@ -429,12 +439,74 @@ html[data-theme="cybernetic"] .nav-tab-indicator-inv {
   }
 }
 
-html:not([data-calm="true"]) [data-sliding="true"] > .sliding-indicator-box {
-  animation: foundation-btn-glitch 190ms steps(1, end) both;
+/* Inverse indicator glitch keeps high-contrast cobalt/periwinkle pulse so white active text stays crisp */
+@keyframes foundation-indicator-inv-glitch {
+  0% {
+    background: var(--inv-btn-bg);
+    transform: translate3d(-2px, 0, 0) skewX(-5deg);
+    filter: drop-shadow(-3px 0 0 var(--rgb-c)) drop-shadow(3px 0 0 var(--rgb-m)) brightness(1.22);
+  }
+  26% {
+    background: var(--inv-btn-hover-bg);
+    transform: translate3d(2px, 1px, 0) skewX(4deg);
+    filter: drop-shadow(2px 0 0 var(--rgb-c)) drop-shadow(-2px 0 0 var(--rgb-m)) contrast(1.2);
+  }
+  54% {
+    background: var(--inv-btn-bg);
+    transform: translate3d(-1px, 0, 0) skewX(-2.5deg);
+    filter: drop-shadow(-2px 0 0 var(--rgb-m)) drop-shadow(2px 0 0 var(--rgb-c)) saturate(1.25);
+  }
+  80% {
+    background: var(--inv-btn-bg);
+    transform: translate3d(1px, 0, 0);
+    filter: drop-shadow(1px 0 0 var(--cobalt-flare)) brightness(1.08);
+  }
+  100% {
+    background: var(--inv-btn-bg);
+    transform: translate3d(0, 0, 0);
+    filter: none;
+  }
+}
+
+@keyframes cybernetic-indicator-glitch {
+  0% {
+    background: rgba(162, 189, 255, 0.42);
+    transform: translate3d(-2px, 0, 0) skewX(-5deg);
+    filter: drop-shadow(-3px 0 0 #6C74E8) drop-shadow(3px 0 0 #1A33D6) brightness(1.08);
+  }
+  26% {
+    background: rgba(108, 116, 232, 0.48);
+    border-color: #1A33D6;
+    transform: translate3d(2px, 1px, 0) skewX(4deg);
+    filter: drop-shadow(3px 0 0 #1A33D6) drop-shadow(-2px 0 0 #A2BDFF) contrast(1.22);
+  }
+  54% {
+    background: rgba(162, 189, 255, 0.42);
+    transform: translate3d(-1px, 0, 0) skewX(-2.5deg);
+    filter: drop-shadow(-2px 0 0 #1A33D6) drop-shadow(2px 0 0 #6C74E8) saturate(1.25);
+  }
+  80% {
+    background: rgba(162, 189, 255, 0.38);
+    transform: translate3d(1px, 0, 0);
+    filter: drop-shadow(1px 0 0 #6C74E8);
+  }
+  100% {
+    background: rgba(162, 189, 255, 0.38);
+    transform: translate3d(0, 0, 0);
+    filter: none;
+  }
 }
 
 html:not([data-theme="cybernetic"]):not([data-calm="true"]) [data-sliding="true"] > .nav-tab-indicator {
   animation: foundation-btn-glitch 190ms steps(1, end) both, foundation-indicator-bg 190ms steps(1, end) both;
+}
+
+html[data-theme="cybernetic"]:not([data-calm="true"]) [data-sliding="true"] > .nav-tab-indicator {
+  animation: cybernetic-indicator-glitch 190ms steps(1, end) both;
+}
+
+html:not([data-calm="true"]) [data-sliding="true"] > .nav-tab-indicator-inv {
+  animation: foundation-indicator-inv-glitch 190ms steps(1, end) both;
 }
 
 /* Box-free sliding underline indicator for desktop navbar links 1-5 */

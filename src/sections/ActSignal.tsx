@@ -402,8 +402,8 @@ export const ActSignal: React.FC<ActSignalProps> = ({
                             }}
                             className={`font-mono-tech hud-chamfer-sm relative z-10 flex min-h-[44px] cursor-pointer items-center justify-between gap-2 border px-3 py-2 text-left text-[10px] tracking-[0.1em] uppercase transition-colors ${
                               active
-                                ? 'border-transparent bg-transparent text-[var(--on-accent)]'
-                                : 'border-[var(--inv-line-strong)] bg-[var(--inv-input-bg)] text-[var(--inv-ink-strong)] hover:border-[var(--inv-accent)]'
+                                ? `border-transparent bg-transparent text-[var(--on-accent)] ${calmFx ? '' : 'delay-100'}`
+                                : 'border-[var(--inv-line-strong)] bg-transparent text-[var(--inv-ink-strong)] hover:border-[var(--inv-accent)]'
                             }`}
                           >
                             <span className="truncate">{sc}</span>
@@ -603,8 +603,8 @@ export const ActSignal: React.FC<ActSignalProps> = ({
                             }}
                             className={`font-mono-tech hud-chamfer-sm relative z-10 min-h-[44px] cursor-pointer border px-3 py-2 text-[10px] tracking-[0.14em] uppercase transition-colors ${
                               active
-                                ? 'border-transparent bg-transparent text-[var(--on-accent)]'
-                                : 'border-[var(--inv-line-strong)] bg-[var(--inv-input-bg)] text-[var(--inv-ink-strong)] hover:border-[var(--inv-accent)]'
+                                ? `border-transparent bg-transparent text-[var(--on-accent)] ${calmFx ? '' : 'delay-100'}`
+                                : 'border-[var(--inv-line-strong)] bg-transparent text-[var(--inv-ink-strong)] hover:border-[var(--inv-accent)]'
                             }`}
                           >
                             {opt.label}

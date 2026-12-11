@@ -289,9 +289,9 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                       onMouseEnter={() => foundationAudio.hoverTick()}
                       className={`font-mono-tech hud-chamfer-sm relative z-10 min-h-[44px] cursor-pointer border px-2 py-2 text-left text-[9.5px] tracking-[0.12em] uppercase transition-colors ${
                         isCurrent
-                          ? 'border-transparent bg-transparent font-semibold text-[var(--on-accent)]'
+                          ? `border-transparent bg-transparent font-semibold text-[var(--on-accent)] ${calmFx ? '' : 'delay-100'}`
                           : locked
-                            ? 'border-[var(--inv-line-strong)] bg-[var(--inv-surface)] text-[var(--inv-ink-strong)] hover:border-[var(--inv-accent)]'
+                            ? 'border-[var(--inv-line-strong)] bg-transparent text-[var(--inv-ink-strong)] hover:border-[var(--inv-accent)]'
                             : 'border-[var(--inv-line)] bg-transparent text-[var(--inv-ink-muted)] hover:border-[var(--inv-line-strong)]'
                       }`}
                     >

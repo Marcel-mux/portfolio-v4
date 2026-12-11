@@ -90,7 +90,7 @@ const WorkFilterTabs: React.FC<WorkFilterTabsProps> = ({
             className={`font-mono-tech hud-chamfer-sm relative z-10 inline-flex min-h-[44px] shrink-0 cursor-pointer items-center border px-3 py-2 text-[9.5px] tracking-[0.12em] uppercase transition-colors sm:text-[10px] ${
               active
                 ? 'border-transparent bg-transparent font-semibold text-[var(--stark)]'
-                : 'border-[var(--line-dark)] bg-[var(--abyss)] text-[var(--silver)] hover:border-[var(--stark)] hover:text-[var(--stark)]'
+                : 'border-[var(--line-dark)] bg-transparent text-[var(--silver)] hover:border-[var(--stark)] hover:text-[var(--stark)]'
             }`}
           >
             {cat}
