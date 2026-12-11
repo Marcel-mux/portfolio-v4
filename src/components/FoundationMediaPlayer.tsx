@@ -66,23 +66,23 @@ const OST_TRACKS: Record<
 > = {
   foundation: {
     cover: '/assets/media/foundation-cover.webp',
-    coverAlt: 'The Foundation — Restored Justice artwork',
+    coverAlt: 'The Foundation: Restored Justice artwork',
     coverPos: 'object-center',
     deckLabel: 'AUDIO DECK // THE FOUNDATION OST',
     trackTag: 'TRACK 01',
     title: 'The Foundation Theme',
     subtitle: 'Arknights: Endfield OST · Inst.',
-    caption: 'Continuous ambient synth & D-Phrygian soundtrack — keeps playing as you scroll.',
+    caption: 'Continuous ambient synth and D-Phrygian soundtrack that keeps playing as you scroll.',
   },
   cybernetic: {
     cover: '/assets/media/enfield-2-cover.webp',
-    coverAlt: 'Enfield 2.0 — Ensemble SIGNAL PRELINK artwork',
+    coverAlt: 'Enfield 2.0: Ensemble SIGNAL PRELINK artwork',
     coverPos: 'object-[50%_24%]',
     deckLabel: 'AUDIO DECK // ENFIELD 2.0 OST',
     trackTag: 'TRACK 02',
     title: 'Ensemble SIGNAL PRELINK',
     subtitle: 'Arknights: Endfield · Operator Footage',
-    caption: 'Enfield 2.0 theme soundtrack — continues playing seamlessly as you browse.',
+    caption: 'Enfield 2.0 theme soundtrack that keeps playing continuously as you browse.',
   },
 };
 
@@ -107,6 +107,7 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
   const [duration, setDuration] = useState(() => foundationAudio.getOstState().duration);
   const [volume, setVolume] = useState(() => foundationAudio.getOstState().volume);
   const [muted, setMuted] = useState(false);
+  const [audioError, setAudioError] = useState<string | null>(null);
   const [coverFlashNonce, setCoverFlashNonce] = useState(0);
   const [inView, setInView] = useState(true);
 
@@ -201,6 +202,7 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
   }, [playing, calmFx, soundEnabled, inView]);
 
   const handleTogglePlay = async () => {
+    setAudioError(null);
     if (playing && soundEnabled) {
       foundationAudio.clickLock();
       foundationAudio.pauseOst(true);
@@ -212,6 +214,8 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
     const ok = await foundationAudio.playOst(true);
     if (ok) {
       foundationAudio.clickLock();
+    } else {
+      setAudioError('Playback was blocked by browser audio policy or media failed to load. Click Play OST again.');
     }
   };
 
@@ -259,7 +263,7 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
     <div
       ref={cardRef}
       aria-label={`${isCyber ? 'Enfield 2.0' : 'The Foundation'} OST Media Player`}
-      className="relative border border-[var(--line-dark)] bg-[var(--surf-abyss-72)] p-4 shadow-[inset_0_1px_0_var(--line-dark)] backdrop-blur-md sm:p-5"
+      className="relative border border-[var(--line-dark)] bg-[var(--surf-abyss-90)] p-4 shadow-[inset_0_1px_0_var(--line-dark)] sm:p-5"
     >
       <TacticalBrackets color="var(--azure)" size={9} />
 
@@ -275,9 +279,7 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
           <span className={`flex items-center gap-1.5 ${isPlaying ? 'text-[var(--phosphor)]' : 'text-[var(--ash)]'}`}>
             <span
               className={`inline-block h-1.5 w-1.5 rounded-full ${
-                isPlaying
-                  ? 'mesh-blink bg-[var(--phosphor)] shadow-[0_0_6px_var(--ambient-ice)]'
-                  : 'bg-[var(--ash)]'
+                isPlaying ? 'bg-[var(--phosphor)]' : 'bg-[var(--ash)]'
               }`}
             />
             {isPlaying ? 'PLAYING' : soundEnabled ? 'PAUSED' : 'AUDIO OFF'}
@@ -288,22 +290,17 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
       {/* Main 2-Column Audio Stage & Tactical Controls */}
       <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-[0.92fr_1.08fr] lg:gap-7">
         {/* Left: Animated Widescreen Cover Stage (Restored Justice) */}
-        <div
+        <button
+          type="button"
           onClick={handleCoverTrigger}
-          role="button"
-          tabIndex={0}
           aria-label={`${isPlaying ? 'Pause' : 'Play'} ${track.title}`}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              handleCoverTrigger();
-            }
-          }}
-          className="group relative aspect-[16/8.2] w-full cursor-pointer overflow-hidden border border-[var(--line-dark-strong)] bg-[#0B0C10] sm:aspect-[16/7.4]"
+          className="group relative block aspect-[16/8.2] w-full cursor-pointer overflow-hidden border border-[var(--line-dark-strong)] bg-[#0B0C10] text-left sm:aspect-[16/7.4]"
         >
           <img
             src={track.cover}
             alt={track.coverAlt}
+            width={isCyber ? 2000 : 1280}
+            height={isCyber ? 900 : 536}
             loading="lazy"
             decoding="async"
             className={`h-full w-full object-cover ${track.coverPos} transition-transform duration-500 ${
@@ -356,7 +353,7 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
           </span>
 
           {/* Live 16-Band Audio Spectrum Overlay */}
-          <div
+          <span
             aria-hidden="true"
             className="pointer-events-none absolute right-7 bottom-2.5 left-7 z-10 flex h-8 items-end gap-[3px]"
           >
@@ -370,8 +367,8 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
                 style={{ height: '3px' }}
               />
             ))}
-          </div>
-        </div>
+          </span>
+        </button>
 
         {/* Right: Track Metadata, Scrubber, Transport & Volume */}
         <div className="flex flex-col justify-between gap-4 border border-[var(--line-dark)] bg-[var(--surf-void-55)] p-4 sm:p-5">
@@ -414,12 +411,24 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
               aria-valuemin={0}
               aria-valuemax={Math.round(duration)}
               aria-valuenow={Math.round(currentTime)}
+              aria-valuetext={`${formatTime(currentTime)} of ${formatTime(duration)}`}
               onClick={handleSeekClick}
               onKeyDown={(e) => {
-                if (e.key === 'ArrowRight') foundationAudio.skipOst(5);
-                if (e.key === 'ArrowLeft') foundationAudio.skipOst(-5);
+                if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+                  e.preventDefault();
+                  foundationAudio.skipOst(5);
+                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+                  e.preventDefault();
+                  foundationAudio.skipOst(-5);
+                } else if (e.key === 'Home') {
+                  e.preventDefault();
+                  foundationAudio.seekOst(0);
+                } else if (e.key === 'End' && duration > 0) {
+                  e.preventDefault();
+                  foundationAudio.seekOst(duration);
+                }
               }}
-              className="group relative flex h-5 cursor-pointer items-center"
+              className="group relative flex min-h-[44px] cursor-pointer items-center"
             >
               <div className="relative h-[3px] w-full overflow-hidden bg-[var(--line-dark)]">
                 <div
@@ -449,7 +458,7 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
                   foundationAudio.skipOst(-10);
                 }}
                 aria-label="Rewind 10 seconds"
-                className="btn-tactile cursor-pointer border border-[var(--line-dark-strong)] p-2 text-[var(--silver)] hover:border-[var(--cobalt)] hover:text-[var(--stark)]"
+                className="btn-tactile inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center border border-[var(--line-dark-strong)] p-2 text-[var(--silver)] hover:border-[var(--cobalt)] hover:text-[var(--stark)]"
               >
                 <IconSeekBack className="h-3.5 w-3.5" />
               </button>
@@ -457,7 +466,7 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
                 type="button"
                 onClick={() => void handleTogglePlay()}
                 aria-label={isPlaying ? 'Pause soundtrack' : 'Play soundtrack'}
-                className="btn-tactile hud-chamfer-sm flex cursor-pointer items-center gap-1.5 border border-transparent bg-[var(--cobalt)] px-4 py-2 font-mono-tech text-[10px] font-semibold tracking-[0.14em] text-[var(--on-accent)] uppercase hover:bg-[var(--cobalt-flare)] hover:text-[var(--on-accent)]"
+                className="btn-tactile hud-chamfer-sm flex min-h-[44px] cursor-pointer items-center gap-1.5 border border-transparent bg-[var(--cobalt)] px-4 py-2 font-mono-tech text-[10px] font-semibold tracking-[0.14em] text-[var(--on-accent)] uppercase hover:bg-[var(--cobalt-flare)] hover:text-[var(--on-accent)]"
               >
                 {isPlaying ? (
                   <>
@@ -478,18 +487,18 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
                   foundationAudio.skipOst(10);
                 }}
                 aria-label="Forward 10 seconds"
-                className="btn-tactile cursor-pointer border border-[var(--line-dark-strong)] p-2 text-[var(--silver)] hover:border-[var(--cobalt)] hover:text-[var(--stark)]"
+                className="btn-tactile inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center border border-[var(--line-dark-strong)] p-2 text-[var(--silver)] hover:border-[var(--cobalt)] hover:text-[var(--stark)]"
               >
                 <IconSeekFwd className="h-3.5 w-3.5" />
               </button>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex min-h-[44px] items-center gap-2">
               <button
                 type="button"
                 onClick={handleToggleMute}
                 aria-label={!soundEnabled || muted || volume <= 0.01 ? 'Unmute track' : 'Mute track'}
-                className="btn-tactile cursor-pointer border border-transparent p-1 text-[var(--silver)] hover:text-[var(--stark)]"
+                className="btn-tactile inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center border border-transparent p-1 text-[var(--silver)] hover:text-[var(--stark)]"
               >
                 <IconVolume muted={!soundEnabled || muted || volume <= 0.01} className="h-3.5 w-3.5" />
               </button>
@@ -501,10 +510,15 @@ export const FoundationMediaPlayer: React.FC<FoundationMediaPlayerProps> = ({
                 value={muted ? 0 : volume}
                 onChange={handleVolumeChange}
                 aria-label="Track volume"
-                className="h-1 w-20 cursor-pointer accent-[var(--cobalt)] sm:w-24"
+                className="h-11 w-20 cursor-pointer accent-[var(--cobalt)] sm:w-24"
               />
             </div>
           </div>
+          {audioError && (
+            <p role="alert" className="font-mono-tech text-[10px] text-[var(--inv-error)]">
+              {audioError}
+            </p>
+          )}
         </div>
       </div>
     </div>

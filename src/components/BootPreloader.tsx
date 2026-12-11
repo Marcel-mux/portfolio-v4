@@ -282,7 +282,7 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({
               <div
                 className={`h-full origin-left transition-transform duration-75 ${
                   glitchExiting
-                    ? 'bg-[var(--stark)] shadow-[0_0_12px_var(--rgb-c)]'
+                    ? 'bg-[var(--stark)]'
                     : 'bg-gradient-to-r from-[var(--cobalt)] to-[var(--azure)]'
                 }`}
                 style={{ transform: `scaleX(${Math.max(0.02, progress / 100)})` }}
@@ -296,6 +296,17 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({
               {glitchExiting ? 'SYNC' : `${String(progress).padStart(3, '0')}%`}
             </span>
           </div>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleExit();
+            }}
+            className="font-mono-tech mt-4 min-h-[44px] px-4 text-[10px] tracking-[0.16em] text-[var(--silver)] uppercase transition-colors hover:text-[var(--stark)] hover:underline"
+          >
+            Skip Intro [ESC]
+          </button>
         </div>
       </div>
 

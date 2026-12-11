@@ -7,6 +7,38 @@
   box-sizing: border-box;
 }
 
+@layer base {
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  label:has(> input[type="checkbox"], > input[type="radio"]),
+  [role="button"],
+  [role="link"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="switch"],
+  [role="radio"],
+  [role="slider"],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="file"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  input[type="range"],
+  input[type="color"] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
 html {
   background-color: var(--void);
   color: var(--alabaster);
@@ -220,11 +252,12 @@ html[data-scan="true"] .cad-grid-overlay {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-height: 44px;
   font-family: var(--font-mono);
   font-size: var(--text-micro);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  padding: 13px 22px;
+  padding: 12px 22px;
   border: 1px solid var(--btn-bg);
   background: var(--btn-bg);
   color: var(--btn-text);
@@ -325,12 +358,10 @@ html[data-scan="true"] .cad-grid-overlay {
 .nav-link-active {
   color: var(--stark);
   font-weight: 600;
-  text-shadow: 0 0 12px var(--cobalt-glow);
 }
 
 html[data-theme="cybernetic"] .nav-link-active {
   color: #1A33D6;
-  text-shadow: none;
 }
 
 :is(.btn-foundation, .btn-tactile, .btn-tactile-inv, .nav-link-glitch):is(:active, [data-pressed="true"], [data-glitch-press="true"]) {
@@ -371,25 +402,21 @@ html[data-theme="cybernetic"] :is(.btn-foundation, .btn-tactile):is(:active, [da
 .nav-tab-indicator {
   background: rgba(27, 66, 255, 0.16);
   border: 1px solid rgba(56, 182, 255, 0.44);
-  box-shadow: 0 0 14px rgba(27, 66, 255, 0.22);
 }
 
 html[data-theme="cybernetic"] .nav-tab-indicator {
   background: rgba(255, 255, 255, 0.90);
   border: 1px solid rgba(26, 51, 214, 0.38);
-  box-shadow: 0 2px 10px rgba(26, 51, 214, 0.14);
 }
 
 /* Inverse contrast sliding tab indicator (Act V Project Brief) */
 .nav-tab-indicator-inv {
   background: var(--inv-btn-bg);
   border: 1px solid var(--inv-btn-bg);
-  box-shadow: 0 4px 14px var(--inv-shadow);
 }
 
 html[data-theme="cybernetic"] .nav-tab-indicator-inv {
   border-color: var(--inv-accent);
-  box-shadow: 0 0 14px rgba(108, 116, 232, 0.34);
 }
 
 /* Foundation Glitch Invert on Sliding Indicator inner box (outer wrapper keeps smooth translate3d glide) */
@@ -413,12 +440,10 @@ html:not([data-theme="cybernetic"]):not([data-calm="true"]) [data-sliding="true"
 /* Box-free sliding underline indicator for desktop navbar links 1-5 */
 .nav-slide-line {
   background: linear-gradient(90deg, var(--cobalt), var(--azure), var(--cobalt));
-  box-shadow: 0 0 8px var(--azure);
 }
 
 html[data-theme="cybernetic"] .nav-slide-line {
   background: linear-gradient(90deg, #1A33D6, #6C74E8, #1A33D6);
-  box-shadow: 0 0 6px rgba(108, 116, 232, 0.42);
 }
 
 html[data-calm="true"] :is(.btn-foundation, .btn-tactile, .btn-tactile-inv, .nav-link-glitch):is(:active, [data-pressed="true"], [data-glitch-press="true"]) {
@@ -790,7 +815,8 @@ html[data-theme="cybernetic"] .drawer-select-sweep {
 }
 
 .marquee-shell:hover .marquee-track,
-.marquee-shell:focus-within .marquee-track {
+.marquee-shell:focus-within .marquee-track,
+.marquee-paused .marquee-track {
   animation-play-state: paused;
 }
 
@@ -1078,7 +1104,7 @@ html[data-theme="cybernetic"] .drawer-select-sweep {
   animation: portrait-invert-flash 240ms steps(2, end) forwards;
 }
 
-/* Diagonal polarity breaks (Frame 16) — overflow-x: clip preserves position: sticky! */
+/* Diagonal polarity breaks (Frame 16); overflow-x: clip preserves position: sticky */
 .act-doctrine-clip {
   --doc-cut: 44px;
   position: relative;
@@ -1276,9 +1302,7 @@ html[data-theme="cybernetic"] .rgb-hover:hover {
   text-shadow: -1.5px 0 0 rgba(108, 116, 232, 0.72), 1.5px 0 0 rgba(26, 51, 214, 0.72);
 }
 
-/* =====================================================================
- * TRUE PV GLITCH & INVERT SYSTEM (Frames 124923, 124944, 124948, 125040, 125319, 125344)
- * ===================================================================== */
+/* True PV glitch and invert system (Frames 124923, 124944, 124948, 125040, 125319, 125344) */
 
 /* Full-screen true negative invert pulse layer (flips ALL UI + text + canvas!) */
 @keyframes viewport-invert-beat {
@@ -1990,7 +2014,23 @@ html[data-theme="cybernetic"] .rgb-hover:hover {
   animation: foundation-scroll-beam 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
-/* Calm FX / Reduced Motion Safety */
+/* Calm FX / Reduced Motion Safety: freeze structural graphics in place without hiding them */
+html[data-calm="true"] .orbit-cw,
+html[data-calm="true"] .orbit-ccw,
+html[data-calm="true"] .mesh-flow,
+html[data-calm="true"] .hero-scroll-chevron-1,
+html[data-calm="true"] .hero-scroll-chevron-2,
+html[data-calm="true"] .hero-scroll-chevron-3,
+html[data-calm="true"] .hero-scroll-beam,
+html[data-calm="true"] .marquee-track-fwd,
+html[data-calm="true"] .marquee-track-rev,
+html[data-calm="true"] .media-cover-anim,
+html[data-calm="true"] .sword-extend,
+html[data-calm="true"] .sunburst-pulse {
+  animation: none !important;
+}
+
+/* Hide transient overlays, flashes, and glitch streaks in Calm FX mode */
 html[data-calm="true"] .crt-overlay,
 html[data-calm="true"] .klein-flash-layer,
 html[data-calm="true"] .impact-curtain-active,
@@ -1998,11 +2038,6 @@ html[data-calm="true"] .viewport-invert-pulse,
 html[data-calm="true"] .viewport-klein-pulse,
 html[data-calm="true"] .glitch-title::before,
 html[data-calm="true"] .glitch-title::after,
-html[data-calm="true"] .sword-extend,
-html[data-calm="true"] .sunburst-pulse,
-html[data-calm="true"] .orbit-cw,
-html[data-calm="true"] .orbit-ccw,
-html[data-calm="true"] .mesh-flow,
 html[data-calm="true"] .mesh-ping,
 html[data-calm="true"] .mesh-blink,
 html[data-calm="true"] .boot-spin-cw,
@@ -2028,16 +2063,9 @@ html[data-calm="true"] .boot-deck-enter,
 html[data-calm="true"] .work-breach-sync,
 html[data-calm="true"] .seam-breach-pulse,
 html[data-calm="true"] .portrait-pulse-invert,
-html[data-calm="true"] .marquee-track-fwd,
-html[data-calm="true"] .marquee-track-rev,
 html[data-calm="true"] .code-stream-anim,
-html[data-calm="true"] .media-cover-anim,
 html[data-calm="true"] .media-sweep-anim,
-html[data-calm="true"] .media-portal-anim,
-html[data-calm="true"] .hero-scroll-chevron-1,
-html[data-calm="true"] .hero-scroll-chevron-2,
-html[data-calm="true"] .hero-scroll-chevron-3,
-html[data-calm="true"] .hero-scroll-beam {
+html[data-calm="true"] .media-portal-anim {
   animation: none !important;
   opacity: 0.02;
 }

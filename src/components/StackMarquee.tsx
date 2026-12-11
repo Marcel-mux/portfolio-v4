@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   TECH_STACK_ROW_A,
   TECH_STACK_ROW_B,
@@ -172,7 +172,7 @@ const DOMAIN_TAG_CLASS: Record<StackItem['domain'], string> = {
   CORE: 'text-[var(--silver)]',
   WEB: 'text-[var(--azure)]',
   AI: 'text-[var(--phosphor)]',
-  OPS: 'text-[var(--cobalt-flare)]',
+  OPS: 'text-[var(--cobalt-ink)]',
 };
 
 const ALL_ITEMS = [...TECH_STACK_ROW_A, ...TECH_STACK_ROW_B];
@@ -186,6 +186,21 @@ const ALL_ITEMS = [...TECH_STACK_ROW_A, ...TECH_STACK_ROW_B];
 export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
   const [selected, setSelected] = useState<StackItem>(TECH_STACK_ROW_A[0]);
   const [selectNonce, setSelectNonce] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState<boolean>(() =>
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setReducedMotion(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  const staticGrid = calmFx || reducedMotion;
 
   const handleSelect = (item: StackItem) => {
     setSelected(item);
@@ -206,7 +221,7 @@ export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
         aria-hidden={ariaHidden || undefined}
         onClick={() => handleSelect(item)}
         onMouseEnter={() => foundationAudio.hoverTick()}
-        className={`stack-chip hud-chamfer-sm invert-interactive group/chip relative flex shrink-0 cursor-pointer items-center gap-3.5 overflow-hidden border px-5 py-3 text-left transition-colors duration-200 sm:gap-4 sm:px-6 sm:py-3.5 ${
+        className={`stack-chip hud-chamfer-sm invert-interactive group/chip relative flex min-h-[44px] shrink-0 cursor-pointer items-center gap-3.5 overflow-hidden border px-5 py-3 text-left transition-colors duration-200 sm:gap-4 sm:px-6 sm:py-3.5 ${
           active
             ? 'border-[var(--cobalt)] bg-[var(--cobalt-soft)] text-[var(--stark)]'
             : 'border-[var(--line-dark)] bg-[var(--surf-chip)] text-[var(--alabaster)] hover:border-[var(--cobalt)] hover:bg-[var(--cobalt-soft)]'
@@ -250,7 +265,7 @@ export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
   };
 
   return (
-    <div className="relative border border-[var(--line-dark)] bg-[var(--surf-abyss-72)] p-5 shadow-[inset_0_1px_0_var(--line-dark)] backdrop-blur-md sm:p-6">
+    <div className="relative border border-[var(--line-dark)] bg-[var(--surf-abyss-90)] p-5 shadow-[inset_0_1px_0_var(--line-dark)] sm:p-6">
       {/* Header Bar */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line-dark)] pb-3">
         <div className="flex flex-wrap items-center gap-2.5">
@@ -264,22 +279,28 @@ export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
 
         <div className="font-mono-tech flex items-center gap-3 text-[10px] tracking-[0.14em] uppercase">
           <span className="hidden text-[var(--ash)] sm:inline">
-            {calmFx ? 'STATIC GRID' : 'HOVER TO PAUSE · CLICK FOR DETAILS'}
+            {staticGrid ? 'STATIC GRID' : 'HOVER TO PAUSE · CLICK FOR DETAILS'}
           </span>
-          <span className="flex items-center gap-1.5 text-[var(--phosphor)]">
-            <span className="mesh-blink inline-block h-1.5 w-1.5 rounded-full bg-[var(--phosphor)] shadow-[0_0_6px_var(--ambient-ice)]" />
-            LIVE
-          </span>
+          {!staticGrid && (
+            <button
+              type="button"
+              onClick={() => setPaused((p) => !p)}
+              aria-pressed={paused}
+              className="btn-tactile hud-chamfer-sm inline-flex min-h-[44px] items-center border border-[var(--line-dark-strong)] bg-[var(--surf-void-84)] px-3 py-1.5 text-[9.5px] tracking-[0.14em] text-[var(--stark)] uppercase hover:border-[var(--azure)]"
+            >
+              {paused ? 'RESUME MARQUEE' : 'PAUSE MARQUEE'}
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Marquee Tracks (or static wrap in calmFx) */}
-      {calmFx ? (
+      {/* Marquee Tracks (or static wrap in calmFx / reduced motion) */}
+      {staticGrid ? (
         <div className="flex flex-wrap gap-3">
           {ALL_ITEMS.map((item) => renderChip(item, 'calm'))}
         </div>
       ) : (
-        <div className="marquee-shell relative space-y-3.5 overflow-hidden py-1.5">
+        <div className={`marquee-shell relative space-y-3.5 overflow-hidden py-1.5 ${paused ? 'marquee-paused' : ''}`}>
           {/* Edge fade masks */}
           <div
             aria-hidden="true"

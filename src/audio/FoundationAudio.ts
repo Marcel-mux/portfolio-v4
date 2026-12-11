@@ -1,6 +1,6 @@
 /**
  * Procedural D-Phrygian Web Audio Engine ("THE FOUNDATION")
- * Zero external audio assets — pure Web Audio API synthesis:
+ * Pure Web Audio API synthesis:
  * - Cathedral sub-drone (D1/D2 + fifth shimmer pad + scroll-linked 24dB LPF)
  * - Procedural 3.2s algorithmic dark hall convolution reverb IR
  * - True sidechain auto-ducking (-7dB) during impact slashes & monolith bells

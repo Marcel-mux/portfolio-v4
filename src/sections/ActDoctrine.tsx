@@ -15,7 +15,7 @@ interface ActDoctrineProps {
 const THRESHOLDS = [0.0, 0.34, 0.66] as const;
 
 /**
- * ACT III // THE DOCTRINE — Scroll-Pinned Stark Alabaster Polarity Inversion (Frames 16 & 19)
+ * ACT III // THE DOCTRINE: Scroll-Pinned Stark Alabaster Polarity Inversion (Frames 16 & 19)
  * Pins inside a 250svh runway and locks in Pillars I -> II -> III sequentially with
  * Foundation Klein-Blue strike flashes, Y-reticles, CipherText decode, and D-Phrygian SFX.
  */
@@ -32,6 +32,7 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
   const mobileActiveIdx = Math.min(2, Math.max(0, unlockedCount - 1));
   const activePillarKey = DOCTRINE_PILLARS[mobileActiveIdx]?.index ?? DOCTRINE_PILLARS[0].index;
   const pillarTabs = useSlidingIndicator<HTMLButtonElement>(activePillarKey);
+  const pillarBtnRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   useEffect(() => {
     if (calmFx) {
@@ -265,13 +266,28 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                   return (
                     <button
                       key={pillar.index}
-                      ref={(el) => pillarTabs.setItemRef(pillar.index, el)}
+                      ref={(el) => {
+                        pillarTabs.setItemRef(pillar.index, el);
+                        pillarBtnRefs.current[idx] = el;
+                      }}
                       type="button"
                       role="tab"
                       aria-selected={isCurrent}
+                      aria-controls="doctrine-mobile-panel"
                       onClick={() => jumpToPillar(idx)}
+                      onKeyDown={(e) => {
+                        let nextIdx: number | null = null;
+                        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % DOCTRINE_PILLARS.length;
+                        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + DOCTRINE_PILLARS.length) % DOCTRINE_PILLARS.length;
+                        else if (e.key === 'Home') nextIdx = 0;
+                        else if (e.key === 'End') nextIdx = DOCTRINE_PILLARS.length - 1;
+                        if (nextIdx === null) return;
+                        e.preventDefault();
+                        jumpToPillar(nextIdx);
+                        pillarBtnRefs.current[nextIdx]?.focus();
+                      }}
                       onMouseEnter={() => foundationAudio.hoverTick()}
-                      className={`font-mono-tech hud-chamfer-sm relative z-10 cursor-pointer border px-2 py-1.5 text-left text-[9.5px] tracking-[0.12em] uppercase transition-colors ${
+                      className={`font-mono-tech hud-chamfer-sm relative z-10 min-h-[44px] cursor-pointer border px-2 py-2 text-left text-[9.5px] tracking-[0.12em] uppercase transition-colors ${
                         isCurrent
                           ? 'border-transparent bg-transparent font-semibold text-[var(--on-accent)]'
                           : locked
@@ -290,6 +306,7 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                 const isLocked = unlockedCount > 0;
                 return (
                   <article
+                    id="doctrine-mobile-panel"
                     key={`mob-${pillar.index}-${isLocked}`}
                     className={`relative border bg-[var(--inv-surface)] px-6 pt-7 pb-8 transition-all duration-300 ${
                       isLocked
@@ -333,7 +350,7 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                       <button
                         type="button"
                         onClick={() => onNavigate('signal')}
-                        className="font-mono-tech btn-tactile-inv cursor-pointer px-1 py-0.5 text-[10px] font-medium tracking-[0.14em] text-[var(--inv-accent)] uppercase hover:underline"
+                        className="font-mono-tech btn-tactile-inv inline-flex min-h-[44px] cursor-pointer items-center px-2 py-1 text-[10px] font-medium tracking-[0.14em] text-[var(--inv-accent)] uppercase hover:underline"
                       >
                         INITIATE →
                       </button>
@@ -353,8 +370,8 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                   key={pillar.index}
                   onMouseEnter={() => foundationAudio.hoverTick()}
                   style={{
-                    transform: locked ? 'translateY(0px) scale(1)' : 'translateY(24px) scale(0.97)',
-                    opacity: locked ? 1 : 0.48,
+                    transform: locked ? 'translateY(0px)' : 'translateY(18px)',
+                    opacity: locked ? 1 : 0.78,
                     transition: 'transform 420ms cubic-bezier(0.19, 1, 0.22, 1), opacity 340ms ease, border-color 220ms ease, box-shadow 260ms ease',
                   }}
                   className={`group relative flex flex-col justify-between overflow-hidden border p-5 xl:p-6 ${
@@ -417,7 +434,7 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                     <button
                       type="button"
                       onClick={() => onNavigate('signal')}
-                      className="font-mono-tech btn-tactile-inv cursor-pointer px-1 py-0.5 text-[10.5px] font-medium tracking-[0.16em] text-[var(--inv-accent)] uppercase hover:underline"
+                      className="font-mono-tech btn-tactile-inv inline-flex min-h-[44px] cursor-pointer items-center px-2 py-1 text-[10.5px] font-medium tracking-[0.16em] text-[var(--inv-accent)] uppercase hover:underline"
                     >
                       INITIATE →
                     </button>

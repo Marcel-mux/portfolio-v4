@@ -7,7 +7,7 @@ interface ImpactCurtainProps {
 }
 
 /**
- * Frames 05 & 11 — 240ms Blinding White Impact Cut with horizontal black waveform tear
+ * Frames 05 & 11: 240ms blinding white impact cut with horizontal black waveform tear
  */
 export const ImpactCurtain: React.FC<ImpactCurtainProps> = ({ nonce, calmFx }) => {
   if (nonce === 0 || calmFx) return null;

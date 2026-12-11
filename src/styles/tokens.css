@@ -1,5 +1,5 @@
 :root {
-  /* Core Polarity Palette — Default Theme: The Foundation (Obsidian × Klein Blue) */
+  /* Core Polarity Palette: Default Theme The Foundation (Obsidian x Klein Blue) */
   --void: #04060C;
   --abyss: #080C17;
   --slate: #101729;
@@ -13,6 +13,7 @@
   --cobalt: #1B42FF;
   --cobalt-deep: #0D208A;
   --cobalt-flare: #3D6BFF;
+  --cobalt-ink: #628AFF;
   --azure: #38B6FF;
   --ambient-ice: #38B6FF;
   --phosphor: #2CF2C4;
@@ -44,8 +45,8 @@
   --surf-backdrop: rgba(4, 6, 12, 0.82);
   --surf-scroll-thumb: rgba(184, 194, 216, 0.28);
   --reticle-hero: rgba(255, 255, 255, 0.72);
-  --scrim-hero-mobile: linear-gradient(180deg, rgba(4, 6, 12, 0.72) 0%, rgba(4, 6, 12, 0.58) 45%, rgba(4, 6, 12, 0.84) 100%);
-  --scrim-hero-desktop: linear-gradient(90deg, rgba(4, 6, 12, 0.86) 0%, rgba(4, 6, 12, 0.56) 54%, rgba(4, 6, 12, 0.18) 100%);
+  --scrim-hero-mobile: linear-gradient(180deg, rgba(4, 6, 12, 0.80) 0%, rgba(4, 6, 12, 0.70) 45%, rgba(4, 6, 12, 0.88) 100%);
+  --scrim-hero-desktop: linear-gradient(90deg, rgba(4, 6, 12, 0.90) 0%, rgba(4, 6, 12, 0.72) 54%, rgba(4, 6, 12, 0.22) 100%);
 
   /* Buttons */
   --btn-bg: #FFFFFF;
@@ -70,7 +71,7 @@
   --inv-btn-bg: #04060C;
   --inv-btn-hover-bg: #1B42FF;
   --inv-input-bg: #FFFFFF;
-  --inv-placeholder: #7E89A1;
+  --inv-placeholder: #606A82;
   --inv-error: #B91C1C;
   --inv-shadow: rgba(27, 66, 255, 0.12);
   --inv-progress-track: rgba(4, 6, 12, 0.12);
@@ -94,7 +95,7 @@
   --text-micro: clamp(0.66rem, 0.62rem + 0.12vw, 0.75rem);
 
   /* Layout & Cinema Frame */
-  --bar-top: 42px;
+  --bar-top: 44px;
   --bar-bot: 0px;
   --container-max: 1320px;
   --gutter: clamp(18px, 4.5vw, 44px);
@@ -108,10 +109,7 @@
   --dur-slow: 680ms;
 }
 
-/* =====================================================================
- * Endfield Cybernetic Spectrum Theme (60% Off-White Canvas / 25% Cyber Accents / 15% Void & Graphite)
- * Palette: #E6E8ED · #A2BDFF · #6C74E8 · #1A33D6 · #8E929B · #383B43 · #0B0C10
- * ===================================================================== */
+/* Endfield Cybernetic Spectrum Theme (60% Off-White Canvas / 25% Cyber Accents / 15% Void & Graphite) */
 html[data-theme="cybernetic"] {
   --void: #E6E8ED;          /* 01 // OFF-WHITE CANVAS */
   --abyss: #F4F5F8;         /* Crisp elevated panel */
@@ -124,7 +122,8 @@ html[data-theme="cybernetic"] {
 
   --cobalt: #1A33D6;        /* 04 // ENDFIELD COBALT primary focus */
   --cobalt-deep: #112299;
-  --cobalt-flare: #6C74E8;  /* 03 // GLITCH PERIWINKLE secondary accent */
+  --cobalt-flare: #6C74E8;  /* 03 // GLITCH PERIWINKLE accent border/gradient */
+  --cobalt-ink: #444DC6;    /* AA-compliant periwinkle text ink */
   --azure: #1A33D6;         /* High-contrast cobalt telemetry ink on #E6E8ED */
   --ambient-ice: #A2BDFF;   /* 02 // CYBER ICE BLUE ambient luminous glow */
   --phosphor: #1A33D6;      /* Pure palette live signal */
@@ -154,8 +153,8 @@ html[data-theme="cybernetic"] {
   --surf-backdrop: rgba(11, 12, 16, 0.58);
   --surf-scroll-thumb: rgba(56, 59, 67, 0.36);
   --reticle-hero: rgba(11, 12, 16, 0.62);
-  --scrim-hero-mobile: linear-gradient(180deg, rgba(230, 232, 237, 0.68) 0%, rgba(230, 232, 237, 0.24) 44%, rgba(230, 232, 237, 0.72) 100%);
-  --scrim-hero-desktop: linear-gradient(90deg, rgba(230, 232, 237, 0.82) 0%, rgba(230, 232, 237, 0.44) 38%, rgba(230, 232, 237, 0) 64%);
+  --scrim-hero-mobile: linear-gradient(180deg, rgba(230, 232, 237, 0.84) 0%, rgba(230, 232, 237, 0.72) 44%, rgba(230, 232, 237, 0.84) 100%);
+  --scrim-hero-desktop: linear-gradient(90deg, rgba(230, 232, 237, 0.90) 0%, rgba(230, 232, 237, 0.72) 48%, rgba(230, 232, 237, 0) 74%);
 
   --btn-bg: #0B0C10;        /* 07 // VOID BLACK CTA */
   --btn-text: #E6E8ED;      /* 01 // OFF-WHITE text */
@@ -166,7 +165,7 @@ html[data-theme="cybernetic"] {
   --btn-ghost-hover-bg: #1A33D6;
   --btn-ghost-hover-text: #FFFFFF;
 
-  /* Inverse Calibration Block — 07 // VOID BLACK on Light Canvas */
+  /* Inverse Calibration Block: 07 // VOID BLACK on Light Canvas */
   --inv-bg: #0B0C10;
   --inv-surface: rgba(22, 24, 31, 0.96);
   --inv-surface-dim: rgba(56, 59, 67, 0.28);
@@ -189,7 +188,7 @@ html[data-theme="cybernetic"] {
 
 @media (max-width: 639px) {
   :root {
-    --bar-top: 42px;
+    --bar-top: 44px;
     --bar-bot: 0px;
   }
 }

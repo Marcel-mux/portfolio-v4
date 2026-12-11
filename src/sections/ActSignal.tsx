@@ -38,17 +38,19 @@ export const ActSignal: React.FC<ActSignalProps> = ({
   onScrollTop,
 }) => {
   const isCyber = theme === 'cybernetic';
-  const [copied, setCopied] = useState(false);
+  const [copiedState, setCopiedState] = useState<'idle' | 'ok' | 'error'>('idle');
   const [selectedScope, setSelectedScope] = useState(SCOPES[0]);
   const [channel, setChannel] = useState<'email' | 'whatsapp'>('email');
   const [submitted, setSubmitted] = useState(false);
   const scopeTabs = useSlidingIndicator<HTMLButtonElement>(selectedScope, submitted);
   const channelTabs = useSlidingIndicator<HTMLButtonElement>(channel, submitted);
+  const scopeBtnRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const channelBtnRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [brief, setBrief] = useState('');
   const [fieldErrors, setFieldErrors] = useState<{ name?: string; email?: string; brief?: string }>({});
-  const [briefCopied, setBriefCopied] = useState(false);
+  const [briefCopiedState, setBriefCopiedState] = useState<'idle' | 'ok' | 'error'>('idle');
   const [clock, setClock] = useState('--:--:--');
   const nameInputRef = useRef<HTMLInputElement | null>(null);
   const emailInputRef = useRef<HTMLInputElement | null>(null);
@@ -68,15 +70,37 @@ export const ActSignal: React.FC<ActSignalProps> = ({
     return () => window.clearInterval(id);
   }, []);
 
-  const handleCopyEmail = async () => {
+  const copyText = async (value: string): Promise<boolean> => {
     try {
-      await navigator.clipboard.writeText('marcelturangan2@gmail.com');
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(value);
+        return true;
+      }
     } catch {
-      // Clipboard fallback ignored cleanly
+      // Fall through to legacy selection copy
     }
-    setCopied(true);
-    foundationAudio.signalOrdained();
-    window.setTimeout(() => setCopied(false), 2600);
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = value;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch {
+      return false;
+    }
+  };
+
+  const handleCopyEmail = async () => {
+    const ok = await copyText('marcelturangan2@gmail.com');
+    setCopiedState(ok ? 'ok' : 'error');
+    if (ok) foundationAudio.signalOrdained();
+    else foundationAudio.clickLock();
+    window.setTimeout(() => setCopiedState('idle'), 2800);
   };
 
   const trimmedEmail = email.trim();
@@ -94,7 +118,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({
     .join('\n');
 
   const mailtoHref = `mailto:marcelturangan2@gmail.com?subject=${encodeURIComponent(
-    `[Project Brief] ${selectedScope} — ${name.trim()}`
+    `[Project Brief] ${selectedScope} / ${name.trim()}`
   )}&body=${encodeURIComponent(formattedBrief)}`;
 
   const whatsappHref = `https://wa.me/628979360724?text=${encodeURIComponent(
@@ -102,14 +126,11 @@ export const ActSignal: React.FC<ActSignalProps> = ({
   )}`;
 
   const handleCopyBrief = async () => {
-    try {
-      await navigator.clipboard.writeText(formattedBrief);
-    } catch {
-      // Clipboard fallback ignored cleanly
-    }
-    setBriefCopied(true);
-    foundationAudio.signalOrdained();
-    window.setTimeout(() => setBriefCopied(false), 2600);
+    const ok = await copyText(formattedBrief);
+    setBriefCopiedState(ok ? 'ok' : 'error');
+    if (ok) foundationAudio.signalOrdained();
+    else foundationAudio.clickLock();
+    window.setTimeout(() => setBriefCopiedState('idle'), 2800);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -151,20 +172,10 @@ export const ActSignal: React.FC<ActSignalProps> = ({
       aria-labelledby="signal-heading"
       className="relative z-10 scroll-mt-[var(--bar-top)] border-t border-[var(--line-dark)]"
     >
-      {/* Frame 19 Inspired 50/50 Frosted Tactical Glass vs Solid Inverse Polarity Split */}
+      {/* Frame 19 Inspired 50/50 Dark Surface vs Solid Inverse Polarity Split */}
       <div className="grid grid-cols-1 lg:grid-cols-2">
-        {/* LEFT HALF — CONTINUOUS FROSTED GLASS SURFACE */}
+        {/* LEFT HALF: CONTINUOUS OBSIDIAN / OFF-WHITE SURFACE */}
         <div className="relative overflow-hidden border-b border-[var(--line-dark)] px-[var(--gutter)] py-[var(--sec-pad)] shadow-[inset_0_1px_0_var(--line-dark)] lg:border-r lg:border-b-0 lg:pr-14 lg:pl-[max(var(--gutter),calc((100vw-var(--container-max))/2+var(--gutter)))]">
-          {/* Theme-calibrated atmospheric aura */}
-          <div
-            aria-hidden="true"
-            className={`pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full ${
-              isCyber
-                ? 'bg-[radial-gradient(circle,rgba(162,189,255,0.42)_0%,transparent_70%)]'
-                : 'bg-[radial-gradient(circle,rgba(27,66,255,0.34)_0%,transparent_70%)]'
-            }`}
-          />
-
           <div className="relative z-10">
             <div className="mb-4 flex items-center gap-3">
               <KleinSigilTile variant="orbital" size={32} />
@@ -200,9 +211,9 @@ export const ActSignal: React.FC<ActSignalProps> = ({
               “Tell me what you are building. Direct reply within 24 hours.”
             </p>
 
-            {/* Click-to-Copy Email Terminal (Sharp Frosted Acrylic Layer) */}
+            {/* Click-to-Copy Email Terminal */}
             <div
-              className={`hud-chamfer-sm relative mt-10 border border-[var(--line-dark-strong)] bg-[var(--surf-abyss-72)] p-5 backdrop-blur-md ${
+              className={`hud-chamfer-sm relative mt-10 border border-[var(--line-dark-strong)] bg-[var(--surf-abyss-90)] p-5 ${
                 isCyber
                   ? 'shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_14px_34px_rgba(26,51,214,0.08)]'
                   : 'shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_14px_34px_rgba(4,6,12,0.35)]'
@@ -220,18 +231,26 @@ export const ActSignal: React.FC<ActSignalProps> = ({
                 type="button"
                 onClick={handleCopyEmail}
                 onMouseEnter={() => foundationAudio.hoverTick()}
-                className="font-mono-tech rgb-hover mt-2 block w-full cursor-pointer text-left text-lg break-all text-[var(--stark)] transition-colors hover:text-[var(--azure)] sm:text-2xl"
+                className="font-mono-tech rgb-hover mt-1 flex min-h-[44px] w-full cursor-pointer items-center text-left text-lg break-all text-[var(--stark)] transition-colors hover:text-[var(--azure)] sm:text-2xl"
               >
                 marcelturangan2@gmail.com
               </button>
               <p
                 role="status"
                 aria-live="polite"
-                className={`font-mono-tech mt-2 text-[10.5px] tracking-[0.15em] uppercase ${
-                  copied ? 'text-[var(--phosphor)]' : 'text-[var(--ash)]'
+                className={`font-mono-tech mt-1 text-[10.5px] tracking-[0.15em] uppercase ${
+                  copiedState === 'ok'
+                    ? 'text-[var(--phosphor)]'
+                    : copiedState === 'error'
+                      ? 'text-[var(--inv-error)]'
+                      : 'text-[var(--ash)]'
                 }`}
               >
-                {copied ? '● COPIED TO CLIPBOARD' : 'CLICK ADDRESS TO COPY'}
+                {copiedState === 'ok'
+                  ? '● COPIED TO CLIPBOARD'
+                  : copiedState === 'error'
+                    ? 'CLIPBOARD BLOCKED: SELECT ADDRESS ABOVE TO COPY'
+                    : 'CLICK ADDRESS TO COPY'}
               </p>
             </div>
 
@@ -249,7 +268,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   onMouseEnter={() => foundationAudio.hoverTick()}
-                  className="font-mono-tech btn-tactile hud-chamfer-sm flex items-center justify-between border border-[var(--line-dark)] bg-[var(--surf-void-55)] px-3 py-2.5 text-[10.5px] tracking-[0.14em] text-[var(--silver)] uppercase backdrop-blur-sm transition-colors hover:border-[var(--cobalt)] hover:bg-[var(--cobalt)] hover:text-[var(--on-accent)]"
+                  className="font-mono-tech btn-tactile hud-chamfer-sm flex min-h-[44px] items-center justify-between border border-[var(--line-dark)] bg-[var(--surf-void-84)] px-3 py-2.5 text-[10.5px] tracking-[0.14em] text-[var(--silver)] uppercase transition-colors hover:border-[var(--cobalt)] hover:bg-[var(--cobalt)] hover:text-[var(--on-accent)]"
                 >
                   <span>{link.label}</span>
                   <span aria-hidden="true">↗</span>
@@ -259,20 +278,10 @@ export const ActSignal: React.FC<ActSignalProps> = ({
           </div>
         </div>
 
-        {/* RIGHT HALF — SOLID POLARITY SPEC SHEET FORM */}
+        {/* RIGHT HALF: SOLID POLARITY SPEC SHEET FORM */}
         <div
           className="relative overflow-hidden bg-[var(--inv-bg)] px-[var(--gutter)] py-[var(--sec-pad)] text-[var(--inv-ink-strong)] lg:pr-[max(var(--gutter),calc((100vw-var(--container-max))/2+var(--gutter)))] lg:pl-14"
         >
-          {/* Subtle corner atmospheric glow (replaces removed box grid) */}
-          <div
-            aria-hidden="true"
-            className={`pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full ${
-              isCyber
-                ? 'bg-[radial-gradient(circle,rgba(26,51,214,0.18)_0%,transparent_70%)]'
-                : 'bg-[radial-gradient(circle,rgba(27,66,255,0.10)_0%,transparent_70%)]'
-            }`}
-          />
-
           <div className="relative z-10">
             <div className="flex items-center justify-between gap-2 border-b border-[var(--inv-line)] pb-2.5">
               <p className="font-mono-tech text-[10.5px] tracking-[0.18em] text-[var(--inv-accent)] uppercase">
@@ -315,7 +324,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({
                       href={whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-tactile-inv hud-chamfer-sm inline-flex items-center gap-2 border border-[var(--inv-line-strong)] bg-[var(--inv-input-bg)] px-5 py-3 font-mono-tech text-[length:var(--text-micro)] tracking-[0.16em] text-[var(--inv-ink-strong)] uppercase transition-colors hover:border-[var(--inv-accent)] hover:bg-[var(--inv-btn-bg)] hover:text-[var(--on-accent)]"
+                      className="btn-tactile-inv hud-chamfer-sm inline-flex min-h-[44px] items-center gap-2 border border-[var(--inv-line-strong)] bg-[var(--inv-input-bg)] px-5 py-3 font-mono-tech text-[length:var(--text-micro)] tracking-[0.16em] text-[var(--inv-ink-strong)] uppercase transition-colors hover:border-[var(--inv-accent)] hover:bg-[var(--inv-btn-bg)] hover:text-[var(--on-accent)]"
                     >
                       <span>Send via WhatsApp</span>
                       <span aria-hidden="true">↗</span>
@@ -323,17 +332,21 @@ export const ActSignal: React.FC<ActSignalProps> = ({
                     <button
                       type="button"
                       onClick={handleCopyBrief}
-                      className="font-mono-tech btn-tactile-inv cursor-pointer border border-[var(--inv-line-strong)] px-4 py-2.5 text-[10.5px] tracking-[0.15em] text-[var(--inv-ink-strong)] uppercase hover:border-[var(--inv-accent)]"
+                      className="font-mono-tech btn-tactile-inv min-h-[44px] cursor-pointer border border-[var(--inv-line-strong)] px-4 py-2.5 text-[10.5px] tracking-[0.15em] text-[var(--inv-ink-strong)] uppercase hover:border-[var(--inv-accent)]"
                     >
-                      {briefCopied ? '● Copied Brief' : 'Copy Brief'}
+                      {briefCopiedState === 'ok'
+                        ? '● Copied Brief'
+                        : briefCopiedState === 'error'
+                          ? 'Copy Failed'
+                          : 'Copy Brief'}
                     </button>
                     <button
                       type="button"
                       onClick={() => {
                         setSubmitted(false);
-                        setBriefCopied(false);
+                        setBriefCopiedState('idle');
                       }}
-                      className="font-mono-tech btn-tactile-inv cursor-pointer border border-[var(--inv-line)] px-4 py-2.5 text-[10.5px] tracking-[0.15em] text-[var(--inv-ink-muted)] uppercase hover:border-[var(--inv-accent)] hover:text-[var(--inv-ink-strong)]"
+                      className="font-mono-tech btn-tactile-inv min-h-[44px] cursor-pointer border border-[var(--inv-line)] px-4 py-2.5 text-[10.5px] tracking-[0.15em] text-[var(--inv-ink-muted)] uppercase hover:border-[var(--inv-accent)] hover:text-[var(--inv-ink-strong)]"
                     >
                       Edit Brief
                     </button>
@@ -363,7 +376,10 @@ export const ActSignal: React.FC<ActSignalProps> = ({
                         return (
                           <button
                             key={sc}
-                            ref={(el) => scopeTabs.setItemRef(sc, el)}
+                            ref={(el) => {
+                              scopeTabs.setItemRef(sc, el);
+                              scopeBtnRefs.current[idx] = el;
+                            }}
                             type="button"
                             role="radio"
                             aria-checked={active}
@@ -371,7 +387,20 @@ export const ActSignal: React.FC<ActSignalProps> = ({
                               setSelectedScope(sc);
                               foundationAudio.clickLock();
                             }}
-                            className={`font-mono-tech hud-chamfer-sm relative z-10 flex cursor-pointer items-center justify-between gap-2 border px-3 py-2 text-left text-[10px] tracking-[0.1em] uppercase transition-colors ${
+                            onKeyDown={(e) => {
+                              let nextIdx: number | null = null;
+                              if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                                nextIdx = (idx + 1) % SCOPES.length;
+                              } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                                nextIdx = (idx - 1 + SCOPES.length) % SCOPES.length;
+                              }
+                              if (nextIdx === null) return;
+                              e.preventDefault();
+                              setSelectedScope(SCOPES[nextIdx]);
+                              foundationAudio.clickLock();
+                              scopeBtnRefs.current[nextIdx]?.focus();
+                            }}
+                            className={`font-mono-tech hud-chamfer-sm relative z-10 flex min-h-[44px] cursor-pointer items-center justify-between gap-2 border px-3 py-2 text-left text-[10px] tracking-[0.1em] uppercase transition-colors ${
                               active
                                 ? 'border-transparent bg-transparent text-[var(--on-accent)]'
                                 : 'border-[var(--inv-line-strong)] bg-[var(--inv-input-bg)] text-[var(--inv-ink-strong)] hover:border-[var(--inv-accent)]'
@@ -393,65 +422,88 @@ export const ActSignal: React.FC<ActSignalProps> = ({
                   </div>
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <label className="block">
-                      <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--inv-ink-muted)] uppercase">
+                    <div>
+                      <label
+                        htmlFor="signal-name"
+                        className="font-mono-tech block text-[10px] tracking-[0.16em] text-[var(--inv-ink-muted)] uppercase"
+                      >
                         NAME *
-                      </span>
+                      </label>
                       <input
+                        id="signal-name"
                         ref={nameInputRef}
                         type="text"
+                        autoComplete="name"
                         required
                         aria-invalid={Boolean(fieldErrors.name)}
+                        aria-describedby={fieldErrors.name ? 'signal-name-error' : undefined}
                         value={name}
                         onChange={(e) => {
                           setName(e.target.value);
                           if (fieldErrors.name) setFieldErrors((fe) => ({ ...fe, name: undefined }));
                         }}
                         placeholder="Your name or team"
-                        className={`mt-1.5 w-full border bg-[var(--inv-input-bg)] px-3.5 py-2.5 text-sm text-[var(--inv-ink-strong)] placeholder:text-[var(--inv-placeholder)] focus:outline-none ${
+                        className={`mt-1.5 min-h-[44px] w-full border bg-[var(--inv-input-bg)] px-3.5 py-2.5 text-sm text-[var(--inv-ink-strong)] placeholder:text-[var(--inv-placeholder)] focus-visible:outline-2 focus-visible:outline-offset-2 ${
                           fieldErrors.name
-                            ? 'border-[var(--inv-error)] focus:border-[var(--inv-error)]'
-                            : 'border-[var(--inv-line-strong)] focus:border-[var(--inv-accent)]'
+                            ? 'border-[var(--inv-error)] focus-visible:outline-[var(--inv-error)]'
+                            : 'border-[var(--inv-line-strong)] focus:border-[var(--inv-accent)] focus-visible:outline-[var(--inv-accent)]'
                         }`}
                       />
                       {fieldErrors.name && (
-                        <span role="alert" className="font-mono-tech mt-1 block text-[10px] text-[var(--inv-error)]">
+                        <span
+                          id="signal-name-error"
+                          role="alert"
+                          className="font-mono-tech mt-1 block text-[10px] text-[var(--inv-error)]"
+                        >
                           ! {fieldErrors.name}
                         </span>
                       )}
-                    </label>
+                    </div>
 
-                    <label className="block">
-                      <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--inv-ink-muted)] uppercase">
+                    <div>
+                      <label
+                        htmlFor="signal-email"
+                        className="font-mono-tech block text-[10px] tracking-[0.16em] text-[var(--inv-ink-muted)] uppercase"
+                      >
                         EMAIL {emailRequired ? '*' : '(OPTIONAL)'}
-                      </span>
+                      </label>
                       <input
+                        id="signal-email"
                         ref={emailInputRef}
                         type="email"
+                        autoComplete="email"
                         required={emailRequired}
                         aria-invalid={Boolean(fieldErrors.email)}
+                        aria-describedby={fieldErrors.email ? 'signal-email-error' : undefined}
                         value={email}
                         onChange={(e) => {
                           setEmail(e.target.value);
                           if (fieldErrors.email) setFieldErrors((fe) => ({ ...fe, email: undefined }));
                         }}
                         placeholder={emailRequired ? 'you@domain.com' : 'Optional for WhatsApp'}
-                        className={`mt-1.5 w-full border bg-[var(--inv-input-bg)] px-3.5 py-2.5 text-sm text-[var(--inv-ink-strong)] placeholder:text-[var(--inv-placeholder)] focus:outline-none ${
+                        className={`mt-1.5 min-h-[44px] w-full border bg-[var(--inv-input-bg)] px-3.5 py-2.5 text-sm text-[var(--inv-ink-strong)] placeholder:text-[var(--inv-placeholder)] focus-visible:outline-2 focus-visible:outline-offset-2 ${
                           fieldErrors.email
-                            ? 'border-[var(--inv-error)] focus:border-[var(--inv-error)]'
-                            : 'border-[var(--inv-line-strong)] focus:border-[var(--inv-accent)]'
+                            ? 'border-[var(--inv-error)] focus-visible:outline-[var(--inv-error)]'
+                            : 'border-[var(--inv-line-strong)] focus:border-[var(--inv-accent)] focus-visible:outline-[var(--inv-accent)]'
                         }`}
                       />
                       {fieldErrors.email && (
-                        <span role="alert" className="font-mono-tech mt-1 block text-[10px] text-[var(--inv-error)]">
+                        <span
+                          id="signal-email-error"
+                          role="alert"
+                          className="font-mono-tech mt-1 block text-[10px] text-[var(--inv-error)]"
+                        >
                           ! {fieldErrors.email}
                         </span>
                       )}
-                    </label>
+                    </div>
                   </div>
 
-                  <label className="block">
-                    <span className="flex items-center justify-between gap-2 font-mono-tech text-[10px] tracking-[0.16em] text-[var(--inv-ink-muted)] uppercase">
+                  <div>
+                    <label
+                      htmlFor="signal-brief"
+                      className="flex items-center justify-between gap-2 font-mono-tech text-[10px] tracking-[0.16em] text-[var(--inv-ink-muted)] uppercase"
+                    >
                       <span>PROJECT BRIEF *</span>
                       <span
                         className={`tabular-nums ${
@@ -462,30 +514,36 @@ export const ActSignal: React.FC<ActSignalProps> = ({
                       >
                         {briefLen >= 10 ? `● READY · ${briefLen} CHARS` : `${briefLen}/10+ CHARS`}
                       </span>
-                    </span>
+                    </label>
                     <textarea
+                      id="signal-brief"
                       ref={briefInputRef}
                       rows={4}
                       required
                       aria-invalid={Boolean(fieldErrors.brief)}
+                      aria-describedby={fieldErrors.brief ? 'signal-brief-error' : undefined}
                       value={brief}
                       onChange={(e) => {
                         setBrief(e.target.value);
                         if (fieldErrors.brief) setFieldErrors((fe) => ({ ...fe, brief: undefined }));
                       }}
                       placeholder="What are you building, timeline, and key technical constraints..."
-                      className={`mt-1.5 w-full resize-y border bg-[var(--inv-input-bg)] px-3.5 py-2.5 text-sm text-[var(--inv-ink-strong)] placeholder:text-[var(--inv-placeholder)] focus:outline-none ${
+                      className={`mt-1.5 w-full resize-y border bg-[var(--inv-input-bg)] px-3.5 py-2.5 text-sm text-[var(--inv-ink-strong)] placeholder:text-[var(--inv-placeholder)] focus-visible:outline-2 focus-visible:outline-offset-2 ${
                         fieldErrors.brief
-                          ? 'border-[var(--inv-error)] focus:border-[var(--inv-error)]'
-                          : 'border-[var(--inv-line-strong)] focus:border-[var(--inv-accent)]'
+                          ? 'border-[var(--inv-error)] focus-visible:outline-[var(--inv-error)]'
+                          : 'border-[var(--inv-line-strong)] focus:border-[var(--inv-accent)] focus-visible:outline-[var(--inv-accent)]'
                       }`}
                     />
                     {fieldErrors.brief && (
-                      <span role="alert" className="font-mono-tech mt-1 block text-[10px] text-[var(--inv-error)]">
+                      <span
+                        id="signal-brief-error"
+                        role="alert"
+                        className="font-mono-tech mt-1 block text-[10px] text-[var(--inv-error)]"
+                      >
                         ! {fieldErrors.brief}
                       </span>
                     )}
-                  </label>
+                  </div>
 
                   <div>
                     <span className="font-mono-tech block text-[10px] tracking-[0.16em] text-[var(--inv-ink-muted)] uppercase">
@@ -506,12 +564,15 @@ export const ActSignal: React.FC<ActSignalProps> = ({
                       {[
                         { id: 'email' as const, label: 'Email Client' },
                         { id: 'whatsapp' as const, label: 'WhatsApp' },
-                      ].map((opt) => {
+                      ].map((opt, cIdx) => {
                         const active = channel === opt.id;
                         return (
                           <button
                             key={opt.id}
-                            ref={(el) => channelTabs.setItemRef(opt.id, el)}
+                            ref={(el) => {
+                              channelTabs.setItemRef(opt.id, el);
+                              channelBtnRefs.current[cIdx] = el;
+                            }}
                             type="button"
                             role="radio"
                             aria-checked={active}
@@ -522,7 +583,25 @@ export const ActSignal: React.FC<ActSignalProps> = ({
                               }
                               foundationAudio.clickLock();
                             }}
-                            className={`font-mono-tech hud-chamfer-sm relative z-10 cursor-pointer border px-3 py-2 text-[10px] tracking-[0.14em] uppercase transition-colors ${
+                            onKeyDown={(e) => {
+                              if (
+                                e.key === 'ArrowRight' ||
+                                e.key === 'ArrowLeft' ||
+                                e.key === 'ArrowUp' ||
+                                e.key === 'ArrowDown'
+                              ) {
+                                e.preventDefault();
+                                const nextIdx = cIdx === 0 ? 1 : 0;
+                                const nextId = nextIdx === 0 ? 'email' : 'whatsapp';
+                                setChannel(nextId);
+                                if (nextId === 'whatsapp' && !email.trim()) {
+                                  setFieldErrors((fe) => ({ ...fe, email: undefined }));
+                                }
+                                foundationAudio.clickLock();
+                                channelBtnRefs.current[nextIdx]?.focus();
+                              }
+                            }}
+                            className={`font-mono-tech hud-chamfer-sm relative z-10 min-h-[44px] cursor-pointer border px-3 py-2 text-[10px] tracking-[0.14em] uppercase transition-colors ${
                               active
                                 ? 'border-transparent bg-transparent text-[var(--on-accent)]'
                                 : 'border-[var(--inv-line-strong)] bg-[var(--inv-input-bg)] text-[var(--inv-ink-strong)] hover:border-[var(--inv-accent)]'
@@ -538,12 +617,11 @@ export const ActSignal: React.FC<ActSignalProps> = ({
                   <button
                     type="submit"
                     onMouseEnter={() => foundationAudio.hoverTick()}
-                    className="btn-foundation btn-foundation-dark w-full justify-between"
+                    className="btn-foundation btn-foundation-dark w-full justify-center"
                   >
                     <span>
                       {channel === 'whatsapp' ? 'Send Brief via WhatsApp' : 'Send Brief via Email'}
                     </span>
-                    <span aria-hidden="true">→</span>
                   </button>
                 </form>
               )}
@@ -588,7 +666,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({
               <p className="font-mono-tech text-[10px] tracking-[0.18em] text-[var(--ash)] uppercase">
                 SECTORS
               </p>
-              <ul className="mt-3.5 space-y-2.5">
+              <ul className="mt-2 space-y-0.5">
                 {FOOTER_SECTORS.map((sec) => (
                   <li key={sec.id}>
                     <a
@@ -600,7 +678,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({
                         }
                       }}
                       onMouseEnter={() => foundationAudio.hoverTick()}
-                      className="nav-link-glitch group inline-flex items-center gap-2 text-sm text-[var(--alabaster)] transition-colors hover:text-[var(--azure)]"
+                      className="nav-link-glitch group inline-flex min-h-[44px] items-center gap-2 text-sm text-[var(--alabaster)] transition-colors hover:text-[var(--azure)]"
                     >
                       <span className="font-mono-tech text-[10px] text-[var(--ash)] transition-colors group-hover:text-[var(--azure)]">
                         {sec.code}
@@ -617,7 +695,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({
               <p className="font-mono-tech text-[10px] tracking-[0.18em] text-[var(--ash)] uppercase">
                 ELSEWHERE
               </p>
-              <ul className="mt-3.5 space-y-2.5">
+              <ul className="mt-2 space-y-0.5">
                 {FOOTER_UPLINKS.map((item) => (
                   <li key={item.label}>
                     <a
@@ -625,7 +703,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({
                       target="_blank"
                       rel="noopener noreferrer"
                       onMouseEnter={() => foundationAudio.hoverTick()}
-                      className="nav-link-glitch group inline-flex items-center gap-1.5 text-sm text-[var(--alabaster)] transition-colors hover:text-[var(--azure)]"
+                      className="nav-link-glitch group inline-flex min-h-[44px] items-center gap-1.5 text-sm text-[var(--alabaster)] transition-colors hover:text-[var(--azure)]"
                     >
                       <span>{item.label}</span>
                       <span
@@ -645,12 +723,8 @@ export const ActSignal: React.FC<ActSignalProps> = ({
               <p className="font-mono-tech text-[10px] tracking-[0.18em] text-[var(--ash)] uppercase">
                 STATUS
               </p>
-              <div className="mt-3.5 flex items-center gap-2 text-sm text-[var(--alabaster)]">
-                <span
-                  className="h-2 w-2 shrink-0 rounded-full bg-[var(--phosphor)] shadow-[0_0_8px_var(--phosphor)]"
-                  aria-hidden="true"
-                />
-                <span>All systems nominal</span>
+              <div className="mt-3.5 text-sm text-[var(--alabaster)]">
+                Available for projects
               </div>
               <div className="font-mono-tech mt-3 space-y-1 text-[9.5px] leading-[1.6] tracking-[0.12em] text-[var(--ash)] uppercase sm:text-[10px]">
                 <p>MUXORACLE · ORACLE ARM64</p>
@@ -681,7 +755,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({
                 type="button"
                 onClick={onScrollTop}
                 onMouseEnter={() => foundationAudio.hoverTick()}
-                className="btn-tactile hud-chamfer-sm cursor-pointer border border-[var(--line-dark)] bg-[var(--surf-abyss-72)] px-2.5 py-1 text-[9.5px] text-[var(--alabaster)] backdrop-blur-sm transition-colors hover:border-[var(--azure)] hover:bg-[var(--cobalt)] hover:text-[var(--on-accent)] sm:px-3 sm:py-1.5 sm:text-[10px]"
+                className="btn-tactile hud-chamfer-sm inline-flex min-h-[44px] cursor-pointer items-center border border-[var(--line-dark)] bg-[var(--surf-abyss-90)] px-3 py-2 text-[9.5px] text-[var(--alabaster)] transition-colors hover:border-[var(--azure)] hover:bg-[var(--cobalt)] hover:text-[var(--on-accent)] sm:px-3.5 sm:text-[10px]"
               >
                 RETURN TO APEX ↑
               </button>

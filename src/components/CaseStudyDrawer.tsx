@@ -61,10 +61,10 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
       <div
         ref={scrollContainerRef}
         tabIndex={-1}
-        className="relative h-full w-full max-w-4xl overflow-y-auto border border-[var(--line-dark-strong)] bg-[var(--void)] text-[var(--alabaster)] shadow-[0_24px_96px_rgba(0,0,0,0.45)] focus:outline-none sm:h-auto sm:max-h-[90vh]"
+        className="relative h-full w-full max-w-4xl overflow-y-auto border border-[var(--line-dark-strong)] bg-[var(--void)] text-[var(--alabaster)] shadow-[0_24px_96px_rgba(0,0,0,0.45)] focus-visible:outline-2 focus-visible:outline-[var(--azure)] sm:h-auto sm:max-h-[90vh]"
       >
         {/* Sticky Top Case Study Bar */}
-        <div className="sticky top-0 z-30 flex items-center justify-between border-b border-[var(--line-dark)] bg-[var(--surf-void-95)] px-6 py-4 backdrop-blur-md sm:px-10">
+        <div className="sticky top-0 z-30 flex items-center justify-between border-b border-[var(--line-dark)] bg-[var(--void)] px-6 py-3 sm:px-10">
           <div className="flex items-center gap-3">
             <KleinSigilTile variant={project.sigilVariant} size={28} />
             <span className="font-mono-tech text-[11px] tracking-[0.16em] text-[var(--silver)] uppercase">
@@ -80,7 +80,7 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
               foundationAudio.clickLock();
               onClose();
             }}
-            className="font-mono-tech btn-tactile hud-chamfer-sm cursor-pointer border border-[var(--line-dark-strong)] px-3 py-1.5 text-[10.5px] tracking-[0.16em] text-[var(--stark)] uppercase hover:border-[var(--cobalt)] hover:bg-[var(--cobalt)] hover:text-[var(--on-accent)]"
+            className="font-mono-tech btn-tactile hud-chamfer-sm inline-flex min-h-[44px] cursor-pointer items-center border border-[var(--line-dark-strong)] px-3.5 py-2 text-[10.5px] tracking-[0.16em] text-[var(--stark)] uppercase hover:border-[var(--cobalt)] hover:bg-[var(--cobalt)] hover:text-[var(--on-accent)]"
           >
             CLOSE [ESC]
           </button>
@@ -216,6 +216,8 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
                     <img
                       src={frame.src}
                       alt={frame.caption}
+                      width={1280}
+                      height={800}
                       loading="lazy"
                       decoding="async"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
@@ -241,7 +243,7 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
                   key={s.title}
                   className="relative border border-[var(--line-dark)] bg-[var(--abyss)] p-4"
                 >
-                  <p className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--cobalt-flare)]">
+                  <p className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--cobalt-ink)]">
                     0{idx + 1}
                   </p>
                   <h4 className="font-display mt-1.5 text-base font-semibold text-[var(--stark)]">
