@@ -4,7 +4,8 @@ import { CipherText } from '../components/CipherText';
 import { TerminalTypewriter } from '../components/TerminalTypewriter';
 import { FoundationCipherSVG, KleinSigilTile } from '../components/SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
-import { getSlidingIndicatorStyle, useSlidingIndicator } from '../hooks/useSlidingIndicator';
+import { useSlidingIndicator } from '../hooks/useSlidingIndicator';
+import { SlidingIndicator } from '../components/SlidingIndicator';
 
 interface ActDoctrineProps {
   calmFx: boolean;
@@ -251,13 +252,12 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                 aria-label="Execution pillars"
                 className="relative mb-3 grid grid-cols-3 gap-2"
               >
-                <span
-                  aria-hidden="true"
-                  className="nav-tab-indicator-inv hud-chamfer-sm pointer-events-none absolute top-0 left-0 z-0 will-change-[transform,width]"
-                  style={{
-                    ...getSlidingIndicatorStyle(pillarTabs.rect, calmFx),
-                    opacity: unlockedCount > 0 && pillarTabs.rect.ready ? 1 : 0,
-                  }}
+                <SlidingIndicator
+                  indicatorRef={pillarTabs.indicatorRef}
+                  rect={pillarTabs.rect}
+                  calmFx={calmFx}
+                  variant="inv"
+                  opacityOverride={unlockedCount > 0 && pillarTabs.rect.ready ? 1 : 0}
                 />
                 {DOCTRINE_PILLARS.map((pillar, idx) => {
                   const locked = unlockedCount > idx;
@@ -271,7 +271,7 @@ export const ActDoctrine: React.FC<ActDoctrineProps> = ({ calmFx, onNavigate }) 
                       aria-selected={isCurrent}
                       onClick={() => jumpToPillar(idx)}
                       onMouseEnter={() => foundationAudio.hoverTick()}
-                      className={`font-mono-tech btn-tactile-inv hud-chamfer-sm relative z-10 cursor-pointer border px-2 py-1.5 text-left text-[9.5px] tracking-[0.12em] uppercase transition-colors ${
+                      className={`font-mono-tech hud-chamfer-sm relative z-10 cursor-pointer border px-2 py-1.5 text-left text-[9.5px] tracking-[0.12em] uppercase transition-colors ${
                         isCurrent
                           ? 'border-transparent bg-transparent font-semibold text-[var(--on-accent)]'
                           : locked

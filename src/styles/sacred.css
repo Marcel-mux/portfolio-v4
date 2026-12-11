@@ -392,6 +392,24 @@ html[data-theme="cybernetic"] .nav-tab-indicator-inv {
   box-shadow: 0 0 14px rgba(108, 116, 232, 0.34);
 }
 
+/* Foundation Glitch Invert on Sliding Indicator inner box (outer wrapper keeps smooth translate3d glide) */
+@keyframes foundation-indicator-bg {
+  0%, 54%, 100% {
+    background: rgba(27, 66, 255, 0.16);
+  }
+  26% {
+    background: rgba(10, 16, 36, 0.90);
+  }
+}
+
+html:not([data-calm="true"]) [data-sliding="true"] > .sliding-indicator-box {
+  animation: foundation-btn-glitch 190ms steps(1, end) both;
+}
+
+html:not([data-theme="cybernetic"]):not([data-calm="true"]) [data-sliding="true"] > .nav-tab-indicator {
+  animation: foundation-btn-glitch 190ms steps(1, end) both, foundation-indicator-bg 190ms steps(1, end) both;
+}
+
 /* Box-free sliding underline indicator for desktop navbar links 1-5 */
 .nav-slide-line {
   background: linear-gradient(90deg, var(--cobalt), var(--azure), var(--cobalt));

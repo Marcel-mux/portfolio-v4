@@ -14,7 +14,10 @@ export function useSlidingIndicator<T extends HTMLElement>(
   extraDep?: unknown
 ) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const indicatorRef = useRef<HTMLSpanElement | null>(null);
   const itemRefs = useRef<Record<string, T | null>>({});
+  const prevKeyRef = useRef<string>(activeKey);
+  const slideTimerRef = useRef<number | null>(null);
   const [rect, setRect] = useState<SlidingIndicatorRect>({
     left: 0,
     top: 0,
@@ -44,6 +47,33 @@ export function useSlidingIndicator<T extends HTMLElement>(
   }, [measure, extraDep]);
 
   useEffect(() => {
+    if (prevKeyRef.current === activeKey) return;
+    prevKeyRef.current = activeKey;
+
+    const el = indicatorRef.current;
+    if (!el) return;
+
+    if (slideTimerRef.current !== null) {
+      window.clearTimeout(slideTimerRef.current);
+    }
+    delete el.dataset.sliding;
+    void el.offsetWidth;
+    el.dataset.sliding = 'true';
+    slideTimerRef.current = window.setTimeout(() => {
+      delete el.dataset.sliding;
+      slideTimerRef.current = null;
+    }, 210);
+  }, [activeKey]);
+
+  useEffect(() => {
+    return () => {
+      if (slideTimerRef.current !== null) {
+        window.clearTimeout(slideTimerRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
     const containerEl = containerRef.current;
     const ro =
       containerEl && typeof ResizeObserver !== 'undefined'
@@ -64,7 +94,7 @@ export function useSlidingIndicator<T extends HTMLElement>(
     };
   }, [measure]);
 
-  return { containerRef, setItemRef, rect };
+  return { containerRef, indicatorRef, setItemRef, rect };
 }
 
 /** Shared GPU-composited glide style for sliding pill indicators. */

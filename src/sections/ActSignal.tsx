@@ -4,7 +4,8 @@ import { TerminalTypewriter } from '../components/TerminalTypewriter';
 import type { ThemeVariant } from '../components/CinemaFrame';
 import { FoundationCipherSVG, KleinSigilTile } from '../components/SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
-import { getSlidingIndicatorStyle, useSlidingIndicator } from '../hooks/useSlidingIndicator';
+import { useSlidingIndicator } from '../hooks/useSlidingIndicator';
+import { SlidingIndicator } from '../components/SlidingIndicator';
 
 interface ActSignalProps {
   calmFx: boolean;
@@ -351,10 +352,11 @@ export const ActSignal: React.FC<ActSignalProps> = ({
                       aria-label="Engagement scope"
                       className="relative mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2"
                     >
-                      <span
-                        aria-hidden="true"
-                        className="nav-tab-indicator-inv hud-chamfer-sm pointer-events-none absolute top-0 left-0 z-0 will-change-[transform,width]"
-                        style={getSlidingIndicatorStyle(scopeTabs.rect, calmFx)}
+                      <SlidingIndicator
+                        indicatorRef={scopeTabs.indicatorRef}
+                        rect={scopeTabs.rect}
+                        calmFx={calmFx}
+                        variant="inv"
                       />
                       {SCOPES.map((sc, idx) => {
                         const active = selectedScope === sc;
@@ -369,7 +371,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({
                               setSelectedScope(sc);
                               foundationAudio.clickLock();
                             }}
-                            className={`font-mono-tech btn-tactile-inv hud-chamfer-sm relative z-10 flex cursor-pointer items-center justify-between gap-2 border px-3 py-2 text-left text-[10px] tracking-[0.1em] uppercase transition-colors ${
+                            className={`font-mono-tech hud-chamfer-sm relative z-10 flex cursor-pointer items-center justify-between gap-2 border px-3 py-2 text-left text-[10px] tracking-[0.1em] uppercase transition-colors ${
                               active
                                 ? 'border-transparent bg-transparent text-[var(--on-accent)]'
                                 : 'border-[var(--inv-line-strong)] bg-[var(--inv-input-bg)] text-[var(--inv-ink-strong)] hover:border-[var(--inv-accent)]'
@@ -495,10 +497,11 @@ export const ActSignal: React.FC<ActSignalProps> = ({
                       aria-label="Send via channel"
                       className="relative mt-2 grid grid-cols-2 gap-2.5"
                     >
-                      <span
-                        aria-hidden="true"
-                        className="nav-tab-indicator-inv hud-chamfer-sm pointer-events-none absolute top-0 left-0 z-0 will-change-[transform,width]"
-                        style={getSlidingIndicatorStyle(channelTabs.rect, calmFx)}
+                      <SlidingIndicator
+                        indicatorRef={channelTabs.indicatorRef}
+                        rect={channelTabs.rect}
+                        calmFx={calmFx}
+                        variant="inv"
                       />
                       {[
                         { id: 'email' as const, label: 'Email Client' },
@@ -519,7 +522,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({
                               }
                               foundationAudio.clickLock();
                             }}
-                            className={`font-mono-tech btn-tactile-inv hud-chamfer-sm relative z-10 cursor-pointer border px-3 py-2 text-[10px] tracking-[0.14em] uppercase transition-colors ${
+                            className={`font-mono-tech hud-chamfer-sm relative z-10 cursor-pointer border px-3 py-2 text-[10px] tracking-[0.14em] uppercase transition-colors ${
                               active
                                 ? 'border-transparent bg-transparent text-[var(--on-accent)]'
                                 : 'border-[var(--inv-line-strong)] bg-[var(--inv-input-bg)] text-[var(--inv-ink-strong)] hover:border-[var(--inv-accent)]'

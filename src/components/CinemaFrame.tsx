@@ -415,10 +415,10 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
             </button>
           </div>
         </div>
-        {/* Hairline Scroll Progress Bar along bottom edge of Cinema Header */}
+        {/* Hairline Scroll Progress Bar along bottom edge of Cinema Header (mobile/tablet only; desktop uses right rail) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] overflow-hidden bg-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] overflow-hidden bg-transparent lg:hidden"
         >
           <div
             ref={headerProgressRef}

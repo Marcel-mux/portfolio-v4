@@ -10,7 +10,8 @@ import {
   YReticles,
 } from '../components/SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
-import { getSlidingIndicatorStyle, useSlidingIndicator } from '../hooks/useSlidingIndicator';
+import { useSlidingIndicator } from '../hooks/useSlidingIndicator';
+import { SlidingIndicator } from '../components/SlidingIndicator';
 
 interface ActWorkProps {
   calmFx: boolean;
@@ -37,7 +38,7 @@ const WorkFilterTabs: React.FC<WorkFilterTabsProps> = ({
   showCounts = false,
   onSelect,
 }) => {
-  const { containerRef, setItemRef, rect } = useSlidingIndicator<HTMLButtonElement>(category);
+  const { containerRef, indicatorRef, setItemRef, rect } = useSlidingIndicator<HTMLButtonElement>(category);
 
   return (
     <div
@@ -46,10 +47,10 @@ const WorkFilterTabs: React.FC<WorkFilterTabsProps> = ({
       aria-label="Filter projects by discipline"
       className="relative flex flex-nowrap gap-1.5 overflow-x-auto pb-0.5 md:flex-wrap md:overflow-visible"
     >
-      <span
-        aria-hidden="true"
-        className="nav-tab-indicator hud-chamfer-sm pointer-events-none absolute top-0 left-0 z-0 will-change-[transform,width]"
-        style={getSlidingIndicatorStyle(rect, calmFx)}
+      <SlidingIndicator
+        indicatorRef={indicatorRef}
+        rect={rect}
+        calmFx={calmFx}
       />
 
       {CATEGORIES.map((cat) => {
@@ -67,7 +68,7 @@ const WorkFilterTabs: React.FC<WorkFilterTabsProps> = ({
             aria-selected={active}
             onClick={() => onSelect(cat)}
             onMouseEnter={() => foundationAudio.hoverTick()}
-            className={`font-mono-tech btn-tactile hud-chamfer-sm relative z-10 shrink-0 cursor-pointer border px-2.5 py-1.5 text-[9.5px] tracking-[0.12em] uppercase sm:text-[10px] ${
+            className={`font-mono-tech hud-chamfer-sm relative z-10 shrink-0 cursor-pointer border px-2.5 py-1.5 text-[9.5px] tracking-[0.12em] uppercase transition-colors sm:text-[10px] ${
               active
                 ? 'border-transparent bg-transparent font-semibold text-[var(--stark)]'
                 : 'border-[var(--line-dark)] bg-[var(--abyss)] text-[var(--silver)] hover:border-[var(--stark)] hover:text-[var(--stark)]'
