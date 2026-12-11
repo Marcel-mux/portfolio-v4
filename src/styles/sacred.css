@@ -886,10 +886,16 @@ html[data-theme="cybernetic"] .drawer-select-sweep {
   animation: marquee-scroll-rev 80s linear infinite;
 }
 
-.marquee-shell:hover .marquee-track,
-.marquee-shell:focus-within .marquee-track,
-.marquee-paused .marquee-track {
-  animation-play-state: paused;
+.hermes-brand-mark-light {
+  opacity: 0;
+}
+
+html[data-theme="cybernetic"] .hermes-brand-mark-dark {
+  opacity: 0;
+}
+
+html[data-theme="cybernetic"] .hermes-brand-mark-light {
+  opacity: 1;
 }
 
 /* Lunar Bas-Relief portrait shader treatment + Foundation sunglasses invert & redaction slices */

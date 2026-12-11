@@ -251,13 +251,13 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
             }}
             onMouseEnter={() => foundationAudio.hoverTick()}
             aria-label="MARCEL-MUX"
-            className="group flex min-h-[44px] min-w-[44px] shrink-0 items-center gap-2 whitespace-nowrap uppercase"
+            className="nav-link-glitch group flex min-h-[44px] min-w-[44px] shrink-0 items-center gap-2 whitespace-nowrap text-[var(--stark)] uppercase hover:text-[var(--azure)]"
           >
             <KleinSigilTile variant="eclipse" size={22} className="transition-transform duration-300 group-hover:rotate-12" />
-            <span className="font-endfield text-[11px] font-bold tracking-[0.05em] text-[var(--stark)] min-[380px]:hidden">
+            <span className="font-endfield text-[11px] font-bold tracking-[0.05em] min-[380px]:hidden">
               MUX
             </span>
-            <span className="font-endfield hidden text-[11px] font-bold tracking-[0.05em] text-[var(--stark)] min-[380px]:inline sm:text-xs">
+            <span className="font-endfield hidden text-[11px] font-bold tracking-[0.05em] min-[380px]:inline sm:text-xs">
               MARCEL-MUX
             </span>
           </a>
