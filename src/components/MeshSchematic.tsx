@@ -22,12 +22,24 @@ export const MeshSchematic: React.FC<MeshSchematicProps> = ({ calmFx = false }) 
   const [selectedIdx, setSelectedIdx] = useState<number>(0);
   const [nodeSwitchNonce, setNodeSwitchNonce] = useState<number>(0);
   const [userPinned, setUserPinned] = useState<boolean>(false);
-  const [rttMs, setRttMs] = useState<number>(12);
+  const [reducedMotion, setReducedMotion] = useState<boolean>(() =>
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
   const mountedRef = useRef(false);
 
+  const motionDisabled = calmFx || reducedMotion;
   const selected: MeshNode = MESH_NODES[selectedIdx] ?? MESH_NODES[0];
   const coreNode = MESH_NODES[0];
   const { containerRef, indicatorRef, setItemRef, rect } = useSlidingIndicator<HTMLButtonElement>(selected.id);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setReducedMotion(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   useEffect(() => {
     if (!mountedRef.current) {
@@ -47,29 +59,19 @@ export const MeshSchematic: React.FC<MeshSchematicProps> = ({ calmFx = false }) 
     }
   };
 
-  // Gentle auto-scan across all 6 nodes when user isn't manually inspecting
+  // Gentle auto-scan across all 6 nodes when motion is enabled and user isn't manually inspecting
   useEffect(() => {
-    if (userPinned) return;
+    if (userPinned || motionDisabled) return;
     const id = window.setInterval(() => {
       if (document.hidden) return;
       setSelectedIdx((prev) => (prev + 1) % MESH_NODES.length);
     }, 3400);
     return () => window.clearInterval(id);
-  }, [userPinned]);
-
-  // Live subtle RTT telemetry oscillation
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      if (document.hidden) return;
-      const base = selected.core ? 4 : selected.id === 'termux' ? 28 : 13;
-      setRttMs(base + Math.floor(Math.random() * 6));
-    }, 1200);
-    return () => window.clearInterval(id);
-  }, [selected]);
+  }, [userPinned, motionDisabled]);
 
   return (
     <div
-      className="relative border border-[var(--line-dark)] bg-[var(--surf-abyss-72)] p-4 shadow-[inset_0_1px_0_var(--line-dark)] backdrop-blur-md sm:p-5"
+      className="relative border border-[var(--line-dark)] bg-[var(--surf-abyss-90)] p-4 shadow-[inset_0_1px_0_var(--line-dark)] sm:p-5"
       onMouseEnter={() => setUserPinned(true)}
       onMouseLeave={() => setUserPinned(false)}
     >
@@ -79,10 +81,9 @@ export const MeshSchematic: React.FC<MeshSchematicProps> = ({ calmFx = false }) 
           INFRASTRUCTURE // 6-NODE TAILSCALE MESH
         </span>
         <div className="font-mono-tech flex items-center gap-3 text-[10px] tracking-[0.14em]">
-          <span className="text-[var(--silver)]">RTT {String(rttMs).padStart(2, '0')}ms</span>
-          <span className="flex items-center gap-1.5 text-[var(--phosphor)]">
-            <span className="mesh-blink inline-block h-1.5 w-1.5 rounded-full bg-[var(--phosphor)] shadow-[0_0_6px_var(--ambient-ice)]" />
-            TAILSCALE LIVE
+          <span className="text-[var(--silver)]">AP-SINGAPORE-1</span>
+          <span className="text-[var(--phosphor)]">
+            0{selectedIdx + 1}/0{MESH_NODES.length} NODES
           </span>
         </div>
       </div>
@@ -172,18 +173,22 @@ export const MeshSchematic: React.FC<MeshSchematicProps> = ({ calmFx = false }) 
                 className="mesh-flow"
               />
               {/* Outbound data packet pulse */}
-              <circle r={isSel ? 2.8 : 2.1} fill={isSel ? 'var(--phosphor)' : 'var(--cobalt-flare)'}>
-                <animateMotion dur={dur} repeatCount="indefinite" path={pathD} begin={`${idx * 0.35}s`} />
-              </circle>
-              {/* Inbound acknowledgement packet */}
-              <circle r="1.7" fill="var(--stark)" opacity="0.85">
-                <animateMotion
-                  dur={`${2.5 + idx * 0.3}s`}
-                  repeatCount="indefinite"
-                  path={`M ${node.x} ${node.y} L ${coreNode.x} ${coreNode.y}`}
-                  begin={`${idx * 0.5}s`}
-                />
-              </circle>
+              {!motionDisabled && (
+                <>
+                  <circle r={isSel ? 2.8 : 2.1} fill={isSel ? 'var(--phosphor)' : 'var(--cobalt-flare)'}>
+                    <animateMotion dur={dur} repeatCount="indefinite" path={pathD} begin={`${idx * 0.35}s`} />
+                  </circle>
+                  {/* Inbound acknowledgement packet */}
+                  <circle r="1.7" fill="var(--stark)" opacity="0.85">
+                    <animateMotion
+                      dur={`${2.5 + idx * 0.3}s`}
+                      repeatCount="indefinite"
+                      path={`M ${node.x} ${node.y} L ${coreNode.x} ${coreNode.y}`}
+                      begin={`${idx * 0.5}s`}
+                    />
+                  </circle>
+                </>
+              )}
             </g>
           );
         })}
@@ -194,11 +199,23 @@ export const MeshSchematic: React.FC<MeshSchematicProps> = ({ calmFx = false }) 
           return (
             <g
               key={node.id}
+              role="button"
+              tabIndex={0}
+              aria-label={`Inspect ${node.label} node (${node.role})`}
+              aria-pressed={active}
               transform={`translate(${node.x}, ${node.y})`}
-              className="cursor-pointer"
+              className="cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--azure)]"
               onMouseEnter={() => selectNode(idx, false)}
               onClick={() => selectNode(idx, true)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  selectNode(idx, true);
+                }
+              }}
             >
+              {/* Transparent 64-unit hit target so touch taps meet >= 44px even on 375px viewports */}
+              <circle r="32" fill="transparent" />
               {/* Active Rotating Lock-On Reticle */}
               {active && (
                 <g className="orbit-cw">
@@ -246,10 +263,10 @@ export const MeshSchematic: React.FC<MeshSchematicProps> = ({ calmFx = false }) 
           <div className="relative border border-[var(--line-dark-strong)] bg-[var(--surf-void-72)] p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono-tech text-[10px] tracking-[0.14em] text-[var(--ash)] uppercase">
-                <CipherText text={selected.role} calmFx={calmFx} replayKey={nodeSwitchNonce} />
+                {selected.role}
               </p>
               <p className="font-mono-tech text-[10px] tracking-[0.14em] text-[var(--phosphor)]">
-                <CipherText text={selected.status} calmFx={calmFx} replayKey={nodeSwitchNonce} />
+                {selected.status}
               </p>
             </div>
             <p className="font-display mt-1 text-base font-bold text-[var(--stark)] sm:text-lg">
@@ -278,7 +295,7 @@ export const MeshSchematic: React.FC<MeshSchematicProps> = ({ calmFx = false }) 
                   type="button"
                   onMouseEnter={() => selectNode(idx, false)}
                   onClick={() => selectNode(idx, true)}
-                  className={`hud-chamfer-sm relative z-10 flex cursor-pointer items-center justify-between gap-2 border px-3 py-2 text-left transition-colors ${
+                  className={`hud-chamfer-sm relative z-10 flex min-h-[44px] cursor-pointer items-center justify-between gap-2 border px-3 py-2 text-left transition-colors ${
                     active
                       ? 'border-transparent bg-transparent text-[var(--stark)]'
                       : 'border-[var(--line-dark)] bg-[var(--surf-void-55)] text-[var(--silver)] hover:border-[var(--line-dark-strong)] hover:text-[var(--stark)]'
@@ -295,9 +312,7 @@ export const MeshSchematic: React.FC<MeshSchematicProps> = ({ calmFx = false }) 
                   <span
                     aria-hidden="true"
                     className={`h-1.5 w-1.5 shrink-0 rotate-45 ${
-                      active
-                        ? 'bg-[var(--phosphor)] shadow-[0_0_6px_var(--ambient-ice)]'
-                        : 'bg-[var(--line-dark-strong)]'
+                      active ? 'bg-[var(--phosphor)]' : 'bg-[var(--line-dark-strong)]'
                     }`}
                   />
                 </button>

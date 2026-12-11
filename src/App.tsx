@@ -688,7 +688,7 @@ export const App: React.FC = () => {
         onNavigate={handleNavigate}
       />
 
-      <main id="main" className="relative z-10">
+      <main id="main" tabIndex={-1} className="relative z-10 focus-visible:outline-none">
         <ActHero
           calmFx={calmFx}
           booted={booted}
@@ -710,8 +710,8 @@ export const App: React.FC = () => {
 
         <ActDoctrine calmFx={calmFx} onNavigate={handleNavigate} />
 
-        {/* Unified frosted tactical glass surface across Act IV & Act V to prevent inter-section blur seams */}
-        <div className="relative z-10 bg-[var(--surf-void-84)] shadow-[0_4px_0_var(--void)] backdrop-blur-lg">
+        {/* Unified tactical surface across Act IV & Act V */}
+        <div className="relative z-10 bg-[var(--surf-void-92)]">
           <ActArchitect
             calmFx={calmFx}
             ready={booted}

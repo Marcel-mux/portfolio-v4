@@ -64,18 +64,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
           {/* Left Column: Lunar Bas-Relief Portrait + Foundation Signal Sync (Frames 17 & 18) */}
           <div className="space-y-5">
             <figure
-              role="button"
-              tabIndex={0}
-              aria-label="Trigger Foundation optical signal pulse on Marcelino portrait"
-              onClick={handlePortraitPulse}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  handlePortraitPulse();
-                }
-              }}
-              onMouseEnter={() => foundationAudio.hoverTick()}
-              className={`portrait-frame group relative cursor-crosshair overflow-hidden border border-[var(--line-dark-strong)] bg-[var(--abyss)] transition-colors duration-300 hover:border-[var(--cobalt)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--azure)] ${
+              className={`portrait-frame group relative overflow-hidden border border-[var(--line-dark-strong)] bg-[var(--abyss)] transition-colors duration-300 hover:border-[var(--cobalt)] ${
                 pulsing ? 'portrait-pulsing border-[var(--azure)]' : ''
               }`}
             >
@@ -85,15 +74,21 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
                 className="pointer-events-none absolute top-0 bottom-0 left-0 z-30 w-1.5 bg-[var(--stark)] transition-colors duration-300 group-hover:bg-[var(--cobalt)]"
               />
 
-              <div
-                className={`relative aspect-[4/4.35] overflow-hidden bg-[var(--void)] ${
+              <button
+                type="button"
+                aria-label="Trigger Foundation optical signal pulse on Marcelino portrait"
+                onClick={handlePortraitPulse}
+                onMouseEnter={() => foundationAudio.hoverTick()}
+                className={`relative block aspect-[4/4.35] w-full cursor-crosshair overflow-hidden bg-[var(--void)] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--azure)] ${
                   pulsing && !calmFx ? 'portrait-pulse-invert' : ''
                 }`}
               >
-                <div className="portrait-base relative h-full w-full">
+                <span className="portrait-base relative block h-full w-full">
                   <img
                     src="/assets/projects/profile.webp"
                     alt="Portrait of Marcelino M. Turangan"
+                    width={1293}
+                    height={1440}
                     loading="lazy"
                     decoding="async"
                     className="lunar-relief h-full w-full object-cover object-top"
@@ -105,51 +100,54 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
                       <img
                         src="/assets/projects/profile.webp"
                         alt=""
+                        width={1293}
+                        height={1440}
                         aria-hidden="true"
                         className="visor-neg-band"
                       />
                       <img
                         src="/assets/projects/profile.webp"
                         alt=""
+                        width={1293}
+                        height={1440}
                         aria-hidden="true"
                         className="visor-tear-shift"
                       />
-                      <div aria-hidden="true" className="visor-redact-cobalt" />
-                      <div aria-hidden="true" className="visor-redact-stark" />
+                      <span aria-hidden="true" className="visor-redact-cobalt" />
+                      <span aria-hidden="true" className="visor-redact-stark" />
                     </>
                   )}
-                </div>
+                </span>
 
                 {/* Bayer / Halftone dot matrix & Cobalt moonlight rim */}
-                <div aria-hidden="true" className="portrait-halftone pointer-events-none absolute inset-0" />
-                <div
+                <span aria-hidden="true" className="portrait-halftone pointer-events-none absolute inset-0" />
+                <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[rgba(27,66,255,0.26)] via-transparent to-[rgba(56,182,255,0.14)] mix-blend-screen transition-opacity duration-300 group-hover:opacity-45"
                 />
 
                 {/* Klein-Blue Knockout Burst */}
-                <div aria-hidden="true" className="klein-flash-layer" />
+                <span aria-hidden="true" className="klein-flash-layer" />
 
                 {/* Top Biometric Telemetry HUD (clears 4-corner YReticles) */}
-                <div
+                <span
                   aria-hidden="true"
                   className="pointer-events-none absolute top-[10px] right-8 left-8 z-20 flex items-center justify-between gap-2"
                 >
-                  <span className="font-mono-tech inline-flex items-center gap-1.5 border border-[rgba(242,244,248,0.2)] bg-[rgba(4,6,12,0.74)] px-1.5 py-0.5 text-[8.5px] tracking-[0.14em] text-[#F2F4F8] uppercase backdrop-blur-[2px]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#2CF2C4] shadow-[0_0_6px_#2CF2C4]" />
-                    MUX-01 · ONLINE
+                  <span className="font-mono-tech inline-flex items-center gap-1.5 border border-[rgba(242,244,248,0.2)] bg-[rgba(4,6,12,0.84)] px-1.5 py-0.5 text-[8.5px] tracking-[0.14em] text-[#F2F4F8] uppercase">
+                    MUX-01 · IKN
                   </span>
                   <span
-                    className={`font-mono-tech border border-[rgba(242,244,248,0.2)] bg-[rgba(4,6,12,0.74)] px-1.5 py-0.5 text-[8.5px] tracking-[0.14em] uppercase backdrop-blur-[2px] transition-colors group-hover:border-[var(--cobalt)] group-hover:text-white ${
+                    className={`font-mono-tech border border-[rgba(242,244,248,0.2)] bg-[rgba(4,6,12,0.84)] px-1.5 py-0.5 text-[8.5px] tracking-[0.14em] uppercase transition-colors group-hover:border-[var(--cobalt)] group-hover:text-white ${
                       isCyber ? 'text-[#A2BDFF]' : 'text-[#38B6FF]'
                     }`}
                   >
                     {pulsing ? 'PULSE ACTIVE' : 'PORTRAIT'}
                   </span>
-                </div>
+                </span>
 
                 <YReticles color="#FFFFFF" />
-              </div>
+              </button>
 
               <figcaption className="font-mono-tech flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line-dark)] bg-[var(--void)] px-4 py-3 text-[10px] tracking-[0.15em] text-[var(--silver)] uppercase">
                 <span>
@@ -204,6 +202,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
                   <TerminalTypewriter
                     text="ACT IV // THE ARCHITECT"
                     calmFx={calmFx}
+                    ready={ready}
                     delayMs={160}
                     onStep={() => foundationAudio.cipherStep()}
                   />
@@ -216,6 +215,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
                 <CipherText
                   text="QUIETLY OBSESSIVE ABOUT HOW SYSTEMS HOLD UP."
                   calmFx={calmFx}
+                  ready={ready}
                   onStep={() => foundationAudio.cipherStep()}
                 />
               </h2>
@@ -223,7 +223,7 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
 
             <div className="space-y-4 text-[length:var(--text-body)] leading-[1.72] text-[var(--silver)]">
               <p>
-                Six-plus years running Linux daily — from EndeavourOS and CachyOS workstations to
+                Six-plus years running Linux daily, from EndeavourOS and CachyOS workstations to
                 hardened Oracle Cloud ARM64 servers. I got tired of brittle glue code and built my
                 own AI gateways, mobile PWAs, and self-healing <code className="font-mono-tech text-[var(--alabaster)]">systemd</code> stacks
                 from scratch.
@@ -236,8 +236,8 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
               </p>
             </div>
 
-            {/* Structured Facts Grid (Frosted Tactical Card) */}
-            <div className="relative border border-[var(--line-dark)] bg-[var(--surf-abyss-72)] p-4 shadow-[inset_0_1px_0_var(--line-dark)] backdrop-blur-md sm:p-5">
+            {/* Structured Facts Grid (Tactical Card) */}
+            <div className="relative border border-[var(--line-dark)] bg-[var(--surf-abyss-90)] p-4 shadow-[inset_0_1px_0_var(--line-dark)] sm:p-5">
               <div className="mb-3 flex items-center justify-between border-b border-[var(--line-dark)] pb-2">
                 <span className="font-mono-tech text-[9.5px] tracking-[0.16em] text-[var(--azure)] uppercase">
                   PROFILE
@@ -247,22 +247,13 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
                 </span>
               </div>
               <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {FACTS.map((f, idx) => (
+                {FACTS.map((f) => (
                   <div key={f.label}>
                     <dt className="font-mono-tech text-[10px] tracking-[0.16em] text-[var(--ash)] uppercase">
                       {f.label}
                     </dt>
                     <dd className="mt-1 text-sm text-[var(--alabaster)]">
-                      <TerminalTypewriter
-                        text={f.value}
-                        calmFx={calmFx}
-                        ready={ready}
-                        delayMs={185 + idx * 135}
-                        charMs={25}
-                        rootMargin="0px 0px -14% 0px"
-                        replayOnReenter
-                        onStep={() => foundationAudio.cipherStep()}
-                      />
+                      {f.value}
                     </dd>
                   </div>
                 ))}

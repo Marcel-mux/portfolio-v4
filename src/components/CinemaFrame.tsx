@@ -251,7 +251,7 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
             }}
             onMouseEnter={() => foundationAudio.hoverTick()}
             aria-label="MARCEL-MUX"
-            className="group flex shrink-0 items-center gap-2 whitespace-nowrap uppercase"
+            className="group flex min-h-[44px] min-w-[44px] shrink-0 items-center gap-2 whitespace-nowrap uppercase"
           >
             <KleinSigilTile variant="eclipse" size={22} className="transition-transform duration-300 group-hover:rotate-12" />
             <span className="font-endfield text-[11px] font-bold tracking-[0.05em] text-[var(--stark)] min-[380px]:hidden">
@@ -293,13 +293,13 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
                     onNavigate(act.id);
                   }}
                   onMouseEnter={() => foundationAudio.hoverTick()}
-                  className={`font-mono-tech nav-link-glitch relative inline-block whitespace-nowrap px-2 py-1.5 text-[10px] tracking-[0.14em] uppercase ${
+                  className={`font-mono-tech nav-link-glitch relative inline-flex min-h-[44px] items-center whitespace-nowrap px-2 text-[10px] tracking-[0.14em] uppercase ${
                     active
                       ? 'nav-link-active'
                       : 'text-[var(--silver)] hover:text-[var(--stark)]'
                   }`}
                 >
-                  <span className={`mr-1 ${active ? 'text-[var(--azure)]' : 'opacity-45'}`}>
+                  <span className={`mr-1 ${active ? 'text-[var(--azure)]' : 'text-[var(--ash)]'}`}>
                     {act.roman}
                   </span>
                   {act.label}
@@ -316,9 +316,9 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
               onMouseEnter={() => foundationAudio.hoverTick()}
               aria-pressed={isCyber}
               data-pressed={themePressed ? 'true' : undefined}
-              title={`Theme: ${isCyber ? 'Enfield 2.0' : 'The Foundation'} — Click or press T to switch`}
+              title={`Theme: ${isCyber ? 'Enfield 2.0' : 'The Foundation'} (Click or press T to switch)`}
               aria-label={`Switch theme (current: ${isCyber ? 'Enfield 2.0' : 'The Foundation'})`}
-              className="font-mono-tech nav-link-glitch inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap px-1 py-1 text-[9.5px] font-medium tracking-[0.12em] text-[var(--stark)] uppercase hover:text-[var(--azure)]"
+              className="font-mono-tech nav-link-glitch inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap px-1.5 text-[9.5px] font-medium tracking-[0.12em] text-[var(--stark)] uppercase hover:text-[var(--azure)]"
             >
               <span
                 aria-hidden="true"
@@ -329,7 +329,7 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
               </span>
               <span className="sm:hidden">{isCyber ? 'ENF 2.0' : 'FND'}</span>
               <span className="hidden sm:inline">{isCyber ? 'ENFIELD 2.0' : 'THE FOUNDATION'}</span>
-              <kbd className="hidden text-[8px] opacity-45 xl:inline">[T]</kbd>
+              <kbd className="hidden text-[8px] text-[var(--ash)] xl:inline">[T]</kbd>
             </button>
 
             <button
@@ -338,16 +338,16 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
               onMouseEnter={() => foundationAudio.hoverTick()}
               aria-pressed={isMinimal}
               data-pressed={modePressed ? 'true' : undefined}
-              title={`Motion & Effects: ${isMinimal ? 'Calm (Static)' : 'Full FX'} — Click or press M to toggle`}
+              title={`Motion & Effects: ${isMinimal ? 'Calm (Static)' : 'Full FX'} (Click or press M to toggle)`}
               aria-label={`Switch visual effects mode (current: ${isMinimal ? 'Calm' : 'Full'})`}
-              className={`font-mono-tech nav-link-glitch hidden cursor-pointer items-center gap-1 whitespace-nowrap px-1 py-1 text-[9.5px] tracking-[0.12em] uppercase lg:inline-flex ${
+              className={`font-mono-tech nav-link-glitch hidden min-h-[44px] cursor-pointer items-center gap-1 whitespace-nowrap px-1.5 text-[9.5px] tracking-[0.12em] uppercase lg:inline-flex ${
                 isMinimal
                   ? 'text-[var(--ash)] hover:text-[var(--stark)]'
                   : 'font-medium text-[var(--stark)] hover:text-[var(--azure)]'
               }`}
             >
               <span>{isMinimal ? 'CALM' : 'FX FULL'}</span>
-              <kbd className="hidden text-[8px] opacity-45 xl:inline">[M]</kbd>
+              <kbd className="hidden text-[8px] text-[var(--ash)] xl:inline">[M]</kbd>
             </button>
 
             <button
@@ -356,9 +356,9 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
               onMouseEnter={() => foundationAudio.hoverTick()}
               aria-pressed={audioEnabled}
               data-pressed={soundPressed ? 'true' : undefined}
-              title={`Audio & OST: ${audioEnabled ? 'ON' : 'MUTED'} — Click or press S to toggle`}
+              title={`Audio & OST: ${audioEnabled ? 'ON' : 'MUTED'} (Click or press S to toggle)`}
               aria-label={`Toggle audio engine (current: ${audioEnabled ? 'Sound on' : 'Muted'})`}
-              className={`font-mono-tech nav-link-glitch inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap px-1 py-1 text-[9.5px] tracking-[0.12em] uppercase ${
+              className={`font-mono-tech nav-link-glitch inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap px-1.5 text-[9.5px] tracking-[0.12em] uppercase ${
                 !audioEnabled
                   ? 'text-[var(--ash)] hover:text-[var(--stark)]'
                   : 'font-medium text-[var(--stark)] hover:text-[var(--azure)]'
@@ -380,7 +380,7 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
               </span>
               <span className="sm:hidden">{audioEnabled ? 'SND' : 'OFF'}</span>
               <span className="hidden sm:inline">{audioEnabled ? 'SOUND' : 'MUTED'}</span>
-              <kbd className="hidden text-[8px] opacity-45 xl:inline">[S]</kbd>
+              <kbd className="hidden text-[8px] text-[var(--ash)] xl:inline">[S]</kbd>
             </button>
 
             <button
@@ -388,9 +388,9 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
               onClick={toggleDrawer}
               aria-expanded={menuOpen}
               aria-label="Toggle chapter navigation"
-              className={`font-mono-tech btn-tactile hud-chamfer-sm flex cursor-pointer items-center gap-1.5 whitespace-nowrap border px-2.5 py-1 text-[9.5px] tracking-[0.12em] uppercase lg:hidden ${
+              className={`font-mono-tech btn-tactile hud-chamfer-sm flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap border px-2.5 text-[9.5px] tracking-[0.12em] uppercase lg:hidden ${
                 menuOpen
-                  ? 'border-[var(--azure)] bg-[var(--cobalt)] text-[var(--on-accent)] shadow-[0_0_12px_var(--cobalt-glow)]'
+                  ? 'border-[var(--azure)] bg-[var(--cobalt)] text-[var(--on-accent)]'
                   : 'border-[var(--line-dark-strong)] bg-[var(--surf-abyss-86)] text-[var(--stark)] hover:border-[var(--azure)]'
               }`}
             >
@@ -432,7 +432,7 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
       <div
         aria-hidden="true"
         onClick={() => closeDrawer(true)}
-        className={`fixed inset-0 top-[var(--bar-top)] z-[38] bg-[var(--surf-void-55)] backdrop-blur-[2px] transition-opacity duration-200 lg:hidden ${
+        className={`fixed inset-0 top-[var(--bar-top)] z-[38] bg-[var(--surf-backdrop)] transition-opacity duration-200 lg:hidden ${
           menuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         }`}
       />
@@ -446,7 +446,7 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label="Chapter Navigation Index"
-          className={`fixed top-[calc(var(--bar-top)+10px)] right-3 left-3 z-40 ml-auto max-w-[360px] focus:outline-none sm:right-6 sm:left-auto sm:w-[360px] lg:hidden ${
+          className={`fixed top-[calc(var(--bar-top)+10px)] right-3 left-3 z-40 ml-auto max-w-[360px] focus-visible:outline-2 focus-visible:outline-[var(--azure)] sm:right-6 sm:left-auto sm:w-[360px] lg:hidden ${
             drawerPhase === 'closing'
               ? 'drawer-shell-out pointer-events-none'
               : drawerPhase === 'opening'
@@ -485,10 +485,10 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
           )}
 
           <div
-            className={`drawer-chamfer-panel relative overflow-hidden border p-4 backdrop-blur-xl ${
+            className={`drawer-chamfer-panel relative overflow-hidden border p-4 ${
               isCyber
-                ? 'border-[#383B43] bg-[#F4F5F8]/96 text-[#0B0C10] shadow-[0_20px_50px_rgba(11,12,16,0.22)]'
-                : 'border-[var(--line-dark-strong)] bg-[#070B14]/96 text-[#F2F4F8] shadow-[0_20px_50px_rgba(4,6,12,0.75)]'
+                ? 'border-[#383B43] bg-[#F4F5F8] text-[#0B0C10] shadow-[0_20px_50px_rgba(11,12,16,0.22)]'
+                : 'border-[var(--line-dark-strong)] bg-[#070B14] text-[#F2F4F8] shadow-[0_20px_50px_rgba(4,6,12,0.75)]'
             }`}
           >
             {/* Internal Drawer Header: Theme-specific telemetry + Boxed X */}
@@ -523,10 +523,9 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
                     ) : (
                       <span
                         aria-hidden="true"
-                        className="inline-flex items-center gap-1 text-[8px] font-normal tracking-[0.14em] text-[#2CF2C4]"
+                        className="text-[8px] font-normal tracking-[0.14em] text-[#B8C2D8]"
                       >
-                        <span className="h-1 w-1 rounded-full bg-[#2CF2C4]" />
-                        <span>LIVE</span>
+                        05 ACTS
                       </span>
                     )}
                   </span>
@@ -536,7 +535,7 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
                 type="button"
                 onClick={() => closeDrawer(true)}
                 aria-label="Close chapter navigation"
-                className={`btn-tactile flex h-7 w-7 cursor-pointer items-center justify-center border text-xs font-bold transition-colors ${
+                className={`btn-tactile flex h-11 w-11 cursor-pointer items-center justify-center border text-xs font-bold transition-colors ${
                   drawerPhase === 'closing'
                     ? isCyber
                       ? 'border-[#1A33D6] bg-[#1A33D6] text-white'
@@ -566,11 +565,11 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
                       type="button"
                       tabIndex={menuOpen ? 0 : -1}
                       onClick={() => selectDrawerAct(act.id, idx)}
-                      className={`font-mono-tech btn-tactile hud-chamfer-sm relative flex w-full cursor-pointer items-center justify-between overflow-hidden border px-3.5 py-2.5 text-left text-[11px] tracking-[0.16em] uppercase transition-colors ${
+                      className={`font-mono-tech btn-tactile hud-chamfer-sm relative flex min-h-[44px] w-full cursor-pointer items-center justify-between overflow-hidden border px-3.5 py-2.5 text-left text-[11px] tracking-[0.16em] uppercase transition-colors ${
                         isSelecting || isActive
                           ? isCyber
-                            ? 'border-[#1A33D6] bg-[#1A33D6] font-semibold text-white shadow-[0_6px_18px_rgba(26,51,214,0.28)]'
-                            : 'border-[#38B6FF] bg-[#1B42FF] font-semibold text-white shadow-[0_0_16px_rgba(27,66,255,0.45)]'
+                            ? 'border-[#1A33D6] bg-[#1A33D6] font-semibold text-white'
+                            : 'border-[#38B6FF] bg-[#1B42FF] font-semibold text-white'
                           : isCyber
                             ? 'border-[#383B43]/35 bg-white text-[#0B0C10] hover:border-[#1A33D6]'
                             : 'border-white/12 bg-[#0B1120] text-[#E8EDF7] hover:border-[#38B6FF]'
@@ -587,8 +586,8 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
                           className={
                             isSelecting || isActive
                               ? isCyber
-                                ? 'text-[#A2BDFF]'
-                                : 'text-[#38B6FF]'
+                                ? 'text-[#DCE5FF]'
+                                : 'text-[#E2EBFF]'
                               : isCyber
                                 ? 'text-[#5D616D]'
                                 : 'text-[#8E929B]'
@@ -602,8 +601,8 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
                         className={`relative z-10 text-[9px] tracking-[0.14em] ${
                           isSelecting || isActive
                             ? isCyber
-                              ? 'text-[#A2BDFF]'
-                              : 'text-[#38B6FF]'
+                              ? 'text-[#DCE5FF]'
+                              : 'text-[#E2EBFF]'
                             : isCyber
                               ? 'text-[#5D616D]'
                               : 'text-[#8E929B]'
@@ -639,7 +638,7 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
                     tabIndex={menuOpen ? 0 : -1}
                     data-pressed={modePressed ? 'true' : undefined}
                     onClick={() => onSelectMode(isMinimal ? 'maximal' : 'minimal')}
-                    className={`font-mono-tech btn-tactile hud-chamfer-sm cursor-pointer border px-2.5 py-2 text-left text-[9.5px] tracking-[0.12em] uppercase ${
+                    className={`font-mono-tech btn-tactile hud-chamfer-sm min-h-[44px] cursor-pointer border px-2.5 py-2 text-left text-[9.5px] tracking-[0.12em] uppercase ${
                       isCyber
                         ? isMinimal
                           ? 'border-[#1A33D6] bg-[#1A33D6]/12 font-semibold text-[#1A33D6]'
@@ -656,7 +655,7 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
                     tabIndex={menuOpen ? 0 : -1}
                     data-pressed={soundPressed ? 'true' : undefined}
                     onClick={onToggleSound}
-                    className={`font-mono-tech btn-tactile hud-chamfer-sm cursor-pointer border px-2.5 py-2 text-left text-[9.5px] tracking-[0.12em] uppercase ${
+                    className={`font-mono-tech btn-tactile hud-chamfer-sm min-h-[44px] cursor-pointer border px-2.5 py-2 text-left text-[9.5px] tracking-[0.12em] uppercase ${
                       isCyber
                         ? soundEnabled
                           ? 'border-[#1A33D6] bg-[#1A33D6] font-semibold text-white'
@@ -674,7 +673,7 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
                   tabIndex={menuOpen ? 0 : -1}
                   data-pressed={themePressed ? 'true' : undefined}
                   onClick={() => onSelectTheme(isCyber ? 'foundation' : 'cybernetic')}
-                  className={`font-mono-tech btn-tactile hud-chamfer-sm flex w-full cursor-pointer items-center justify-between border px-2.5 py-2 text-left text-[9.5px] tracking-[0.12em] uppercase ${
+                  className={`font-mono-tech btn-tactile hud-chamfer-sm flex min-h-[44px] w-full cursor-pointer items-center justify-between border px-2.5 py-2 text-left text-[9.5px] tracking-[0.12em] uppercase ${
                     isCyber
                       ? 'border-[#383B43]/50 bg-[#E6E8ED] text-[#0B0C10] hover:border-[#1A33D6]'
                       : 'border-white/15 bg-[#0B1120] text-[#E8EDF7] hover:border-[#38B6FF]'
@@ -708,12 +707,12 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
         <div aria-hidden="true" className="relative h-32 w-[1.5px] bg-[var(--line-dark)]">
           <div
             ref={railFillRef}
-            className="absolute top-0 left-0 w-full bg-gradient-to-b from-[var(--cobalt)] to-[var(--ambient-ice)] shadow-[0_0_8px_var(--cobalt-glow)]"
+            className="absolute top-0 left-0 w-full bg-gradient-to-b from-[var(--cobalt)] to-[var(--ambient-ice)]"
             style={{ height: '0%' }}
           />
           <span
             ref={railDotRef}
-            className="absolute left-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-[var(--stark)] bg-[var(--void)] shadow-[0_0_6px_var(--ambient-ice)]"
+            className="absolute left-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-[var(--stark)] bg-[var(--void)]"
             style={{ top: '0%' }}
           />
         </div>
@@ -734,12 +733,12 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
             }}
             onMouseEnter={() => foundationAudio.hoverTick()}
             aria-label={`Scroll down to ${NAV_ACTS[currentIdx]?.label ?? 'next section'}`}
-            className="pointer-events-auto group mt-1.5 flex w-full cursor-pointer flex-col items-center py-1 transition-transform duration-200 hover:translate-y-0.5"
+            className="pointer-events-auto group mt-1.5 flex min-h-[44px] min-w-[44px] cursor-pointer flex-col items-center justify-center py-1 transition-transform duration-200 hover:translate-y-0.5"
           >
             <svg
               viewBox="0 0 16 74"
               fill="none"
-              className="h-[74px] w-4 drop-shadow-[0_0_8px_var(--cobalt-glow)]"
+              className="h-[74px] w-4"
               aria-hidden="true"
             >
               {/* Top diamond anchor */}

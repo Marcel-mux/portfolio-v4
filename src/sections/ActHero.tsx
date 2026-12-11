@@ -387,8 +387,8 @@ export const ActHero: React.FC<ActHeroProps> = ({
       <div ref={topBarRef} className="f-container relative z-10 pt-2 will-change-transform">
         <div ref={mouseTopRef} className="flex items-center justify-between gap-2 will-change-transform">
           <div className="flex items-center gap-2.5">
-            <span className="hud-chamfer-sm inline-flex items-center gap-2 border border-[var(--line-dark-strong)] bg-[var(--surf-void-84)] px-3 py-1 font-mono-tech text-[9.5px] tracking-[0.14em] text-[var(--alabaster)] uppercase backdrop-blur-sm sm:px-3.5 sm:text-[10px] sm:tracking-[0.16em]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--phosphor)] shadow-[0_0_7px_var(--ambient-ice)]" />
+            <span className="hud-chamfer-sm inline-flex items-center gap-2 border border-[var(--line-dark-strong)] bg-[var(--surf-void-92)] px-3 py-1 font-mono-tech text-[9.5px] tracking-[0.14em] text-[var(--alabaster)] uppercase sm:px-3.5 sm:text-[10px] sm:tracking-[0.16em]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--phosphor)]" aria-hidden="true" />
               IKN · AVAILABLE
             </span>
           </div>
@@ -403,9 +403,9 @@ export const ActHero: React.FC<ActHeroProps> = ({
             <time
               dateTime={clock}
               aria-label={`Local Nusantara time ${clock} WITA`}
-              className="hud-chamfer-sm inline-flex items-center gap-2 border border-[var(--line-dark-strong)] bg-[var(--surf-void-84)] px-3 py-1 font-mono-tech text-[9.5px] tracking-[0.14em] text-[var(--stark)] uppercase tabular-nums backdrop-blur-sm sm:px-3.5 sm:text-[10px] sm:tracking-[0.16em]"
+              className="hud-chamfer-sm inline-flex items-center gap-2 border border-[var(--line-dark-strong)] bg-[var(--surf-void-92)] px-3 py-1 font-mono-tech text-[9.5px] tracking-[0.14em] text-[var(--stark)] uppercase tabular-nums sm:px-3.5 sm:text-[10px] sm:tracking-[0.16em]"
             >
-              <span className="h-1.5 w-1.5 bg-[var(--cobalt)] shadow-[0_0_7px_var(--cobalt-glow)]" />
+              <span className="h-1.5 w-1.5 bg-[var(--cobalt)]" aria-hidden="true" />
               <span>{clock}</span>
               <span className="text-[var(--azure)]">WITA</span>
             </time>
@@ -487,9 +487,11 @@ export const ActHero: React.FC<ActHeroProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               onMouseEnter={() => foundationAudio.hoverTick()}
-              className="font-mono-tech nav-link-glitch rgb-hover ml-1 border-b border-[var(--line-dark-strong)] pb-1 text-[11px] tracking-[0.15em] text-[var(--silver)] uppercase transition-colors hover:border-[var(--stark)] hover:text-[var(--stark)]"
+              className="font-mono-tech nav-link-glitch rgb-hover ml-1 inline-flex min-h-[44px] items-center px-1 text-[11px] tracking-[0.15em] text-[var(--silver)] uppercase transition-colors hover:text-[var(--stark)]"
             >
-              ATS CV (PDF) ↗
+              <span className="border-b border-[var(--line-dark-strong)] pb-1">
+                ATS CV (PDF) <span aria-hidden="true">↗</span>
+              </span>
             </a>
           </div>
           </div>
@@ -499,7 +501,7 @@ export const ActHero: React.FC<ActHeroProps> = ({
       {/* Bottom Production Telemetry Strip + Mobile Scroll-Down Cue */}
       <div ref={metricsRef} className="f-container relative z-10 pb-4 will-change-transform sm:pb-6 lg:pb-12">
         <div ref={mouseMetricsRef} className="will-change-transform">
-          <div className="relative grid grid-cols-2 gap-4 border border-[var(--line-dark)] bg-[var(--surf-void-84)] p-4 shadow-[inset_0_1px_0_var(--line-dark)] backdrop-blur-md sm:grid-cols-4 sm:px-6 sm:py-5">
+          <div className="relative grid grid-cols-2 gap-4 border border-[var(--line-dark)] bg-[var(--surf-void-92)] p-4 shadow-[inset_0_1px_0_var(--line-dark)] sm:grid-cols-4 sm:px-6 sm:py-5">
           <TacticalBrackets ready={booted} color="var(--azure)" size={8} />
           {HERO_METRICS.map((m, idx) => (
             <div
@@ -510,7 +512,7 @@ export const ActHero: React.FC<ActHeroProps> = ({
                 <p className="font-display text-2xl leading-none font-bold tracking-[-0.02em] text-[var(--stark)] tabular-nums sm:text-3xl">
                   {m.value}
                 </p>
-                <span className="font-mono-tech hidden text-[8.5px] tracking-[0.16em] text-[var(--azure)]/75 sm:inline">
+                <span className="font-mono-tech hidden text-[8.5px] tracking-[0.16em] text-[var(--azure)] sm:inline">
                   [0{idx + 1}]
                 </span>
               </div>
@@ -532,12 +534,12 @@ export const ActHero: React.FC<ActHeroProps> = ({
               onClick={() => onNavigate('work')}
               onMouseEnter={() => foundationAudio.hoverTick()}
               aria-label="Scroll down to Act II Constructs"
-              className="group inline-flex cursor-pointer items-center justify-center px-2 py-1"
+              className="group inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center px-2 py-1"
             >
               <svg
                 viewBox="0 0 16 44"
                 fill="none"
-                className="h-11 w-4 drop-shadow-[0_0_8px_var(--cobalt-glow)]"
+                className="h-11 w-4"
                 aria-hidden="true"
               >
                 <polygon

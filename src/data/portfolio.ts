@@ -75,7 +75,7 @@ export interface StackItem {
 
 export const ACT_SUBTITLES: Record<string, string> = {
   hero: 'We shall be the foundation so every system runs without sleep.',
-  work: 'Six production constructs — built without fragile glue code, running continuously.',
+  work: 'Six production constructs, built without fragile glue code, running continuously.',
   doctrine: 'Clarity of architecture outlasts every passing trend.',
   architect: 'Six years inside Linux. One engineer. Zero layers between problem and fix.',
   signal: 'Establish a direct signal. Every enduring system begins with one transmission.',
@@ -465,7 +465,7 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       'Editorial Next.js 16 storefront for Nusco Coffee at Kawasan Legislatif IKN, featuring animated SVG preloader & BeamsCanvas, Hot/Ice menu filtering, order tray, and live WITA hours.',
     brief: [
-      'Nusco Coffee needed a flagship web experience for its bar at Project DPR 2, Kawasan Legislatif IKN — giving daily guests an interactive way to browse signatures, filter Hot/Ice pours, and check opening status.',
+      'Nusco Coffee needed a flagship web experience for its bar at Project DPR 2, Kawasan Legislatif IKN, giving daily guests an interactive way to browse signatures, filter Hot/Ice pours, and check opening status.',
       'Built on Next.js 16, React 19, Framer Motion, and Lenis smooth scroll with a custom BeamsCanvas backdrop, pointer-reactive SpotlightCards, real-time WITA open/closed telemetry, and a persistent order tray with one-tap clipboard export.',
     ],
     steps: [
@@ -525,7 +525,7 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       '2.5D GSAP & Lenis culinary web app for Soto Sedaap Boyolali Outlet IKN (Sepaku), featuring custom steam canvas particles, 3D tilt dish cards, and a formatted WhatsApp OrderDock.',
     brief: [
-      'Soto Sedaap Boyolali Ibu Widodo Outlet IKN in Sepaku wanted an engaging web storefront where local workers and families could browse signature dishes and send structured orders effortlessly.',
+      'Soto Sedaap Boyolali Ibu Widodo Outlet IKN in Sepaku wanted an engaging web storefront where local workers and families could browse signature dishes and send structured WhatsApp orders directly.',
       'Built with React 19, Vite, GSAP ScrollTrigger, and Lenis smooth scrolling, combining interactive 2.5D tilt cards, an HTML5 SteamCanvas particle overlay, WITA-aware Friday promo detection, and a one-tap WhatsApp OrderDock.',
     ],
     steps: [
