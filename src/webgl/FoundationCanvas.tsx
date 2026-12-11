@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useLayoutEffect, useRef } from 'react';
 
 interface FoundationCanvasProps {
   theme: 'foundation' | 'cybernetic';
@@ -372,44 +372,48 @@ export const FoundationCanvas: React.FC<FoundationCanvasProps> = ({
   const glitchBurstRef = useRef(0);
   const shockStartRef = useRef(-10);
   const pointerRef = useRef({ x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 });
+  const snapDrawRef = useRef<(() => void) | null>(null);
 
-  useEffect(() => {
-    themeRef.current = theme;
-  }, [theme]);
-
-  useEffect(() => {
+  useLayoutEffect(() => {
     scanModeRef.current = scanMode;
   }, [scanMode]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     calmFxRef.current = calmFx;
   }, [calmFx]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     pausedRef.current = paused;
   }, [paused]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (ditherPulse > 0 && !calmFxRef.current) ditherBurstRef.current = 0.96;
   }, [ditherPulse]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (invertPulse > 0 && !calmFxRef.current) invertBurstRef.current = 1.0;
   }, [invertPulse]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (kleinPulse > 0 && !calmFxRef.current) kleinBurstRef.current = 0.95;
   }, [kleinPulse]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (glitchPulse > 0 && !calmFxRef.current) glitchBurstRef.current = 1.0;
   }, [glitchPulse]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (shockwaveNonce > 0 && !calmFxRef.current) {
       shockStartRef.current = performance.now() * 0.001;
     }
   }, [shockwaveNonce]);
+
+  useLayoutEffect(() => {
+    themeRef.current = theme;
+    if (document.documentElement.dataset.themeVt === 'true' || pausedRef.current) {
+      snapDrawRef.current?.();
+    }
+  }, [theme]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -487,10 +491,7 @@ export const FoundationCanvas: React.FC<FoundationCanvasProps> = ({
     let currentTheme = themeRef.current === 'cybernetic' ? 1 : 0;
     const startMs = performance.now();
 
-    const render = (nowMs: number) => {
-      rafId = requestAnimationFrame(render);
-      if (document.hidden || pausedRef.current) return;
-
+    const drawFrame = (nowMs: number, snapTheme = false) => {
       const elapsed = (nowMs - startMs) * 0.001;
       const nowSec = nowMs * 0.001;
 
@@ -512,10 +513,18 @@ export const FoundationCanvas: React.FC<FoundationCanvasProps> = ({
       if (glitchBurstRef.current < 0.01) glitchBurstRef.current = 0;
 
       const targetDither = scanModeRef.current ? 0.96 : ditherBurstRef.current;
-      currentDither += (targetDither - currentDither) * 0.22;
-      currentInvert += (invertBurstRef.current - currentInvert) * 0.42;
-      currentKlein += (kleinBurstRef.current - currentKlein) * 0.36;
-      currentGlitch += (glitchBurstRef.current - currentGlitch) * 0.38;
+      currentDither = snapTheme
+        ? targetDither
+        : currentDither + (targetDither - currentDither) * 0.22;
+      currentInvert = snapTheme
+        ? invertBurstRef.current
+        : currentInvert + (invertBurstRef.current - currentInvert) * 0.42;
+      currentKlein = snapTheme
+        ? kleinBurstRef.current
+        : currentKlein + (kleinBurstRef.current - currentKlein) * 0.36;
+      currentGlitch = snapTheme
+        ? glitchBurstRef.current
+        : currentGlitch + (glitchBurstRef.current - currentGlitch) * 0.38;
 
       const vel = Math.min(1, Math.abs(scrollVelocityRef.current) / 34);
       const shockElapsed = nowSec - shockStartRef.current;
@@ -523,7 +532,10 @@ export const FoundationCanvas: React.FC<FoundationCanvasProps> = ({
       const targetChroma = vel * 0.014 + shockChroma;
       currentChroma += (targetChroma - currentChroma) * 0.22;
       const targetTheme = themeRef.current === 'cybernetic' ? 1 : 0;
-      currentTheme += (targetTheme - currentTheme) * (calmFxRef.current ? 1.0 : 0.14);
+      currentTheme =
+        snapTheme || calmFxRef.current
+          ? targetTheme
+          : currentTheme + (targetTheme - currentTheme) * 0.14;
 
       gl.uniform2f(uResolution, width, height);
       gl.uniform1f(uTime, elapsed);
@@ -541,9 +553,18 @@ export const FoundationCanvas: React.FC<FoundationCanvasProps> = ({
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
+    snapDrawRef.current = () => drawFrame(performance.now(), true);
+
+    const render = (nowMs: number) => {
+      rafId = requestAnimationFrame(render);
+      if (document.hidden || pausedRef.current) return;
+      drawFrame(nowMs, false);
+    };
+
     rafId = requestAnimationFrame(render);
 
     return () => {
+      snapDrawRef.current = null;
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onPointerMove);

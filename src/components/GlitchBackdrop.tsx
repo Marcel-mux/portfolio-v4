@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useLayoutEffect, useRef } from 'react';
 
 export type MontageScene = 'eclipse' | 'entropy' | 'invert' | 'klein' | 'dither';
 
@@ -68,9 +68,13 @@ export const GlitchBackdrop: React.FC<GlitchBackdropProps> = ({
   const sceneRef = useRef<MontageScene>(scene);
   const scanRef = useRef<boolean>(scanMode);
   const pausedRef = useRef<boolean>(paused);
+  const snapDrawRef = useRef<(() => void) | null>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     themeRef.current = theme;
+    if (document.documentElement.dataset.themeVt === 'true') {
+      snapDrawRef.current?.();
+    }
   }, [theme]);
 
   useEffect(() => {
@@ -134,12 +138,10 @@ export const GlitchBackdrop: React.FC<GlitchBackdropProps> = ({
     let lastDraw = 0;
     let frameTick = 0;
 
-    const draw = (now: number) => {
-      raf = requestAnimationFrame(draw);
-      if (document.hidden || pausedRef.current) return;
+    const drawFrame = (now: number, force = false) => {
       // Throttled ~24fps cinematic anime-PV frame cadence (ultra-smooth & light on mobile CPU)
-      if (now - lastDraw < 40) return;
-      const dt = Math.min(0.1, (now - lastDraw) * 0.001);
+      if (!force && now - lastDraw < 40) return;
+      const dt = force ? 0 : Math.min(0.1, (now - lastDraw) * 0.001);
       lastDraw = now;
       frameTick++;
 
@@ -332,9 +334,20 @@ export const GlitchBackdrop: React.FC<GlitchBackdropProps> = ({
       }
     };
 
+    snapDrawRef.current = () => {
+      if (!pausedRef.current) drawFrame(performance.now(), true);
+    };
+
+    const draw = (now: number) => {
+      raf = requestAnimationFrame(draw);
+      if (document.hidden || pausedRef.current) return;
+      drawFrame(now, false);
+    };
+
     raf = requestAnimationFrame(draw);
 
     return () => {
+      snapDrawRef.current = null;
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', setup);
     };

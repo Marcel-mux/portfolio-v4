@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { PROJECTS, type ProjectItem } from './data/portfolio';
 import { foundationAudio } from './audio/FoundationAudio';
 import { FoundationCanvas } from './webgl/FoundationCanvas';
@@ -14,6 +15,27 @@ import { ActArchitect } from './sections/ActArchitect';
 import { ActSignal } from './sections/ActSignal';
 
 const ACT_IDS = ['hero', 'work', 'doctrine', 'architect', 'signal'] as const;
+
+type ViewTransitionLike = {
+  ready: Promise<void>;
+  finished: Promise<void>;
+};
+
+type ViewTransitionDoc = Document & {
+  startViewTransition?: (updateCallback: () => void) => ViewTransitionLike;
+};
+
+const applyThemeDom = (nextTheme: ThemeVariant) => {
+  if (nextTheme === 'cybernetic') {
+    document.documentElement.dataset.theme = 'cybernetic';
+  } else {
+    delete document.documentElement.dataset.theme;
+  }
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', nextTheme === 'cybernetic' ? '#E6E8ED' : '#04060C');
+  }
+};
 
 export const App: React.FC = () => {
   // Show Foundation boot sequence cleanly on initial entry & every page refresh
@@ -62,6 +84,7 @@ export const App: React.FC = () => {
   const prevActRef = useRef<string>('hero');
   const navLockRef = useRef<{ target: string; until: number } | null>(null);
   const themeRef = useRef<ThemeVariant>(theme);
+  const themeVtTokenRef = useRef(0);
   const experienceModeRef = useRef<ExperienceMode>(experienceMode);
   const soundEnabledRef = useRef<boolean>(soundEnabled);
   const bootTimersRef = useRef<number[]>([]);
@@ -140,15 +163,7 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     themeRef.current = theme;
-    if (theme === 'cybernetic') {
-      document.documentElement.dataset.theme = 'cybernetic';
-    } else {
-      delete document.documentElement.dataset.theme;
-    }
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'cybernetic' ? '#E6E8ED' : '#04060C');
-    }
+    applyThemeDom(theme);
     foundationAudio.setThemeTrack(theme);
     try {
       localStorage.setItem('foundation-theme', theme);
@@ -345,12 +360,55 @@ export const App: React.FC = () => {
     (nextTheme: ThemeVariant) => {
       if (nextTheme === themeRef.current) return;
       themeRef.current = nextTheme;
-      setTheme(nextTheme);
       foundationAudio.clickLock();
-      if (!calmFx) {
+
+      const reduced =
+        typeof window !== 'undefined' &&
+        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      const vtDoc = document as ViewTransitionDoc;
+
+      if (!calmFx && !reduced) {
         foundationAudio.ditherScan();
+      }
+
+      if (!calmFx && !reduced && typeof vtDoc.startViewTransition === 'function') {
+        const root = document.documentElement;
+        root.dataset.themeVt = 'true';
+
+        const token = ++themeVtTokenRef.current;
+        const clearVtAttr = () => {
+          if (themeVtTokenRef.current === token) {
+            delete root.dataset.themeVt;
+          }
+        };
+
+        try {
+          const vt = vtDoc.startViewTransition(() => {
+            applyThemeDom(nextTheme);
+            flushSync(() => {
+              setTheme(nextTheme);
+              setInvertPulse((n) => n + 1);
+              setDitherPulse((n) => n + 1);
+              setGlitchPulse((n) => n + 1);
+              setKleinPulse((n) => n + 1);
+            });
+          });
+          vt.ready.then(clearVtAttr, clearVtAttr);
+          vt.finished.then(clearVtAttr, clearVtAttr);
+          return;
+        } catch {
+          clearVtAttr();
+        }
+      }
+
+      setTheme(nextTheme);
+      if (!calmFx && !reduced) {
+        setInvertPulse((n) => n + 1);
+        setViewportInvertNonce((n) => n + 1);
         setDitherPulse((n) => n + 1);
         setGlitchPulse((n) => n + 1);
+        setKleinPulse((n) => n + 1);
+        setViewportKleinNonce((n) => n + 1);
       }
     },
     [calmFx]
