@@ -78,6 +78,19 @@
   --inv-stipple-a: rgba(4, 6, 12, 0.24);
   --inv-stipple-b: rgba(27, 66, 255, 0.18);
 
+  /* Brand Monogram Tokens */
+  --brand-lit: #FFFFFF;
+  --brand-shade: #DCE1EA;
+  --brand-shade-deep: #CBD3E0;
+  --brand-beam-top: #1B42FF;
+  --brand-beam-mid: #0A36E6;
+  --brand-beam-end: #061D7A;
+  --brand-aura-opacity: 0.62;
+  --brand-ring-back: #A3AEC2;
+  --brand-ring-front: #E6EBF2;
+  --brand-ring-edge: #04060C;
+  --brand-ring-edge-opacity: 0.34;
+
   /* Typography Stacks */
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --font-endfield: 'Endfield Display', 'Space Grotesk', system-ui, -apple-system, sans-serif;
@@ -184,6 +197,19 @@ html[data-theme="cybernetic"] {
   --inv-progress-track: rgba(142, 146, 155, 0.24);
   --inv-stipple-a: rgba(142, 146, 155, 0.24);
   --inv-stipple-b: rgba(162, 189, 255, 0.20);
+
+  /* Brand Monogram Tokens (Enfield 2.0 Light Canvas) */
+  --brand-lit: #0B0C10;
+  --brand-shade: #5C6273;
+  --brand-shade-deep: #787F91;
+  --brand-beam-top: #1A33D6;
+  --brand-beam-mid: #2842EC;
+  --brand-beam-end: #6C74E8;
+  --brand-aura-opacity: 0.18;
+  --brand-ring-back: #6E7484;
+  --brand-ring-front: #2B2E36;
+  --brand-ring-edge: #E6E8ED;
+  --brand-ring-edge-opacity: 0.72;
 }
 
 @media (max-width: 639px) {

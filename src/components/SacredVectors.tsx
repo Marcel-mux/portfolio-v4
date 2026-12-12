@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 
 /**
  * Custom Constructivist Foundation Glyph Alphabet (Frames 08, 10, 14, 15, 18)
@@ -536,5 +536,79 @@ export const TacticalBrackets: React.FC<{
         style={{ width: size, height: size, borderColor: color }}
       />
     </div>
+  );
+};
+
+/**
+ * Primary Marcel-Mux (MT) Brand Monogram SVG
+ * Lightweight, theme-adaptive 3D-faceted vector mark with Klein-blue energy core and orbital ring.
+ */
+export const MuxBrandLogo: React.FC<{
+  size?: number;
+  className?: string;
+}> = ({ size = 24, className = '' }) => {
+  const uid = useId();
+  const auraId = `mux-aura-${uid}`;
+  const beamId = `mux-beam-${uid}`;
+  const yLitId = `mux-ylit-${uid}`;
+  const width = Math.round(size * 1.24);
+
+  return (
+    <svg
+      width={width}
+      height={size}
+      viewBox="4 16 120 96"
+      fill="none"
+      aria-hidden="true"
+      className={`shrink-0 ${className}`}
+    >
+      <defs>
+        <radialGradient id={auraId} cx="50%" cy="54%" r="36%">
+          <stop offset="0%" stopColor="var(--brand-beam-top)" stopOpacity="var(--brand-aura-opacity)" />
+          <stop offset="56%" stopColor="var(--brand-beam-mid)" stopOpacity="0.18" />
+          <stop offset="100%" stopColor="var(--brand-beam-top)" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={beamId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="var(--brand-beam-top)" />
+          <stop offset="72%" stopColor="var(--brand-beam-mid)" />
+          <stop offset="100%" stopColor="var(--brand-beam-end)" stopOpacity="0.24" />
+        </linearGradient>
+        <linearGradient id={yLitId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="var(--brand-lit)" />
+          <stop offset="56%" stopColor="var(--brand-lit)" />
+          <stop offset="88%" stopColor="var(--brand-shade)" />
+          <stop offset="100%" stopColor="var(--brand-shade)" />
+        </linearGradient>
+      </defs>
+      <circle cx="64" cy="68" r="42" fill={`url(#${auraId})`} />
+      <path
+        d="M9.76,87.91 A58.5,15.1 -22 0 1 118.24,44.09"
+        stroke="var(--brand-ring-back)"
+        strokeOpacity="0.62"
+        strokeWidth="1.05"
+        strokeLinecap="round"
+      />
+      <path d="M27 20H101L94.3 26.7H33.7Z" fill="var(--brand-lit)" />
+      <path d="M33.7 26.7H64L57.4 33.3H40.3Z" fill="var(--brand-shade)" />
+      <path d="M64 26.7H94.3L87.7 33.3H70.6Z" fill="var(--brand-shade-deep)" />
+      <path d="M57.4 33.3L64 26.7V58.1L57.4 51.5Z" fill="var(--brand-lit)" />
+      <path d="M64 26.7L70.6 33.3V51.5L64 58.1Z" fill="var(--brand-shade)" />
+      <path d="M27 47.6L33.5 54.1V101.5L27 108Z" fill="var(--brand-lit)" />
+      <path d="M33.5 54.1L40 60.6V95L33.5 101.5Z" fill="var(--brand-shade)" />
+      <path d="M88 60.6L94.5 54.1V101.5L88 95Z" fill="var(--brand-shade)" />
+      <path d="M94.5 54.1L101 47.6V108L94.5 101.5Z" fill="var(--brand-lit)" />
+      <path d="M27 25.4L62.6 61V108H60V67.1L27 34.1Z" fill={`url(#${yLitId})`} />
+      <path d="M27 34.1L60 67.1V108H57.4V73.2L27 42.8Z" fill="var(--brand-shade)" />
+      <path d="M101 25.4L65.4 61V108H68V67.1L101 34.1Z" fill={`url(#${yLitId})`} />
+      <path d="M101 34.1L68 67.1V108H70.6V73.2L101 42.8Z" fill="var(--brand-shade)" />
+      <rect x="62.2" y="40.5" width="3.6" height="48.5" fill={`url(#${beamId})`} />
+      <path
+        d="M9.76,87.91 A58.5,16.4 -22 0 0 118.24,44.09 A58.5,14.2 -22 0 1 9.76,87.91 Z"
+        fill="var(--brand-ring-front)"
+        stroke="var(--brand-ring-edge)"
+        strokeOpacity="var(--brand-ring-edge-opacity)"
+        strokeWidth="0.65"
+      />
+    </svg>
   );
 };

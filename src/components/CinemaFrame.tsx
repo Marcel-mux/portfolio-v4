@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { foundationAudio } from '../audio/FoundationAudio';
-import { KleinSigilTile } from './SacredVectors';
+import { MuxBrandLogo } from './SacredVectors';
 import { useSlidingIndicator } from '../hooks/useSlidingIndicator';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 
@@ -253,7 +253,7 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
             aria-label="MARCEL-MUX"
             className="nav-link-glitch group flex min-h-[44px] min-w-[44px] shrink-0 items-center gap-2 whitespace-nowrap text-[var(--stark)] uppercase hover:text-[var(--azure)]"
           >
-            <KleinSigilTile variant="eclipse" size={22} className="transition-transform duration-300 group-hover:rotate-12" />
+            <MuxBrandLogo size={24} className="transition-transform duration-300 group-hover:scale-105" />
             <span className="font-endfield text-[11px] font-bold tracking-[0.05em] min-[380px]:hidden">
               MUX
             </span>
@@ -498,7 +498,7 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
               }`}
             >
               <div className="flex items-center gap-2.5">
-                {!isCyber && <KleinSigilTile variant="eclipse" size={24} />}
+                <MuxBrandLogo size={24} />
                 <div className="font-mono-tech leading-tight uppercase">
                   <span
                     className={`block text-[8.5px] tracking-[0.18em] ${

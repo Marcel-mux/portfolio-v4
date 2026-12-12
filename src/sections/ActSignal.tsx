@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { CipherText } from '../components/CipherText';
 import { TerminalTypewriter } from '../components/TerminalTypewriter';
 import type { ThemeVariant } from '../components/CinemaFrame';
-import { FoundationCipherSVG, KleinSigilTile } from '../components/SacredVectors';
+import { FoundationCipherSVG, KleinSigilTile, MuxBrandLogo } from '../components/SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
 import { useSlidingIndicator } from '../hooks/useSlidingIndicator';
 import { SlidingIndicator } from '../components/SlidingIndicator';
@@ -643,7 +643,7 @@ export const ActSignal: React.FC<ActSignalProps> = ({
             {/* Slot 1: Identity & Core Focus */}
             <div>
               <div className="mb-3 flex items-center gap-2">
-                <KleinSigilTile variant="eclipse" size={18} />
+                <MuxBrandLogo size={20} />
                 <FoundationCipherSVG
                   text={isCyber ? 'ENF-05' : 'FND-05'}
                   height={10}

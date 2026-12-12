@@ -4,7 +4,7 @@ import { CipherText } from '../components/CipherText';
 import { TerminalTypewriter } from '../components/TerminalTypewriter';
 import {
   FoundationCipherSVG,
-  KleinSigilTile,
+  MuxBrandLogo,
   TacticalBrackets,
   YReticles,
 } from '../components/SacredVectors';
@@ -418,7 +418,7 @@ export const ActHero: React.FC<ActHeroProps> = ({
         <div ref={mouseEditorialRef} className="will-change-transform">
           <div className={`max-w-5xl ${bootSync ? 'hero-boot-sync' : ''}`}>
           <div className="mb-4 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 sm:mb-5">
-            <KleinSigilTile variant="eclipse" size={34} className="-rotate-6" />
+            <MuxBrandLogo size={34} />
             <FoundationCipherSVG
               text="FND-01"
               height={17}
