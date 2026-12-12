@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import type { ThemeVariant } from './CinemaFrame';
-import { YReticles } from './SacredVectors';
+import { MuxBrandLogo, YReticles } from './SacredVectors';
 
 interface BootPreloaderProps {
   calmFx: boolean;
@@ -173,7 +173,7 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({
     return () => window.removeEventListener('keydown', onKey);
   }, [handleExit]);
 
-  const radius = 24;
+  const radius = 35;
   const circumference = 2 * Math.PI * radius;
   const dashOffset = circumference * (1 - progress / 100);
   const glitchExiting = exiting && !skipGlitch;
@@ -237,27 +237,29 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({
             glitchExiting ? 'boot-core-glitch' : ''
           }`}
         >
-          {/* Clean minimal orbital ring + hairline monolith mark */}
-          <svg
-            viewBox="0 0 64 64"
-            fill="none"
-            className={`h-14 w-14 ${glitchExiting ? 'scale-105' : ''}`}
+          {/* Circular progress ring framing the lightweight MT brand monogram */}
+          <div
+            className={`relative flex h-20 w-20 items-center justify-center ${
+              glitchExiting ? 'scale-105' : ''
+            }`}
             aria-hidden="true"
           >
-            <circle cx="32" cy="32" r={radius} stroke="var(--line-dark)" strokeWidth="1.5" />
-            <circle
-              cx="32"
-              cy="32"
-              r={radius}
-              stroke={glitchExiting ? 'var(--rgb-c)' : 'var(--azure)'}
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeDasharray={circumference}
-              strokeDashoffset={dashOffset}
-              transform="rotate(-90 32 32)"
-            />
-            <path d="M32 15 L34.5 32 L32 49 L29.5 32 Z" fill="var(--stark)" opacity="0.9" />
-          </svg>
+            <svg viewBox="0 0 80 80" fill="none" className="absolute inset-0 h-full w-full">
+              <circle cx="40" cy="40" r={radius} stroke="var(--line-dark)" strokeWidth="1.5" />
+              <circle
+                cx="40"
+                cy="40"
+                r={radius}
+                stroke={glitchExiting ? 'var(--rgb-c)' : 'var(--azure)'}
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeDasharray={circumference}
+                strokeDashoffset={dashOffset}
+                transform="rotate(-90 40 40)"
+              />
+            </svg>
+            <MuxBrandLogo size={38} className="relative z-10" />
+          </div>
 
           <span
             className={`font-mono-tech mt-6 text-[9.5px] tracking-[0.28em] uppercase ${
