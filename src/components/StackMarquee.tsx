@@ -6,6 +6,7 @@ import {
 } from '../data/portfolio';
 import { CipherText } from './CipherText';
 import { StackBrandLogo } from './StackBrandLogo';
+import { StackBrandLockup } from './StackBrandLockup';
 import { foundationAudio } from '../audio/FoundationAudio';
 import { useSlidingIndicator, type SlidingIndicatorRect } from '../hooks/useSlidingIndicator';
 import { SlidingIndicator } from './SlidingIndicator';
@@ -13,163 +14,6 @@ import { SlidingIndicator } from './SlidingIndicator';
 interface StackMarqueeProps {
   calmFx: boolean;
 }
-
-interface BrandTypography {
-  label: string;
-  fontFamily: string;
-  fontWeight: number;
-  letterSpacing: string;
-  fontStyle?: 'normal' | 'italic';
-}
-
-const BRAND_TYPOGRAPHY: Record<string, BrandTypography> = {
-  py: {
-    label: 'Python 3',
-    fontFamily: "'Outfit', 'Inter', sans-serif",
-    fontWeight: 600,
-    letterSpacing: '-0.015em',
-  },
-  ts: {
-    label: 'TypeScript',
-    fontFamily: "'Inter', sans-serif",
-    fontWeight: 700,
-    letterSpacing: '-0.03em',
-  },
-  react: {
-    label: 'React 19',
-    fontFamily: "'Outfit', 'Inter', sans-serif",
-    fontWeight: 600,
-    letterSpacing: '-0.02em',
-  },
-  next: {
-    label: 'Next.js 16',
-    fontFamily: "'Geist', 'Inter', sans-serif",
-    fontWeight: 700,
-    letterSpacing: '-0.035em',
-  },
-  node: {
-    label: 'Node.js',
-    fontFamily: "'Open Sans', 'Inter', sans-serif",
-    fontWeight: 700,
-    letterSpacing: '-0.02em',
-  },
-  tw: {
-    label: 'tailwindcss v4',
-    fontFamily: "'Inter', sans-serif",
-    fontWeight: 700,
-    letterSpacing: '-0.03em',
-  },
-  expo: {
-    label: 'Expo Web / PWA',
-    fontFamily: "'Inter', sans-serif",
-    fontWeight: 700,
-    letterSpacing: '-0.025em',
-  },
-  webgl: {
-    label: 'WebGL2',
-    fontFamily: "'Exo 2', 'Space Grotesk', sans-serif",
-    fontWeight: 700,
-    letterSpacing: '0.02em',
-    fontStyle: 'italic',
-  },
-  gsap: {
-    label: 'GSAP + Lenis',
-    fontFamily: "'Rubik', 'Space Grotesk', sans-serif",
-    fontWeight: 700,
-    letterSpacing: '-0.02em',
-    fontStyle: 'italic',
-  },
-  motion: {
-    label: 'Framer Motion',
-    fontFamily: "'Geist', 'Inter', sans-serif",
-    fontWeight: 600,
-    letterSpacing: '-0.03em',
-  },
-  ws: {
-    label: 'WebSockets',
-    fontFamily: "'JetBrains Mono', monospace",
-    fontWeight: 600,
-    letterSpacing: '-0.02em',
-  },
-  prisma: {
-    label: 'Prisma + Turso',
-    fontFamily: "'Barlow', 'Inter', sans-serif",
-    fontWeight: 700,
-    letterSpacing: '-0.015em',
-  },
-  linux: {
-    label: 'Linux (Arch / Ubuntu)',
-    fontFamily: "'Ubuntu', 'Inter', sans-serif",
-    fontWeight: 700,
-    letterSpacing: '-0.015em',
-  },
-  oci: {
-    label: 'ORACLE ARM64',
-    fontFamily: "'Montserrat', sans-serif",
-    fontWeight: 700,
-    letterSpacing: '0.1em',
-  },
-  tailscale: {
-    label: 'Tailscale',
-    fontFamily: "'Inter', sans-serif",
-    fontWeight: 600,
-    letterSpacing: '-0.025em',
-  },
-  systemd: {
-    label: 'systemd',
-    fontFamily: "'JetBrains Mono', monospace",
-    fontWeight: 600,
-    letterSpacing: '-0.02em',
-  },
-  '9router': {
-    label: '9Router Gateway',
-    fontFamily: "'Inter', sans-serif",
-    fontWeight: 700,
-    letterSpacing: '-0.025em',
-  },
-  hermes: {
-    label: 'Hermes Agent',
-    fontFamily: "'Oswald', sans-serif",
-    fontWeight: 600,
-    letterSpacing: '0.03em',
-  },
-  fts5: {
-    label: 'SQLite FTS5',
-    fontFamily: "'Roboto Slab', Georgia, serif",
-    fontWeight: 700,
-    letterSpacing: '-0.015em',
-  },
-  mcp: {
-    label: 'MCP Memory',
-    fontFamily: "'Geist', 'Inter', sans-serif",
-    fontWeight: 600,
-    letterSpacing: '-0.02em',
-  },
-  docker: {
-    label: 'docker',
-    fontFamily: "'Montserrat', 'Open Sans', sans-serif",
-    fontWeight: 700,
-    letterSpacing: '-0.02em',
-  },
-  discordpy: {
-    label: 'discord.py',
-    fontFamily: "'Rubik', 'Inter', sans-serif",
-    fontWeight: 700,
-    letterSpacing: '-0.025em',
-  },
-  baileys: {
-    label: 'Baileys WS',
-    fontFamily: "'Open Sans', 'Inter', sans-serif",
-    fontWeight: 700,
-    letterSpacing: '-0.015em',
-  },
-  fail2ban: {
-    label: 'Fail2ban + UFW',
-    fontFamily: "'JetBrains Mono', monospace",
-    fontWeight: 600,
-    letterSpacing: '-0.01em',
-  },
-};
 
 const DOMAIN_TAG_CLASS: Record<StackItem['domain'], string> = {
   CORE: 'text-[var(--silver)]',
@@ -529,8 +373,6 @@ export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
 
   const renderChip = (item: StackItem, keyPrefix: string, ariaHidden = false) => {
     const active = selected.id === item.id;
-    const brand = BRAND_TYPOGRAPHY[item.id];
-    const isHermes = item.id === 'hermes';
 
     return (
       <button
@@ -545,42 +387,21 @@ export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
         onMouseLeave={() => setIsInspecting(false)}
         onFocus={(e) => inspectItem(item, e.currentTarget, false)}
         onBlur={() => setIsInspecting(false)}
-        className={`stack-chip hud-chamfer-sm invert-interactive group/chip relative z-10 flex min-h-[44px] shrink-0 cursor-pointer items-center gap-3.5 overflow-hidden border px-5 py-3 text-left transition-colors duration-200 sm:gap-4 sm:px-6 sm:py-3.5 ${
+        className={`stack-chip hud-chamfer-sm invert-interactive group/chip relative z-10 flex h-[56px] shrink-0 cursor-pointer flex-col items-start justify-center overflow-hidden border px-5 text-left transition-colors duration-200 sm:h-[60px] sm:px-6 ${
           active
             ? 'border-transparent bg-transparent text-[var(--stark)]'
             : 'border-[var(--line-dark)] bg-[var(--surf-chip)] text-[var(--alabaster)] hover:border-[var(--line-dark-strong)] hover:text-[var(--stark)]'
         }`}
       >
-
-        <span className="relative z-10 flex h-6 w-6 shrink-0 items-center justify-center transition-transform duration-200 group-hover/chip:scale-110 sm:h-7 sm:w-7">
-          <StackBrandLogo id={item.id} size={24} />
+        <span className="rgb-hover relative z-10 flex min-h-[26px] items-center transition-transform duration-200 group-hover/chip:scale-[1.03]">
+          <StackBrandLockup id={item.id} />
         </span>
-
-        <span className="relative z-10 flex flex-col leading-none">
-          <span
-            className={`rgb-hover whitespace-nowrap text-[var(--stark)] ${
-              isHermes ? 'text-[17px] uppercase sm:text-[19px]' : 'text-[15px] sm:text-[17px]'
-            }`}
-            style={
-              brand
-                ? {
-                    fontFamily: brand.fontFamily,
-                    fontWeight: brand.fontWeight,
-                    letterSpacing: brand.letterSpacing,
-                    fontStyle: brand.fontStyle ?? 'normal',
-                  }
-                : undefined
-            }
-          >
-            {brand ? brand.label : item.name}
-          </span>
-          <span
-            className={`font-mono-tech mt-1 text-[8.5px] tracking-[0.16em] uppercase ${
-              DOMAIN_TAG_CLASS[item.domain]
-            }`}
-          >
-            [{item.domain}]
-          </span>
+        <span
+          className={`font-mono-tech relative z-10 mt-1 text-[8px] leading-none tracking-[0.16em] uppercase ${
+            DOMAIN_TAG_CLASS[item.domain]
+          }`}
+        >
+          [{item.domain}]
         </span>
       </button>
     );

@@ -78,6 +78,14 @@
   --inv-stipple-a: rgba(4, 6, 12, 0.24);
   --inv-stipple-b: rgba(27, 66, 255, 0.18);
 
+  /* Authentic Stack Brand Tokens (Dark Foundation Contrast) */
+  --brand-react: #00D8FF;
+  --brand-gsap: #0AE448;
+  --brand-sqlite: #DCEEF8;
+  --brand-turso: #4FF8D2;
+  --brand-webgl: #EF4444;
+  --brand-py-num: #FFD43B;
+
   /* Typography Stacks */
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --font-endfield: 'Endfield Display', 'Space Grotesk', system-ui, -apple-system, sans-serif;
@@ -184,6 +192,14 @@ html[data-theme="cybernetic"] {
   --inv-progress-track: rgba(142, 146, 155, 0.24);
   --inv-stipple-a: rgba(142, 146, 155, 0.24);
   --inv-stipple-b: rgba(162, 189, 255, 0.20);
+
+  /* Authentic Stack Brand Tokens (Enfield 2.0 Light Contrast) */
+  --brand-react: #087EA4;
+  --brand-gsap: #15803D;
+  --brand-sqlite: #003B57;
+  --brand-turso: #0D9488;
+  --brand-webgl: #B91C1C;
+  --brand-py-num: #B45309;
 }
 
 @media (max-width: 639px) {

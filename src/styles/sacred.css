@@ -896,6 +896,10 @@ html[data-theme="cybernetic"] .hermes-brand-mark-light {
   opacity: 1;
 }
 
+html:not([data-theme="cybernetic"]) .tux-brand-mark {
+  filter: drop-shadow(0 0 1.2px rgba(255, 255, 255, 0.32));
+}
+
 /* Lunar Bas-Relief portrait shader treatment + Foundation sunglasses invert & redaction slices */
 .portrait-base {
   transition: transform 520ms var(--ease-cut);
