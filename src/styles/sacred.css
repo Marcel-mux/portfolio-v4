@@ -849,9 +849,7 @@ html[data-theme="cybernetic"] .drawer-select-sweep {
 }
 
 .project-row:hover .klein-flash-layer,
-.project-row:focus-within .klein-flash-layer,
-.stack-chip:hover .stack-chip-flash,
-.stack-chip:focus-visible .stack-chip-flash {
+.project-row:focus-within .klein-flash-layer {
   animation: klein-knockout-flash 260ms var(--ease-cut) forwards;
 }
 

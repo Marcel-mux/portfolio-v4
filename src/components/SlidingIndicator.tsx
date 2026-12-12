@@ -7,6 +7,7 @@ export interface SlidingIndicatorProps {
   calmFx: boolean;
   variant?: 'default' | 'inv';
   opacityOverride?: number;
+  manualPosition?: boolean;
 }
 
 /** Two-layer sliding box indicator: outer span glides via translate3d while inner box runs Foundation glitch-invert. */
@@ -16,9 +17,10 @@ export function SlidingIndicator({
   calmFx,
   variant = 'default',
   opacityOverride,
+  manualPosition = false,
 }: SlidingIndicatorProps) {
-  const style = getSlidingIndicatorStyle(rect, calmFx);
-  if (opacityOverride !== undefined) {
+  const style = manualPosition ? undefined : getSlidingIndicatorStyle(rect, calmFx);
+  if (style && opacityOverride !== undefined) {
     style.opacity = opacityOverride;
   }
 
