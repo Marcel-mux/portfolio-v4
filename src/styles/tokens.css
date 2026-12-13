@@ -163,7 +163,7 @@ html[data-theme="cybernetic"] {
   --surf-backdrop: rgba(11, 12, 16, 0.58);
   --surf-scroll-thumb: rgba(56, 59, 67, 0.36);
   --reticle-hero: rgba(11, 12, 16, 0.62);
-  --scrim-hero-mobile: linear-gradient(180deg, rgba(230, 232, 237, 0.84) 0%, rgba(230, 232, 237, 0.72) 44%, rgba(230, 232, 237, 0.84) 100%);
+  --scrim-hero-mobile: linear-gradient(180deg, rgba(230, 232, 237, 0.42) 0%, rgba(230, 232, 237, 0.48) 34%, rgba(230, 232, 237, 0.18) 62%, rgba(230, 232, 237, 0.08) 100%);
   --scrim-hero-desktop: linear-gradient(90deg, rgba(230, 232, 237, 0.90) 0%, rgba(230, 232, 237, 0.72) 48%, rgba(230, 232, 237, 0) 74%);
 
   --btn-bg: #0B0C10;        /* 07 // VOID BLACK CTA */

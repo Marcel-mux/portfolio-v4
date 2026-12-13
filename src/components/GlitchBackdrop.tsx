@@ -186,11 +186,11 @@ export const GlitchBackdrop: React.FC<GlitchBackdropProps> = ({
               : `rgba(4, 6, 12, ${(fade * 0.45).toFixed(2)})`;
           } else if (isCyber) {
             if (col.hue === 'cobalt') {
-              ctx.fillStyle = `rgba(26, 51, 214, ${(fade * baseAlpha * 1.45).toFixed(2)})`;
+              ctx.fillStyle = `rgba(26, 51, 214, ${(fade * baseAlpha * 1.85).toFixed(2)})`;
             } else if (col.hue === 'phosphor') {
-              ctx.fillStyle = `rgba(108, 116, 232, ${(fade * baseAlpha * 1.35).toFixed(2)})`;
+              ctx.fillStyle = `rgba(108, 116, 232, ${(fade * baseAlpha * 1.70).toFixed(2)})`;
             } else {
-              ctx.fillStyle = `rgba(56, 59, 67, ${(fade * baseAlpha * 1.15).toFixed(2)})`;
+              ctx.fillStyle = `rgba(56, 59, 67, ${(fade * baseAlpha * 1.45).toFixed(2)})`;
             }
           } else if (col.hue === 'cobalt') {
             ctx.fillStyle = `rgba(56, 182, 255, ${(fade * baseAlpha * 1.3).toFixed(2)})`;

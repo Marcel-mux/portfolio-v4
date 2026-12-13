@@ -187,11 +187,11 @@ vec3 renderScene(vec2 uv, float t) {
     // Crisp Endfield calibration CAD hairlines across light canvas
     float gridX = smoothstep(0.0028, 0.0, abs(fract(p.x * 1.35 + 0.5) - 0.5));
     float gridY = smoothstep(0.0028, 0.0, abs(fract(p.y * 1.35 + 0.5) - 0.5));
-    cyber = mix(cyber, vec3(0.557, 0.573, 0.608), max(gridX, gridY) * 0.28);
+    cyber = mix(cyber, vec3(0.557, 0.573, 0.608), max(gridX, gridY) * 0.38);
 
     // Sculpted Ice-Blue & Periwinkle horizon strata
-    cyber = mix(cyber, vec3(0.635, 0.741, 1.0), strata * 0.44);
-    cyber = mix(cyber, vec3(0.424, 0.455, 0.910), pow(strata, 2.0) * 0.22);
+    cyber = mix(cyber, vec3(0.635, 0.741, 1.0), strata * 0.56);
+    cyber = mix(cyber, vec3(0.424, 0.455, 0.910), pow(strata, 2.0) * 0.30);
 
     // Eclipse interior containment well + subtle graphite-periwinkle inner rim
     float cyberRimGlow = smoothstep(ringRadius - 0.06, ringRadius - 0.012, dist) * innerVoidMask;
@@ -221,7 +221,7 @@ vec3 renderScene(vec2 uv, float t) {
     cyber = mix(cyber, vec3(0.043, 0.047, 0.063), smoothstep(0.016, 0.011, satDist));
 
     // Crisp Graphite calibration diagonals
-    cyber = mix(cyber, vec3(0.220, 0.231, 0.263), clamp((ray1 + ray2) * 0.65, 0.0, 0.62));
+    cyber = mix(cyber, vec3(0.220, 0.231, 0.263), clamp((ray1 + ray2) * 0.78, 0.0, 0.72));
 
     // Cobalt shockwave ring
     if (uShockTime > 0.0 && uShockTime < 1.35) {
