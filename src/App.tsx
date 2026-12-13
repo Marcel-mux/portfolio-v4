@@ -7,8 +7,11 @@ import { GlitchBackdrop, type MontageScene } from './components/GlitchBackdrop';
 import { BootPreloader } from './components/BootPreloader';
 import { CinemaFrame, type ExperienceMode, type ThemeVariant } from './components/CinemaFrame';
 import { ImpactCurtain } from './components/ImpactCurtain';
-import { CaseStudyDrawer } from './components/CaseStudyDrawer';
 import { ActHero } from './sections/ActHero';
+
+const CaseStudyDrawer = React.lazy(() =>
+  import('./components/CaseStudyDrawer').then((m) => ({ default: m.CaseStudyDrawer }))
+);
 import { ActWork } from './sections/ActWork';
 import { ActDoctrine } from './sections/ActDoctrine';
 import { ActArchitect } from './sections/ActArchitect';
@@ -61,7 +64,6 @@ export const App: React.FC = () => {
       return 'foundation';
     }
   });
-  const scanMode = false;
   const calmFx = experienceMode === 'minimal';
 
   const [activeAct, setActiveAct] = useState<string>('hero');
@@ -78,6 +80,7 @@ export const App: React.FC = () => {
   const [shockwaveNonce, setShockwaveNonce] = useState(0);
   const [workBreachNonce, setWorkBreachNonce] = useState(0);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [drawerReady, setDrawerReady] = useState(false);
 
   const scrollProgressRef = useRef(0);
   const scrollVelocityRef = useRef(0);
@@ -88,13 +91,29 @@ export const App: React.FC = () => {
   const experienceModeRef = useRef<ExperienceMode>(experienceMode);
   const soundEnabledRef = useRef<boolean>(soundEnabled);
   const bootTimersRef = useRef<number[]>([]);
+  const burstTimersRef = useRef<number[]>([]);
+  const openProjectTimerRef = useRef<number | null>(null);
 
   const clearBootTimers = useCallback(() => {
     bootTimersRef.current.forEach((id) => window.clearTimeout(id));
     bootTimersRef.current = [];
   }, []);
 
-  useEffect(() => clearBootTimers, [clearBootTimers]);
+  const clearBurstTimers = useCallback(() => {
+    burstTimersRef.current.forEach((id) => window.clearTimeout(id));
+    burstTimersRef.current = [];
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      clearBootTimers();
+      clearBurstTimers();
+      if (openProjectTimerRef.current !== null) {
+        window.clearTimeout(openProjectTimerRef.current);
+        openProjectTimerRef.current = null;
+      }
+    };
+  }, [clearBootTimers, clearBurstTimers]);
 
   useEffect(() => {
     if (calmFx && bootExiting) {
@@ -103,11 +122,6 @@ export const App: React.FC = () => {
       setHeroReveal(true);
     }
   }, [calmFx, bootExiting, clearBootTimers]);
-
-  // Sync HTML data attributes for global CSS scanline / calm-fx states
-  useEffect(() => {
-    document.documentElement.dataset.scan = String(scanMode);
-  }, [scanMode]);
 
   useEffect(() => {
     experienceModeRef.current = experienceMode;
@@ -437,6 +451,7 @@ export const App: React.FC = () => {
       foundationAudio.clickLock();
       return;
     }
+    clearBurstTimers();
     setImpactNonce((n) => n + 1);
     setViewportInvertNonce((n) => n + 1);
     setInvertPulse((n) => n + 1);
@@ -445,19 +460,21 @@ export const App: React.FC = () => {
     setMontageScene('invert');
     foundationAudio.impactSlash();
 
-    window.setTimeout(() => {
-      setMontageScene('klein');
-      setKleinPulse((n) => n + 1);
-      setViewportKleinNonce((n) => n + 1);
-    }, 180);
-    window.setTimeout(() => {
-      setMontageScene('dither');
-      setDitherPulse((n) => n + 1);
-    }, 390);
-    window.setTimeout(() => {
-      setMontageScene('eclipse');
-    }, 680);
-  }, [calmFx]);
+    burstTimersRef.current.push(
+      window.setTimeout(() => {
+        setMontageScene('klein');
+        setKleinPulse((n) => n + 1);
+        setViewportKleinNonce((n) => n + 1);
+      }, 180),
+      window.setTimeout(() => {
+        setMontageScene('dither');
+        setDitherPulse((n) => n + 1);
+      }, 390),
+      window.setTimeout(() => {
+        setMontageScene('eclipse');
+      }, 680)
+    );
+  }, [calmFx, clearBurstTimers]);
 
   const triggerPortraitPulse = useCallback(() => {
     if (calmFx) {
@@ -576,11 +593,17 @@ export const App: React.FC = () => {
 
   const handleOpenProject = useCallback(
     (project: ProjectItem) => {
+      setDrawerReady(true);
+      if (openProjectTimerRef.current !== null) {
+        window.clearTimeout(openProjectTimerRef.current);
+        openProjectTimerRef.current = null;
+      }
       setImpactNonce((n) => n + 1);
       setViewportInvertNonce((n) => n + 1);
       setGlitchPulse((n) => n + 1);
       foundationAudio.impactSlash();
-      window.setTimeout(() => {
+      const applyProject = () => {
+        openProjectTimerRef.current = null;
         setSelectedProject(project);
         foundationAudio.monolithBell();
         try {
@@ -588,7 +611,12 @@ export const App: React.FC = () => {
         } catch {
           // ignore history error
         }
-      }, calmFx ? 0 : 105);
+      };
+      if (calmFx) {
+        applyProject();
+      } else {
+        openProjectTimerRef.current = window.setTimeout(applyProject, 105);
+      }
     },
     [calmFx]
   );
@@ -612,7 +640,6 @@ export const App: React.FC = () => {
     setGlitchPulse((n) => n + 1);
   }, []);
 
-  const noopQuote = useCallback((_quote: string | null) => {}, []);
   const stageLive = booted || bootExiting;
   const bootSyncActive = heroReveal && !calmFx;
 
@@ -628,9 +655,8 @@ export const App: React.FC = () => {
       {/* Raw WebGL2 Orbital Eclipse Monolith + Invert + Klein Knockout + Bayer 4x4 Dither + Glitch Tears */}
       <FoundationCanvas
         theme={theme}
-        scanMode={scanMode}
         calmFx={calmFx}
-        paused={!stageLive || Boolean(selectedProject) || (activeAct === 'doctrine' && !scanMode && !bootExiting)}
+        paused={!stageLive || Boolean(selectedProject) || (activeAct === 'doctrine' && !bootExiting)}
         ditherPulse={ditherPulse}
         shockwaveNonce={shockwaveNonce}
         invertPulse={invertPulse}
@@ -644,14 +670,12 @@ export const App: React.FC = () => {
       <GlitchBackdrop
         theme={theme}
         calmFx={calmFx}
-        paused={!stageLive || Boolean(selectedProject) || (activeAct !== 'hero' && !scanMode && !bootExiting)}
+        paused={!stageLive || Boolean(selectedProject) || (activeAct !== 'hero' && !bootExiting)}
         scene={montageScene}
-        scanMode={scanMode}
       />
 
-      {/* Global CRT Micro-Scanline & [SCAN MODE] CAD Blueprint Grid */}
+      {/* Global CRT Micro-Scanline */}
       <div className="crt-overlay" aria-hidden="true" />
-      <div className="cad-grid-overlay" aria-hidden="true" />
 
       {/* Full-Viewport True Negative Invert & Klein Knockout Pulses */}
       {!calmFx && viewportInvertNonce > 0 && (
@@ -703,7 +727,6 @@ export const App: React.FC = () => {
           theme={theme}
           breachNonce={workBreachNonce}
           onOpenProject={handleOpenProject}
-          onHoverQuote={noopQuote}
           onFilterSwitch={handleFilterSwitch}
           onConstructStep={handleConstructStep}
         />
@@ -730,14 +753,18 @@ export const App: React.FC = () => {
         </div>
       </main>
 
-      {/* Fullscreen Case Study Dossier */}
-      <CaseStudyDrawer
-        project={selectedProject}
-        calmFx={calmFx}
-        onClose={handleCloseProject}
-        onSelectProject={handleOpenProject}
-        allProjects={PROJECTS}
-      />
+      {/* Fullscreen Case Study Dossier (lazy-loaded on first construct selection) */}
+      {(drawerReady || Boolean(selectedProject)) && (
+        <React.Suspense fallback={null}>
+          <CaseStudyDrawer
+            project={selectedProject}
+            calmFx={calmFx}
+            onClose={handleCloseProject}
+            onSelectProject={handleOpenProject}
+            allProjects={PROJECTS}
+          />
+        </React.Suspense>
+      )}
     </>
   );
 };

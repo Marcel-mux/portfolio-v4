@@ -7,7 +7,6 @@ interface GlitchBackdropProps {
   calmFx: boolean;
   paused?: boolean;
   scene: MontageScene;
-  scanMode: boolean;
 }
 
 const GLITCH_TOKENS = [
@@ -61,12 +60,10 @@ export const GlitchBackdrop: React.FC<GlitchBackdropProps> = ({
   calmFx,
   paused = false,
   scene,
-  scanMode,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const themeRef = useRef(theme);
   const sceneRef = useRef<MontageScene>(scene);
-  const scanRef = useRef<boolean>(scanMode);
   const pausedRef = useRef<boolean>(paused);
   const snapDrawRef = useRef<(() => void) | null>(null);
 
@@ -80,10 +77,6 @@ export const GlitchBackdrop: React.FC<GlitchBackdropProps> = ({
   useEffect(() => {
     sceneRef.current = scene;
   }, [scene]);
-
-  useEffect(() => {
-    scanRef.current = scanMode;
-  }, [scanMode]);
 
   useEffect(() => {
     pausedRef.current = paused;
@@ -145,7 +138,7 @@ export const GlitchBackdrop: React.FC<GlitchBackdropProps> = ({
       lastDraw = now;
       frameTick++;
 
-      const activeScene = scanRef.current ? 'dither' : sceneRef.current;
+      const activeScene = sceneRef.current;
       const intense = activeScene !== 'eclipse';
       const isCyber = themeRef.current === 'cybernetic';
 

@@ -2,8 +2,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import { CipherText } from '../components/CipherText';
 import { TerminalTypewriter } from '../components/TerminalTypewriter';
 import { MeshSchematic } from '../components/MeshSchematic';
-import { StackMarquee } from '../components/StackMarquee';
 import { FoundationMediaPlayer } from '../components/FoundationMediaPlayer';
+
+const StackMarquee = React.lazy(() =>
+  import('../components/StackMarquee').then((m) => ({ default: m.StackMarquee }))
+);
 import type { ThemeVariant } from '../components/CinemaFrame';
 import { FoundationCipherSVG, YReticles } from '../components/SacredVectors';
 import { foundationAudio } from '../audio/FoundationAudio';
@@ -262,9 +265,18 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
           </div>
         </div>
 
-        {/* Infinite Core & Tech Stack Telemetry Marquee */}
+        {/* Infinite Core & Tech Stack Telemetry Marquee (lazy chunk keeps entry JS slim) */}
         <div className="mt-10 lg:mt-12">
-          <StackMarquee calmFx={calmFx} />
+          <React.Suspense
+            fallback={
+              <div
+                aria-hidden="true"
+                className="h-[246px] border border-[var(--line-dark)] bg-[var(--surf-abyss-90)] shadow-[inset_0_1px_0_var(--line-dark)]"
+              />
+            }
+          >
+            <StackMarquee calmFx={calmFx} />
+          </React.Suspense>
         </div>
 
         {/* Full-Width Interactive 6-Node Tailscale Constellation (balances desktop grid cleanly) */}

@@ -55,6 +55,15 @@ export const ActSignal: React.FC<ActSignalProps> = ({
   const nameInputRef = useRef<HTMLInputElement | null>(null);
   const emailInputRef = useRef<HTMLInputElement | null>(null);
   const briefInputRef = useRef<HTMLTextAreaElement | null>(null);
+  const copyEmailTimerRef = useRef<number | null>(null);
+  const copyBriefTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyEmailTimerRef.current !== null) window.clearTimeout(copyEmailTimerRef.current);
+      if (copyBriefTimerRef.current !== null) window.clearTimeout(copyBriefTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     const fmt = new Intl.DateTimeFormat('en-GB', {
@@ -100,7 +109,11 @@ export const ActSignal: React.FC<ActSignalProps> = ({
     setCopiedState(ok ? 'ok' : 'error');
     if (ok) foundationAudio.signalOrdained();
     else foundationAudio.clickLock();
-    window.setTimeout(() => setCopiedState('idle'), 2800);
+    if (copyEmailTimerRef.current !== null) window.clearTimeout(copyEmailTimerRef.current);
+    copyEmailTimerRef.current = window.setTimeout(() => {
+      copyEmailTimerRef.current = null;
+      setCopiedState('idle');
+    }, 2800);
   };
 
   const trimmedEmail = email.trim();
@@ -130,7 +143,11 @@ export const ActSignal: React.FC<ActSignalProps> = ({
     setBriefCopiedState(ok ? 'ok' : 'error');
     if (ok) foundationAudio.signalOrdained();
     else foundationAudio.clickLock();
-    window.setTimeout(() => setBriefCopiedState('idle'), 2800);
+    if (copyBriefTimerRef.current !== null) window.clearTimeout(copyBriefTimerRef.current);
+    copyBriefTimerRef.current = window.setTimeout(() => {
+      copyBriefTimerRef.current = null;
+      setBriefCopiedState('idle');
+    }, 2800);
   };
 
   const handleSubmit = (e: React.FormEvent) => {

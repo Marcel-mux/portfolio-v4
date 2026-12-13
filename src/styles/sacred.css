@@ -199,38 +199,6 @@ html[data-theme="cybernetic"] .crt-overlay {
   );
 }
 
-html[data-scan="true"] .crt-overlay {
-  opacity: 0.17;
-  background-image:
-    repeating-linear-gradient(
-      0deg,
-      rgba(56, 182, 255, 0.45) 0px,
-      rgba(56, 182, 255, 0.45) 1px,
-      transparent 1px,
-      transparent 3px
-    ),
-    radial-gradient(rgba(27, 66, 255, 0.16) 1px, transparent 1px);
-  background-size: 100% 3px, 6px 6px;
-}
-
-/* Architectural CAD blueprint grid overlay (Frame 09) */
-.cad-grid-overlay {
-  position: fixed;
-  inset: var(--bar-top) 0 var(--bar-bot) 0;
-  pointer-events: none;
-  z-index: 39;
-  opacity: 0;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-  background-size: 64px 64px;
-  transition: opacity 260ms var(--ease-out);
-}
-
-html[data-scan="true"] .cad-grid-overlay {
-  opacity: 1;
-}
-
 /* Stippled noise background pattern for diagonal planes (Frame 16) */
 .stipple-plane {
   background-image:
@@ -1514,46 +1482,6 @@ html[data-theme="cybernetic"] .rgb-hover:hover {
   filter: invert(1) contrast(1.2);
 }
 
-/* Frame 125340 -> 125344 Animated Wireframe Sword Extension & Sunburst Pulse */
-@keyframes sword-shoot {
-  0%, 58%, 100% {
-    transform: scaleX(0.32) translateX(48px);
-    opacity: 0.65;
-  }
-  65% {
-    transform: scaleX(1.06) translateX(0px);
-    opacity: 1;
-  }
-  82% {
-    transform: scaleX(1) translateX(0px);
-    opacity: 0.95;
-  }
-  88% {
-    transform: scaleX(0.55) translateX(26px);
-    opacity: 0.72;
-  }
-}
-
-@keyframes sunburst-beat {
-  0%, 75%, 100% {
-    transform: scale(1) rotate(0deg);
-  }
-  80% {
-    transform: scale(1.12) rotate(12deg);
-  }
-  86% {
-    transform: scale(0.95) rotate(-6deg);
-  }
-}
-
-.sword-extend {
-  animation: sword-shoot 4.2s var(--ease-cut) infinite;
-}
-
-.sunburst-pulse {
-  animation: sunburst-beat 4.2s var(--ease-cut) infinite;
-}
-
 /* Phosphor code stream animation (Frame 01) */
 @keyframes code-scroll {
   0% {
@@ -2104,9 +2032,7 @@ html[data-calm="true"] .hero-scroll-chevron-3,
 html[data-calm="true"] .hero-scroll-beam,
 html[data-calm="true"] .marquee-track-fwd,
 html[data-calm="true"] .marquee-track-rev,
-html[data-calm="true"] .media-cover-anim,
-html[data-calm="true"] .sword-extend,
-html[data-calm="true"] .sunburst-pulse {
+html[data-calm="true"] .media-cover-anim {
   animation: none !important;
 }
 

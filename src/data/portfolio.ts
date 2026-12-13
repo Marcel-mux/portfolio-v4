@@ -28,7 +28,6 @@ export interface ProjectItem {
   stack: string[];
   github: string;
   live?: string;
-  logo: string;
   previewVideo: string;
   previewPoster: string;
   sigilVariant: 'orbital' | 'vesica' | 'eclipse' | 'shield' | 'matrix' | 'lattice';
@@ -73,14 +72,6 @@ export interface StackItem {
   detail: string;
 }
 
-export const ACT_SUBTITLES: Record<string, string> = {
-  hero: 'We shall be the foundation so every system runs without sleep.',
-  work: 'Six production constructs, built without fragile glue code, running continuously.',
-  doctrine: 'Clarity of architecture outlasts every passing trend.',
-  architect: 'Six years inside Linux. One engineer. Zero layers between problem and fix.',
-  signal: 'Establish a direct signal. Every enduring system begins with one transmission.',
-};
-
 export const HERO_METRICS = [
   { value: '06+', label: 'Years Linux' },
   { value: '10', label: 'Live Daemons' },
@@ -101,7 +92,6 @@ export const PROJECTS: ProjectItem[] = [
     role: 'Full-stack PWA, Node.js Brotli proxy',
     stack: ['Expo Web', 'TypeScript', 'Tailwind CSS', 'Node.js Proxy', 'WebSockets', 'Docker'],
     github: 'https://github.com/Marcel-mux/hermes-cockpit',
-    logo: '/assets/logos/hermes-cockpit.svg',
     previewVideo: '/assets/video/work-01.mp4',
     previewPoster: '/assets/video/work-01-poster.webp',
     sigilVariant: 'orbital',
@@ -160,7 +150,6 @@ export const PROJECTS: ProjectItem[] = [
     role: 'Python systems, Discord bridge, MCP memory',
     stack: ['Python 3.11+', 'discord.py', 'systemd', 'SQLite FTS5', 'MCP Memory'],
     github: 'https://github.com/Marcel-mux/agy-discord-gateway',
-    logo: '/assets/logos/antigravity-gateway.svg',
     previewVideo: '/assets/video/work-02.mp4',
     previewPoster: '/assets/video/work-02-poster.webp',
     sigilVariant: 'vesica',
@@ -220,7 +209,6 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Next.js 14', 'TypeScript', 'Prisma + Turso', 'NextAuth.js', 'Gemini AI + Fonnte', 'Recharts'],
     github: 'https://github.com/Marcel-mux/FInPulse-Project',
     live: 'https://f-in-pulse-project.vercel.app',
-    logo: '/assets/logos/finpulse.svg',
     previewVideo: '/assets/video/work-03.mp4',
     previewPoster: '/assets/video/work-03-poster.webp',
     sigilVariant: 'eclipse',
@@ -279,7 +267,6 @@ export const PROJECTS: ProjectItem[] = [
     role: 'Watchdog daemon, OAuth recovery, bridge proxy',
     stack: ['Python 3', 'Node.js Proxy', 'OAuth Lifecycle', 'systemd', 'SQLite'],
     github: 'https://github.com/Marcel-mux/antigravity-guard-9router',
-    logo: '/assets/logos/antigravity-guard.svg',
     previewVideo: '/assets/video/work-04.mp4',
     previewPoster: '/assets/video/work-04-poster.webp',
     sigilVariant: 'shield',
@@ -338,7 +325,6 @@ export const PROJECTS: ProjectItem[] = [
     role: 'Bot architecture, multi-persona routing',
     stack: ['Node.js', 'Baileys WS', 'Hermes Gateway', '9Router', 'systemd'],
     github: 'https://github.com/Marcel-mux',
-    logo: '/assets/logos/wa-engine.svg',
     previewVideo: '/assets/video/work-05.mp4',
     previewPoster: '/assets/video/work-05-poster.webp',
     sigilVariant: 'matrix',
@@ -397,7 +383,6 @@ export const PROJECTS: ProjectItem[] = [
     role: 'Linux sysadmin, networking, security automation',
     stack: ['Oracle ARM64', 'Ubuntu 26.04', 'Tailscale Mesh', 'systemd', 'Fail2ban', 'CachyOS'],
     github: 'https://github.com/Marcel-mux',
-    logo: '/assets/logos/tailscale-fleet.svg',
     previewVideo: '/assets/video/work-06.mp4',
     previewPoster: '/assets/video/work-06-poster.webp',
     sigilVariant: 'lattice',
@@ -457,7 +442,6 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Next.js 16', 'React 19', 'Framer Motion', 'Lenis', 'HTML5 Canvas', 'Tailwind CSS v4'],
     github: 'https://github.com/Marcel-mux/nusco-coffee',
     live: 'https://nusco.my.id',
-    logo: '/assets/logos/nusco-coffee.svg',
     previewVideo: '/assets/video/work-07.mp4',
     previewPoster: '/assets/video/work-07-poster.webp',
     sigilVariant: 'orbital',
@@ -517,7 +501,6 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['React 19', 'TypeScript', 'GSAP + ScrollTrigger', 'Lenis', 'Tailwind CSS v4', 'WhatsApp API'],
     github: 'https://github.com/Marcel-mux/soto-sedaap-boyolali-ikn',
     live: 'https://ssbikn.my.id',
-    logo: '/assets/logos/ssbikn.svg',
     previewVideo: '/assets/video/work-08.mp4',
     previewPoster: '/assets/video/work-08-poster.webp',
     sigilVariant: 'eclipse',
@@ -679,21 +662,6 @@ export const MESH_NODES: MeshNode[] = [
     x: 200,
     y: 222,
   },
-];
-
-export const BOOT_CODE_LINES = [
-  'const FOUNDATION_NODE = "muxoracle.ap-singapore-1";',
-  'const MESH_TOPOLOGY = { nodes: 6, vcpu: 24, ramGb: 72, zeroTrust: true };',
-  'export async function probeOAuthWatchdog(routeId: string) {',
-  '  const state = await sqlite.get("SELECT status FROM tokens WHERE id = ?", routeId);',
-  '  if (state.code === 401 || state.expired) return rotateSession(routeId);',
-  '  return { ok: true, latencyMs: Math.floor(performance.now()), entropy: 0.042 };',
-  '}',
-  'bindLocalProxy({ host: "127.0.0.1", port: 8088, brotli: true, target: ":9119" });',
-  'systemd.ensureActive(["hermes-mobile", "agy-discord", "wa-ai-bot", "9router"]);',
-  'const SHADER_PIPELINE = compileWebGL2({ bayer4x4: true, fbmEclipse: true });',
-  'const AUDIO_SCALE = [146.83, 155.56, 174.61, 196.0, 220.0, 233.08, 261.63]; // D Phrygian',
-  'if (!usurper.verified) return false; // FOUNDATION PROTOCOL ACTIVE',
 ];
 
 export const TECH_STACK_ROW_A: StackItem[] = [

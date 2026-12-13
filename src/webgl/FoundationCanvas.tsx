@@ -2,7 +2,6 @@ import React, { useEffect, useLayoutEffect, useRef } from 'react';
 
 interface FoundationCanvasProps {
   theme: 'foundation' | 'cybernetic';
-  scanMode: boolean;
   calmFx: boolean;
   paused?: boolean;
   ditherPulse: number;
@@ -350,7 +349,6 @@ function compileShader(gl: WebGL2RenderingContext, type: number, src: string): W
 
 export const FoundationCanvas: React.FC<FoundationCanvasProps> = ({
   theme,
-  scanMode,
   calmFx,
   paused = false,
   ditherPulse,
@@ -363,7 +361,6 @@ export const FoundationCanvas: React.FC<FoundationCanvasProps> = ({
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const themeRef = useRef(theme);
-  const scanModeRef = useRef(scanMode);
   const calmFxRef = useRef(calmFx);
   const pausedRef = useRef(paused);
   const ditherBurstRef = useRef(0);
@@ -373,10 +370,6 @@ export const FoundationCanvas: React.FC<FoundationCanvasProps> = ({
   const shockStartRef = useRef(-10);
   const pointerRef = useRef({ x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 });
   const snapDrawRef = useRef<(() => void) | null>(null);
-
-  useLayoutEffect(() => {
-    scanModeRef.current = scanMode;
-  }, [scanMode]);
 
   useLayoutEffect(() => {
     calmFxRef.current = calmFx;
@@ -512,7 +505,7 @@ export const FoundationCanvas: React.FC<FoundationCanvasProps> = ({
       glitchBurstRef.current *= 0.88;
       if (glitchBurstRef.current < 0.01) glitchBurstRef.current = 0;
 
-      const targetDither = scanModeRef.current ? 0.96 : ditherBurstRef.current;
+      const targetDither = ditherBurstRef.current;
       currentDither = snapTheme
         ? targetDither
         : currentDither + (targetDither - currentDither) * 0.22;

@@ -18,7 +18,6 @@ interface ActWorkProps {
   theme?: ThemeVariant;
   breachNonce?: number;
   onOpenProject: (project: ProjectItem) => void;
-  onHoverQuote: (quote: string | null) => void;
   onFilterSwitch: () => void;
   onConstructStep: () => void;
 }
@@ -114,7 +113,6 @@ export const ActWork: React.FC<ActWorkProps> = ({
   theme = 'foundation',
   breachNonce = 0,
   onOpenProject,
-  onHoverQuote,
   onFilterSwitch,
   onConstructStep,
 }) => {
@@ -194,20 +192,15 @@ export const ActWork: React.FC<ActWorkProps> = ({
       if (inPinnedZone) {
         if (!isPinnedActiveRef.current) {
           isPinnedActiveRef.current = true;
-          const proj = visibleProjects[nextIdx];
-          if (proj) onHoverQuote(proj.cinemaQuote);
         }
         if (nextIdx !== lastIdxRef.current) {
           lastIdxRef.current = nextIdx;
           setActiveIdx(nextIdx);
           foundationAudio.constructShift(nextIdx);
           onConstructStep();
-          const proj = visibleProjects[nextIdx];
-          if (proj) onHoverQuote(proj.cinemaQuote);
         }
       } else if (isPinnedActiveRef.current) {
         isPinnedActiveRef.current = false;
-        onHoverQuote(null);
       }
     };
 
@@ -232,7 +225,7 @@ export const ActWork: React.FC<ActWorkProps> = ({
       window.removeEventListener('touchstart', releaseJumpLock);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, [calmFx, visibleProjects, onHoverQuote, onConstructStep]);
+  }, [calmFx, visibleProjects, onConstructStep]);
 
   const jumpToIndex = (idx: number) => {
     const clamped = Math.min(visibleProjects.length - 1, Math.max(0, idx));
@@ -241,8 +234,6 @@ export const ActWork: React.FC<ActWorkProps> = ({
     lastIdxRef.current = clamped;
     foundationAudio.constructShift(clamped);
     onConstructStep();
-    const proj = visibleProjects[clamped];
-    if (proj) onHoverQuote(proj.cinemaQuote);
 
     if (!calmFx && runwayRef.current) {
       const el = runwayRef.current;

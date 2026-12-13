@@ -91,7 +91,7 @@ export const MeshSchematic: React.FC<MeshSchematicProps> = ({ calmFx = false }) 
       <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8">
         <div className="relative flex items-center justify-center border border-[var(--line-dark)] bg-[var(--surf-void-55)] p-3 sm:p-4">
           <svg
-            viewBox="0 0 400 250"
+            viewBox="0 0 400 264"
             className="h-auto max-h-[300px] w-full select-none"
             role="img"
             aria-label="Animated Interactive 6-Node Tailscale Mesh Topology"
@@ -143,7 +143,7 @@ export const MeshSchematic: React.FC<MeshSchematicProps> = ({ calmFx = false }) 
 
         {/* Crosshair Axes */}
         <line x1="24" y1="120" x2="376" y2="120" stroke="var(--line-dark)" strokeOpacity="0.65" strokeWidth="0.8" />
-        <line x1="200" y1="12" x2="200" y2="238" stroke="var(--line-dark)" strokeOpacity="0.65" strokeWidth="0.8" />
+        <line x1="200" y1="12" x2="200" y2="250" stroke="var(--line-dark)" strokeOpacity="0.65" strokeWidth="0.8" />
 
         {/* Core Expanding Heartbeat Ping Ring */}
         <circle
@@ -214,8 +214,8 @@ export const MeshSchematic: React.FC<MeshSchematicProps> = ({ calmFx = false }) 
                 }
               }}
             >
-              {/* Transparent 64-unit hit target so touch taps meet >= 44px even on 375px viewports */}
-              <circle r="32" fill="transparent" />
+              {/* Transparent 82-unit hit target so touch taps meet >= 44px even on 320px viewports */}
+              <circle r="41" fill="transparent" />
               {/* Active Rotating Lock-On Reticle */}
               {active && (
                 <g className="orbit-cw">

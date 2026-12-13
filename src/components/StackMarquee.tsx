@@ -114,6 +114,7 @@ export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
   const selectedIdRef = useRef(selected.id);
   const prevMarqueeIdRef = useRef<string | null>(null);
   const preferredBtnRef = useRef<HTMLButtonElement | null>(null);
+  const lastSelectAtRef = useRef(0);
   const hasShownIndicatorRef = useRef(false);
   const displayedRectRef = useRef({ x: 0, y: 0, w: 0, h: 0 });
   const glideRef = useRef({
@@ -319,6 +320,7 @@ export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
 
     const pickNextVisible = (onlyIfOffscreen: boolean) => {
       if (document.hidden) return;
+      if (!onlyIfOffscreen && performance.now() - lastSelectAtRef.current < 4500) return;
       const visibleIds = getVisibleStackIds(shellRef.current, !onlyIfOffscreen);
       if (visibleIds.size === 0) return;
       const visiblePool = ALL_ITEMS.filter((item) => visibleIds.has(item.id));
@@ -352,7 +354,7 @@ export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
       window.clearInterval(id);
       io?.disconnect();
     };
-  }, [staticGrid, isInspecting, selected.id]);
+  }, [staticGrid, isInspecting]);
 
   const inspectItem = (item: StackItem, btn: HTMLButtonElement, withHoverSfx: boolean) => {
     preferredBtnRef.current = btn;
@@ -364,6 +366,7 @@ export const StackMarquee: React.FC<StackMarqueeProps> = ({ calmFx }) => {
   };
 
   const handleSelect = (item: StackItem, btn: HTMLButtonElement) => {
+    lastSelectAtRef.current = performance.now();
     preferredBtnRef.current = btn;
     setSelection((prev) =>
       prev.item.id === item.id ? prev : { item, nonce: prev.nonce + 1 }
