@@ -3,7 +3,7 @@
 > **Owner:** Marcelino M. Turangan (`@Marcel-mux`) — AI Systems Integrator, Web/PWA Engineer & Linux Infrastructure Architect (Nusantara / IKN, Indonesia)  
 > **Primary Reference:** *Arknights: Endfield* — Special PV **"The Foundation" (Cornerstone / 礎石)** ([YouTube `E_ldw7QWOXs`](https://youtu.be/E_ldw7QWOXs)) + 19 forensic keyframe captures  
 > **Aesthetic Thesis:** **Brutalist Neo-Classical Authority × Hyper-Tactical System Telemetry**  
-> **Status:** Live Production Spec v2.0 — Synced with Codebase (**Raw WebGL2 GLSL + 2D Glitch Canvas** · Vite 6 + React 19 + TypeScript 5 + Tailwind v4 + `simple-icons` · Hybrid D-Phrygian Web Audio + Native OST Pipeline)
+> **Status:** Live Production Spec v2.1 — Synced with Codebase (**Raw WebGL2 GLSL + 2D Glitch Canvas + 2.50s Fullscreen MT Video Boot** · Vite 6 + React 19 + TypeScript 5 + Tailwind v4 + `simple-icons` · Hybrid D-Phrygian Web Audio + Native OST Pipeline)
 
 ---
 
@@ -22,7 +22,7 @@ That metaphor maps **1:1** to Marcelino's real engineering identity without feel
 | Borrowed anime characters / copyrighted character sprites | Original 3D procedural **Orbital Eclipse Monolith**, sacred-geometry SVGs, duotone photography, and real project build frames & video showcases |
 | Generic neon-purple/pink "cyberpunk" glow | Surgical triadic contrast: **Abyssal Obsidian `#04060C`** + **Blinding Alabaster `#F2F4F8`** + **Foundation Klein Blue `#1B42FF`** |
 | Constant dizzying CRT/glitch loops over body copy | **Razor-crisp stillness over reading sections** (`Act IV–V` & `MINIMAL` mode); Director's Cut montage pulses (`entropy`, `invert`, `klein`, `dither`) scope strictly to `Act I` and discrete scroll breaches/transitions |
-| Uncontrolled autoplay stutter or un-mutable sound | Site enters in **`MAXIMAL`** mode (audio armed cleanly on first user gesture when browser autoplay policies suspend `AudioContext`), paired with a persistent `[MINIMAL | MAXIMAL]` header toggle, `M` hotkey, dedicated OST deck controls, and automatic tab-blur gain fade |
+| Uncontrolled autoplay stutter or forced site-wide audio | Site opens in **`FX FULL`** visual mode (overridden automatically to `CALM` under `prefers-reduced-motion: reduce`), paired with independent Header toggles: Theme `[T]`, FX `[M]`, and opt-in site Audio `[S]` (`MUTED` by default inside main acts, while `BootPreloader` attempts unmuted boot SFX by default and falls back silently if blocked by browser autoplay policy), plus dedicated OST deck controls and automatic tab-blur gain fade |
 | Fake metrics or lorem ipsum | 100% real data, live GitHub repos, real screenshots/videos, and authentic infrastructure specs from `@Marcel-mux` |
 
 ---
@@ -33,7 +33,7 @@ Every visual technique extracted from the 19 screenshots maps directly to a conc
 
 | Reference Frames | Observed Visual Mechanic | Portfolio Component / Implementation |
 | --- | --- | --- |
-| **F01** (`124903`) | Stark abyssal boot lock-in + horizontal RGB scan-tear strips & fragmented curtain breach | **`BootPreloader.tsx`**: Minimalist circular SVG progress ring + vertical blade mark + `Endfield Display` title (`750ms` normal / `400ms` calm), fracturing into Act I via 5-band staggered horizontal glitch slices (`CURTAIN_SLICES`) and RGB tear bars (`GLITCH_TEAR_BARS`). *(Legacy `BOOT_CODE_LINES` remain archived in `portfolio.ts`.)* |
+| **F01** (`124903`) | Stark abyssal boot lock-in + horizontal RGB scan-tear strips & fragmented transition | **`BootPreloader.tsx` + `BootLogoTransfer.tsx`**: Fullscreen `2.50s` (`60 frames @ 24fps`) responsive MT boot video (`boot-intro-wide.mp4` 16:9 / `boot-intro.mp4` 9:16 with AAC stereo SFX & zero button chrome) over live `GlitchBackdrop` (`showShards={false}` on boot), followed by a `650ms` WAAPI chromatic `MT` transfer (`BootLogoTransfer.tsx`) docking directly into the navbar brand slot alongside the 4-beat Act I glitch reveal. |
 | **F02** (`124909`) | Sudden off-white luminance inversion + RGB chromatic aberration + micro-scanlines | **`FoundationCanvas.tsx`** analytical `dFdx` RGB chromatic aberration driven by scroll velocity & click impulses + full-viewport `.viewport-invert-pulse` cut + **`ImpactCurtain.tsx`** (`240ms` white cut) |
 | **F03, F07** (`124918`, `124948`) | Flat hyper-saturated **Klein Blue `#1B42FF` knockout silhouette** + white/blue geometric origami shards + cascading cipher stream | **`GlitchBackdrop.tsx`** (~24fps Canvas 2D cascading cipher columns, drifting origami shards, redaction bars) + Klein-Blue knockout flashes on Act II spotlight switches & `StackMarquee` chip hover/focus |
 | **F04, F06** (`124923`, `124914`) | Pitch-black collage with concentric target reticles, `ENTROPY` label, glowing redaction boxes, and topology diagrams | **`GlitchBackdrop.tsx`** concentric `ENTROPY // 0.042` RGB-split reticles + **`MeshSchematic.tsx`** interactive animated 6-node Tailscale constellation (radar sweep, packet pulses, live RTT ticker, auto-scan) |
@@ -65,13 +65,13 @@ All colors are declared on `:root` in [`src/styles/tokens.css`](src/styles/token
 | **Cobalt Flare** | `--cobalt-flare` | `#3D6BFF` | Bracket accents, `[STEP]` & `[OPS]` domain telemetry |
 | **Azure Plasma (Energy Rim)** | `--azure` | `#38B6FF` | Thin 3D blade rim highlights, section kickers, active brackets |
 | **Phosphor Cyan (Live Telemetry)** | `--phosphor` | `#2CF2C4` | `SYS::ONLINE`, `● ACTIVE`, `BUS LIVE`, `TAILSCALE LIVE`, `NOMINAL` pulses |
-| **RGB Split Channels** | `--rgb-c` / `--rgb-m` | `#00E5FF` / `#E838F5` | Transient (`< 220ms`) chromatic aberration & tear bars |
+| **RGB Split Channels & Brand MT Chromatic** | `--rgb-c` / `--rgb-m` · `--brand-mt-c` / `--brand-mt-m` | `#00E5FF` / `#E838F5` (`#00E5FF` / `#FF1457` dark MT · `#00B4D8` / `#E11D48` light MT) | Transient chromatic aberration slices & dual-polarity `MT` monogram chromatic offsets |
 | **Celestial Dust / Minimal Accent** | `--ember` | `#D4B483` | Rare shader star spark + active `MINIMAL` mode badge |
 | **Hairline Structure (Dark / Light)** | `--line-dark` / `--line-dark-strong` / `--line-light` / `--line-light-strong` | `rgba(242,244,248, 0.14 / 0.28)` · `rgba(4,6,12, 0.14 / 0.34)` | 1px CAD grids, card borders, orbital dividers |
 | **Cobalt Alpha Surfaces** | `--cobalt-soft` / `--cobalt-glow` | `rgba(27,66,255, 0.18 / 0.55)` | Active pill tint & sigil box-shadow glow |
 
 ### 3.2 Polarity Rhythm (The "Visual Breath")
-1. **Act 00 (Boot Preloader):** Solid Void `#04060C` + Azure/Cobalt orbital ring → 5-slice glitch curtain fracture + RGB tear bars into Act I.
+1. **Act 00 (Boot Preloader & Morph Transfer):** Fullscreen `#04060C` Obsidian + Klein-Blue radial glow × `GlitchBackdrop` (`showShards={false}`) framing the `2.50s` centered `MT` video (`mix-blend-screen`), handing off via a `650ms` WAAPI chromatic `BootLogoTransfer` warp into the navbar while Act I fires its 4-beat entrance glitch.
 2. **Act I (Hero — The Monolith):** Abyssal Void `#04060C` + live WebGL Orbital Eclipse & `GlitchBackdrop` montage cycles + responsive dark contrast scrim.
 3. **Act II (Constructs — Selected Work):** Sweeps over Hero via a **45° chamfered seam cut (`act-work-chamfer`)** with glowing Cobalt-to-Azure top seam rail (`SEAM-02 // CONSTRUCTS BREACH`).
 4. **Act III (The Doctrine — Capabilities):** **FULL POLARITY INVERSION** (`act-doctrine-clip` diagonal cut) — Stark Alabaster `#F2F4F8` canvas, `#04060C` ink typography, stippled graphic plane, scroll-rotated orbital arcs, and Klein-Blue strike flashes.
@@ -86,7 +86,7 @@ All colors are declared on `:root` in [`src/styles/tokens.css`](src/styles/token
 | Tier | Font Family | Source | Role & Feel |
 | --- | --- | --- | --- |
 | **1. Foundation Cipher** | `FoundationCipherSVG` (`A–Z`, `0–9`, `-`, `/`) | Inline SVG paths (`SacredVectors.tsx`) | Constructivist monoline section stamps (`FND-01`, `ARCHIVE`, `DOCTRINE`, `ARCHITECT`, `SIGNAL`, `FND-05`, project `cipherCode`) |
-| **2. Endfield Display** | **`Endfield Display`** (`--font-endfield`) | Local `/assets/fonts/EndfieldDisplay.woff2` (preloaded in `index.html`, derived from Archivo SIL OFL) | Wide geometric display face for Hero `<h1>` name, `BootPreloader` name, Header `FOUNDATION` / `FND` brand, OST deck title, and footer wordmark |
+| **2. Endfield Display** | **`Endfield Display`** (`--font-endfield`) | Local `/assets/fonts/EndfieldDisplay.woff2` (preloaded in `index.html`, derived from Archivo SIL OFL) | Wide geometric display face for Hero `<h1>` name, Navbar `MARCEL-MUX` / `MUX` wordmark, OST deck title, and footer wordmark |
 | **3. Monumental Display** | **`Space Grotesk`** (`--font-display`) | Google Fonts (500/600/700) | Section `<h2>` headers, project titles, numeric KPI values, dossier titles |
 | **4. Cinema Editorial Serif** | **`Cormorant Garamond`** (`--font-serif`) | Google Fonts (500/600 Italic & Regular) | Hero italic subtitle (*"Foundations that run themselves."*), case-study `cinemaQuote`, Act V quote |
 | **5. Tactical Telemetry** | **`JetBrains Mono`** (`--font-mono`, `tabular-nums`) | Google Fonts (400/500/600/700) | HUD badges, coordinates, live WITA clock, filter pills, `CipherText`, stack domain tags |
@@ -113,12 +113,12 @@ All colors are declared on `:root` in [`src/styles/tokens.css`](src/styles/token
 
 ### 4.3 Top Cinema Header HUD & Right Scroll Rail (`CinemaFrame.tsx`)
 The original `32px` pinned bottom subtitle bar was retired (`--bar-bot: 0px`, `ACT_SUBTITLES` deprecated in `portfolio.ts`) to maximize vertical viewport clearance on mobile and pinned stages.
-- **Top Fixed Header (`42px`):**
-  - Left: `KleinSigilTile` + `FND` (mobile) / `FOUNDATION // MARCEL-MUX` (desktop).
-  - Center (`lg+`): Single-line chapter nav (`I Monolith` – `V Signal`) with active `hud-chamfer-sm` Cobalt highlight.
-  - Right: `ACT·0x` live status pill (`xl+`), unified **`[MINIMAL | MAXIMAL]`** switch (5-bar audio spectrum meter inside `MAXIMAL`, `M` keyboard shortcut), and animated mobile **`ACT` / `CLOSE`** drawer toggle (`< lg`).
+- **Top Fixed Header (`42px`, `hud-boot-sync` on Hero reveal):**
+  - Left: Static chromatic `MuxBrandLogo` (`MT`, `id="navbar-brand-logo"`) + `MUX` (`< 380px`) / `MARCEL-MUX` (`380px+`) with interactive hover & click `.nav-link-glitch` feedback (`opacity-0` briefly while `BootLogoTransfer` docks).
+  - Center (`lg+`): Single-line chapter nav (`I Monolith` – `V Signal`) with a theme-aware sliding bottom hairline indicator (`useSlidingIndicator`).
+  - Right: Independent Theme switch (`THE FOUNDATION` / `ENFIELD 2.0`, `[T]`), FX Mode switch (`FX FULL` / `CALM`, `[M]`), Audio Engine switch (`MUTED` / `SOUND` with 5-bar FFT equalizer, `[S]`), and mobile/tablet **`ACT` / `CLOSE`** chapter drawer toggle (`< lg`).
   - Bottom edge: Hairline `1.5px` horizontal scroll-progress bar driven directly via DOM ref (`scaleX`).
-- **Mobile Chapter Drawer (`< lg`):** Unfolds with `clip-path` animation, `TacticalBrackets`, staggered 40ms ACT buttons, `[MINIMAL | MAXIMAL]` toggle, clickable backdrop, and `Escape` close.
+- **Mobile Chapter Drawer (`< lg`):** Unfolds with `clip-path` animation, `TacticalBrackets`, staggered 40ms ACT buttons, `[FX FULL | CALM]` (`minimal`/`maximal`) and `[MUTED | SOUND]` controls, clickable backdrop, and `Escape` close.
 - **Right Vertical Astrolabe Scroll Rail (`lg+`):** Fixed inside the right gutter showing `SEC·0x`, vertical scroll-progress diamond indicator, `05` cap, and a pure vector animated **Scroll-Down Cue** button jumping to the next Act.
 
 ---
@@ -130,8 +130,8 @@ The original `32px` pinned bottom subtitle bar was retired (`--bar-bot: 0px`, `A
 3. **`YReticles`** — Symmetrical 4-corner `12×12` pure-white (or `#1B42FF` in Act III) viewfinder registration markers framing Hero, Act II video previews, Doctrine locked cards, `FIG.01` portrait, OST cover, Case Study screenshots, and Footer.
 4. **`KleinSigilTile`** — Sharp `#1B42FF` square tiles housing 6 sacred-tech SVG marks (`orbital`, `vesica`, `eclipse`, `shield`, `matrix`, `lattice`) paired to constructs, pillars, header, and footer.
 5. **`WaveformSlashSVG`** — Full-width horizontal black waveform silhouette rendered inside `ImpactCurtain.tsx`.
-6. **Channeled Breach Seam & Orbital Rings** — CSS `.act-work-seam-rail` 45° chamfered seam border at the top of Act II + scroll-scrubbed orbital rings in Act III + animated radar rings in `MeshSchematic.tsx`.  
-*(Note: `AnimatedSwordTotem` remains exported in `SacredVectors.tsx` as a legacy asset after Act I/II moved to clean full-width framing.)*
+6. **`MuxBrandLogo`** — Primary geometric `MT` monogram SVG (`viewBox="3 18 94 64"`) with dual-polarity cyan/magenta offset layers (`--brand-mt-c`, `--brand-mt-m`), shared across navbar (`#navbar-brand-logo`), `BootLogoTransfer`, favicons, and `og-image.png`.
+7. **Channeled Breach Seam & Orbital Rings** — CSS `.act-work-seam-rail` 45° chamfered seam border at the top of Act II + scroll-scrubbed orbital rings in Act III + animated radar rings in `MeshSchematic.tsx`.
 
 ---
 
@@ -161,7 +161,7 @@ Strict GPU-composited animations (`transform`, `opacity`, `clip-path`, WebGL uni
 
 | Interaction / Stage | Timing & Mechanics | Visual Signature |
 | --- | --- | --- |
-| **Boot Sequence** | `750ms` load (`400ms` calm) + `420ms` exit (`140ms` calm) | Auto-advancing ring → 5 staggered horizontal curtain slices + RGB tear bars + 4-beat WebGL/Glitch wake into Act I |
+| **Boot Sequence & Dock** | `2.50s` (`160ms` calm) + `260ms` fade + `650ms` WAAPI warp | Fullscreen `16:9` / `9:16` MT video with synced `GlitchBackdrop` (`showShards={false}`), transitioning into Hero's 4-beat WebGL/Glitch entrance while `BootLogoTransfer` chromatically warps `MT` into `#navbar-brand-logo` |
 | **Impact Curtain** | `240ms` (`cubic-bezier(0.19, 1, 0.22, 1)`) | Blinding `#FFFFFF` flash + horizontal black `WaveformSlashSVG` sweep; delays `CaseStudyDrawer` mount by `105ms` |
 | **Hero 3D Parallax & Scroll** | Continuous `rAF` ref-driven transforms | Desktop mouse 3D perspective tilt; mobile touch drag + ambient 3D breathing + scroll pitch + optional HTTPS `DeviceOrientationEvent` gyroscope; scroll-recede curtain into Act II |
 | **CipherText Decode** | `576ms–1104ms` (at 15% intersection or `replayKey`) | Left-to-right scramble from `0189#%ΔΩΨΞΛΣ/+` with throttled `cipherStep()` D-Phrygian ticks |
@@ -171,7 +171,7 @@ Strict GPU-composited animations (`transform`, `opacity`, `clip-path`, WebGL uni
 
 ### Photosensitivity & Reduced-Motion Safety (Non-Negotiable)
 1. **`@media (prefers-reduced-motion: reduce)`:** Automatically zeroes animation/transition durations, disables smooth scroll, and hides `.crt-overlay`.
-2. **Global `[MINIMAL | MAXIMAL]` Switch (`html[data-calm="true"]` + `M` hotkey):** One-click switch to `MINIMAL` mode disables audio, cancels all impact flashes, invert/klein pulses, visor glitch slices, glitch pseudo-elements, and continuous loops, switching Act II and Act III to clean static grids.
+2. **Global `[FX FULL | CALM]` Switch (`html[data-calm="true"]` + `M` hotkey):** One-click switch to `CALM` mode cancels all impact flashes, invert/klein pulses, visor glitch slices, glitch pseudo-elements, and continuous loops, freezes `GlitchBackdrop`/`BootPreloader` motion, and switches Act II and Act III to clean static grids (`soundEnabled` remains independent via `[S]`).
 
 ---
 
@@ -202,14 +202,14 @@ Combines a **procedural D-Phrygian Web Audio synthesizer** with a **native OS me
 
 ## 9. Information Architecture & 5-Act Content Blueprint
 
-### ACT 00 // BOOT SEQUENCE (`BootPreloader.tsx`)
-- Minimalist centered loader with circular progress ring, blade icon, `THE FOUNDATION`, `MARCELINO TURANGAN` (`Endfield Display`), progress hairline, and `000%–100%` counter.
-- Automatically breaches into Act I upon completion (`750ms`) or immediately on click / `Esc` / `Enter` / `Space`.
+### ACT 00 // BOOT SEQUENCE (`BootPreloader.tsx` & `BootLogoTransfer.tsx`)
+- Native fullscreen `2.50s` (`60 frames @ 24fps`) video stage pairing `boot-intro-wide.mp4` (`1280×720`) / `boot-intro.mp4` (`720×1280`) with Obsidian radial illumination, `72px` blueprint CAD grid, corner `YReticles`, and synchronized `GlitchBackdrop` (`showShards={false}` so boot stays free of flying shards). Zero bottom UI buttons (`Esc` skips quietly).
+- Attempts unmuted SFX playback (`volume = 0.88`, `fade-out` `2.15s–2.50s`); if browser autoplay policies block sound on cold open, falls back to muted video with silent first-gesture unmute listeners. Upon end, fades cleanly (`260ms`) into Act I while `BootLogoTransfer` chromatically warps the centered `MT` logo diagonally to `#navbar-brand-logo` (`650ms`).
 
 ### ACT I // THE MONOLITH (`ActHero.tsx`)
-- **Top Telemetry Bar:** `SYS::ONLINE · IKN` with glowing phosphor indicator, `[ 0.9714° S · 116.7056° E ]`, and live `Asia/Makassar` `<time>` (`HH:MM:SS WITA`).
-- **Editorial Core:** `KleinSigilTile` + `FoundationCipherSVG("FND-01")` + `ACT I // THE MONOLITH` → `<h1>` **MARCELINO TURANGAN** + italic serif *Foundations that run themselves.* → Lead copy → CTAs (`Explore Constructs →`, `Establish Signal`, `ATS CV (PDF) ↗`).
-- **Bottom Metrics Strip & Mobile Cue:** 4-column KPI block (`06+ Years Linux`, `10 Live Daemons`, `22 LLM Routes`, `06 Mesh Nodes`) + mobile/tablet SVG downward chevron cue (`< lg`). Clicking empty canvas fires manual invert/shockwave burst.
+- **Top Telemetry Bar:** `IKN · AVAILABLE` pill with phosphor indicator, `[ 0.9714° S · 116.7056° E ]`, and live `Asia/Makassar` `<time>` (`HH:MM:SS WITA`).
+- **Editorial Core (`.hero-boot-sync` on exit):** Immediately legible `FoundationCipherSVG("FND-01")` + `ACT I // THE MONOLITH` (no crest emblem beside `FND-01`, no slow post-boot typing delay) → `<h1>` **MARCELINO TURANGAN** + italic serif *Foundations that run themselves.* → Lead copy → CTAs (`Explore Constructs →`, `Establish Signal`, `ATS CV (PDF) ↗`).
+- **Bottom Metrics Strip & Mobile Cue:** 4-column KPI block (`24/7 Linux Ops`, `10 Live Daemons`, `22 LLM Routes`, `06 Mesh Nodes`) + mobile/tablet SVG downward chevron cue (`< lg`). Clicking empty canvas fires manual invert/shockwave burst.
 
 ### ACT II // CONSTRUCTS (`ActWork.tsx` & `CaseStudyDrawer.tsx`)
 - **Pinned Stage (`MAXIMAL`) / Grid (`MINIMAL`):** Category filters (`ALL [8]`, `AI & AGENTS [3]`, `WEB & PWA [4]`, `LINUX & CLOUD [1]`), horizontal CAD sync rail (`000%` + clickable `01–08` diamond ticks), left `CONSTRUCT ROSTER` index (`xl+`), and right spotlight featuring looping `.mp4` showcase + `.webp` poster, metrics, and `Inspect Full Dossier →`.
@@ -229,15 +229,15 @@ Combines a **procedural D-Phrygian Web Audio synthesizer** with a **native OS me
 
 ### ACT IV // THE ARCHITECT (`ActArchitect.tsx`, `StackMarquee.tsx`, `MeshSchematic.tsx`, `FoundationMediaPlayer.tsx`)
 1. **Architect Split (Portrait + Bio):**
-   - Left: Interactive `FIG.01 // MARCELINO M.T` (`profile.jpg`) in Lunar Bas-Relief duotone with halftone matrix, sunglasses negative-invert & Klein/stark redaction slices, `MUX-01 / ECLIPSE SYNC` HUD, click/tap signal pulse, plus `Download ATS CV` & `@Marcel-mux ↗`.
+   - Left: Interactive `FIG.01 // MARCELINO M.T` (`profile.webp`) in Lunar Bas-Relief duotone with halftone matrix, sunglasses negative-invert & Klein/stark redaction slices, `MUX-01 / ECLIPSE SYNC` HUD, click/tap signal pulse, plus `Download ATS CV` & `@Marcel-mux ↗`.
    - Right: Editorial bio + `OPERATOR PROFILE // SPEC` 4-field telemetry grid (Nusantara IKN, WITA UTC+8, Politeknik Negeri Manado, Core Stack).
-2. **Core & Tech Stack Marquee (`StackMarquee.tsx`):** Full-width `24 MODULES` dual-track counter-scrolling marquee (`TECH_STACK_ROW_A` + `TECH_STACK_ROW_B` spanning `CORE`, `WEB`, `AI`, `OPS`), brand-authentic SVG marks (`StackBrandLogo.tsx`), and live clicked module telemetry readout.
+2. **Core & Tech Stack Marquee (`StackMarquee.tsx` lazy chunk):** Full-width `24 MODULES` dual-track counter-scrolling marquee (`TECH_STACK_ROW_A` + `TECH_STACK_ROW_B` spanning `CORE`, `WEB`, `AI`, `OPS`), brand-authentic logos (`StackBrandLogo.tsx` & `StackBrandLockup.tsx` with dual-theme `hermes-agent.webp` / `hermes-agent-light.webp`), sliding indicator underline (`SlidingIndicator.tsx`), and live visible/clicked module telemetry readout.
 3. **6-Node Tailscale Constellation (`MeshSchematic.tsx`):** Full-width split pairing animated SVG orbital constellation (`MUXORACLE` core + `THINKPAD-X13`, `ENDEAVOUR-WS`, `GT30-TERMUX`, `9ROUTER-GW`, `CLOUD-SANDBOX`, travelling packets, auto-scan, live RTT ticker) with interactive node directory & specs.
 4. **Foundation Media Player (`FoundationMediaPlayer.tsx`):** Full-width audio deck playing *"The Foundation Theme"* with animated cover artwork (`foundation-cover.webp`), rotating orbital ring, 16-band spectrum overlay, interactive seek slider, `±10s` skip, play/pause, and volume/mute.
 
 ### ACT V // ORDAIN SIGNAL & FOOTER (`ActSignal.tsx`)
-- **50/50 Split:** Left Obsidian Altar (`marcelturangan2@gmail.com` click-to-copy + `aria-live` status + GitHub/WhatsApp/Threads/ATS CV links); Right Stark White Blueprint Transmission Form (4 engagement scope pills, Name, Email, Brief validation, `mailto:` dispatch preview).
-- **Tactical Footer:** 2×2 mobile / 4-column desktop grid (`Identity`, `SECTORS`, `ELSEWHERE`, `STATUS` with `MUXORACLE · ORACLE ARM64` and live `IKN WITA` clock), centered hollow-outlined **`THE FOUNDATION`** wordmark, and bottom bar (`© 2026 MARCELINO M. TURANGAN`, `RAW WEBGL2 GLSL · D-PHRYGIAN OST`, `RETURN TO APEX ↑`).
+- **50/50 Split:** Left Obsidian Altar (`marcelturangan2@gmail.com` click-to-copy + `aria-live` status + GitHub/WhatsApp/Threads/ATS CV links); Right Stark White Blueprint Transmission Form (4 engagement scope pills, Name, Email, Brief validation, `wa.me` WhatsApp dispatch preview).
+- **Tactical Footer:** 2×2 mobile / 4-column desktop grid (`Identity`, `SECTORS`, `ELSEWHERE`, `STATUS` with `MUXORACLE · ORACLE ARM64` and live `IKN WITA` clock), centered hollow-outlined theme-adaptive **`THE FOUNDATION`** / **`ENFIELD 2.0`** wordmark, and bottom bar (`© 2026 MARCELINO M. TURANGAN`, `RAW WEBGL2 GLSL · D-PHRYGIAN OST`, `RETURN TO APEX ↑`).
 
 ---
 
@@ -252,53 +252,61 @@ Combines a **procedural D-Phrygian Web Audio synthesizer** with a **native OS me
 ### Directory Architecture
 ```text
 portofoliov4/                     # /root/projects/portofoliov4
-├── DESIGN.md                     # Living design & architecture specification (v2.0)
+├── DESIGN.md                     # Living design & architecture specification (v2.1)
 ├── README.md                     # Project overview & build commands
-├── index.html                    # SEO/OG meta, font preloads, Google Fonts stack
+├── index.html                    # SEO/OG meta, inline theme-canvas :where CSS, clip-path SEO main, fonts
 ├── package.json                  # React 19, Vite 6, Tailwind v4, simple-icons
 ├── tsconfig.json
-├── vercel.json                   # Static SPA rewrites & immutable asset cache headers
+├── vercel.json                   # Static SPA rewrites, immutable chunk cache headers & security headers
 ├── public/
 │   ├── favicon.ico / favicon.svg / favicon-32x32.png
 │   ├── apple-touch-icon.png / icon-192.png / icon-512.png
+│   ├── og-image.png              # 1200x630 chromatic MT social card
+│   ├── robots.txt / sitemap.xml  # HTML-only canonical crawl configuration
 │   ├── site.webmanifest          # PWA manifest (standalone, #04060C)
 │   └── assets/
 │       ├── CV_Marcelino_M_Turangan.pdf
-│       ├── hero-mesh-og.png
-│       ├── audio/                # the-foundation-ost.mp3
+│       ├── audio/                # the-foundation-ost.mp3 & ensemble-signal-prelink.mp3
 │       ├── fonts/                # EndfieldDisplay.woff2
-│       ├── logos/                # 8 construct SVG marks
-│       ├── media/                # foundation-cover.webp
-│       ├── projects/             # Build screenshots & profile.jpg
-│       └── video/                # work-01..08.mp4 & work-01..08-poster.webp
+│       ├── logos/                # hermes-agent.webp & hermes-agent-light.webp
+│       ├── media/                # foundation-cover.webp & enfield-2-cover.webp
+│       ├── projects/             # Build screenshots & profile.webp
+│       └── video/                # boot-intro[-wide].mp4 & posters + work-01..08.mp4 & posters
 └── src/
     ├── main.tsx
-    ├── App.tsx                   # Mode state, montage scheduler, act detection, deep-link routing
+    ├── App.tsx                   # Theme/FX/audio state, boot transfer orchestration, 4-beat Hero wake, routing
     ├── styles/
-    │   ├── tokens.css            # :root polarity palette, fluid type scale, cinema offsets
+    │   ├── tokens.css            # Dual-polarity palettes (--brand-mt-*), fluid type scale, cinema offsets
     │   └── sacred.css            # Difference/glitch keyframes, chamfers, visor slices, calm overrides
     ├── audio/
     │   └── FoundationAudio.ts    # D-Phrygian Web Audio synth + native OST playback & FFT metering
     ├── webgl/
     │   └── FoundationCanvas.tsx  # Raw WebGL2 Orbital Eclipse + Bayer 4x4 Dither + Analytical Chroma
+    ├── hooks/
+    │   ├── useFocusTrap.ts       # Accessible dialog/drawer focus trap
+    │   └── useSlidingIndicator.ts# Shared sliding underline geometry helper
     ├── components/
-    │   ├── BootPreloader.tsx     # Minimalist orbital loader & 5-slice glitch curtain exit
+    │   ├── BootLogoTransfer.tsx  # 650ms WAAPI chromatic warp from boot center to #navbar-brand-logo
+    │   ├── BootPreloader.tsx     # Fullscreen 2.50s responsive MT video boot stage + GlitchBackdrop sync
     │   ├── CaseStudyDrawer.tsx   # Deep-linked fullscreen project dossier modal
     │   ├── CipherText.tsx        # Scramble-decode typography component
-    │   ├── CinemaFrame.tsx       # Top HUD bar, MINIMAL/MAXIMAL switch, mobile drawer, right rail
+    │   ├── CinemaFrame.tsx       # Top HUD bar (Theme/FX/Sound), sliding nav, mobile drawer, right rail
     │   ├── FoundationMediaPlayer.tsx # Interactive OST player with 16-band spectrum overlay
-    │   ├── GlitchBackdrop.tsx    # 24fps 2D Canvas cipher columns, origami shards & ENTROPY reticles
+    │   ├── GlitchBackdrop.tsx    # 24fps 2D Canvas cipher columns, optional shards & ENTROPY reticles
     │   ├── ImpactCurtain.tsx     # 240ms blinding white + black waveform slash cut
     │   ├── MeshSchematic.tsx     # Animated 6-node Tailscale radar constellation & directory
-    │   ├── SacredVectors.tsx     # FoundationCipherSVG, YReticles, TacticalBrackets, KleinSigilTile, WaveformSlashSVG
+    │   ├── SacredVectors.tsx     # MuxBrandLogo (MT), FoundationCipherSVG, YReticles, TacticalBrackets, KleinSigilTile, WaveformSlashSVG
+    │   ├── SlidingIndicator.tsx  # Theme-aware sliding highlight indicator
+    │   ├── StackBrandLockup.tsx  # Dual-theme WebP + SVG brand wordmarks/avatars
     │   ├── StackBrandLogo.tsx    # Simple Icons + custom vector marks for 24 tech modules
-    │   └── StackMarquee.tsx      # Dual counter-scrolling Core & Tech Stack marquee + inspector
+    │   ├── StackMarquee.tsx      # Dual counter-scrolling Core & Tech Stack marquee (lazy chunk)
+    │   └── TerminalTypewriter.tsx# Stepped terminal typewriter reveal component
     ├── sections/
-    │   ├── ActHero.tsx           # Act I: The Monolith (3D parallax, live WITA clock, KPIs, cue)
+    │   ├── ActHero.tsx           # Act I: The Monolith (instant settled copy + .hero-boot-sync, 3D parallax, KPIs)
     │   ├── ActWork.tsx           # Act II: Constructs (8 projects, pinned split stage, video previews)
     │   ├── ActDoctrine.tsx       # Act III: Stark White Polarity Inversion (245svh pinned 3 pillars)
     │   ├── ActArchitect.tsx      # Act IV: Lunar Bas-Relief FIG.01, Bio, StackMarquee, Mesh & OST Deck
-    │   └── ActSignal.tsx         # Act V: 50/50 Contact Terminal & Tactical 2x2/4-Col Footer
+    │   └── ActSignal.tsx         # Act V: 50/50 Contact Terminal (WhatsApp wa.me) & Tactical Footer
     └── data/
         └── portfolio.ts          # 8 projects, 3 pillars, 6 mesh nodes, 24 stack items, legacy constants
 ```
@@ -308,7 +316,7 @@ portofoliov4/                     # /root/projects/portofoliov4
 ## 11. Performance, Accessibility & Verification Gates
 
 - **Framerate & GPU Discipline:** WebGL2 `dpr` capped at `1.2` (mobile `< 768px`) / `1.5` (desktop) and `GlitchBackdrop` at `1.5` (~24fps); scroll progress & parallax transforms update via refs without per-pixel React re-renders; canvases pause automatically on `document.hidden`, when `CaseStudyDrawer` opens, or when offscreen/behind `ActDoctrine`.
-- **Zero Horizontal Overflow:** Root `html` and `body` enforce `overflow-x: clip`, with responsive grids verified across mobile (`375px`) through desktop (`1440px+`).
-- **Accessibility & Semantics:** Single `<h1>`, semantic landmarks (`header`, `nav`, `main`, `section`, `footer`), skip-to-content link, `aria-live="polite"` clipboard/form/status regions, keyboard navigation (`M` mode switch, `Esc` drawer/menu close, slider arrow keys).
-- **Motion Safety:** Automatic `prefers-reduced-motion: reduce` compliance + one-click `MINIMAL` mode (`html[data-calm="true"]`).
+- **Zero Horizontal Overflow:** Root `html` and `body` enforce `overflow-x: clip`, with responsive grids verified across compact mobile (`320px–414px`), tablet (`768px–1024px`), and desktop (`1280px–1920px+`).
+- **Accessibility & Semantics:** Single `<h1>`, semantic landmarks (`header`, `nav`, `main`, `section`, `footer`), skip-to-content link, `aria-live="polite"` clipboard/form/status regions, keyboard navigation (`T` theme toggle, `M` FX calm toggle, `S` audio toggle, `Esc` drawer/boot/menu close, slider arrow keys).
+- **Motion Safety:** Automatic `prefers-reduced-motion: reduce` compliance + one-click `CALM` (`minimal`) mode (`html[data-calm="true"]`).
 - **Build Integrity:** `npm run build` (`tsc --noEmit && vite build`) passes cleanly with zero TypeScript errors and valid asset references.
