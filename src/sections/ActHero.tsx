@@ -20,8 +20,6 @@ const formatIknTime = (): string =>
 
 interface ActHeroProps {
   calmFx: boolean;
-  booted?: boolean;
-  heroReveal?: boolean;
   bootSync?: boolean;
   onNavigate: (id: string) => void;
   onTriggerShockwave: () => void;
@@ -29,8 +27,6 @@ interface ActHeroProps {
 
 export const ActHero: React.FC<ActHeroProps> = ({
   calmFx,
-  booted = true,
-  heroReveal = true,
   bootSync = false,
   onNavigate,
   onTriggerShockwave,
@@ -420,18 +416,13 @@ export const ActHero: React.FC<ActHeroProps> = ({
             <FoundationCipherSVG
               text="FND-01"
               height={17}
-              calmFx={calmFx}
-              ready={heroReveal}
-              onStep={() => foundationAudio.cipherStep()}
+              calmFx
               className="text-[var(--stark)]"
             />
             <span className="font-mono-tech text-[10.5px] tracking-[0.18em] text-[var(--azure)] uppercase">
               <TerminalTypewriter
                 text="ACT I // THE MONOLITH"
-                calmFx={calmFx}
-                ready={heroReveal}
-                delayMs={185}
-                onStep={() => foundationAudio.cipherStep()}
+                calmFx
               />
             </span>
           </div>
@@ -439,16 +430,12 @@ export const ActHero: React.FC<ActHeroProps> = ({
           <h1 className="hero-text-shadow font-endfield text-[length:var(--text-hero)] leading-[0.96] font-bold tracking-[-0.015em] text-[var(--stark)] uppercase">
             <CipherText
               text="MARCELINO"
-              calmFx={calmFx}
-              ready={heroReveal}
-              onStep={() => foundationAudio.cipherStep()}
+              calmFx
             />
             <br />
             <CipherText
               text="TURANGAN"
-              calmFx={calmFx}
-              ready={heroReveal}
-              onStep={() => foundationAudio.cipherStep()}
+              calmFx
             />
             <span className="hero-sub-shadow font-serif-cinema mt-3 block text-[length:var(--text-hero-sub)] leading-[1.08] font-medium tracking-[0.01em] text-[var(--alabaster)] normal-case italic">
               Foundations that run themselves.
@@ -500,7 +487,7 @@ export const ActHero: React.FC<ActHeroProps> = ({
       <div ref={metricsRef} className="f-container relative z-10 pb-4 will-change-transform sm:pb-6 lg:pb-12">
         <div ref={mouseMetricsRef} className="will-change-transform">
           <div className="relative grid grid-cols-2 gap-4 border border-[var(--line-dark)] bg-[var(--surf-void-92)] p-4 shadow-[inset_0_1px_0_var(--line-dark)] sm:grid-cols-4 sm:px-6 sm:py-5">
-          <TacticalBrackets ready={booted} color="var(--azure)" size={8} />
+          <TacticalBrackets reveal={false} color="var(--azure)" size={8} />
           {HERO_METRICS.map((m, idx) => (
             <div
               key={m.label}

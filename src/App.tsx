@@ -5,13 +5,11 @@ import { foundationAudio } from './audio/FoundationAudio';
 import { FoundationCanvas } from './webgl/FoundationCanvas';
 import { GlitchBackdrop, type MontageScene } from './components/GlitchBackdrop';
 import { BootPreloader } from './components/BootPreloader';
+import { BootLogoTransfer, type LogoOriginRect } from './components/BootLogoTransfer';
 import { CinemaFrame, type ExperienceMode, type ThemeVariant } from './components/CinemaFrame';
 import { ImpactCurtain } from './components/ImpactCurtain';
+import { CaseStudyDrawer } from './components/CaseStudyDrawer';
 import { ActHero } from './sections/ActHero';
-
-const CaseStudyDrawer = React.lazy(() =>
-  import('./components/CaseStudyDrawer').then((m) => ({ default: m.CaseStudyDrawer }))
-);
 import { ActWork } from './sections/ActWork';
 import { ActDoctrine } from './sections/ActDoctrine';
 import { ActArchitect } from './sections/ActArchitect';
@@ -45,8 +43,9 @@ export const App: React.FC = () => {
   const [booted, setBooted] = useState<boolean>(false);
   const [bootExiting, setBootExiting] = useState<boolean>(false);
   const [heroReveal, setHeroReveal] = useState<boolean>(false);
+  const [logoTransferOrigin, setLogoTransferOrigin] = useState<LogoOriginRect | null>(null);
 
-  // Visual motion preset defaults to MAXIMAL (respects OS reduced-motion); audio starts opt-in
+  // Visual motion preset defaults to MAXIMAL (respects OS reduced-motion); site audio starts opt-in
   const [experienceMode, setExperienceMode] = useState<ExperienceMode>(() => {
     if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
       return 'minimal';
@@ -80,7 +79,6 @@ export const App: React.FC = () => {
   const [shockwaveNonce, setShockwaveNonce] = useState(0);
   const [workBreachNonce, setWorkBreachNonce] = useState(0);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-  const [drawerReady, setDrawerReady] = useState(false);
 
   const scrollProgressRef = useRef(0);
   const scrollVelocityRef = useRef(0);
@@ -120,6 +118,7 @@ export const App: React.FC = () => {
       clearBootTimers();
       setMontageScene('eclipse');
       setHeroReveal(true);
+      setLogoTransferOrigin(null);
     }
   }, [calmFx, bootExiting, clearBootTimers]);
 
@@ -489,7 +488,7 @@ export const App: React.FC = () => {
     foundationAudio.impactSlash();
   }, [calmFx]);
 
-  const handleBootExitStart = useCallback(() => {
+  const handleBootExitStart = useCallback((originRect?: LogoOriginRect) => {
     clearBootTimers();
     setBootExiting(true);
 
@@ -504,7 +503,12 @@ export const App: React.FC = () => {
     if (calmFx || reduced) {
       setHeroReveal(true);
       setMontageScene('eclipse');
+      setLogoTransferOrigin(null);
       return;
+    }
+
+    if (originRect) {
+      setLogoTransferOrigin(originRect);
     }
 
     // Beat 1 (0ms): Wake WebGL + GlitchBackdrop into ENTROPY signal tear
@@ -524,7 +528,7 @@ export const App: React.FC = () => {
       }, 120)
     );
 
-    // Hero CipherText decode + HUD lock right as center slices open
+    // Trigger HUD & Hero glitch entrance lock as transition lands
     bootTimersRef.current.push(
       window.setTimeout(() => {
         setHeroReveal(true);
@@ -551,11 +555,11 @@ export const App: React.FC = () => {
       }, 340)
     );
 
-    // Settle cleanly into resting Eclipse right as preloader unmounts
+    // Settle cleanly into resting Eclipse right after preloader unmounts
     bootTimersRef.current.push(
       window.setTimeout(() => {
         setMontageScene('eclipse');
-      }, 450)
+      }, 460)
     );
   }, [calmFx, clearBootTimers]);
 
@@ -566,6 +570,10 @@ export const App: React.FC = () => {
     setHeroReveal(true);
     setBootExiting(false);
     setBooted(true);
+  }, []);
+
+  const handleLogoTransferComplete = useCallback(() => {
+    setLogoTransferOrigin(null);
   }, []);
 
   const handleNavigate = useCallback(
@@ -593,7 +601,6 @@ export const App: React.FC = () => {
 
   const handleOpenProject = useCallback(
     (project: ProjectItem) => {
-      setDrawerReady(true);
       if (openProjectTimerRef.current !== null) {
         window.clearTimeout(openProjectTimerRef.current);
         openProjectTimerRef.current = null;
@@ -705,6 +712,7 @@ export const App: React.FC = () => {
         soundEnabled={soundEnabled}
         theme={theme}
         bootSync={bootSyncActive}
+        hideBrandLogo={Boolean(logoTransferOrigin) && !calmFx}
         scrollProgressRef={scrollProgressRef}
         onSelectMode={handleSelectMode}
         onToggleSound={handleToggleSound}
@@ -712,11 +720,17 @@ export const App: React.FC = () => {
         onNavigate={handleNavigate}
       />
 
+      {/* MT Boot-to-Navbar Chromatic Glitch Flight */}
+      {logoTransferOrigin && !calmFx && (
+        <BootLogoTransfer
+          originRect={logoTransferOrigin}
+          onComplete={handleLogoTransferComplete}
+        />
+      )}
+
       <main id="main" tabIndex={-1} className="relative z-10 focus-visible:outline-none">
         <ActHero
           calmFx={calmFx}
-          booted={booted}
-          heroReveal={heroReveal}
           bootSync={bootSyncActive}
           onNavigate={handleNavigate}
           onTriggerShockwave={triggerManualInvertBurst}
@@ -753,18 +767,14 @@ export const App: React.FC = () => {
         </div>
       </main>
 
-      {/* Fullscreen Case Study Dossier (lazy-loaded on first construct selection) */}
-      {(drawerReady || Boolean(selectedProject)) && (
-        <React.Suspense fallback={null}>
-          <CaseStudyDrawer
-            project={selectedProject}
-            calmFx={calmFx}
-            onClose={handleCloseProject}
-            onSelectProject={handleOpenProject}
-            allProjects={PROJECTS}
-          />
-        </React.Suspense>
-      )}
+      {/* Fullscreen Case Study Dossier */}
+      <CaseStudyDrawer
+        project={selectedProject}
+        calmFx={calmFx}
+        onClose={handleCloseProject}
+        onSelectProject={handleOpenProject}
+        allProjects={PROJECTS}
+      />
     </>
   );
 };

@@ -7,6 +7,8 @@ interface GlitchBackdropProps {
   calmFx: boolean;
   paused?: boolean;
   scene: MontageScene;
+  showShards?: boolean;
+  className?: string;
 }
 
 const GLITCH_TOKENS = [
@@ -60,11 +62,14 @@ export const GlitchBackdrop: React.FC<GlitchBackdropProps> = ({
   calmFx,
   paused = false,
   scene,
+  showShards = true,
+  className = 'fixed inset-0 z-[2]',
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const themeRef = useRef(theme);
   const sceneRef = useRef<MontageScene>(scene);
   const pausedRef = useRef<boolean>(paused);
+  const showShardsRef = useRef<boolean>(showShards);
   const snapDrawRef = useRef<(() => void) | null>(null);
 
   useLayoutEffect(() => {
@@ -81,6 +86,10 @@ export const GlitchBackdrop: React.FC<GlitchBackdropProps> = ({
   useEffect(() => {
     pausedRef.current = paused;
   }, [paused]);
+
+  useEffect(() => {
+    showShardsRef.current = showShards;
+  }, [showShards]);
 
   useEffect(() => {
     if (calmFx) return;
@@ -242,36 +251,38 @@ export const GlitchBackdrop: React.FC<GlitchBackdropProps> = ({
         ctx.fillText(tok, tx, ty);
       }
 
-      // 3. Sharp Geometric Origami Shards / Ribbons (Frames 124918 & 124948)
-      const shardBoost = activeScene === 'klein' ? 2.6 : intense ? 1.5 : 0.75;
-      for (const s of shards) {
-        s.x += s.vx * shardBoost * 1.4;
-        s.y += s.vy * shardBoost;
-        if (s.x > w + 60) s.x = -60;
-        if (s.x < -60) s.x = w + 60;
-        if (s.y > h + 40) s.y = -40;
-        if (s.y < -40) s.y = h + 40;
+      // 3. Sharp Geometric Origami Shards / Ribbons (optional per surface)
+      if (showShardsRef.current) {
+        const shardBoost = activeScene === 'klein' ? 2.6 : intense ? 1.5 : 0.75;
+        for (const s of shards) {
+          s.x += s.vx * shardBoost * 1.4;
+          s.y += s.vy * shardBoost;
+          if (s.x > w + 60) s.x = -60;
+          if (s.x < -60) s.x = w + 60;
+          if (s.y > h + 40) s.y = -40;
+          if (s.y < -40) s.y = h + 40;
 
-        ctx.save();
-        ctx.translate(s.x, s.y);
-        ctx.rotate(s.angle);
-        ctx.beginPath();
-        ctx.moveTo(-s.size, 0);
-        ctx.lineTo(s.size * 0.2, -s.size * 0.28);
-        ctx.lineTo(s.size, s.size * 0.08);
-        ctx.lineTo(-s.size * 0.15, s.size * 0.16);
-        ctx.closePath();
-        if (activeScene === 'invert') {
-          ctx.fillStyle = isCyber ? 'rgba(230, 232, 237, 0.35)' : 'rgba(4, 6, 12, 0.35)';
-        } else if (isCyber) {
-          ctx.fillStyle = s.white ? 'rgba(108, 116, 232, 0.34)' : 'rgba(26, 51, 214, 0.42)';
-        } else if (activeScene === 'klein') {
-          ctx.fillStyle = s.white ? 'rgba(255,255,255,0.78)' : 'rgba(27,66,255,0.65)';
-        } else {
-          ctx.fillStyle = s.white ? 'rgba(255,255,255,0.14)' : 'rgba(27,66,255,0.34)';
+          ctx.save();
+          ctx.translate(s.x, s.y);
+          ctx.rotate(s.angle);
+          ctx.beginPath();
+          ctx.moveTo(-s.size, 0);
+          ctx.lineTo(s.size * 0.2, -s.size * 0.28);
+          ctx.lineTo(s.size, s.size * 0.08);
+          ctx.lineTo(-s.size * 0.15, s.size * 0.16);
+          ctx.closePath();
+          if (activeScene === 'invert') {
+            ctx.fillStyle = isCyber ? 'rgba(230, 232, 237, 0.35)' : 'rgba(4, 6, 12, 0.35)';
+          } else if (isCyber) {
+            ctx.fillStyle = s.white ? 'rgba(108, 116, 232, 0.34)' : 'rgba(26, 51, 214, 0.42)';
+          } else if (activeScene === 'klein') {
+            ctx.fillStyle = s.white ? 'rgba(255,255,255,0.78)' : 'rgba(27,66,255,0.65)';
+          } else {
+            ctx.fillStyle = s.white ? 'rgba(255,255,255,0.14)' : 'rgba(27,66,255,0.34)';
+          }
+          ctx.fill();
+          ctx.restore();
         }
-        ctx.fill();
-        ctx.restore();
       }
 
       // 4. Frame 124923 ENTROPY Concentric Target Reticles + RGB Split Rings
@@ -352,7 +363,7 @@ export const GlitchBackdrop: React.FC<GlitchBackdropProps> = ({
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[2] h-full w-full"
+      className={`pointer-events-none h-full w-full ${className}`}
     />
   );
 };

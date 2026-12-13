@@ -226,9 +226,9 @@ export const ActArchitect: React.FC<ActArchitectProps> = ({
 
             <div className="space-y-4 text-[length:var(--text-body)] leading-[1.72] text-[var(--silver)]">
               <p>
-                Six-plus years running Linux daily, from EndeavourOS and CachyOS workstations to
-                hardened Oracle Cloud ARM64 servers. I got tired of brittle glue code and built my
-                own AI gateways, mobile PWAs, and self-healing <code className="font-mono-tech text-[var(--alabaster)]">systemd</code> stacks
+                Running Linux daily from EndeavourOS and CachyOS workstations to hardened Oracle Cloud
+                ARM64 servers, I got tired of brittle glue code and built my own AI gateways, mobile
+                PWAs, and self-healing <code className="font-mono-tech text-[var(--alabaster)]">systemd</code> stacks
                 from scratch.
               </p>
               <p>

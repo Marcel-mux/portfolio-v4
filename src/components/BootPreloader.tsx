@@ -1,99 +1,48 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import type { LogoOriginRect } from './BootLogoTransfer';
 import type { ThemeVariant } from './CinemaFrame';
+import { GlitchBackdrop, type MontageScene } from './GlitchBackdrop';
 import { MuxBrandLogo, YReticles } from './SacredVectors';
 
 interface BootPreloaderProps {
   calmFx: boolean;
   theme?: ThemeVariant;
-  onExitStart?: () => void;
+  onExitStart?: (originRect?: LogoOriginRect) => void;
   onEnter: () => void;
 }
 
-const CURTAIN_SLICES = [
-  { top: '0%', delay: '35ms', duration: '155ms', dx1: '22px', dx2: '-30px' },
-  { top: '20%', delay: '105ms', duration: '175ms', dx1: '-18px', dx2: '28px' },
-  { top: '40%', delay: '175ms', duration: '215ms', dx1: '-22px', dx2: '34px' },
-  { top: '60%', delay: '65ms', duration: '170ms', dx1: '-26px', dx2: '32px' },
-  { top: '80%', delay: '135ms', duration: '185ms', dx1: '24px', dx2: '-20px' },
-] as const;
+const BOOT_WIDE_VIDEO_SRC = '/assets/video/boot-intro-wide.mp4';
+const BOOT_WIDE_POSTER_SRC = '/assets/video/boot-intro-wide-poster.webp';
+const BOOT_PORTRAIT_VIDEO_SRC = '/assets/video/boot-intro.mp4';
+const BOOT_PORTRAIT_POSTER_SRC = '/assets/video/boot-intro-poster.webp';
+const SAFETY_TIMEOUT_MS = 3500;
+const FADE_OUT_MS = 260;
 
-const GLITCH_TEAR_BARS = [
-  {
-    top: '14%',
-    left: '0%',
-    width: '100%',
-    height: '2px',
-    bg: 'rgba(0, 229, 255, 0.88)',
-    delay: '20ms',
-    duration: '180ms',
-    dx: '-16px',
-    dx2: '22px',
-    blend: 'screen' as const,
-  },
-  {
-    top: '31%',
-    left: '8%',
-    width: '44%',
-    height: '8px',
-    bg: 'rgba(27, 66, 255, 0.84)',
-    delay: '75ms',
-    duration: '190ms',
-    dx: '26px',
-    dx2: '-36px',
-    blend: 'normal' as const,
-  },
-  {
-    top: '49%',
-    left: '0%',
-    width: '100%',
-    height: '3px',
-    bg: 'rgba(255, 255, 255, 0.94)',
-    delay: '135ms',
-    duration: '210ms',
-    dx: '-24px',
-    dx2: '30px',
-    blend: 'normal' as const,
-  },
-  {
-    top: '53%',
-    left: '0%',
-    width: '100%',
-    height: '2px',
-    bg: 'rgba(232, 56, 245, 0.86)',
-    delay: '145ms',
-    duration: '210ms',
-    dx: '20px',
-    dx2: '-28px',
-    blend: 'screen' as const,
-  },
-  {
-    top: '68%',
-    left: '46%',
-    width: '48%',
-    height: '10px',
-    bg: 'rgba(255, 255, 255, 0.85)',
-    delay: '95ms',
-    duration: '195ms',
-    dx: '-28px',
-    dx2: '22px',
-    blend: 'difference' as const,
-  },
-  {
-    top: '84%',
-    left: '14%',
-    width: '62%',
-    height: '3px',
-    bg: 'rgba(56, 182, 255, 0.85)',
-    delay: '185ms',
-    duration: '190ms',
-    dx: '18px',
-    dx2: '-24px',
-    blend: 'screen' as const,
-  },
-] as const;
+const getBootLogoOriginRect = (isWide: boolean): LogoOriginRect => {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const srcW = isWide ? 1280 : 720;
+  const srcH = isWide ? 720 : 1280;
+  const scale = Math.max(vw / srcW, vh / srcH);
+  const cx = vw * 0.5 + ((isWide ? 642.8 : 364.2) - srcW * 0.5) * scale;
+  const cy = vh * 0.5 + ((isWide ? 348.8 : 620.1) - srcH * 0.5) * scale;
+  const glyphH = (isWide ? 129.6 : 175.0) * scale;
+  const svgH = glyphH / 0.90625;
+  const svgW = svgH * (94 / 64);
+  return { left: cx - svgW * 0.5, top: cy - svgH * 0.5, width: svgW, height: svgH };
+};
+
+const sceneForBootTime = (t: number): MontageScene => {
+  if (t < 0.85) return 'eclipse';
+  if (t < 1.48) return 'entropy';
+  if (t < 1.79) return 'invert';
+  if (t < 2.20) return 'klein';
+  return 'eclipse';
+};
 
 /**
- * Minimalist opening loader that fractures via synchronized PV glitch slices into Act I.
+ * Fullscreen Foundation boot screen pairing the compact MT video mark with live GlitchBackdrop
+ * cipher rain, telemetry tokens & origami shards, defaulting to unmuted SFX.
  */
 export const BootPreloader: React.FC<BootPreloaderProps> = ({
   calmFx,
@@ -101,20 +50,25 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({
   onExitStart,
   onEnter,
 }) => {
-  const [progress, setProgress] = useState(0);
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const skipMotion = calmFx || prefersReducedMotion;
+
+  const [isWideStage] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= window.innerHeight * 1.15 : true
+  );
   const [exiting, setExiting] = useState(false);
+  const [bootScene, setBootScene] = useState<MontageScene>('eclipse');
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const exitingRef = useRef(false);
   const exitTimerRef = useRef<number>(0);
+  const lastSceneRef = useRef<MontageScene>('eclipse');
   const onExitStartRef = useRef(onExitStart);
   const onEnterRef = useRef(onEnter);
 
   onExitStartRef.current = onExitStart;
   onEnterRef.current = onEnter;
-
-  const prefersReducedMotion =
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const skipGlitch = calmFx || prefersReducedMotion;
 
   useEffect(() => {
     const prev = document.body.style.overflow;
@@ -124,48 +78,113 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({
     };
   }, []);
 
-  useEffect(() => {
-    const start = performance.now();
-    const duration = skipGlitch ? 400 : 750;
-    let raf = 0;
-
-    const tick = (now: number) => {
-      const linear = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - linear, 2.2);
-      setProgress(Math.round(eased * 100));
-      if (linear < 1) {
-        raf = requestAnimationFrame(tick);
-      }
-    };
-
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [skipGlitch]);
-
   const handleExit = useCallback(() => {
     if (exitingRef.current) return;
     exitingRef.current = true;
-    setProgress(100);
+    const vid = videoRef.current;
+    if (vid) {
+      vid.pause();
+      vid.muted = true;
+    }
+    const origin =
+      !skipMotion && typeof window !== 'undefined'
+        ? getBootLogoOriginRect(isWideStage)
+        : undefined;
     setExiting(true);
-    onExitStartRef.current?.();
+    onExitStartRef.current?.(origin);
     exitTimerRef.current = window.setTimeout(() => {
       onEnterRef.current();
-    }, skipGlitch ? 140 : 420);
-  }, [skipGlitch]);
+    }, skipMotion ? 160 : FADE_OUT_MS);
+  }, [skipMotion, isWideStage]);
 
   useEffect(() => {
     return () => window.clearTimeout(exitTimerRef.current);
   }, []);
 
+  // Calm / reduced-motion: brief static crest fade directly into Hero
   useEffect(() => {
-    if (progress < 100) return;
-    const t = window.setTimeout(handleExit, 90);
+    if (!skipMotion) return;
+    const t = window.setTimeout(handleExit, 360);
     return () => window.clearTimeout(t);
-  }, [progress, handleExit]);
+  }, [skipMotion, handleExit]);
+
+  // Play with SFX ON by default; unmute invisibly on first gesture if autoplay blocks audio
+  useEffect(() => {
+    if (skipMotion) return;
+    const vid = videoRef.current;
+    if (!vid) return;
+
+    let cancelled = false;
+    let raf = 0;
+    let cleanupUnlock: (() => void) | null = null;
+
+    vid.volume = 0.88;
+    vid.muted = false;
+    vid.currentTime = 0;
+
+    const syncScene = () => {
+      if (cancelled || exitingRef.current) return;
+      const nextScene = sceneForBootTime(vid.currentTime || 0);
+      if (nextScene !== lastSceneRef.current) {
+        lastSceneRef.current = nextScene;
+        setBootScene(nextScene);
+      }
+      raf = window.requestAnimationFrame(syncScene);
+    };
+    raf = window.requestAnimationFrame(syncScene);
+
+    const bindGestureUnlock = () => {
+      const unlock = () => {
+        if (cancelled || exitingRef.current) return;
+        vid.muted = false;
+        vid.volume = 0.88;
+        if (vid.paused) {
+          void vid.play().catch(() => {});
+        }
+        cleanupUnlock?.();
+      };
+      const opts: AddEventListenerOptions = { capture: true, passive: true };
+      window.addEventListener('pointerdown', unlock, opts);
+      window.addEventListener('keydown', unlock, opts);
+      window.addEventListener('touchstart', unlock, opts);
+      cleanupUnlock = () => {
+        window.removeEventListener('pointerdown', unlock, opts);
+        window.removeEventListener('keydown', unlock, opts);
+        window.removeEventListener('touchstart', unlock, opts);
+        cleanupUnlock = null;
+      };
+    };
+
+    const startPlayback = async () => {
+      try {
+        await vid.play();
+      } catch {
+        if (cancelled) return;
+        vid.muted = true;
+        bindGestureUnlock();
+        try {
+          await vid.play();
+        } catch {
+          // Safety timer below handles exit cleanly
+        }
+      }
+    };
+
+    void startPlayback();
+
+    const safetyId = window.setTimeout(handleExit, SAFETY_TIMEOUT_MS);
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(raf);
+      cleanupUnlock?.();
+      window.clearTimeout(safetyId);
+      vid.pause();
+    };
+  }, [skipMotion, handleExit]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+      if (e.key === 'Escape') {
         handleExit();
       }
     };
@@ -173,173 +192,76 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({
     return () => window.removeEventListener('keydown', onKey);
   }, [handleExit]);
 
-  const radius = 35;
-  const circumference = 2 * Math.PI * radius;
-  const dashOffset = circumference * (1 - progress / 100);
-  const glitchExiting = exiting && !skipGlitch;
+  const isCalmLight = skipMotion && theme === 'cybernetic';
 
   return (
-    <>
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Loading portfolio"
-        onClick={handleExit}
-        className={`fixed inset-0 z-[80] flex items-center justify-center overflow-hidden px-6 text-[var(--alabaster)] ${
-          glitchExiting
-            ? 'pointer-events-none bg-transparent'
-            : `cursor-pointer bg-[var(--void)] transition-opacity duration-150 ${
-                exiting ? 'pointer-events-none opacity-0' : 'opacity-100'
-              }`
-        }`}
-      >
-        {/* Staggered horizontal scan-slices that tear open to reveal the live Hero & WebGL */}
-        {glitchExiting && (
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-            {CURTAIN_SLICES.map((slice, idx) => (
-              <div
-                key={idx}
-                className="boot-curtain-slice absolute inset-x-0 bg-[var(--void)]"
-                style={
-                  {
-                    top: slice.top,
-                    height: 'calc(20% + 1px)',
-                    animationDuration: slice.duration,
-                    animationDelay: slice.delay,
-                    '--slice-dx1': slice.dx1,
-                    '--slice-dx2': slice.dx2,
-                  } as React.CSSProperties
-                }
-              />
-            ))}
-          </div>
-        )}
-
-        {/* Ambient cobalt core glow */}
-        <div
-          aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 transition-opacity duration-100 ${
-            glitchExiting ? 'opacity-0' : 'opacity-100'
-          }`}
-          style={{
-            background:
-              'radial-gradient(circle at 50% 48%, var(--cobalt-soft) 0%, transparent 55%)',
-          }}
-        />
-
-        {/* Subtle 4-corner Y-reticles while loading, hidden once slices tear open */}
-        {!glitchExiting && (
-          <YReticles color="var(--line-dark)" />
-        )}
-
-        <div
-          className={`relative z-10 flex flex-col items-center text-center ${
-            glitchExiting ? 'boot-core-glitch' : ''
-          }`}
-        >
-          {/* Circular progress ring framing the lightweight MT brand monogram */}
-          <div
-            className={`relative flex h-20 w-20 items-center justify-center ${
-              glitchExiting ? 'scale-105' : ''
-            }`}
-            aria-hidden="true"
-          >
-            <svg viewBox="0 0 80 80" fill="none" className="absolute inset-0 h-full w-full">
-              <circle cx="40" cy="40" r={radius} stroke="var(--line-dark)" strokeWidth="1.5" />
-              <circle
-                cx="40"
-                cy="40"
-                r={radius}
-                stroke={glitchExiting ? 'var(--rgb-c)' : 'var(--azure)'}
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeDasharray={circumference}
-                strokeDashoffset={dashOffset}
-                transform="rotate(-90 40 40)"
-              />
-            </svg>
-            <MuxBrandLogo size={38} className="relative z-10" />
-          </div>
-
-          <span
-            className={`font-mono-tech mt-6 text-[9.5px] tracking-[0.28em] uppercase ${
-              glitchExiting ? 'text-[var(--rgb-c)]' : 'text-[var(--azure)]'
-            }`}
-          >
-            {glitchExiting ? 'SIGNAL // BREACH' : theme === 'cybernetic' ? 'ENFIELD 2.0' : 'THE FOUNDATION'}
-          </span>
-
-          <p
-            data-text="MARCELINO TURANGAN"
-            className={`font-endfield mt-2 text-[clamp(18px,4.4vw,26px)] leading-none font-bold tracking-[-0.015em] text-[var(--stark)] uppercase ${
-              glitchExiting ? 'glitch-title boot-title-glitch-fast' : ''
-            }`}
-          >
-            MARCELINO TURANGAN
-          </p>
-
-          {/* Single slim progress hairline + percentage / sync lock */}
-          <div className="mt-5 flex items-center gap-3">
-            <div className="h-[2px] w-40 overflow-hidden bg-white/12 sm:w-48">
-              <div
-                className={`h-full origin-left transition-transform duration-75 ${
-                  glitchExiting
-                    ? 'bg-[var(--stark)]'
-                    : 'bg-gradient-to-r from-[var(--cobalt)] to-[var(--azure)]'
-                }`}
-                style={{ transform: `scaleX(${Math.max(0.02, progress / 100)})` }}
-              />
-            </div>
-            <span
-              className={`font-mono-tech w-9 text-right text-[10px] tracking-[0.14em] tabular-nums ${
-                glitchExiting ? 'text-[var(--rgb-c)]' : 'text-[var(--silver)]'
-              }`}
-            >
-              {glitchExiting ? 'SYNC' : `${String(progress).padStart(3, '0')}%`}
-            </span>
-          </div>
-
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              handleExit();
-            }}
-            className="font-mono-tech mt-4 min-h-[44px] px-4 text-[10px] tracking-[0.16em] text-[var(--silver)] uppercase transition-colors hover:text-[var(--stark)] hover:underline"
-          >
-            Skip Intro [ESC]
-          </button>
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Loading portfolio"
+      className={`fixed inset-0 z-[80] overflow-hidden transition-opacity duration-300 ${
+        isCalmLight ? 'bg-[var(--void)] text-[var(--stark)]' : 'bg-[#04060C] text-[#F2F4F8]'
+      } ${exiting ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
+    >
+      {skipMotion ? (
+        <div className="flex h-full w-full items-center justify-center">
+          <MuxBrandLogo size={48} />
         </div>
-      </div>
+      ) : (
+        <div className="relative h-full w-full">
+          {/* Foundation Obsidian x Klein-Blue ambient illumination behind GlitchBackdrop */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[1]"
+            style={{
+              backgroundColor: '#04060C',
+              backgroundImage:
+                'radial-gradient(circle at 50% 49%, rgba(27, 66, 255, 0.24) 0%, rgba(56, 182, 255, 0.06) 36%, transparent 74%), linear-gradient(to right, rgba(56, 182, 255, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(56, 182, 255, 0.045) 1px, transparent 1px)',
+              backgroundSize: '100% 100%, 72px 72px, 72px 72px',
+              backgroundPosition: '50% 50%, calc(50% - 36px) calc(50% - 36px), calc(50% - 36px) calc(50% - 36px)',
+            }}
+          />
 
-      {/* Full-viewport RGB scan-tear & redaction strips compositing across preloader + emerging page */}
-      {glitchExiting && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-[83] overflow-hidden"
-        >
-          {GLITCH_TEAR_BARS.map((bar, idx) => (
-            <span
-              key={idx}
-              className="boot-tear-bar absolute block"
-              style={
-                {
-                  top: bar.top,
-                  left: bar.left,
-                  width: bar.width,
-                  height: bar.height,
-                  backgroundColor: bar.bg,
-                  mixBlendMode: bar.blend,
-                  animationDelay: bar.delay,
-                  animationDuration: bar.duration,
-                  '--bar-dx': bar.dx,
-                  '--bar-dx2': bar.dx2,
-                } as React.CSSProperties
-              }
-            />
-          ))}
+          {/* Website's signature GlitchBackdrop (cipher columns, glitch tokens & scan-slices; no flying shards on boot) */}
+          <GlitchBackdrop
+            theme="foundation"
+            calmFx={calmFx}
+            paused={exiting}
+            scene={bootScene}
+            showShards={false}
+            className={bootScene === 'invert' ? 'fixed inset-0 z-[12]' : 'fixed inset-0 z-[5]'}
+          />
+
+          {/* Compact centered MT video mark composited with mix-blend-screen so GlitchBackdrop fills viewport */}
+          <video
+            ref={videoRef}
+            src={isWideStage ? BOOT_WIDE_VIDEO_SRC : BOOT_PORTRAIT_VIDEO_SRC}
+            poster={isWideStage ? BOOT_WIDE_POSTER_SRC : BOOT_PORTRAIT_POSTER_SRC}
+            width={isWideStage ? 1280 : 720}
+            height={isWideStage ? 720 : 1280}
+            playsInline
+            preload="auto"
+            aria-label="Marcel-mux animated boot sequence"
+            onEnded={handleExit}
+            className={`relative z-10 h-full w-full object-cover object-center mix-blend-screen transition-opacity duration-75 ${
+              exiting ? 'opacity-0' : 'opacity-100'
+            }`}
+          />
+
+          {/* Subtle viewport-wide CRT micro-scanline */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[13] opacity-[0.07]"
+            style={{
+              backgroundImage:
+                'repeating-linear-gradient(0deg, rgba(255,255,255,0.12) 0px, rgba(255,255,255,0.12) 1px, transparent 1px, transparent 4px)',
+            }}
+          />
+
+          {/* Fullscreen corner Y-reticles tying into ActHero's exact frame geometry */}
+          <YReticles color="rgba(56, 182, 255, 0.40)" />
         </div>
       )}
-    </>
+    </div>
   );
 };

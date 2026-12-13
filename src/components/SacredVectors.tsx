@@ -450,27 +450,44 @@ export const TacticalBrackets: React.FC<{
   );
 };
 
+const MT_MONOGRAM_M =
+  'M 6 21 L 19.9 21 L 36.5 45.4 L 39.9 40.2 L 56.1 40.2 L 36.5 69.4 L 18.2 41.5 L 18.2 79 L 6 79 Z';
+const MT_MONOGRAM_T =
+  'M 52.6 21 L 94 21 L 84.9 33.6 L 72.2 33.6 L 72.2 64.1 L 60 79 L 60 33.6 L 44.3 33.6 Z';
+
 /**
  * Primary Marcel-Mux (MT) Brand Monogram SVG
- * Minimal, geometric theme-adaptive vector mark with Klein-blue energy core.
+ * Chromatic angular geometric M+T mark matching the signature Foundation glitch monogram.
  */
 export const MuxBrandLogo: React.FC<{
+  id?: string;
   size?: number;
   className?: string;
-}> = ({ size = 24, className = '' }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="10 8 80 84"
-    fill="none"
-    aria-hidden="true"
-    className={`shrink-0 ${className}`}
-  >
-    <path d="M13 10H87L74 23H57.5V40L50 47.5L42.5 40V23H26Z" fill="var(--stark)" />
-    <path d="M13 17.5L46 50.5V90H38.5V59L13 33.5Z" fill="var(--stark)" />
-    <path d="M87 17.5L54 50.5V90H61.5V59L87 33.5Z" fill="var(--stark)" />
-    <path d="M13 41L25 53V78L13 90Z" fill="var(--stark)" />
-    <path d="M87 41L75 53V78L87 90Z" fill="var(--stark)" />
-    <rect x="47.8" y="27" width="4.4" height="46" fill="var(--cobalt)" />
-  </svg>
-);
+}> = ({ id, size = 24, className = '' }) => {
+  const width = Math.round(size * (94 / 64));
+
+  return (
+    <svg
+      id={id}
+      width={width}
+      height={size}
+      viewBox="3 18 94 64"
+      fill="none"
+      aria-hidden="true"
+      className={`mux-brand-svg shrink-0 overflow-visible ${className}`}
+    >
+      <g transform="translate(-1.15 0)">
+        <path d={MT_MONOGRAM_M} fill="var(--brand-mt-c, #00E5FF)" />
+        <path d={MT_MONOGRAM_T} fill="var(--brand-mt-c, #00E5FF)" />
+      </g>
+      <g transform="translate(1.15 0)">
+        <path d={MT_MONOGRAM_M} fill="var(--brand-mt-m, #FF1457)" />
+        <path d={MT_MONOGRAM_T} fill="var(--brand-mt-m, #FF1457)" />
+      </g>
+      <g>
+        <path d={MT_MONOGRAM_M} fill="var(--stark)" />
+        <path d={MT_MONOGRAM_T} fill="var(--stark)" />
+      </g>
+    </svg>
+  );
+};

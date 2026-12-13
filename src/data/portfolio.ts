@@ -73,7 +73,7 @@ export interface StackItem {
 }
 
 export const HERO_METRICS = [
-  { value: '06+', label: 'Years Linux' },
+  { value: '24/7', label: 'Linux Ops' },
   { value: '10', label: 'Live Daemons' },
   { value: '22', label: 'LLM Routes' },
   { value: '06', label: 'Mesh Nodes' },
@@ -426,7 +426,7 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     statusNote:
-      '6+ years daily-driver Linux turned into a 24/7 self-hosted cloud & workstation fleet.',
+      'Daily-driver Linux turned into a 24/7 self-hosted cloud & workstation fleet.',
     statusBy: 'PRODUCTION HOST // muxoracle (OCI ARM64)',
   },
   {
@@ -680,7 +680,7 @@ export const TECH_STACK_ROW_A: StackItem[] = [
 ];
 
 export const TECH_STACK_ROW_B: StackItem[] = [
-  { id: 'linux', name: 'LINUX (ARCH / UBUNTU)', domain: 'OPS', detail: '6+ years daily driver across CachyOS, EndeavourOS & Ubuntu LTS' },
+  { id: 'linux', name: 'LINUX (ARCH / UBUNTU)', domain: 'OPS', detail: 'Daily driver across CachyOS, EndeavourOS & Ubuntu LTS' },
   { id: 'oci', name: 'ORACLE ARM64', domain: 'OPS', detail: 'Hardened 4 OCPU / 24 GB RAM cloud core hosting 10 live daemons' },
   { id: 'tailscale', name: 'TAILSCALE MESH', domain: 'OPS', detail: '6-node zero-trust private network linking cloud, desktop & mobile' },
   { id: 'systemd', name: 'SYSTEMD', domain: 'OPS', detail: 'Self-healing service units, timers & persistent background runtimes' },

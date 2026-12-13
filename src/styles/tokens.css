@@ -79,6 +79,8 @@
   --inv-stipple-b: rgba(27, 66, 255, 0.18);
 
   /* Authentic Stack Brand Tokens (Dark Foundation Contrast) */
+  --brand-mt-c: #00E5FF;
+  --brand-mt-m: #FF1457;
   --brand-react: #00D8FF;
   --brand-gsap: #0AE448;
   --brand-sqlite: #DCEEF8;
@@ -194,6 +196,8 @@ html[data-theme="cybernetic"] {
   --inv-stipple-b: rgba(162, 189, 255, 0.20);
 
   /* Authentic Stack Brand Tokens (Enfield 2.0 Light Contrast) */
+  --brand-mt-c: #00B4D8;
+  --brand-mt-m: #E11D48;
   --brand-react: #087EA4;
   --brand-gsap: #15803D;
   --brand-sqlite: #003B57;

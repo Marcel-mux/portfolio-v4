@@ -13,6 +13,7 @@ interface CinemaFrameProps {
   soundEnabled: boolean;
   theme: ThemeVariant;
   bootSync?: boolean;
+  hideBrandLogo?: boolean;
   scrollProgressRef: React.MutableRefObject<number>;
   onSelectMode: (mode: ExperienceMode) => void;
   onToggleSound: () => void;
@@ -36,6 +37,7 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
   soundEnabled,
   theme,
   bootSync = false,
+  hideBrandLogo = false,
   scrollProgressRef,
   onSelectMode,
   onToggleSound,
@@ -253,7 +255,13 @@ export const CinemaFrame: React.FC<CinemaFrameProps> = ({
             aria-label="MARCEL-MUX"
             className="nav-link-glitch group flex min-h-[44px] min-w-[44px] shrink-0 items-center gap-2 whitespace-nowrap text-[var(--stark)] uppercase hover:text-[var(--azure)]"
           >
-            <MuxBrandLogo size={24} className="transition-transform duration-300 group-hover:scale-105" />
+            <MuxBrandLogo
+              id="navbar-brand-logo"
+              size={22}
+              className={`transition-transform duration-300 group-hover:scale-105 ${
+                hideBrandLogo ? 'opacity-0' : 'opacity-100'
+              }`}
+            />
             <span className="font-endfield text-[11px] font-bold tracking-[0.05em] min-[380px]:hidden">
               MUX
             </span>
