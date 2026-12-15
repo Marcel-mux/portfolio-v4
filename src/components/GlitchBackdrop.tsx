@@ -8,6 +8,8 @@ interface GlitchBackdropProps {
   paused?: boolean;
   scene: MontageScene;
   showShards?: boolean;
+  /** Keep horizontal telemetry tokens & redaction blocks clear of the centered focal mark. */
+  avoidCenter?: boolean;
   className?: string;
 }
 
@@ -63,6 +65,7 @@ export const GlitchBackdrop: React.FC<GlitchBackdropProps> = ({
   paused = false,
   scene,
   showShards = true,
+  avoidCenter = false,
   className = 'fixed inset-0 z-[2]',
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -70,6 +73,7 @@ export const GlitchBackdrop: React.FC<GlitchBackdropProps> = ({
   const sceneRef = useRef<MontageScene>(scene);
   const pausedRef = useRef<boolean>(paused);
   const showShardsRef = useRef<boolean>(showShards);
+  const avoidCenterRef = useRef<boolean>(avoidCenter);
   const snapDrawRef = useRef<(() => void) | null>(null);
 
   useLayoutEffect(() => {
@@ -90,6 +94,10 @@ export const GlitchBackdrop: React.FC<GlitchBackdropProps> = ({
   useEffect(() => {
     showShardsRef.current = showShards;
   }, [showShards]);
+
+  useEffect(() => {
+    avoidCenterRef.current = avoidCenter;
+  }, [avoidCenter]);
 
   useEffect(() => {
     if (calmFx) return;
@@ -220,7 +228,27 @@ export const GlitchBackdrop: React.FC<GlitchBackdropProps> = ({
         if (!intense && Math.random() > 0.42) continue;
         const tok = GLITCH_TOKENS[(frameTick + i * 5) % GLITCH_TOKENS.length];
         const tx = ((Math.sin(i * 71.3 + Math.floor(frameTick / 6)) * 0.5 + 0.5) * 0.8 + 0.08) * w;
-        const ty = ((Math.cos(i * 43.1 + Math.floor(frameTick / 5)) * 0.5 + 0.5) * 0.78 + 0.1) * h;
+        let ty = ((Math.cos(i * 43.1 + Math.floor(frameTick / 5)) * 0.5 + 0.5) * 0.78 + 0.1) * h;
+
+        if (avoidCenterRef.current) {
+          const safeMinX = w < 640 ? w * 0.2 : w * 0.34;
+          const safeMaxX = w < 640 ? w * 0.8 : w * 0.66;
+          const safeMinY = h * 0.27;
+          const safeMaxY = h * 0.69;
+          if (
+            tx + tok.length * 7.2 + 6 > safeMinX &&
+            tx - 4 < safeMaxX &&
+            ty + 14 > safeMinY &&
+            ty - 2 < safeMaxY
+          ) {
+            const topBand = Math.max(24, Math.floor(safeMinY - 28));
+            const bottomBand = Math.max(24, Math.floor(h - safeMaxY - 36));
+            ty =
+              i % 2 === 0
+                ? 18 + ((i * 29 + Math.floor(frameTick / 6) * 17) % topBand)
+                : safeMaxY + 14 + ((i * 31 + Math.floor(frameTick / 5) * 19) % bottomBand);
+          }
+        }
 
         // Occasional redaction bar behind text
         if (Math.random() > (intense ? 0.52 : 0.85)) {

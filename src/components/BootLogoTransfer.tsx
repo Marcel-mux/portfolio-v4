@@ -14,6 +14,61 @@ interface BootLogoTransferProps {
 }
 
 const TRANSFER_MS = 650;
+const RETICLE_SIZE = { width: 44, height: 34 } as const;
+
+type FrameAtFn = (t: number, jx?: number, jy?: number, extraScale?: number) => string;
+
+interface EchoStop {
+  offset: number;
+  t: number;
+  sx: number;
+  sy: number;
+  s: number;
+  opacity: number;
+}
+
+const ECHO_CHANNELS: ReadonlyArray<{
+  key: 'c' | 'm';
+  className: string;
+  filter: string;
+  stops: readonly EchoStop[];
+}> = [
+  {
+    key: 'c',
+    className: 'boot-logo-warp-echo-c',
+    filter: 'brightness(1.25) drop-shadow(0 0 18px rgba(0, 229, 255, 0.85))',
+    stops: [
+      { offset: 0.0, t: 0, sx: 0, sy: 0, s: 1, opacity: 0 },
+      { offset: 0.1, t: 0, sx: -28, sy: 8, s: 1.1, opacity: 0.78 },
+      { offset: 0.28, t: 0.16, sx: -22, sy: 6, s: 1.06, opacity: 0.66 },
+      { offset: 0.54, t: 0.5, sx: -16, sy: 4, s: 1.06, opacity: 0.54 },
+      { offset: 0.76, t: 0.8, sx: -10, sy: 2, s: 1.12, opacity: 0.4 },
+      { offset: 0.92, t: 0.98, sx: -4, sy: 0, s: 1.16, opacity: 0.24 },
+      { offset: 1.0, t: 1.0, sx: 0, sy: 0, s: 1, opacity: 0 },
+    ],
+  },
+  {
+    key: 'm',
+    className: 'boot-logo-warp-echo-m',
+    filter: 'brightness(1.15) drop-shadow(0 0 18px rgba(27, 66, 255, 0.9))',
+    stops: [
+      { offset: 0.0, t: 0, sx: 0, sy: 0, s: 1, opacity: 0 },
+      { offset: 0.12, t: 0, sx: 26, sy: -7, s: 1.08, opacity: 0.72 },
+      { offset: 0.32, t: 0.2, sx: 20, sy: -5, s: 1.04, opacity: 0.6 },
+      { offset: 0.58, t: 0.54, sx: 15, sy: -3, s: 1.05, opacity: 0.48 },
+      { offset: 0.8, t: 0.84, sx: 9, sy: -2, s: 1.1, opacity: 0.34 },
+      { offset: 0.94, t: 0.99, sx: 4, sy: 0, s: 1.12, opacity: 0.22 },
+      { offset: 1.0, t: 1.0, sx: 0, sy: 0, s: 1, opacity: 0 },
+    ],
+  },
+];
+
+const buildEchoKeyframes = (frameAt: FrameAtFn, stops: readonly EchoStop[]): Keyframe[] =>
+  stops.map(({ offset, t, sx, sy, s, opacity }) => ({
+    offset,
+    transform: frameAt(t, sx, sy, s),
+    opacity,
+  }));
 
 /**
  * Chromatic Foundation glitch portal carrying the MT monogram from its fullscreen boot
@@ -114,43 +169,21 @@ export const BootLogoTransfer: React.FC<BootLogoTransferProps> = ({
     anims.push(coreAnim);
     coreAnim.onfinish = finishOnce;
 
-    if (echoCEl) {
+    for (const [idx, ch] of ECHO_CHANNELS.entries()) {
+      const echoEl = idx === 0 ? echoCEl : echoMEl;
+      if (!echoEl) continue;
       anims.push(
-        echoCEl.animate(
-          [
-            { offset: 0.0, transform: frameAt(0), opacity: 0 },
-            { offset: 0.1, transform: frameAt(0, -28, 8, 1.1), opacity: 0.78 },
-            { offset: 0.28, transform: frameAt(0.16, -22, 6, 1.06), opacity: 0.66 },
-            { offset: 0.54, transform: frameAt(0.5, -16, 4, 1.06), opacity: 0.54 },
-            { offset: 0.76, transform: frameAt(0.8, -10, 2, 1.12), opacity: 0.4 },
-            { offset: 0.92, transform: frameAt(0.98, -4, 0, 1.16), opacity: 0.24 },
-            { offset: 1.0, transform: frameAt(1.0), opacity: 0 },
-          ],
-          { duration: TRANSFER_MS, easing: 'linear', fill: 'forwards' }
-        )
-      );
-    }
-
-    if (echoMEl) {
-      anims.push(
-        echoMEl.animate(
-          [
-            { offset: 0.0, transform: frameAt(0), opacity: 0 },
-            { offset: 0.12, transform: frameAt(0, 26, -7, 1.08), opacity: 0.72 },
-            { offset: 0.32, transform: frameAt(0.2, 20, -5, 1.04), opacity: 0.6 },
-            { offset: 0.58, transform: frameAt(0.54, 15, -3, 1.05), opacity: 0.48 },
-            { offset: 0.8, transform: frameAt(0.84, 9, -2, 1.1), opacity: 0.34 },
-            { offset: 0.94, transform: frameAt(0.99, 4, 0, 1.12), opacity: 0.22 },
-            { offset: 1.0, transform: frameAt(1.0), opacity: 0 },
-          ],
-          { duration: TRANSFER_MS, easing: 'linear', fill: 'forwards' }
-        )
+        echoEl.animate(buildEchoKeyframes(frameAt, ch.stops), {
+          duration: TRANSFER_MS,
+          easing: 'linear',
+          fill: 'forwards',
+        })
       );
     }
 
     if (reticleEl) {
-      const rx = (toCx - 22).toFixed(2);
-      const ry = (toCy - 17).toFixed(2);
+      const rx = (toCx - RETICLE_SIZE.width * 0.5).toFixed(2);
+      const ry = (toCy - RETICLE_SIZE.height * 0.5).toFixed(2);
       anims.push(
         reticleEl.animate(
           [
@@ -190,25 +223,18 @@ export const BootLogoTransfer: React.FC<BootLogoTransferProps> = ({
       data-logo-transfer="active"
       className="pointer-events-none fixed inset-0 z-[90] overflow-hidden"
     >
-      <div
-        ref={echoCRef}
-        className="boot-logo-warp-echo-c absolute flex items-center justify-center opacity-0 will-change-transform"
-        style={boxStyle}
-      >
-        <div style={{ filter: 'brightness(1.25) drop-shadow(0 0 18px rgba(0, 229, 255, 0.85))' }}>
-          <MuxBrandLogo size={baseSize} />
+      {ECHO_CHANNELS.map((ch) => (
+        <div
+          key={ch.key}
+          ref={ch.key === 'c' ? echoCRef : echoMRef}
+          className={`${ch.className} absolute flex items-center justify-center opacity-0 will-change-transform`}
+          style={boxStyle}
+        >
+          <div style={{ filter: ch.filter }}>
+            <MuxBrandLogo size={baseSize} />
+          </div>
         </div>
-      </div>
-
-      <div
-        ref={echoMRef}
-        className="boot-logo-warp-echo-m absolute flex items-center justify-center opacity-0 will-change-transform"
-        style={boxStyle}
-      >
-        <div style={{ filter: 'brightness(1.15) drop-shadow(0 0 18px rgba(27, 66, 255, 0.9))' }}>
-          <MuxBrandLogo size={baseSize} />
-        </div>
-      </div>
+      ))}
 
       <div
         ref={coreRef}
@@ -220,8 +246,10 @@ export const BootLogoTransfer: React.FC<BootLogoTransferProps> = ({
 
       <div
         ref={reticleRef}
-        className="boot-logo-dock-reticle absolute top-0 left-0 h-[34px] w-[44px] border border-[#38B6FF] opacity-0 will-change-transform"
+        className="boot-logo-dock-reticle absolute top-0 left-0 border border-[#38B6FF] opacity-0 will-change-transform"
         style={{
+          width: RETICLE_SIZE.width,
+          height: RETICLE_SIZE.height,
           transformOrigin: 'center center',
           boxShadow: '0 0 18px rgba(27, 66, 255, 0.72), inset 0 0 8px rgba(0, 229, 255, 0.35)',
         }}

@@ -11,24 +11,54 @@ interface BootPreloaderProps {
   onEnter: () => void;
 }
 
-const BOOT_WIDE_VIDEO_SRC = '/assets/video/boot-intro-wide.mp4';
-const BOOT_WIDE_POSTER_SRC = '/assets/video/boot-intro-wide-poster.webp';
-const BOOT_PORTRAIT_VIDEO_SRC = '/assets/video/boot-intro.mp4';
-const BOOT_PORTRAIT_POSTER_SRC = '/assets/video/boot-intro-poster.webp';
 const SAFETY_TIMEOUT_MS = 3500;
 const FADE_OUT_MS = 260;
 
+interface BootStageConfig {
+  readonly videoSrc: string;
+  readonly posterSrc: string;
+  readonly srcW: number;
+  readonly srcH: number;
+  readonly logoCenterX: number;
+  readonly logoCenterY: number;
+  readonly glyphHeightPx: number;
+}
+
+const BOOT_STAGE_CONFIG: Record<'wide' | 'portrait', BootStageConfig> = {
+  wide: {
+    videoSrc: '/assets/video/boot-intro-wide.mp4',
+    posterSrc: '/assets/video/boot-intro-wide-poster.webp',
+    srcW: 1280,
+    srcH: 720,
+    logoCenterX: 642.8,
+    logoCenterY: 348.8,
+    glyphHeightPx: 129.6,
+  },
+  portrait: {
+    videoSrc: '/assets/video/boot-intro.mp4',
+    posterSrc: '/assets/video/boot-intro-poster.webp',
+    srcW: 720,
+    srcH: 1280,
+    logoCenterX: 364.2,
+    logoCenterY: 620.1,
+    glyphHeightPx: 175.0,
+  },
+};
+
+const BRAND_LOGO_ASPECT = 94 / 64;
+const BRAND_GLYPH_HEIGHT_RATIO = 0.90625; // BrandMark viewBox 64px height with 58px glyph span (58/64)
+const UNLOCK_EVENTS = ['click', 'touchend', 'keydown'] as const;
+
 const getBootLogoOriginRect = (isWide: boolean): LogoOriginRect => {
+  const stage = BOOT_STAGE_CONFIG[isWide ? 'wide' : 'portrait'];
   const vw = window.innerWidth;
   const vh = window.innerHeight;
-  const srcW = isWide ? 1280 : 720;
-  const srcH = isWide ? 720 : 1280;
-  const scale = Math.max(vw / srcW, vh / srcH);
-  const cx = vw * 0.5 + ((isWide ? 642.8 : 364.2) - srcW * 0.5) * scale;
-  const cy = vh * 0.5 + ((isWide ? 348.8 : 620.1) - srcH * 0.5) * scale;
-  const glyphH = (isWide ? 129.6 : 175.0) * scale;
-  const svgH = glyphH / 0.90625;
-  const svgW = svgH * (94 / 64);
+  const scale = Math.max(vw / stage.srcW, vh / stage.srcH);
+  const cx = vw * 0.5 + (stage.logoCenterX - stage.srcW * 0.5) * scale;
+  const cy = vh * 0.5 + (stage.logoCenterY - stage.srcH * 0.5) * scale;
+  const glyphH = stage.glyphHeightPx * scale;
+  const svgH = glyphH / BRAND_GLYPH_HEIGHT_RATIO;
+  const svgW = svgH * BRAND_LOGO_ASPECT;
   return { left: cx - svgW * 0.5, top: cy - svgH * 0.5, width: svgW, height: svgH };
 };
 
@@ -42,7 +72,7 @@ const sceneForBootTime = (t: number): MontageScene => {
 
 /**
  * Fullscreen Foundation boot screen pairing the compact MT video mark with live GlitchBackdrop
- * cipher rain, telemetry tokens & origami shards, defaulting to unmuted SFX.
+ * cipher rain, telemetry tokens & scan-slices, defaulting to unmuted SFX.
  */
 export const BootPreloader: React.FC<BootPreloaderProps> = ({
   calmFx,
@@ -144,13 +174,13 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({
         cleanupUnlock?.();
       };
       const opts: AddEventListenerOptions = { capture: true, passive: true };
-      window.addEventListener('pointerdown', unlock, opts);
-      window.addEventListener('keydown', unlock, opts);
-      window.addEventListener('touchstart', unlock, opts);
+      for (const evt of UNLOCK_EVENTS) {
+        window.addEventListener(evt, unlock, opts);
+      }
       cleanupUnlock = () => {
-        window.removeEventListener('pointerdown', unlock, opts);
-        window.removeEventListener('keydown', unlock, opts);
-        window.removeEventListener('touchstart', unlock, opts);
+        for (const evt of UNLOCK_EVENTS) {
+          window.removeEventListener(evt, unlock, opts);
+        }
         cleanupUnlock = null;
       };
     };
@@ -158,8 +188,8 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({
     const startPlayback = async () => {
       try {
         await vid.play();
-      } catch {
-        if (cancelled) return;
+      } catch (err) {
+        if (cancelled || (err instanceof DOMException && err.name === 'AbortError')) return;
         vid.muted = true;
         bindGestureUnlock();
         try {
@@ -193,13 +223,14 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({
   }, [handleExit]);
 
   const isCalmLight = skipMotion && theme === 'cybernetic';
+  const stage = BOOT_STAGE_CONFIG[isWideStage ? 'wide' : 'portrait'];
 
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Loading portfolio"
-      className={`fixed inset-0 z-[80] overflow-hidden transition-opacity duration-300 ${
+      className={`fixed inset-0 z-[80] overflow-hidden transition-opacity duration-[260ms] ${
         isCalmLight ? 'bg-[var(--void)] text-[var(--stark)]' : 'bg-[#04060C] text-[#F2F4F8]'
       } ${exiting ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
     >
@@ -218,7 +249,7 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({
               backgroundImage:
                 'radial-gradient(circle at 50% 49%, rgba(27, 66, 255, 0.24) 0%, rgba(56, 182, 255, 0.06) 36%, transparent 74%), linear-gradient(to right, rgba(56, 182, 255, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(56, 182, 255, 0.045) 1px, transparent 1px)',
               backgroundSize: '100% 100%, 72px 72px, 72px 72px',
-              backgroundPosition: '50% 50%, calc(50% - 36px) calc(50% - 36px), calc(50% - 36px) calc(50% - 36px)',
+              backgroundPosition: '50% 50%',
             }}
           />
 
@@ -229,16 +260,17 @@ export const BootPreloader: React.FC<BootPreloaderProps> = ({
             paused={exiting}
             scene={bootScene}
             showShards={false}
+            avoidCenter
             className={bootScene === 'invert' ? 'fixed inset-0 z-[12]' : 'fixed inset-0 z-[5]'}
           />
 
           {/* Compact centered MT video mark composited with mix-blend-screen so GlitchBackdrop fills viewport */}
           <video
             ref={videoRef}
-            src={isWideStage ? BOOT_WIDE_VIDEO_SRC : BOOT_PORTRAIT_VIDEO_SRC}
-            poster={isWideStage ? BOOT_WIDE_POSTER_SRC : BOOT_PORTRAIT_POSTER_SRC}
-            width={isWideStage ? 1280 : 720}
-            height={isWideStage ? 720 : 1280}
+            src={stage.videoSrc}
+            poster={stage.posterSrc}
+            width={stage.srcW}
+            height={stage.srcH}
             playsInline
             preload="auto"
             aria-label="Marcel-mux animated boot sequence"
